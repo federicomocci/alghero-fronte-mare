@@ -21,7 +21,7 @@
 - Recensioni: 4,99/5 su 108
 - URL: https://www.algherofrontemare.it/lido-113-fronte-mare
 
-### Lido 113 Loft
+### Alghero Sopra il Mare
 - Tipo: Mansarda/Loft
 - Piano: Terzo
 - Superficie: 60mq con soppalco
@@ -97,7 +97,7 @@
 - Home: /
 - Appartamenti: /case-vacanze-alghero
 - Lido 113 Fronte Mare: /lido-113-fronte-mare
-- Lido 113 Loft: /lido-113-loft
+- Alghero Sopra il Mare: /lido-113-loft
 - Prenotazione diretta: /prenotazione-diretta-alghero
 - Last minute: /last-minute-alghero
 - Chi sono: /chi-sono

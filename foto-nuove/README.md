@@ -9,7 +9,7 @@ vanno sul sito solo dopo essere state preparate.
 | Cartella | Casa |
 |---|---|
 | [`fronte-mare/`](fronte-mare/) | Lido 113 · Fronte Mare |
-| [`loft/`](loft/) | Lido 113 · Loft |
+| [`loft/`](loft/) | Alghero Sopra il Mare |
 | [`sea-suite/`](sea-suite/) | Orti 36 · Sea Suite |
 | [`sky-suite/`](sky-suite/) | Orti 36 · Sky Suite |
 | [`attico/`](attico/) | Attico Vista Mare |
