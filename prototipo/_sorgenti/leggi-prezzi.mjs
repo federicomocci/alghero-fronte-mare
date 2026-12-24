@@ -1,6 +1,7 @@
 /**
  * Legge adesso i prezzi veri e aggiorna prezzi-base.json: il più basso di ogni mese, quello che resta scritto
- * nelle pagine per Google, per gli assistenti AI e per chi non ha JavaScript. Poi si rigenerano le pagine.
+ * nelle pagine per Google, per gli assistenti AI e per chi non ha JavaScript, e il più alto dell'anno, che serve
+ * alla fascia di prezzo dei dati strutturati. Poi si rigenerano le pagine.
  * Il prezzo di ogni notte non passa da qui: lo chiede la pagina, in diretta.
  *
  *   npm install
@@ -27,6 +28,7 @@ for (const [id, c, r] of letture) {
   const { primo, notti } = r.risposta;
   copia.case[id] = { primo, notti };
   base.casa[id] = minimiPerMese({ primo: daIso(primo), notti });
+  base.massimo = { ...base.massimo, [id]: Math.max(0, ...notti.filter(Boolean)) };
   console.log(`${c.nome}: ${notti.length} notti, ${notti.filter((x) => x !== 0).length} libere, ${notti.filter(Boolean).length} con il prezzo`);
 }
 

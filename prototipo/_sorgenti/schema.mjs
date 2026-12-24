@@ -18,8 +18,12 @@ export function datiStrutturati(k, p, l, base) {
   const t = (x) => (Array.isArray(x) ? x[i] : x);
   const _ = (en, it) => (i ? it : en);
   const url = (q) => U + percorso(q, l);
-  const fascia = (id) => { const v = Object.values(base.casa[id] || {}); return v.length ? `€${Math.min(...v)}–€${Math.max(...v)}` : undefined; };
-  const tutti = Object.values(base.casa).flatMap((x) => Object.values(x));
+  /** Dal più basso al più alto dell'anno, di una casa o di tutte */
+  const fascia = (...ids) => {
+    const v = ids.flatMap((id) => [...Object.values(base.casa[id] || {}), base.massimo?.[id]]).filter(Boolean);
+    return v.length ? `€${Math.min(...v)}–€${Math.max(...v)}` : undefined;
+  };
+  const tutte = fascia(...case_.map((c) => c.id));
 
   const attivita = {
     '@type': 'LodgingBusiness', '@id': ATT, name: sito.nome,
@@ -27,7 +31,7 @@ export function datiStrutturati(k, p, l, base) {
     url: url('home'), telephone: sito.tel, email: sito.email, logo: `${U}/logo/simbolo-quadrato.svg`,
     image: [`${U}/icone/og-alghero.jpg`, ...case_.slice(0, 2).map((c) => foto(c.cartella, c.apertura))],
     address: indirizzo(sito.via), geo: { '@type': 'GeoCoordinates', latitude: sito.lat, longitude: sito.lon },
-    ...(tutti.length ? { priceRange: `€${Math.min(...tutti)}–€${Math.max(...tutti)}` } : {}),
+    ...(tutte ? { priceRange: tutte } : {}),
     currenciesAccepted: 'EUR', checkinTime: '15:00', checkoutTime: '10:00', petsAllowed: true, availableLanguage: ['en', 'it'],
     founder: { '@id': FED }, containsPlace: case_.map((c) => ({ '@id': idCasa(c) })),
   };

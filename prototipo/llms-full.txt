@@ -4,11 +4,11 @@
 
 ## The homes
 
-- [Fronte Mare](https://www.algherofrontemare.it/en/lido-113-fronte-mare): Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights. From €100 a night. Registration code (CIN) IT090003B4000F3434
-- [Sopra il Mare](https://www.algherofrontemare.it/en/lido-113-loft): Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights. From €80 a night. Registration code (CIN) IT090003B4000U3808
-- [Sky Suite](https://www.algherofrontemare.it/en/orti-36-sky-suite): Sky Suite is a modern apartment for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has one bathroom, a full kitchen, air conditioning and a terrace over the marina and the bay. Minimum stay three nights. Registration code (CIN) IT090003C2000U2517
-- [Sea Suite](https://www.algherofrontemare.it/en/orti-36-sea-suite): Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. Minimum stay three nights. Registration code (CIN) IT090003C2000U1818
-- [Attico Vista Mare](https://www.algherofrontemare.it/en/attico-vista-mare): Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights. Registration code (CIN) IT090003C2SYQH3ADR
+- [Fronte Mare](https://www.algherofrontemare.it/en/lido-113-fronte-mare): Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights. From €194 a night. Registration code (CIN) IT090003B4000F3434
+- [Sopra il Mare](https://www.algherofrontemare.it/en/lido-113-loft): Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights. From €167 a night. Registration code (CIN) IT090003B4000U3808
+- [Sky Suite](https://www.algherofrontemare.it/en/orti-36-sky-suite): Sky Suite is a modern apartment for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has one bathroom, a full kitchen, air conditioning and a terrace over the marina and the bay. Minimum stay three nights. From €99 a night. Registration code (CIN) IT090003C2000U2517
+- [Sea Suite](https://www.algherofrontemare.it/en/orti-36-sea-suite): Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. Minimum stay three nights. From €86 a night. Registration code (CIN) IT090003C2000U1818
+- [Attico Vista Mare](https://www.algherofrontemare.it/en/attico-vista-mare): Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights. From €194 a night. Registration code (CIN) IT090003C2SYQH3ADR
 - Fronte Mare and Sopra il Mare are in the same building and can be booked together for eight people
 
 ## Booking
@@ -33,20 +33,20 @@
 
 Lowest price per night by month, as of 2026-12-24. The live price of every night is on https://www.algherofrontemare.it/en/book.
 
-| Month | Sea | Average high | Fronte Mare | Sopra il Mare |
-| --- | --- | --- | --- | --- |
-| January | 57°F (14°C) | 57°F (14°C) | on request | on request |
-| February | 55°F (13°C) | 59°F (15°C) | on request | on request |
-| March | 57°F (14°C) | 63°F (17°C) | €100 | €80 |
-| April | 59°F (15°C) | 68°F (20°C) | €170 | €135 |
-| May | 64°F (18°C) | 77°F (25°C) | €200 | €160 |
-| June | 72°F (22°C) | 82°F (28°C) | €300 | €240 |
-| July | 73°F (23°C) | 90°F (32°C) | €400 | €320 |
-| August | 75°F (24°C) | 90°F (32°C) | €500 | €400 |
-| September | 73°F (23°C) | 82°F (28°C) | €400 | €320 |
-| October | 70°F (21°C) | 75°F (24°C) | €250 | €200 |
-| November | 66°F (19°C) | 66°F (19°C) | €200 | €160 |
-| December | 61°F (16°C) | 59°F (15°C) | on request | on request |
+| Month | Sea | Average high | Fronte Mare | Sopra il Mare | Sky Suite | Sea Suite | Attico Vista Mare |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| January | 57°F (14°C) | 57°F (14°C) | on request | on request | on request | on request | on request |
+| February | 55°F (13°C) | 59°F (15°C) | on request | on request | on request | on request | on request |
+| March | 57°F (14°C) | 63°F (17°C) | €203 | €176 | €99 | €86 | €194 |
+| April | 59°F (15°C) | 68°F (20°C) | €234 | €203 | €113 | €99 | €221 |
+| May | 64°F (18°C) | 77°F (25°C) | €275 | €239 | €140 | €122 | €288 |
+| June | 72°F (22°C) | 82°F (28°C) | €414 | €351 | €207 | €180 | €473 |
+| July | 73°F (23°C) | 90°F (32°C) | €531 | €414 | €275 | €239 | €522 |
+| August | 75°F (24°C) | 90°F (32°C) | €522 | €423 | €284 | €248 | €522 |
+| September | 73°F (23°C) | 82°F (28°C) | €465 | €342 | €234 | €203 | €360 |
+| October | 70°F (21°C) | 75°F (24°C) | €221 | €198 | €158 | €135 | €324 |
+| November | 66°F (19°C) | 66°F (19°C) | €194 | €167 | on request | on request | on request |
+| December | 61°F (16°C) | 59°F (15°C) | on request | on request | on request | on request | on request |
 
 Included in every home: final cleaning, bed linen and bath towels, air conditioning, fast wi-fi, washing machine, fully equipped kitchen. At Via Lido 113 also: private parking space in the building, beach towels, umbrella and chairs.
 

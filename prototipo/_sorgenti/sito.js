@@ -33,7 +33,8 @@ const T = {
     guida1: (g) => `Arriving ${g}. Now choose the day you leave.`,
     minimo: 'The minimum stay is three nights, so the day you leave moved.',
     mesePrec: 'Previous month', meseSucc: 'Next month',
-    nota: (c, p) => (c ? 'Price per night, everything included.' : p > 6 ? 'Price per night for Fronte Mare and Sopra il Mare together, everything included.' : `Lowest price per night among the homes that sleep ${p}, everything included.`) + ` Minimum stay three nights. From seven nights, ${D.regole.settimana}% less.`,
+    tutte: 'Show all the homes',
+    nota: (c, p, scelta) => (scelta ? `Price per night of ${scelta}, everything included.` : c ? 'Price per night, everything included.' : p > 6 ? 'Price per night for Fronte Mare and Sopra il Mare together, everything included.' : `Lowest price per night among the homes that sleep ${p}, everything included.`) + ` Minimum stay three nights. From seven nights, ${D.regole.settimana}% less.`,
     errore: 'The live prices aren’t loading right now. Choose your dates anyway: Federico confirms price and availability himself, usually within minutes.',
     spenta: 'For this home, prices are on request at the moment. Choose your dates and Federico will answer.',
     esempio: 'Prototype: the prices and free nights here are made up, to show how the page works.',
@@ -81,7 +82,8 @@ const T = {
     guida1: (g) => `Arrivi ${g}. Ora scegli il giorno di partenza.`,
     minimo: 'Il soggiorno minimo è di tre notti: la partenza si è spostata.',
     mesePrec: 'Mese precedente', meseSucc: 'Mese successivo',
-    nota: (c, p) => (c ? 'Prezzo a notte, tutto compreso.' : p > 6 ? 'Prezzo a notte di Fronte Mare e Sopra il Mare insieme, tutto compreso.' : `Prezzo a notte più basso fra le case con almeno ${p} post${p === 1 ? 'o' : 'i'} letto, tutto compreso.`) + ` Soggiorno minimo tre notti. Da sette notti, il ${D.regole.settimana}% in meno.`,
+    tutte: 'Mostra tutte le case',
+    nota: (c, p, scelta) => (scelta ? `Prezzo a notte di ${scelta}, tutto compreso.` : c ? 'Prezzo a notte, tutto compreso.' : p > 6 ? 'Prezzo a notte di Fronte Mare e Sopra il Mare insieme, tutto compreso.' : `Prezzo a notte più basso fra le case con almeno ${p} post${p === 1 ? 'o' : 'i'} letto, tutto compreso.`) + ` Soggiorno minimo tre notti. Da sette notti, il ${D.regole.settimana}% in meno.`,
     errore: 'In questo momento i prezzi non si caricano. Scegli lo stesso le date: prezzo e disponibilità te li conferma Federico, di solito in pochi minuti.',
     spenta: 'Per questa casa il prezzo al momento è su richiesta. Scegli le date e ti risponde Federico.',
     esempio: 'Prototipo: i prezzi e le notti libere qui sono inventati, per mostrare come funziona la pagina.',
@@ -254,6 +256,9 @@ function attiva(el) {
   const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, avviso: '', toccato: false };
   const opzioni = () => (casa ? [una(casa)] : opzioniPer(persone()));
   I.opzioni = opzioni;
+  /** Dove si confrontano le case, il calendario mostra il prezzo più basso; scelta una casa mostra la sua, e torna con il conto accanto */
+  const scelta = () => (casa || foglio ? null : opzioni().find((o) => o.id === S.casa) || null);
+  const nelCalendario = () => { const o = scelta(); return o ? [o] : opzioni(); };
 
   const quanti = () => (nodi.cal.clientWidth >= 560 ? 2 : 1);
   const primoMese = () => { const o = parti(oggi); return o.a * 12 + o.m - 1; };
@@ -263,7 +268,7 @@ function attiva(el) {
   /** Si parte dalle date scelte, altrimenti dal primo mese in cui c'è una notte con un prezzo */
   function iniziale() {
     if (S.da !== null) return indice(S.da);
-    const os = opzioni();
+    const os = nelCalendario();
     for (let n = oggi; n < oggi + 365; n++) if (os.some((o) => valore(o, n) > 0)) return indice(n);
     return primoMese();
   }
@@ -330,7 +335,7 @@ function attiva(el) {
   }
 
   function disegnaMesi() {
-    const os = opzioni();
+    const os = nelCalendario();
     const q = quanti();
     if (I.mese === null || !I.toccato) { const x = iniziale(); if (I.mese === null || S.da === null) I.mese = x; }
     I.mese = Math.min(Math.max(I.mese, primoMese()), Math.max(ultimoMese() - q + 1, primoMese()));
@@ -343,14 +348,16 @@ function attiva(el) {
   }
 
   function disegnaGuida() {
-    const s = S.da === null ? t.guida0 : S.a === null ? t.guida1(giornoLungo(S.da, l)) : `${quando(l)}, ${t.notti(S.a - S.da)}.${I.avviso ? ' ' + I.avviso : ''}`;
+    const suo = scelta();
+    const s = S.da === null ? t.guida0 : (suo ? `${nomeDi(suo, l)}. ` : '') + (S.a === null ? t.guida1(giornoLungo(S.da, l)) : `${quando(l)}, ${t.notti(S.a - S.da)}.${I.avviso ? ' ' + I.avviso : ''}`);
     if (nodi.guida.textContent !== s) nodi.guida.textContent = s;
     if (nodi.azzera && !foglio) nodi.azzera.hidden = S.da === null;
     if (nodi.nota) {
-      const suoi = opzioni().flatMap((o) => o.case).map((c) => stato[c]);
+      const suoi = nelCalendario().flatMap((o) => o.case).map((c) => stato[c]);
+      const o = scelta();
       const guaio = suoi.every((x) => x === 'errore' || x === 'spenta') ? (suoi.includes('errore') ? t.errore : t.spenta) : '';
       const prova = art ? (D.dati.vero ? t.istantanea(D.dati.letti[l]) : t.esempio) : '';
-      nodi.nota.innerHTML = guaio ? `<span class="avviso">${guaio}</span>` : `${t.nota(casa, persone())}${prova ? ` <span class="prova">${prova}</span>` : ''}`;
+      metti(nodi.nota, `${guaio ? `<span class="avviso">${guaio}</span>` : t.nota(casa, persone(), o && nomeDi(o, l))}${o ? ` <button type="button" class="testuale" data-tutte data-k="tutte">${t.tutte}</button>` : ''}${prova && !guaio ? ` <span class="prova">${prova}</span>` : ''}`);
     }
   }
 
@@ -478,7 +485,7 @@ ${nelleGiornate()}</div>`;
   /* eventi -------------------------------------------------------------------- */
 
   I.scegli = (n) => {
-    const os = opzioni();
+    const os = nelCalendario();
     const partenza = S.da !== null && S.a === null && n > S.da && os.some((o) => aperta(o, S.da, Math.max(n, S.da + MIN)));
     if (!partenza && !os.some((o) => aperta(o, n, n + MIN))) return;
     I.avviso = '';
@@ -664,7 +671,7 @@ document.addEventListener('click', (e) => {
   }
   const I = istanzaDi(x);
   if (!I) return;
-  if (d.azzera !== undefined) { S.da = S.a = null; I.avviso = ''; cambiato(); const f = $('[tabindex="0"]', I.nodi.cal); if (f) f.focus({ preventScroll: true }); return; }
+  if (d.azzera !== undefined || d.tutte !== undefined) { if (d.azzera !== undefined) S.da = S.a = null; if (!I.casa) S.casa = null; I.avviso = ''; cambiato(); const f = $('[tabindex="0"]', I.nodi.cal); if (f) f.focus({ preventScroll: true }); return; }
   if (d.sposta) { const n = S.a - S.da; S.da = +d.sposta; S.a = S.da + n; I.avviso = ''; I.vaiDate(); }
   if (d.scegli) {
     S.casa = d.scegli;
