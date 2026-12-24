@@ -1,0 +1,51 @@
+# Ogni mattina chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app.
+# Se un link è stato cambiato o disattivato apre una segnalazione in questo progetto (scheda Issues):
+# GitHub manda un'email a chi lo segue. Quando è tutto a posto la chiude da solo.
+# Nella segnalazione non compaiono i link. Parte solo dal ramo principale.
+name: Controllo dei prezzi
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # le 6:17 in Italia, le 7:17 con l'ora legale
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: write
+
+concurrency: controllo-prezzi
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      STATO: https://www.algherofrontemare.it/api/stato
+      TITOLO: 'Prezzi del sito: qualcosa da sistemare'
+    steps:
+      - name: Chiede al sito, tre volte prima di preoccuparsi
+        run: |
+          for prova in 1 2 3; do
+            codice=$(curl -sS --max-time 45 -o risposta.txt -w '%{http_code}' "$STATO") || codice=000
+            [ "$codice" = 200 ] && break
+            [ "$prova" = 3 ] || sleep 240
+          done
+          echo "CODICE=$codice" >> "$GITHUB_ENV"
+      - name: Avvisa, oppure chiude l'avviso
+        run: |
+          aperta=$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.TITOLO))[0].number // empty')
+          if [ "$CODICE" = 200 ]; then
+            cat risposta.txt
+            [ -z "$aperta" ] || gh issue close "$aperta" --comment 'Tutto di nuovo a posto.'
+          elif [ -z "$aperta" ]; then
+            {
+              if [ "$CODICE" = 500 ] && ! grep -qi '<html' risposta.txt; then sed 's/^/> /' risposta.txt; else echo "La pagina $STATO non ha risposto come doveva (codice $CODICE)."; fi
+              echo
+              echo 'Intanto, per la casa che non si legge, il sito scrive «prezzo su richiesta» e le richieste arrivano lo stesso. Che cosa fare è scritto in LEGGIMI.md, alla voce «I prezzi».'
+            } > avviso.md
+            gh issue create --title "$TITOLO" --body-file avviso.md
+          fi
+      - name: Resta attivo anche se il progetto non cambia per mesi
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/controllo-prezzi.yml/enable"
