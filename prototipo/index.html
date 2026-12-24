@@ -115,7 +115,7 @@ transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0
 .marchio .segno { width: 34px; height: 34px; }
 .testata nav { margin-left: auto; }
 .testata nav ul { display: flex; gap: 4px; }
-.testata nav a { display: flex; align-items: center; min-height: 46px; padding: 0 13px; color: var(--inchiostro); font-weight: 600; font-size: 1.0313rem; text-decoration: none; border-radius: var(--r); }
+.testata nav a { display: flex; align-items: center; min-height: 46px; padding: 0 13px; color: var(--inchiostro); font-weight: 600; font-size: 1.0313rem; white-space: nowrap; text-decoration: none; border-radius: var(--r); }
 .testata nav a:hover { background: var(--cielo); }
 .testata nav a[aria-current] { color: var(--cobalto); box-shadow: inset 0 -3px var(--cobalto); border-radius: 0; }
 .testata details { position: relative; }
@@ -131,6 +131,19 @@ transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0
 .tendina small { font-size: 0.875rem; color: var(--grigio); }
 .menu-m { display: none; }
 @media (min-width: 1000px) { .testata { position: sticky; top: 0; box-shadow: 0 1px 0 var(--tinta); } }
+@media (min-width: 1000px) and (max-width: 1259px) {
+.testata-in { gap: 14px; }
+.testata nav ul { gap: 0; }
+.testata nav a { padding-inline: 10px; font-size: 1rem; }
+.testata .lingue summary { padding-inline: 8px; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+.testata-in { gap: 8px; }
+.testata .marchio { gap: 9px; font-size: 1.0625rem; }
+.testata .marchio .segno { width: 28px; height: 28px; }
+.testata nav a { padding-inline: 8px; }
+.testata .btn-p { padding-inline: 13px; gap: 7px; }
+}
 @media (max-width: 999px) {
 html { scroll-padding-top: 16px; }
 .testata nav, .testata .lingue, .testata .btn { display: none; }
@@ -294,7 +307,7 @@ caption { text-align: left; padding-bottom: 14px; }
 .prenota :focus-visible { outline-color: var(--inchiostro); }
 .prenota .btn-b { background: #fff; color: var(--cobalto); border-color: var(--cobalto); }
 .prenota .btn-b:hover { background: var(--cobalto); color: #fff; }
-@media (min-width: 1000px) { .prenota { grid-template-columns: minmax(0, 1fr) minmax(340px, 392px); } }
+@media (min-width: 1000px) { .prenota { grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 392px); } }
 @media (min-width: 1000px) and (min-height: 860px) { .pr-cal { position: sticky; top: 76px; align-self: start; } }
 .pr-cal { padding: clamp(16px, 2.6vw, 36px); min-width: 0; }
 .pr-comandi { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; margin-bottom: 18px; }
@@ -306,7 +319,7 @@ caption { text-align: left; padding-bottom: 14px; }
 .scelte button[aria-pressed='true'] { background: #fff; border-color: var(--cobalto); color: var(--cobalto); }
 .scelte .segno { width: 22px; height: 22px; }
 .pr-anno { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--fuga); margin-bottom: 22px; }
-@media (max-width: 699px) { .pr-anno { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 699px), (min-width: 1000px) and (max-width: 1159px) { .pr-anno { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .pr-anno button { display: grid; justify-items: start; gap: 1px; min-height: 52px; padding: 7px 8px; border: 0; border-radius: 2px; background: var(--sfondo); color: var(--colore, var(--inchiostro)); line-height: 1.15; text-align: left; }
 .pr-anno b { font: 800 1rem/1.1 var(--titoli); }
 .pr-anno span { font-size: 0.8125rem; font-weight: 600; }
