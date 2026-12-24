@@ -1,0 +1,119 @@
+/**
+ * llms.txt e llms-full.txt: lo stesso contenuto del sito in testo semplice, in inglese,
+ * per gli assistenti che preferiscono leggerlo così. Nasce dagli stessi dati delle pagine.
+ */
+import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanzeAttico, compreso, voli, domande, temi, gite, famiglie, piatti, luoghi, treGiorni } from './dati.mjs';
+import { LINGUE, MESI, NOMI, percorso, voce } from './lingue.mjs';
+import { euro, gradi } from './calcoli.mjs';
+
+const { t: e } = voce('en', { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, anno: regolePrezzo.imposta.anno });
+const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
+
+export function testiAi(base) {
+  const u = (k, l = 'en') => sito.url + percorso(k, l);
+  const da = (id) => { const v = Object.values(base.casa[id] || {}); return v.length ? ` From ${euro(Math.min(...v), 'en')} a night.` : ''; };
+  const riga = (c) => `- [${c.nome}](${u(c.id)}): ${e(c.sintesi)}${da(c.id)} Registration code (CIN) ${c.cin}`;
+  const R = regolePrezzo;
+  const breve = `# ${sito.nome}
+
+> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at ${sito.via}, ten meters (33 feet) from Lido beach; three look over the town to the same sea. Average guest rating ${sito.voto} out of 5 across ${sito.recensioni} reviews. The website is in ${LINGUE.map((l) => ({ en: 'English', it: 'Italian', de: 'German', fr: 'French', es: 'Spanish' })[l]).join(', ').replace(/, ([^,]+)$/, ' and $1')}.
+
+## The homes
+
+${case_.map(riga).join('\n')}
+- Fronte Mare and Sopra il Mare are in the same building and can be booked together for eight people
+
+## Booking
+
+- The calendar shows the price of each night, ${R.sconto}% below the same night on Airbnb; stays of seven nights or more get another ${R.settimana}% off the total. Where a price isn’t set yet, as in most of the winter, it says “price on request”
+- Cleaning, linens, towels, Wi-Fi, air conditioning and utilities are included. No service fee
+- Not included: Alghero's tourist tax, €${R.imposta.euro} per person per night for the first ${R.imposta.notti} nights (${R.imposta.anno} rate), children under 12 exempt
+- Minimum stay ${R.minNotti} nights. ${R.acconto}% deposit by card or bank transfer to confirm, balance on arrival
+- Check-in from 3 PM, check-out by 10 AM. Pets are welcome
+- Contact: ${sito.email}, phone and WhatsApp ${sito.telScritto}
+
+## Pages
+
+- [Home](${u('home')}) in ${LINGUE.filter((l) => l !== 'en').map((l) => `[${NOMI[l]}](${u('home', l)})`).join(', ')}
+- [Compare the five homes](${u('case')})
+- [Dates and prices](${u('prenota')}): calendar with the price of each night
+- [Questions and answers](${u('info')}): booking, flights, driving, parking, pets
+- [Your host](${u('chi')})
+
+## Alghero guide
+
+${luoghi.length} places chosen by Federico, plus day trips.
+
+- [Three days in Alghero, and an index](${u('guida')})
+${[...temi, gite, famiglie].map((x) => `- [${e(x.titolo)}](${u(x.id)}): ${e(x.intro)}`).join('\n')}
+
+## Optional
+
+- [Everything in plain text](${sito.url}/llms-full.txt)
+`;
+  const conPrezzo = case_.filter((c) => base.casa[c.id]);
+  const dist = (x) => x.map((d) => `- ${e(d.cosa)}: ${e(d.quanto)}`).join('\n');
+  const posto = (x) => `- ${e(x.nome)} (${e(x.dove)}): ${e(x.testo)}`;
+  const F = famiglie;
+  const completo = `${breve.replace(/\n## Optional[\s\S]*$/, '')}
+## Seasons and prices
+
+Lowest price per night by month, as of ${base.data}. The live price of each night is on ${u('prenota')}. “On request” means the price isn’t set yet.
+
+| Month | Sea | Average high |${conPrezzo.map((c) => ` ${c.nome} |`).join('')}
+| --- | --- | --- |${conPrezzo.map(() => ' --- |').join('')}
+${mesi.map((m) => `| ${MESI.en[m.n - 1]} | ${gradi(m.mare, 'en')}°F (${m.mare}°C) | ${gradi(m.aria, 'en')}°F (${m.aria}°C) |${conPrezzo.map((c) => ` ${base.casa[c.id][m.n] ? euro(base.casa[c.id][m.n], 'en') : 'on request'} |`).join('')}`).join('\n')}
+
+Included in every home: ${compreso.tutte.map((x) => e(x)).join(', ').toLowerCase()}. At ${sito.via} also: ${compreso.lido.map((x) => e(x)).join(', ').toLowerCase()}.
+
+## Each home in detail
+
+${case_.map((c) => `### ${c.nome}
+
+${e(c.sintesi)} ${e(c.intro)}
+
+Choose it if ${e(c.scegli)} Good to know: ${e(c.sappi)}
+
+${c.spazi.map((s) => `- ${e(s.nome)}: ${e(s.testo)}`).join('\n')}
+
+Distances:
+${dist(c.lido ? distanze : c.id === 'attico' ? distanzeAttico : distanzeOrti)}`).join('\n\n')}
+
+## Nonstop flights
+
+Checked on ${voli.verificato}; confirm with the airline.
+
+${Object.values(voli.righe).map((r) => `- ${e(r.da)} to ${r.a}, ${r.chi}: ${e(r.quando)}`).join('\n')}
+
+## Questions and answers
+
+${domande.map((g) => `### ${e(g.gruppo)}\n\n${g.voci.map((x) => `**${e(x.d)}** ${senzaCodice(e(x.r))}`).join('\n\n')}`).join('\n\n')}
+
+## Three days in Alghero
+
+${treGiorni.map((g) => `- ${e(g.t)}: ${e(g.r)}`).join('\n')}
+
+## Alghero guide in full
+
+${temi.map((c) => `### ${e(c.titolo)}\n\n${e(c.apre)}\n\n${(c.scelte || []).map(([a, b]) => `- ${e(a)}: ${e(b)}`).join('\n')}${c.scelte ? '\n\n' : ''}${luoghi.filter((x) => x.c === c.id).map(posto).join('\n')}`).join('\n\n')}
+
+### What to order in Alghero
+
+${piatti.map(([a, b]) => `- ${e(a)}: ${e(b)}`).join('\n')}
+
+### ${e(gite.titolo)}
+
+${e(gite.apre)}
+
+${gite.luoghi.map(posto).join('\n')}
+
+### ${e(F.titolo)}
+
+${e(F.apre)} ${e(F.insieme)}
+
+${F.case.map(([c, a, b]) => `- ${casa[c].nome} (${e(a)}): ${e(b)}`).join('\n')}
+
+${F.domande.map((x) => `**${e(x.d)}** ${e(x.r)}`).join('\n\n')}
+`;
+  return { breve, completo };
+}

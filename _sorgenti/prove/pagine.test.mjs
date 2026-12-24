@@ -1,0 +1,139 @@
+/**
+ * Controlla le pagine scritte nella cartella principale, quelle che Vercel mette in linea:
+ * sono aggiornate, i titoli e gli indirizzi sono in regola per Google, nessun collegamento è rotto,
+ * nessun vecchio indirizzo va perso.
+ *
+ *   node --test "_sorgenti/prove/*.test.mjs"
+ */
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { sito } from '../dati.mjs';
+import { LINGUE, PAGINE, fileDi, percorso } from '../lingue.mjs';
+
+const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const leggi = (f, da = RADICE) => fs.readFileSync(path.join(da, f), 'utf8');
+const pagine = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => ({ k, l, file: fileDi(k, l), via: percorso(k, l) })));
+const vercel = JSON.parse(leggi('vercel.json'));
+const senzaFile = (x) => x.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+
+/** Un indirizzo del sito porta a un file vero? (Vercel toglie .html e apre index.html nelle cartelle) */
+const esiste = (via) => {
+  const v = decodeURIComponent(via.split(/[?#]/)[0]).replace(/^\//, '');
+  return [v, `${v}.html`, path.join(v, 'index.html')].some((f) => { const a = path.join(RADICE, f); return fs.existsSync(a) && fs.statSync(a).isFile(); });
+};
+
+test('le pagine sono quelle dei sorgenti di adesso', () => {
+  const copia = fs.mkdtempSync(path.join(os.tmpdir(), 'sito-'));
+  execFileSync(process.execPath, [path.join(RADICE, '_sorgenti/genera.mjs'), '--fuori', copia]);
+  const file = [...pagine.map((p) => p.file), '404.html', 'sitemap.xml', 'llms.txt', 'llms-full.txt', ...LINGUE.map((l) => `script/sito-${l}.js`)];
+  const diverse = file.filter((f) => !fs.existsSync(path.join(RADICE, f)) || leggi(f) !== leggi(f, copia));
+  fs.rmSync(copia, { recursive: true });
+  assert.deepEqual(diverse, [], 'hai cambiato i sorgenti: rilancia node _sorgenti/genera.mjs');
+});
+
+test('non ci sono pagine rimaste da prima', () => {
+  const giuste = new Set([...pagine.map((p) => p.file), '404.html']);
+  const cartelle = ['.', ...new Set(pagine.map((p) => path.dirname(p.file)).filter((d) => d !== '.'))];
+  const trovate = cartelle.flatMap((d) => fs.readdirSync(path.join(RADICE, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f)));
+  assert.deepEqual(trovate.filter((f) => !giuste.has(f)), []);
+});
+
+test('titoli, descrizioni e indirizzi', () => {
+  const titoli = new Map();
+  const guai = [];
+  for (const { k, l, file, via } of pagine) {
+    const h = leggi(file);
+    const uno = (r) => { const m = [...h.matchAll(r)]; if (m.length !== 1) guai.push(`${file}: ${m.length} volte ${r}`); return m[0] ? senzaFile(m[0][1]) : ''; };
+    const titolo = uno(/<title>([^<]*)<\/title>/g);
+    const descrizione = uno(/<meta name="description" content="([^"]*)"/g);
+    if (titolo.length < 15 || titolo.length > 65) guai.push(`${file}: titolo di ${titolo.length} caratteri «${titolo}»`);
+    if (descrizione.length < 70 || descrizione.length > 165) guai.push(`${file}: descrizione di ${descrizione.length} caratteri`);
+    if (titoli.has(`${l} ${titolo}`)) guai.push(`${file}: stesso titolo di ${titoli.get(`${l} ${titolo}`)}`);
+    titoli.set(`${l} ${titolo}`, file);
+    if (uno(/<link rel="canonical" href="([^"]*)"/g) !== sito.url + via) guai.push(`${file}: canonical`);
+    if ((h.match(/<h1[ >]/g) || []).length !== 1) guai.push(`${file}: i titoli h1 devono essere uno`);
+    if (!h.startsWith(`<!DOCTYPE html>\n<html lang="${l}">`)) guai.push(`${file}: lingua`);
+    if (/noindex/.test(h)) guai.push(`${file}: noindex`);
+    for (const x of LINGUE) if (!h.includes(`<link rel="alternate" hreflang="${x}" href="${sito.url}${percorso(k, x)}">`)) guai.push(`${file}: manca il rimando a ${x}`);
+    if (!h.includes(`hreflang="x-default" href="${sito.url}${percorso(k, 'en')}"`)) guai.push(`${file}: x-default`);
+  }
+  assert.deepEqual(guai, []);
+});
+
+test('negli elenchi a righe ogni voce è un pezzo solo, sennò «Wi-Fi» finisce dall’altra parte', () => {
+  const sciolte = pagine.flatMap((p) => [...leggi(p.file).matchAll(/<ul class="righe">([\s\S]*?)<\/ul>/g)]
+    .flatMap((m) => [...m[1].matchAll(/<li>(?!<span>).{0,60}/g)].map((x) => `${p.file}: ${x[0]}`)));
+  assert.deepEqual(sciolte, []);
+});
+
+test('i dati strutturati si leggono e non dicono cose diverse dalla pagina', () => {
+  for (const { file } of pagine) {
+    const blocchi = [...leggi(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(blocchi.length >= 1, file);
+    const testo = JSON.stringify(blocchi);
+    assert.ok(!/undefined|\[object|NaN|\{\w+\}/.test(testo), `${file}: un valore è rimasto vuoto`);
+  }
+});
+
+test('nessun collegamento rotto', () => {
+  const rotti = new Set();
+  for (const { file } of [...pagine, { file: '404.html' }]) {
+    const h = leggi(file).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+    const id = new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const vie = [...h.matchAll(/\s(?:href|src|action)="([^"]*)"/g)].map((m) => m[1]);
+    for (const m of h.matchAll(/\s(?:srcset|imagesrcset)="([^"]*)"/g)) vie.push(...m[1].split(',').map((x) => x.trim().split(' ')[0]));
+    for (const via of vie.map(senzaFile)) {
+      if (/^(https?:|mailto:|tel:|data:)/.test(via) || via.startsWith('/_vercel/')) continue;
+      if (via.startsWith('#')) { if (via.length > 1 && !id.has(via.slice(1))) rotti.add(`${file} -> ${via}`); continue; }
+      if (!via.startsWith('/')) { rotti.add(`${file} -> ${via} (non comincia con /)`); continue; }
+      if (!esiste(via)) { rotti.add(`${file} -> ${via}`); continue; }
+      const [strada, ancora] = via.split('#');
+      if (ancora) {
+        const p = pagine.find((x) => x.via === strada.split('?')[0]);
+        if (p && !leggi(p.file).includes(` id="${ancora}"`)) rotti.add(`${file} -> ${via} (l’ancora non c’è)`);
+      }
+    }
+  }
+  assert.deepEqual([...rotti], []);
+});
+
+/** Gli indirizzi che il sito aveva fino a dicembre 2026: Google e chi ha salvato un link devono arrivare da qualche parte */
+const PRIMA = `
+/ /affitto-casa-sardegna-nord-ovest /appartamento-vacanze-alghero-mare /attico-vista-mare /bar-e-aperitivi /case-vacanze-alghero /chi-sono
+/cookie-policy /cosa-fare-alghero /dove-mangiare /esperienze /gelaterie /guida-alghero /info-utili /last-minute-alghero /lido-113-fronte-mare
+/lido-113-loft /luoghi-segreti /orti-36-sea-suite /orti-36-sky-suite /prenotazione-diretta-alghero /privacy-policy /spiagge
+/vacanze-alghero-bambini-famiglia /dove-siamo /foto-casa-del-professore /foto-lido /foto-studio-flat
+/en/ /en/about /en/alghero-holiday-with-children /en/direct-booking-alghero /en/guide /en/guide/bars-aperitivo /en/guide/beaches
+/en/guide/experiences /en/guide/gelato /en/guide/secret-spots /en/guide/where-to-eat /en/holiday-apartment-alghero-beachfront
+/en/holiday-rental-sardinia-northwest /en/info /en/last-minute-alghero /en/lido-113-fronte-mare /en/lido-113-loft
+/de/ /de/alghero-urlaub-mit-kindern /de/direktbuchung-alghero /de/ferienhaus-sardinien-nordwesten /de/ferienwohnung-alghero-am-meer /de/guide
+/de/guide/bars-aperitivo /de/guide/eis /de/guide/erlebnisse /de/guide/geheimtipps /de/guide/restaurants /de/guide/straende /de/info
+/de/last-minute-alghero /de/lido-113-fronte-mare /de/lido-113-loft /de/ueber-mich
+/fr/ /fr/a-propos /fr/appartement-vacances-alghero-mer /fr/guide /fr/guide/bars-aperitivo /fr/guide/coins-secrets /fr/guide/experiences
+/fr/guide/glaces /fr/guide/plages /fr/guide/restaurants /fr/infos /fr/last-minute-alghero /fr/lido-113-fronte-mare /fr/lido-113-loft
+/fr/location-maison-sardaigne-nord-ouest /fr/reservation-directe-alghero /fr/vacances-alghero-enfants-famille
+/es/ /es/alquiler-casa-cerdena-noroeste /es/apartamento-vacaciones-alghero-mar /es/guia /es/guia/bares-aperitivo /es/guia/experiencias
+/es/guia/heladerias /es/guia/playas /es/guia/restaurantes /es/guia/rincones-secretos /es/info /es/last-minute-alghero /es/lido-113-fronte-mare
+/es/lido-113-loft /es/reserva-directa-alghero /es/sobre-mi /es/vacaciones-alghero-ninos-familia`.trim().split(/\s+/);
+
+test('i vecchi indirizzi funzionano ancora, e i rimandi portano a pagine vere', () => {
+  const vie = new Set(pagine.map((p) => p.via));
+  const da = new Map(vercel.redirects.map((r) => [r.source.replace(/\/:path\*$|\{\/\}\?$/, ''), r]));
+  assert.deepEqual(PRIMA.filter((v) => !vie.has(v) && !da.has(v)), [], 'indirizzi persi');
+  for (const r of vercel.redirects) {
+    assert.ok(vie.has(r.destination), `${r.source}: ${r.destination} non è una pagina`);
+    assert.ok(!vie.has(r.source.replace(/\/:path\*$|\{\/\}\?$/, '')), `${r.source} è una pagina: il rimando la nasconderebbe`);
+    assert.equal(r.permanent, true, r.source);
+  }
+});
+
+test('la mappa del sito ha tutte le pagine, una volta sola', () => {
+  const loc = [...leggi('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual([...loc].sort(), pagine.map((p) => sito.url + p.via).sort());
+  assert.match(leggi('robots.txt'), new RegExp(`^Sitemap: ${sito.url}/sitemap\\.xml$`, 'm'));
+});

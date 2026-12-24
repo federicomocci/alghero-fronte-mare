@@ -1,0 +1,281 @@
+/**
+ * Le pagine del sito, nelle cinque lingue di lingue.mjs.
+ * crea(modo, lingua, base) restituisce testata, piede e corpo di ogni pagina.
+ *   modo = 'sito' (gli indirizzi veri) oppure 'artefatto' (tutto in un file solo, da guardare con un link)
+ *   base = { data, fonte, casa: { mese: prezzo } }  prezzi di partenza scritti in pagina
+ *
+ * Ogni testo passa da _('inglese', 'italiano') o da t(coppia): così il generatore sa che cosa manca da tradurre.
+ * Le pagine della guida stanno in pagine-guida.mjs, il testo sulla privacy in privacy.mjs.
+ */
+import {
+  sito, regolePrezzo, case_, casa, compreso, mesi, distanze, distanzeOrti, distanzeAttico, arrivare, voli, recensioni, domande, luoghi, temi, gite, famiglie,
+} from './dati.mjs';
+import { LINGUE, NOMI, MESI, MESI_CORTI, PAGINE, VIRGOLETTE, percorso, voce } from './lingue.mjs';
+import { decimale, euro, giorno, daIso, parti } from './calcoli.mjs';
+import { firma, eroe, piede, onda, quota, temperatura, simbolo, mappa, icone } from './disegni.mjs';
+import { pagineGuida } from './pagine-guida.mjs';
+import { privacy } from './privacy.mjs';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const fuori = 'target="_blank" rel="noopener"';
+const inglese = (x) => (Array.isArray(x) ? x[0] : x);
+
+export function crea(modo, l, base) {
+  const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, anno: regolePrezzo.imposta.anno });
+  const art = modo === 'artefatto';
+  const FOTO = art ? 'foto' : '/foto';
+
+  const vai = (k, dove = '', lingua = l) => (art ? `#${lingua}-${k}${dove ? '-' + dove : ''}` : percorso(k, lingua) + (dove ? '#' + dove : ''));
+  const id = (k, x) => (art ? `${l}-${k}-${x}` : x);
+  const M = (n) => MESI[l][n - 1];
+  const duePunti = l === 'fr' ? '\u00a0:' : ':'; // in francese prima dei due punti c'è uno spazio
+  /** «December 24, 2026» / «24 dicembre 2026» */
+  const dataScritta = (iso) => { const n = daIso(iso); const g = giorno(n, l, MESI[l]); return `${g}${l === 'en' ? ', ' : l === 'es' ? ' de ' : ' '}${parti(n).a}`; };
+
+  // Prezzi «da» scritti in pagina: li leggono Google e gli assistenti, poi lo script li aggiorna con quelli del momento.
+  const prezziDi = (c) => base.casa[c] || {};
+  const mesiConPrezzo = (c) => Object.keys(prezziDi(c)).map(Number);
+  const minoreMese = (m) => { const v = case_.map((c) => prezziDi(c.id)[m]).filter(Boolean); return v.length ? Math.min(...v) : null; };
+  const suRichiesta = _('Price on request', 'Prezzo su richiesta'); // qui fuori, così la traduzione c'è anche quando nessuna casa ne ha bisogno
+  const daPrezzo = (c) => {
+    const v = Object.values(prezziDi(c));
+    return `<span class="da" data-da="${c}">${v.length ? _('From <b>{prezzo}</b> a night', 'Da <b>{prezzo}</b> a notte', { prezzo: euro(Math.min(...v), l) }) : suRichiesta}</span>`;
+  };
+
+  const foto = (c, n, alt, sizes, extra = '') =>
+    `<img src="${FOTO}/${c}/${n}-800.webp" srcset="${FOTO}/${c}/${n}-800.webp 800w, ${FOTO}/${c}/${n}-1600.webp 1600w" sizes="${sizes}" width="1600" height="1067" alt="${esc(alt)}"${extra || ' loading="lazy" decoding="async"'}>`;
+
+  /* ------------------------------------------------------------ parti comuni */
+
+  const F = firma();
+  const corto = 'Main menu, one line: keep it as short as you can, 14 characters at most';
+  const voci = [['case', _('The homes', 'Le case', null, corto)], ['guida', 'Alghero'], ['chi', _('Your host', 'Chi ti ospita', null, corto)], ['info', _('Questions', 'Domande', null, corto)]];
+  const GUIDA = [...temi, gite, famiglie].map((x) => x.id);
+  const altreLingue = (k) => LINGUE.map((x) => `<li><a href="${vai(k, '', x)}" lang="${x}" hreflang="${x}" data-lingua="${x}"${x === l ? ' aria-current="true"' : ''}>${NOMI[x]}</a></li>`).join('');
+
+  const testata = (k) => {
+    const date = casa[k] ? vai(k, 'date') : vai('prenota');
+    const qui = (p) => p === k || (p === 'case' && casa[k]) || (p === 'guida' && GUIDA.includes(k));
+    return `<header class="testa${k === 'home' ? ' testa-casa' : ''}" data-testa>
+<a class="salta" href="#${art ? l + '-' : ''}contenuto">${_('Skip to content', 'Vai al contenuto')}</a>
+<div class="orizzonte" aria-hidden="true"><i class="or-sx"></i><span class="or-dx"><i></i>${F.costa}<i></i></span></div>
+<a class="firma" href="${vai('home')}" aria-label="${sito.nome}, ${_('home page', 'pagina iniziale')}">${simbolo()}${F.nome}</a>
+<nav class="menu" id="${l}-menu" aria-label="${_('Main', 'Principale')}"><a class="solo-menu" href="${date}" data-cta>${_('Dates and prices', 'Date e prezzi')}</a>${voci.map(([p, v]) => `<a href="${vai(p)}" data-voce="${p}"${p === k ? ' aria-current="page"' : qui(p) ? ' aria-current="true"' : ''}>${v}</a>`).join('')}<details class="lingue" data-lingue><summary>${l.toUpperCase()}<span class="solo-voce"> ${_('Language', 'Lingua')}${duePunti} ${NOMI[l]}</span></summary><ul>${altreLingue(k)}</ul></details><ul class="lingue-menu solo-menu" aria-label="${_('Language', 'Lingua')}">${altreLingue(k)}</ul></nav>
+<button class="apri-menu" type="button" aria-expanded="false" aria-controls="${l}-menu" data-menu data-altro="${_('Close', 'Chiudi')}">${_('Menu', 'Menu')}</button>
+<a class="btn btn-testa" href="${date}" data-cta>${_('Dates and prices', 'Date e prezzi')}</a>
+</header>
+<aside class="proposta" data-proposta hidden></aside>`;
+  };
+
+  /** Il collegamento alla pagina che sta sopra a questa */
+  const briciole = (k, nome) => `<nav class="briciole" aria-label="${_('You are here', 'Sei qui')}"><a href="${vai(k)}">${nome}</a></nav>`;
+
+  const chiudi = `<section class="chiudi griglia"><h2>${_('When would you like to come?', 'Quando vorresti venire?')}</h2>
+<div><p>${_('Choose your dates and see the full price straight away. Or write to Federico: he usually replies within minutes.', 'Scegli le date e vedi subito il prezzo completo. Oppure scrivi a Federico: di solito risponde in pochi minuti.')}</p>
+<p class="azioni"><a class="btn" href="${vai('prenota')}">${_('Choose your dates', 'Scegli le date')}</a></p>
+<ul class="contatti"><li><a href="mailto:${sito.email}">${sito.email}</a></li><li><a href="https://wa.me/${sito.wa}" ${fuori}>WhatsApp ${sito.telScritto}</a></li></ul></div></section>`;
+
+  const colonna = (titolo, righe) => `<div><h2>${titolo}</h2><ul>${righe.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
+  const link = (k, nome) => `<a href="${vai(k)}">${nome}</a>`;
+  const piedePagina = `<footer class="piede" data-piede><div class="piede-riga">${piede(l)}</div>
+<div class="piede-mare"><div class="piede-colonne">
+${colonna(_('The homes', 'Le case'), [...case_.map((c) => link(c.id, c.nome)), link('case', _('Compare them', 'Confrontale'))])}
+${colonna(_('Your stay', 'Il soggiorno'), [link('prenota', _('Dates and prices', 'Date e prezzi')), link('info', _('Questions and answers', 'Domande e risposte')), link('chi', _('Your host', 'Chi ti ospita')), link('famiglie', t(famiglie.nome))])}
+${colonna(_('Alghero guide', 'Guida di Alghero'), [...temi.map((x) => link(x.id, t(x.nome))), link('gite', t(gite.nome))])}
+${colonna(_('Contact', 'Contatti'), [`<a href="mailto:${sito.email}">${sito.email}</a>`, `<a href="https://wa.me/${sito.wa}" ${fuori}>WhatsApp</a>`, `<a href="tel:${sito.tel}">${sito.telScritto}</a>`])}
+</div>
+<ul class="piede-lingue" aria-label="${_('Language', 'Lingua')}">${altreLingue('home')}</ul>
+<div class="piede-legale"><p>${_('National registration codes (CIN):', 'Codici identificativi nazionali (CIN):')} ${case_.map((c) => `${c.nome} ${c.cin}`).join(', ')}.</p><p>${sito.nome}, ${sito.titolare}, ${sito.via}, ${sito.cap} ${sito.citta} (${sito.provincia}), ${_('Sardinia, Italy', 'Sardegna')}. ${_('VAT number', 'Partita IVA')} ${sito.piva}.</p><p><a href="${vai('privacy')}">${t(privacy.titolo)}</a>${art ? '' : ` <button type="button" data-consenso>${t(privacy.sezioni.find((x) => x.scelta).scelta)}</button>`}</p></div></div></footer>`;
+
+  const barra = `<aside class="barra" data-barra aria-label="${_('Your booking', 'La tua prenotazione')}" hidden><p data-barra-testo></p><a class="btn" href="${vai('prenota')}" data-barra-via>${_('Choose dates', 'Scegli le date')}</a></aside>`;
+
+  /** La domanda sulle statistiche: due pulsanti uguali, e niente parte finché non si dice di sì */
+  const consenso = art ? '' : `<section class="consenso" data-domanda aria-label="${_('Statistics', 'Statistiche')}" hidden><p>${_('May I count visits with Google Analytics cookies? They tell me which pages are useful. The website works just the same without them.', 'Posso contare le visite con i cookie di Google Analytics? Mi dicono quali pagine servono davvero. Il sito funziona uguale anche senza.')} <a href="${vai('privacy', 'statistiche')}">${t(privacy.titolo)}</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">${_('No, thanks', 'No, grazie')}</button><button type="button" class="btn btn-2" data-risposta="accepted">${_('Yes, that’s fine', 'Sì, va bene')}</button></div></section>`;
+
+  /* ------------------------------------------------------------ calendario e richiesta */
+
+  const passo = (k, dove, nome, valore) => `<div class="passo"><span id="${l}-${dove}-${k}">${nome}</span><span class="passo-tasti" role="group" aria-labelledby="${l}-${dove}-${k}"><button type="button" data-meno="${k}" aria-label="${_('One fewer', 'Uno in meno')}">−</button><output data-n="${k}">${valore}</output><button type="button" data-piu="${k}" aria-label="${_('One more', 'Uno in più')}">+</button></span></div>`;
+
+  const foglio = `<dialog class="foglio" data-foglio aria-labelledby="${l}-foglio-t"><div class="foglio-testa"><h2 id="${l}-foglio-t">${_('Your dates', 'Le tue date')}</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>${_('Close', 'Chiudi')}</button></div>
+<div class="cal" data-cal></div>
+<div class="foglio-piede"><button type="button" class="testuale" data-azzera>${_('Clear dates', 'Cancella le date')}</button><a class="btn" href="${vai('prenota')}" data-vedi>${_('See the free homes', 'Vedi le case libere')}</a></div></dialog>
+<dialog class="lente" data-lente aria-label="${_('Photos', 'Foto')}"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>${_('Close', 'Chiudi')}</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="${_('Previous photo', 'Foto precedente')}">${icone.prec}</button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="${_('Next photo', 'Foto successiva')}">${icone.succ}</button></dialog>`;
+
+  const prenota = (c) => `<div class="pr${c ? '' : ' pr-tutte'}" data-pr${c ? ` data-casa="${c}"` : ''}>
+<div class="pr-sx">${c ? '' : `<div class="pr-ospiti">${passo('ospiti', 'prenota', _('How many of you?', 'Quanti siete?'), 2)}</div>`}<div class="pr-guida"><p data-guida aria-live="polite">${_('Choose the day you arrive.', 'Scegli il giorno di arrivo.')}</p><button type="button" class="testuale" data-azzera hidden>${_('Clear dates', 'Cancella le date')}</button></div>
+<div class="cal" data-cal></div>
+<p class="pr-nota" data-nota>${_('Price per night, everything included. Minimum stay three nights.', 'Prezzo a notte, tutto compreso. Soggiorno minimo tre notti.')}</p></div>
+<div class="pr-dx" data-conto></div>
+${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div>`}
+<noscript><p>${_('The calendar needs JavaScript. You can write to Federico with your dates:', 'Il calendario ha bisogno di JavaScript. Puoi scrivere a Federico con le tue date:')} <a href="mailto:${sito.email}">${sito.email}</a></p></noscript></div>`;
+
+  /** Dodici mesi in fila, al telefono uno sotto l'altro */
+  const tabellaMesi = (titolo, colonne, classe = '') => `<table class="tabella-mesi${classe}"><caption>${titolo}</caption><thead><tr>${colonne.map(([m]) => `<th scope="col"><abbr title="${M(m)}">${MESI_CORTI[l][m - 1]}</abbr></th>`).join('')}</tr></thead><tbody><tr>${colonne.map(([, v, dati = '']) => `<td${dati}>${v}</td>`).join('')}</tr></tbody></table>`;
+  const tabellaPrezzi = (c) => !mesiConPrezzo(c.id).length ? '' : tabellaMesi(_('Lowest price per night, by month', 'Prezzo più basso a notte, mese per mese'), mesiConPrezzo(c.id).map((m) => [m, euro(prezziDi(c.id)[m], l), ` data-da-mese="${c.id}-${m}"`]));
+
+  /* ------------------------------------------------------------ pezzi ricorrenti */
+
+  const maiuscola = (s) => { const x = String(s); return x.charAt(0).toUpperCase() + x.slice(1); };
+
+  const dati = (c) => [
+    _('Sleeps {n}', '{n} posti letto', { n: c.posti }),
+    !c.camere ? null : c.camere > 1 ? _('{n} bedrooms', '{n} camere', { n: c.camere }) : _('1 bedroom', '1 camera'),
+    c.bagni > 1 ? _('{n} bathrooms', '{n} bagni', { n: c.bagni }) : _('1 bathroom', '1 bagno'),
+    c.mq ? _('{mq} m² ({ft} sq ft)', '{mq} m²', { mq: c.mq, ft: Math.round((c.mq * 10.764) / 50) * 50 }) : null,
+    t(c.piani),
+  ].filter(Boolean);
+
+  const striscia = (elenco) => `<ul class="striscia" style="--quante:${elenco.length}">${elenco.map((c) => `<li><a href="${vai(c.id)}"><img src="${FOTO}/striscia/${c.cartella}-560.webp" width="560" height="960" alt="${esc(_('The terrace of {casa}, facing the sea', 'La terrazza di {casa}, davanti al mare', { casa: c.nome }))}" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>${c.nome}</b><span>${_('{piano}, sleeps {n}', '{piano}, {n} posti letto', { piano: t(c.piani), n: c.posti })}</span>${daPrezzo(c.id)}</span></a></li>`).join('')}</ul>`;
+
+  const domandeHtml = (v) => `<dl class="domande">${v.map((x) => `<div><dt>${t(x.d)}</dt><dd>${t(x.r)}</dd></div>`).join('')}</dl>`;
+  const vociDi = (g) => g.voci.filter((x) => !x.solo || x.solo.includes(l));
+  const domandeBrevi = (ids) => { const tutte = domande.flatMap(vociDi); return domandeHtml(ids.map((q) => tutte.find((x) => x.id === q)).filter(Boolean)); };
+
+  const elencoCompreso = (lido) => {
+    const v = lido ? [...compreso.lido, ...compreso.tutte, ...compreso.dotazioni.lido] : compreso.tutte;
+    const meta = Math.ceil(v.length / 2);
+    return [v.slice(0, meta), v.slice(meta)].map((x) => `<ul class="righe">${x.map((y) => `<li><span>${t(y)}</span></li>`).join('')}</ul>`).join('');
+  };
+
+  const recensione = (r) => {
+    const sua = r.lingua === l; // nella lingua in cui è stata scritta
+    return `<figure class="recensione"><blockquote><p>${sua && r.originale ? r.originale : t(r.testo)}</p></blockquote><figcaption>${r.nome}, ${t(r.da)}${sua ? '' : `<small>${r.lingua === 'de' ? _('Translated from German', 'Tradotta dal tedesco') : _('Translated from English', 'Tradotta dall’inglese')}</small>`}</figcaption></figure>`;
+  };
+
+  const tabellaVoli = () => `<table class="voli"><caption class="solo-voce">${_('Nonstop flights', 'Voli diretti')}</caption><tbody>${voli.per[l].map((k) => voli.righe[k]).map((r) => `<tr><th scope="row">${t(r.da)}<small>${_('to {citta}', 'per {citta}', { citta: r.a })}</small></th><td>${r.chi}<small>${t(r.quando)}</small></td></tr>`).join('')}</tbody></table><p class="piccolo">${_('Checked on {data}. Schedules change: confirm with the airline before you book.', 'Verificati il {data}. Gli orari cambiano: controlla con la compagnia prima di prenotare.', { data: dataScritta(voli.verificato) })}</p>`;
+
+  const votoTutte = _('{voto} out of 5, across {n} guest reviews', '{voto} su 5, in {n} recensioni di ospiti', { voto: decimale(sito.voto, l), n: sito.recensioni });
+
+  const X = { l, art, _, t, vai, id, foto, FOTO, chiudi, briciole, domandeHtml, daPrezzo, tabellaMesi, dataScritta, esc, fuori, mappa: (qui) => mappa({ t, _, vai }, qui) };
+  const G = pagineGuida(X);
+
+  /* ------------------------------------------------------------ home */
+
+  const paginaHome = () => `
+<section class="eroe" aria-label="${sito.nome}"><picture><source media="(max-width:719px)" srcset="${FOTO}/eroe-tel-680.webp 680w, ${FOTO}/eroe-tel-820.webp 820w, ${FOTO}/eroe-tel-1020.webp 1020w" sizes="100vw" width="1020" height="1067"><img src="${FOTO}/eroe-pc-1352.webp" srcset="${FOTO}/eroe-pc-1352.webp 1352w, ${FOTO}/eroe-pc-2000.webp 2028w" sizes="100vw" width="1352" height="643" fetchpriority="high" alt="${esc(_('The sea at Alghero seen through the open terrace door of Fronte Mare, with the red lighthouse on the horizon', 'Il mare di Alghero visto dalla porta finestra di Fronte Mare, con il faro rosso sull’orizzonte'))}"></picture>${eroe(l)}</section>
+<div class="fascia" data-fascia><button type="button" data-apri><span>${_('Arrive', 'Arrivo')}</span><b data-testo="da">${_('Add a date', 'Scegli')}</b></button><button type="button" data-apri><span>${_('Leave', 'Partenza')}</span><b data-testo="a">${_('Add a date', 'Scegli')}</b></button>${passo('ospiti', 'fascia', _('Guests', 'Ospiti'), 2)}<a class="btn" href="${vai('prenota')}" data-vai>${_('See what’s free', 'Vedi cosa è libero')}</a></div>
+<section class="griglia apertura"><h1>${_('Five homes by the sea in Alghero, Sardinia', 'Cinque case sul mare di Alghero')}</h1>
+<p class="guida-testo">${_('Two of them stand ten meters from the sand. The other three look over the rooftops to the same water. Every one has a terrace, a full kitchen and one person to talk to: Federico, who lives here.', 'Due sono a dieci metri dalla sabbia. Le altre tre guardano lo stesso mare sopra i tetti della città. Tutte hanno una terrazza, una cucina completa e una persona sola con cui parlare: Federico, che ad Alghero ci vive.')}</p>
+<ul class="fatti"><li><b>10 m</b><span>${_('33 feet from the front door to the sand, at Via Lido 113', 'dal portone alla sabbia, in Via Lido 113', null, 'Shown under the big figure «10 m». No feet in German, French, Spanish: translate the Italian')}</span></li><li><b>${decimale(sito.voto, l)}</b><span>${_('out of 5, across {n} guest reviews', 'su 5, in {n} recensioni di ospiti', { n: sito.recensioni })}</span></li><li><b>${_('One host', 'Una persona')}</b><span>${_('from your first message to your last morning', 'dal primo messaggio all’ultima mattina')}</span></li></ul></section>
+<section class="fascia-case" aria-labelledby="${id('home', 'case')}"><div class="griglia testa-sezione"><h2 id="${id('home', 'case')}">${_('Five terraces, one horizon', 'Cinque terrazze, un orizzonte')}</h2><p>${_('The same sea in front of every table. Choose how high you want to sit, and how many of you there are.', 'Davanti a ogni tavolo c’è lo stesso mare. Scegli da che altezza guardarlo, e in quanti siete.')} <a href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div>${striscia(case_)}</section>
+<section class="griglia ospite"><figure class="ospite-foto">${foto('fronte-mare', 'dettaglio-specchio', _('A round mirror in Fronte Mare reflecting the terrace and the sea', 'Uno specchio rotondo a Fronte Mare che riflette la terrazza e il mare'), '(min-width:900px) 68vw, 100vw')}</figure>
+<div class="ospite-testo"><blockquote><p>${VIRGOLETTE[l][0]}${t(recensioni[0].breve)}${VIRGOLETTE[l][1]}</p><footer>${_('Matt, from Texas', 'Matt, dal Texas')}</footer></blockquote>
+<p>${_('I’m Federico. I’m Sardinian, and I’ve lived in Alghero for seven years. I answer your messages myself, I’m at the door when you arrive, and if something breaks I come and fix it. After that, the terrace is yours.', 'Sono Federico. Sono sardo e vivo ad Alghero da sette anni. Ai messaggi rispondo io, quando arrivi sono alla porta, e se qualcosa si rompe vengo a sistemarla. Dopo, la terrazza è tua.')}</p><p><a href="${vai('chi')}">${_('About your host', 'Chi ti ospita')}</a></p></div></section>
+<section class="griglia prezzo"><div><h2>${_('The price you see is the price you pay', 'Il prezzo che vedi è il prezzo che paghi')}</h2><p>${_('Open the calendar and every night has its price: {sconto}% below the same night on Airbnb. From seven nights it drops by another {settimana}%. No service fee, no cleaning fee at the end.', 'Apri il calendario e ogni notte ha il suo prezzo: il {sconto}% in meno della stessa notte su Airbnb. Da sette notti scende di un altro {settimana}%. Niente costi di servizio, niente pulizie da aggiungere alla fine.')}</p><p class="azioni"><a class="btn" href="${vai('prenota')}">${_('See dates and prices', 'Vedi date e prezzi')}</a></p></div>
+<div><h3>${_('Already in the price', 'Già nel prezzo')}</h3><ul class="righe">${compreso.tutte.map((x) => `<li><span>${t(x)}</span></li>`).join('')}${compreso.lido.map((x) => `<li><span>${t(x)}</span><small>${_('at Via Lido 113', 'in Via Lido 113')}</small></li>`).join('')}</ul><p class="piccolo">${_('The only thing to add is Alghero’s tourist tax: in {anno}, €2 per person per night for the first seven nights. Children under 12 don’t pay.', 'Da aggiungere c’è solo l’imposta di soggiorno di Alghero: nel {anno}, 2 € a persona a notte per le prime sette notti. Sotto i 12 anni non si paga.')}</p></div></section>
+<section class="mare" aria-labelledby="${id('home', 'mare')}"><div class="griglia testa-sezione"><h2 id="${id('home', 'mare')}">${_('The sea, month by month', 'Il mare, mese per mese')}</h2><p>${_('June and September are the months Federico would pick: warm water, quieter beaches, lower prices than August.', 'Giugno e settembre sono i mesi che sceglierebbe Federico: acqua calda, spiagge più tranquille, prezzi più bassi di agosto.')}</p></div>
+<div class="mesi-mare">${onda()}<ol>${mesi.map((m, k) => { const p = minoreMese(m.n); const s = Math.abs(quota(mesi[(k + 1) % 12].mare) - quota(mesi[(k + 11) % 12].mare)); return `<li style="--f:${quota(m.mare)};--s:${Math.round(s * 100) / 100}"><a href="${vai('prenota')}" data-mese="${m.n}"><span class="mm-mare"><span class="solo-voce">${_('Sea', 'Mare')} </span>${temperatura(m.mare, l)}</span><i aria-hidden="true"></i><span class="mm-nome">${maiuscola(M(m.n))}</span><span class="mm-aria">${_('Highs', 'Massime')} ${temperatura(m.aria, l, true)}</span><span class="mm-prezzo" data-da-tutte="${m.n}">${p ? _('from {prezzo}', 'da {prezzo}', { prezzo: euro(p, l) }) : _('on request', 'su richiesta')}</span></a></li>`; }).join('')}</ol></div>
+<p class="mare-nota piccolo">${_('Average sea temperature, average daily high, and the lowest nightly price among the five homes.', 'Temperatura media del mare, massima media dell’aria e prezzo più basso a notte fra le cinque case.')}</p></section>
+<section class="griglia arrivare"><div><h2>${arrivare[l][0]}</h2><p>${arrivare[l][1]}</p></div>
+<div>${tabellaVoli()}</div></section>
+<section class="citta"><figure class="piena">${foto('alghero', 'lido', _('Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto'), '100vw')}</figure><div class="griglia testa-sezione"><h2>${_('Alghero, from someone who lives here', 'Alghero, da chi ci vive')}</h2><p>${_('Federico’s {n} places to eat, swim and watch the sun go down. No tourist traps.', 'I {n} posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche.', { n: luoghi.length })} <a href="${vai('guida')}">${_('Read the guide', 'Leggi la guida')}</a></p></div>
+<div class="griglia tre">${['Porto Ferro', 'Trattoria Lo Romanì', 'A day on a boat'].map((n) => luoghi.find((x) => inglese(x.nome) === n)).map((x) => `<div><h3>${t(x.nome)}</h3><p>${t(x.testo)}</p></div>`).join('')}</div>
+${G.riga()}</section>
+<section class="griglia brevi"><h2>${_('Before you book', 'Prima di prenotare')}</h2><div>${domandeBrevi(l === 'en' ? ['pagare', 'sicuro', 'cancellare', 'bambini', 'auto', 'visto'] : ['pagare', 'compreso', 'cancellare', 'bambini', 'parcheggio', 'auto'])}<p><a href="${vai('info')}">${_('All questions and answers', 'Tutte le domande e risposte')}</a></p></div></section>
+${chiudi}`;
+
+  /* ------------------------------------------------------------ una casa */
+
+  const paginaCasa = (c) => {
+    const dist = c.lido ? distanze : c.id === 'attico' ? distanzeAttico : distanzeOrti;
+    const altreCase = case_.filter((x) => x.id !== c.id);
+    const recensioniCasa = c.lido ? recensioni.filter((r) => (c.id === 'fronte' ? ['matt', 'marlen'] : ['matt', 'phil']).includes(r.id)) : [];
+    return `
+<section class="griglia casa-testa">${briciole('case', _('The homes', 'Le case'))}<div><h1>${c.nome}</h1><p class="sotto">${t(c.sotto)}</p></div><div><ul class="dati">${dati(c).map((x) => `<li>${x}</li>`).join('')}</ul><p>${daPrezzo(c.id)}</p></div></section>
+<figure class="piena casa-foto">${foto(c.cartella, c.apertura, t(c.sotto), '100vw', ' fetchpriority="high"')}</figure>
+<section class="griglia casa-intro"><p class="grande">${t(c.intro)}</p><dl><div><dt>${_('Choose it if', 'Sceglila se')}</dt><dd>${t(c.scegli)}</dd></div><div><dt>${_('Good to know', 'Da sapere')}</dt><dd>${maiuscola(t(c.sappi))}</dd></div></dl></section>
+<section class="stanze" aria-label="${_('Room by room', 'Stanza per stanza')}">${c.spazi.map((s) => `<div class="griglia stanza"><div class="stanza-testo"><h2>${t(s.nome)}</h2><p>${t(s.testo)}</p></div><div class="stanza-foto quante-${s.foto.length}">${s.foto.map(([n, a], k) => `<button type="button" class="apri-foto" data-foto="${FOTO}/${c.cartella}/${n}-1600.webp" data-testo="${esc(t(a))}">${foto(c.cartella, n, t(a), s.foto.length % 2 && k === 0 ? '(min-width:900px) 65vw, 100vw' : s.foto.length % 2 === 0 && k < 2 ? '(min-width:900px) 32vw, 100vw' : '(min-width:900px) 32vw, 50vw')}</button>`).join('')}</div></div>`).join('')}</section>
+<section class="date-prezzi" id="${id(c.id, 'date')}"><div class="griglia testa-sezione"><h2>${_('Dates and prices', 'Date e prezzi')}</h2><p>${_('Every night shows its price, everything included. Choose the day you arrive and the day you leave, and the total appears.', 'Ogni notte mostra il suo prezzo, tutto compreso. Scegli il giorno di arrivo e quello di partenza: il totale compare subito.')}</p></div>${prenota(c.id)}${tabellaPrezzi(c)}</section>
+<section class="griglia compreso"><h2>${_('Already in the price', 'Già nel prezzo')}</h2><div class="due">${elencoCompreso(c.lido)}<p class="piccolo">${_('The only thing to add is Alghero’s tourist tax: in {anno}, €2 per person per night for the first seven nights. Pets are welcome: just tell Federico.', 'Da aggiungere c’è solo l’imposta di soggiorno di Alghero: nel {anno}, 2 € a persona a notte per le prime sette notti. Gli animali sono benvenuti: basta dirlo a Federico.')}</p></div></section>
+<section class="griglia dove"><div><h2>${_('Where it is', 'Dov’è')}</h2><p>${c.via}, ${sito.cap} Alghero. <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${c.via}, Alghero, Italy`)}" ${fuori}>${_('Open in Google Maps', 'Apri in Google Maps')}</a></p><table class="distanze"><caption class="solo-voce">${_('Distances', 'Distanze')}</caption><tbody>${dist.map((d) => `<tr><th scope="row">${t(d.cosa)}</th><td>${t(d.quanto)}</td></tr>`).join('')}</tbody></table></div>${c.lido ? `<figure>${foto('alghero', 'lido', _('Lido beach from above: Via Lido runs right behind the sand', 'La spiaggia del Lido dall’alto: Via Lido corre subito dietro la sabbia'), '(min-width:900px) 55vw, 100vw')}<figcaption>${_('Lido beach. Via Lido is the road that runs right behind the sand.', 'La spiaggia del Lido. Via Lido è la strada subito dietro la sabbia.')}</figcaption></figure>` : X.mappa('Alghero')}</section>
+${recensioniCasa.length ? `<section class="griglia voci-ospiti"><h2>${c.voto ? _('{voto} out of 5, across {n} reviews of this home', '{voto} su 5, in {n} recensioni di questa casa', { voto: decimale(c.voto, l), n: c.recensioni }) : _('What guests say', 'Cosa dicono gli ospiti')}</h2><div>${recensioniCasa.map(recensione).join('')}</div></section>` : ''}
+<section class="fascia-case altre"><div class="griglia testa-sezione"><h2>${_('The other four', 'Le altre quattro')}</h2><p><a href="${vai('case')}">${_('Compare all five', 'Confronta tutte e cinque')}</a></p></div>${striscia(altreCase)}</section>
+<p class="cin">${_('National registration code (CIN)', 'Codice identificativo nazionale (CIN)')}${duePunti} ${c.cin}</p>`;
+  };
+
+  /* ------------------------------------------------------------ confronto */
+
+  const paginaCase = () => {
+    const righe = [
+      [_('Sleeps', 'Posti letto', null, 'Table row label: how many people the home sleeps'), (c) => c.posti],
+      [_('Beds', 'Letti'), (c) => t(c.tabella.letti)],
+      [_('Bathrooms', 'Bagni'), (c) => c.bagni],
+      [_('Terrace', 'Terrazza'), (c) => t(c.tabella.terrazza)],
+      [_('Floor', 'Piano', null, 'Table row label: which floor the home is on'), (c) => t(c.piani)],
+      [_('To the beach', 'Spiaggia', null, 'Table row label: distance to the beach'), (c) => (c.lido ? _('10 m (33 ft)', '10 m') : c.id === 'attico' ? _('In town', 'In città') : _('5 minutes on foot', '5 minuti a piedi'))],
+      [_('Parking', 'Parcheggio'), (c) => (c.lido ? _('Your own space', 'Posto tuo') : _('Free, on the street', 'Gratis, in strada'))],
+      [_('Choose it if', 'Sceglila se'), (c) => t(c.scegli)],
+      [_('Good to know', 'Da sapere'), (c) => t(c.sappi)],
+    ];
+    return `
+<section class="griglia apertura"><h1>${_('Which one is yours?', 'Qual è la tua?')}</h1><p class="guida-testo">${_('Five homes, all with a terrace and a view of the sea. They differ in height, size and distance from the sand.', 'Cinque case, tutte con terrazza e vista mare. Cambiano l’altezza, lo spazio e la distanza dalla sabbia.')}</p></section>
+<div class="confronto-scorri" tabindex="0" role="region" aria-label="${_('Comparison of the five homes', 'Confronto fra le cinque case')}"><table class="confronto"><thead><tr><td></td>${case_.map((c) => `<th scope="col"><a href="${vai(c.id)}"><img src="${FOTO}/striscia/${c.cartella}-560.webp" width="560" height="960" alt="" loading="lazy" decoding="async"><b>${c.nome}</b></a>${daPrezzo(c.id)}</th>`).join('')}</tr></thead><tbody>${righe.map(([n, f]) => `<tr><th scope="row">${n}</th>${case_.map((c) => `<td>${maiuscola(f(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<section class="griglia testa-sezione due-insieme"><h2>${_('Eight of you? Take both on the beach', 'Siete in otto? Prendete le due sulla spiaggia')}</h2><p>${_('Fronte Mare and Sopra il Mare are in the same building, one above the other. Together they sleep eight: two families, two front doors, one beach.', 'Fronte Mare e Sopra il Mare sono nello stesso palazzo, una sopra l’altra. Insieme fanno otto posti letto: due famiglie, due porte, una spiaggia.')} <a href="${vai('prenota')}${art ? '' : '?ospiti=8'}" data-per="8">${_('Check the dates', 'Controlla le date')}</a></p></section>
+${chiudi}`;
+  };
+
+  /* ------------------------------------------------------------ prenota */
+
+  const paginaPrenota = () => `
+<section class="griglia testa-pagina"><h1>${_('Dates and prices', 'Date e prezzi')}</h1><p class="guida-testo">${_('Each night shows the lowest price among the homes that fit you. Choose your dates to compare the totals.', 'Ogni notte mostra il prezzo più basso fra le case adatte a voi. Scegli le date e confronta i totali.')}</p></section>
+<section id="${id('prenota', 'date')}">${prenota(null)}</section>
+<section class="griglia tre come"><div><h2>${_('You ask', 'Chiedi')}</h2><p>${_('Choose the dates and the home. The message to Federico writes itself: you just press send.', 'Scegli le date e la casa. Il messaggio per Federico si scrive da solo: tu lo mandi.')}</p></div><div><h2>${_('Federico confirms', 'Federico conferma')}</h2><p>${_('Usually within minutes, by email or WhatsApp. A {acconto}% deposit, by card or bank transfer, holds the home.', 'Di solito in pochi minuti, per email o WhatsApp. Con il {acconto}% di acconto, con carta o bonifico, la casa è tua.')}</p></div><div><h2>${_('You arrive', 'Arrivi')}</h2><p>${_('From 3 PM. Federico meets you, shows you the home and leaves you his notes on Alghero. You pay the balance then.', 'Dalle 15:00. Federico ti aspetta, ti mostra la casa e ti lascia i suoi consigli su Alghero. Il saldo lo paghi lì.')}</p></div></section>`;
+
+  /* ------------------------------------------------------------ domande */
+
+  const paginaInfo = () => `
+<section class="griglia apertura"><h1>${_('Questions and answers', 'Domande e risposte')}</h1><p class="guida-testo">${_('If yours isn’t here, write to me. I usually reply within minutes.', 'Se la tua non c’è, scrivimi. Di solito rispondo in pochi minuti.')} <a href="mailto:${sito.email}">${sito.email}</a></p></section>
+${domande.map((g) => `<section class="griglia gruppo" id="${id('info', g.id)}"><h2>${t(g.gruppo)}</h2>${domandeHtml(vociDi(g))}</section>`).join('')}
+<section class="griglia gruppo" id="${id('info', 'voli')}"><h2>${_('Nonstop flights', 'Voli diretti')}</h2><div>${tabellaVoli()}</div></section>
+${chiudi}`;
+
+  /* ------------------------------------------------------------ chi ti ospita */
+
+  const paginaChi = () => `
+<section class="griglia apertura"><h1>${_('I’m Federico', 'Sono Federico')}</h1><p class="guida-testo">${_('I’m Sardinian, from Sassari, and I’ve lived in Alghero for seven years. Before that I traveled a lot. Then I came back and understood that this was where I wanted to stay. Hosting is my job, the only one I have. When you write, I’m the one who answers.', 'Sono sardo, di Sassari, e vivo ad Alghero da sette anni. Prima ho viaggiato parecchio, poi sono tornato in Sardegna e ho capito che volevo restare qui. Ospitare è il mio lavoro, l’unico che ho. Quando scrivi, rispondo io.')}</p></section>
+<figure class="piena bassa">${foto('loft', 'terrazza-tenda', _('A table laid on the terrace of Sopra il Mare, with the bay of Alghero behind it', 'La tavola apparecchiata sulla terrazza di Sopra il Mare, con il golfo di Alghero dietro'), '100vw', ' fetchpriority="high"')}</figure>
+<section class="griglia tre come"><div><h2>${_('Before you come', 'Prima che arrivi')}</h2><p>${_('You tell me your dates and who’s with you. I tell you which home I’d choose, even if it’s the least expensive one.', 'Mi dici le date e con chi vieni. Ti dico quale casa sceglierei io, anche se è quella che costa meno.')}</p></div><div><h2>${_('The day you arrive', 'Il giorno che arrivi')}</h2><p>${_('I’m at the door. I show you how everything works and mark the good places on your map. There’s no key box with a code.', 'Sono alla porta. Ti mostro come funziona tutto e ti segno i posti buoni sulla mappa. Niente cassetta con il codice.')}</p></div><div><h2>${_('While you’re here', 'Mentre sei qui')}</h2><p>${_('If you need a table at a restaurant or a day on a boat, I’m happy to book it for you. If something breaks, I come and fix it, or I find someone who can.', 'Se ti serve un tavolo al ristorante o una giornata in barca, te li prenoto volentieri io. Se qualcosa si rompe vengo a sistemarla, o trovo chi può farlo.')}</p></div></section>
+<section class="griglia testa-sezione"><h2>${_('What I mean by seafront', 'Cosa intendo per fronte mare')}</h2><p>${_('First line of coast, with no building in front. Between Via Lido 113 and the beach there is only the road: you cross it and you’re on the sand. The other three homes see the sea from above, and I tell you so.', 'Prima linea, senza palazzi davanti. Tra Via Lido 113 e la spiaggia c’è solo la strada: la attraversi e sei sulla sabbia. Le altre tre case il mare lo vedono dall’alto, e te lo dico subito.')}</p></section>
+<section class="griglia voci-ospiti"><h2>${votoTutte}</h2><div>${recensioni.map(recensione).join('')}</div></section>
+${chiudi}`;
+
+  /* ------------------------------------------------------------ privacy e cookie */
+
+  const paginaPrivacy = () => {
+    const riempi = { email: `<a href="mailto:${sito.email}">${sito.email}</a>`, ...Object.fromEntries(Object.entries(privacy.collegamenti).map(([k, [u, n]]) => [k, `<a href="${u}" ${fuori}>${t(n)}</a>`])) };
+    // al telefono le righe si impilano: i ruoli scritti a mano la fanno restare una tabella anche per chi la ascolta
+    const tabella = (x) => `<table class="tabella-cookie" role="table"><thead role="rowgroup"><tr role="row">${x.testa.map((y) => `<th scope="col" role="columnheader">${t(y)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${x.righe.map(([n, a, b]) => `<tr role="row"><th scope="row" role="rowheader"><code>${n}</code></th><td role="cell">${t(a)}</td><td role="cell">${t(b)}</td></tr>`).join('')}</tbody></table>`;
+    return `
+<section class="griglia apertura"><h1>${t(privacy.titolo)}</h1><p class="guida-testo">${t(privacy.apre)}</p></section>
+${privacy.sezioni.map((s) => `<section class="griglia gruppo legale" id="${id('privacy', s.id)}"><h2>${t(s.titolo)}</h2><div>${s.tabella ? tabella(s.tabella) : ''}${s.testo.map((x) => `<p>${t(x, riempi)}</p>`).join('')}${s.scelta && !art ? `<p><button type="button" class="testuale" data-consenso>${t(s.scelta)}</button></p>` : ''}</div></section>`).join('')}
+<p class="cin">${_('Updated on {data}.', 'Aggiornata il {data}.', { data: dataScritta(privacy.aggiornata) })}</p>`;
+  };
+
+  /* ------------------------------------------------------------ titoli */
+
+  /** Il nome del sito si aggiunge solo dove ci sta: nei risultati Google lo mostra già sopra il titolo */
+  const conMarchio = (x) => (x.length + sito.nome.length + 3 <= 62 ? `${x} | ${sito.nome}` : x);
+  const T = 'Page title in Google results: 60 characters at most';
+  const DD = 'Page description in Google results: 155 characters at most';
+
+  const TITOLI = {
+    home: [_('Beachfront and sea-view homes in Alghero, Sardinia', 'Case vacanza sul mare ad Alghero', null, T), _('Five homes with sea-view terraces in Alghero, Sardinia. Two are 33 feet from the sand. See every night’s price and book directly with Federico, your host.', 'Cinque case con terrazza vista mare ad Alghero, due a 10 metri dalla spiaggia. Vedi il prezzo di ogni notte e prenoti con Federico, senza commissioni.', null, DD)],
+    case: [_('Vacation rentals in Alghero, five homes compared', 'Case vacanze ad Alghero: le cinque a confronto', null, T), _('Five sea-view homes in Alghero side by side: how many they sleep, terrace, distance from the beach, parking and price per night.', 'Le cinque case a confronto: posti letto, terrazza, distanza dalla spiaggia, parcheggio e prezzo a notte.', null, DD)],
+    fronte: [_('Fronte Mare, beachfront apartment in Alghero', 'Fronte Mare, appartamento sulla spiaggia ad Alghero', null, T), _('Two bedrooms, a terrace over the sand and Lido beach 33 feet away. Private parking included. See dates and nightly prices.', 'Due camere, terrazza sulla sabbia e spiaggia del Lido a 10 metri. Posto auto privato compreso. Date libere e prezzo di ogni notte.', null, DD)],
+    sopra: [_('Sopra il Mare, top-floor beachfront home in Alghero', 'Sopra il Mare, mansarda sulla spiaggia ad Alghero', null, T), _('A top-floor home for four over the bay of Alghero, 33 feet from Lido beach, with a long terrace counter facing the sea. See dates and nightly prices.', 'Una mansarda per quattro sul golfo di Alghero, a 10 metri dalla spiaggia del Lido, con il bancone in terrazza davanti al mare. Date e prezzi.', null, DD)],
+    sky: [_('Sky Suite, sea-view apartment for two in Alghero', 'Orti 36 Sky Suite, per due con vista mare ad Alghero', null, T), _('A modern apartment for two, four floors above Alghero’s marina. The beach is a five-minute walk. See dates and nightly prices.', 'Un appartamento moderno per due, quattro piani sopra il porto turistico di Alghero. Spiaggia a cinque minuti a piedi. Date e prezzi.', null, DD)],
+    sea: [_('Sea Suite, sea-view studio for two in Alghero', 'Orti 36 Sea Suite, monolocale vista mare ad Alghero', null, T), _('A light studio for two with a terrace and the sea between the palms. The beach is a five-minute walk. See dates and nightly prices.', 'Un monolocale luminoso per due, con terrazza e mare tra le palme. Spiaggia a cinque minuti a piedi. Date e prezzi.', null, DD)],
+    attico: [_('Attico Vista Mare, penthouse for six in Alghero', 'Attico Vista Mare, per sei persone ad Alghero', null, T), _('Three bedrooms, two bathrooms and a 1,080 sq ft terrace with the sea over the rooftops of Alghero. See dates and nightly prices.', 'Tre camere, due bagni e 100 m² di terrazza con il mare sopra i tetti di Alghero. Date libere e prezzo di ogni notte.', null, DD)],
+    prenota: [_('Dates and prices, five homes in Alghero', 'Date e prezzi delle case ad Alghero', null, T), _('Free nights and full prices for five sea-view homes in Alghero, Sardinia. Choose your dates and book directly with your host.', 'Notti libere e prezzi completi di cinque case vista mare ad Alghero. Scegli le date e prenota direttamente.', null, DD)],
+    chi: [_('Federico, your host in Alghero', 'Federico, chi ti ospita ad Alghero', null, T), _('Federico lives in Alghero and hosts you himself: he answers your messages, meets you at the door and knows where to eat.', 'Federico vive ad Alghero e ti ospita di persona: risponde ai messaggi, ti aspetta alla porta e sa dove si mangia bene.', null, DD)],
+    info: [_('Questions: booking, arriving, parking, pets', 'Domande: prenotare, arrivare, parcheggio, animali', null, T), _('Booking and paying, getting to Alghero, parking, pets, check-in and the best months to come, answered by your host.', 'Prenotare e pagare, arrivare ad Alghero, parcheggio, animali, orari e mesi migliori: risponde Federico.', null, DD)],
+    privacy: [_('Privacy and cookies', 'Privacy e cookie'), _('What this website knows about you, what it doesn’t, and how to change your mind about statistics.', 'Che cosa sa di te questo sito, che cosa non sa e come cambiare idea sulle statistiche.', null, DD)],
+    ...G.titoli({ T, DD }),
+  };
+  const corpi = { home: paginaHome, case: paginaCase, prenota: paginaPrenota, chi: paginaChi, info: paginaInfo, privacy: paginaPrivacy, ...G.corpi };
+  const pagine = Object.fromEntries(Object.keys(PAGINE).map((k) => [k, {
+    titolo: conMarchio(TITOLI[k][0]), descrizione: TITOLI[k][1], og: casa[k] ? casa[k].og : 'alghero', corpo: casa[k] ? paginaCasa(casa[k]) : corpi[k](),
+  }]));
+
+  return { pagine, testata, piedePagina, barra, consenso, foglio, vai, FOTO };
+}

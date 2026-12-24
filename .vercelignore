@@ -1,3 +1,6 @@
+# questi servono a chi lavora sul sito, non a chi lo visita
 foto-nuove/
-prototipo/_sorgenti/
-prototipo/LEGGIMI.md
+_sorgenti/
+LEGGIMI.md
+CHANGELOG.md
+.github/

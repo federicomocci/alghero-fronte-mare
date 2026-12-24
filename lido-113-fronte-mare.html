@@ -1,1432 +1,694 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<!-- GA4 con consenso -->
-    <script>
-    window.loadGA4 = function() {
-        if (document.querySelector('script[src*="googletagmanager"]')) return;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SWY4HV4168';
-        document.head.appendChild(s);
-        s.onload = function() {
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function(){dataLayer.push(arguments);};
-            gtag('js', new Date());
-            gtag('config', 'G-SWY4HV4168');
-        };
-    };
-    if (localStorage.getItem('cookie-consent') === 'accepted') {
-        window.loadGA4();
-    }
-    // Contatti: evento generate_lead a ogni click su WhatsApp, telefono o email (solo se GA4 è attivo, cioè con consenso)
-    document.addEventListener('click', function(e) {
-        var a = e.target.closest && e.target.closest('a[href]');
-        if (!a || !window.gtag) return;
-        var href = a.getAttribute('href');
-        var metodo = href.indexOf('wa.me/') !== -1 ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'telefono' : href.indexOf('mailto:') === 0 ? 'email' : '';
-        if (metodo) gtag('event', 'generate_lead', { contact_method: metodo });
-    });
-    </script>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    
-    <!-- SEO Meta Tags -->
-    <title>Lido 113 · Fronte Mare | Appartamento fronte mare ad Alghero</title>
-    <meta name="description" content="Appartamento fronte mare ad Alghero, 4 posti letto, terrazza vista mare. Spiaggia del Lido a 10 metri. Gestione diretta Federico, prenota via WhatsApp.">
-    <meta name="keywords" content="appartamento fronte mare Alghero, Lido 113 Alghero, casa vacanza Alghero mare, affitto diretto Alghero">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Lido 113 · Fronte Mare | Alghero">
-    <meta property="og:description" content="Appartamento fronte mare ad Alghero. Secondo piano, 4 posti letto, terrazza sul mare. Gestito da Federico.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="it_IT">
-    <meta property="og:url" content="https://www.algherofrontemare.it/lido-113-fronte-mare">
-    <meta property="og:site_name" content="Alghero Fronte Mare">
-    <meta property="og:image" content="https://www.algherofrontemare.it/images/og/fronte-mare.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    
-    <!-- Canonical -->
-    <link rel="canonical" href="https://www.algherofrontemare.it/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="it" href="https://www.algherofrontemare.it/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="en" href="https://www.algherofrontemare.it/en/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="de" href="https://www.algherofrontemare.it/de/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="fr" href="https://www.algherofrontemare.it/fr/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="es" href="https://www.algherofrontemare.it/es/lido-113-fronte-mare">
-    <link rel="alternate" hreflang="x-default" href="https://www.algherofrontemare.it/lido-113-fronte-mare">
-    
-    <!-- Fonts -->
-    
-    
-    <style>@font-face{font-family:"Lato";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/lato-v24-latin-regular.woff2") format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/lato-v24-latin-700.woff2") format("woff2")}</style>
-
-    <style>
-        :root {
-            --color-sea-deep: #8B7355;
-            --color-sea-medium: #C4A77D;
-            --color-sea-light: #E8DCC8;
-            --color-sand: #f5f1eb;
-            --color-sand-dark: #d9d2c7;
-            --color-text: #2c2c2c;
-            --color-text-light: #5a5a5a;
-            --color-white: #ffffff;
-            --color-accent: #c4956a;
-            
-            --font-main: 'Lato', Helvetica, Arial, sans-serif;
-            
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 1.5rem;
-            --space-lg: 2.5rem;
-            --space-xl: 4rem;
-            --space-xxl: 6rem;
-            
-            --max-width: 1200px;
-            --content-width: 720px;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            font-size: 16px;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-main);
-            font-size: 1.0625rem;
-            font-weight: 400;
-            line-height: 1.7;
-            color: var(--color-text);
-            background-color: var(--color-white);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3 {
-            font-family: var(--font-main);
-            font-weight: 700;
-            line-height: 1.3;
-            color: var(--color-sea-deep);
-        }
-
-        h1 {
-            font-size: clamp(1.875rem, 5vw, 2.75rem);
-            letter-spacing: -0.01em;
-        }
-
-        h2 {
-            font-size: clamp(1.375rem, 4vw, 1.875rem);
-            margin-bottom: var(--space-md);
-        }
-
-        h3 {
-            font-size: clamp(1.125rem, 3vw, 1.25rem);
-            margin-bottom: var(--space-sm);
-            color: var(--color-sea-medium);
-        }
-
-        p {
-            margin-bottom: var(--space-sm);
-        }
-
-        p:last-child {
-            margin-bottom: 0;
-        }
-
-        a {
-            color: var(--color-sea-medium);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: var(--color-sea-deep);
-        }
-
-        .container {
-            width: 100%;
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-md);
-        }
-
-        .container--narrow {
-            max-width: var(--content-width);
-        }
-
-        section {
-            padding: var(--space-xl) 0;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            font-family: var(--font-main);
-            font-size: 1rem;
-            font-weight: 400;
-            text-decoration: none;
-            padding: 0.875rem 1.75rem;
-            border-radius: 4px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn--primary {
-            background-color: #25D366;
-            color: var(--color-white);
-        }
-
-        .btn--primary:hover {
-            background-color: #1fb855;
-            color: var(--color-white);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-        }
-
-        .btn--primary::before {
-            content: '';
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-        }
-
-        .btn--secondary {
-            background-color: transparent;
-            color: var(--color-sea-deep);
-            border: 1px solid var(--color-sea-deep);
-        }
-
-        .btn--secondary:hover {
-            background-color: var(--color-sea-deep);
-            color: var(--color-white);
-        }
-
-        .cta-group {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-            margin-top: var(--space-lg);
-        }
-
-        /* Header */
-        .site-header {
-            padding: var(--space-md) 0;
-            background-color: var(--color-white);
-            border-bottom: 1px solid var(--color-sand-dark);
-        }
-
-        .site-header__inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .site-logo {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--color-sea-deep);
-            text-decoration: none;
-        }
-
-        .site-nav {
-            display: flex;
-            gap: var(--space-md);
-        }
-
-        .site-nav__link {
-            font-size: 0.9375rem;
-            color: var(--color-text-light);
-            text-decoration: none;
-        }
-
-        .site-nav-bar { position: sticky; top: 0; background: var(--color-sand); border-bottom: 1px solid var(--color-sand-dark); padding: 12px 0; z-index: 99; }
-        .site-nav-bar .container { display: flex; justify-content: center; gap: 3rem; }
-        .site-nav-bar a { color: var(--color-text); text-decoration: none; font-size: 0.95rem; font-weight: 400; }
-        .site-nav-bar a:hover { color: var(--color-sea-deep); }
-
-        .site-nav__link:hover {
-            color: var(--color-sea-deep);
-        }
-
-        /* Hero */
-        .hero {
-            padding: var(--space-xl) 0 var(--space-lg);
-            background: linear-gradient(180deg, var(--color-sea-light) 0%, var(--color-white) 100%);
-        }
-
-        .hero__content {
-            max-width: var(--content-width);
-        }
-
-        .hero__label {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--color-accent);
-            margin-bottom: var(--space-sm);
-        }
-
-        .hero__title {
-            margin-bottom: var(--space-md);
-        }
-
-        .hero__subtitle {
-            font-size: 1.125rem;
-            font-weight: 300;
-            color: var(--color-text-light);
-            line-height: 1.6;
-        }
-
-        /* Anchor phrase */
-        .anchor-phrase {
-            background-color: var(--color-sand);
-            border-left: 3px solid var(--color-accent);
-            padding: var(--space-md) var(--space-lg);
-            margin: var(--space-lg) 0;
-        }
-
-        .anchor-phrase__label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--color-text-light);
-            margin-bottom: var(--space-xs);
-        }
-
-        .anchor-phrase__text {
-            font-size: 1.0625rem;
-            font-weight: 300;
-            color: var(--color-sea-deep);
-            margin: 0;
-        }
-
-        /* Sections */
-        .section--alt {
-            background-color: var(--color-sand);
-        }
-
-        .content-section {
-            padding: var(--space-xl) 0;
-        }
-
-        /* Pricing Table */
-        .pricing-table {
-            margin: var(--space-lg) 0;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--color-sand-dark);
-        }
-        .pricing-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 20px;
-            background: var(--color-white);
-        }
-        .pricing-row:nth-child(even) {
-            background: var(--color-sand);
-        }
-        .pricing-month {
-            font-weight: 600;
-            color: var(--color-text);
-        }
-        .pricing-price {
-            color: var(--color-sea-deep);
-            font-weight: 700;
-        }
-        .pricing-includes {
-            margin-top: var(--space-lg);
-            padding: var(--space-md);
-            background: var(--color-sand);
-            border-radius: 12px;
-        }
-        .pricing-includes ul {
-            list-style: none;
-            margin: var(--space-sm) 0;
-        }
-        .pricing-includes li {
-            padding: 4px 0;
-        }
-        .pricing-cta {
-            margin-top: var(--space-lg);
-            text-align: center;
-        }
-
-        /* Features */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-md);
-            margin-top: var(--space-lg);
-        }
-
-        .feature {
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-sm);
-        }
-
-        .feature__icon {
-            font-size: 1.5rem;
-            line-height: 1;
-        }
-
-        .feature__text {
-            font-size: 1rem;
-        }
-
-        .feature__label {
-            display: block;
-            font-weight: 700;
-            color: var(--color-sea-deep);
-        }
-
-        /* Highlights */
-        .highlights {
-            list-style: none;
-            margin-top: var(--space-lg);
-        }
-
-        .highlights li {
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid var(--color-sand-dark);
-            padding-left: var(--space-md);
-            position: relative;
-        }
-
-        .highlights li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--color-sea-medium);
-        }
-
-        .highlights li:last-child {
-            border-bottom: none;
-        }
-
-        /* Other apartment */
-        .other-apartment {
-            background-color: var(--color-white);
-            border: 1px solid var(--color-sand-dark);
-            border-radius: 8px;
-            padding: var(--space-lg);
-            margin-top: var(--space-lg);
-        }
-
-        .other-apartment h3 {
-            margin-bottom: var(--space-sm);
-        }
-
-        /* Map */
-        .map-container {
-            margin-top: var(--space-lg);
-        }
-
-        .map-link {
-            margin-top: var(--space-sm);
-            font-size: 0.9375rem;
-        }
-
-        /* FAQ */
-        .faq {
-            margin-top: var(--space-md);
-        }
-
-        .faq__item {
-            border-bottom: 1px solid var(--color-sand-dark);
-            padding: var(--space-sm) 0;
-        }
-
-        .faq__question {
-            cursor: pointer;
-            font-weight: 700;
-            color: var(--color-sea-deep);
-            list-style: none;
-        }
-
-        .faq__question::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq__question::before {
-            content: '+';
-            display: inline-block;
-            width: 1.5rem;
-            font-weight: 400;
-            color: var(--color-sea-medium);
-        }
-
-        details[open] .faq__question::before {
-            content: '−';
-        }
-
-        .faq__answer {
-            margin-top: var(--space-sm);
-            padding-left: 1.5rem;
-            color: var(--color-text-light);
-        }
-
-        /* CTA Final */
-        .cta-final {
-            background-color: var(--color-sea-deep);
-            color: var(--color-white);
-            text-align: center;
-            padding: var(--space-xxl) var(--space-md);
-        }
-
-        .cta-final h2 {
-            color: var(--color-white);
-        }
-
-        .cta-final p {
-            color: var(--color-sea-light);
-            font-weight: 300;
-            max-width: 500px;
-            margin: 0 auto var(--space-lg);
-        }
-
-        /* Footer */
-        .related-links { display: grid; gap: 1rem; margin-top: 1.5rem; }
-        .related-link { display: block; padding: 1.25rem; background: var(--color-sand); border-radius: 8px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
-        .related-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .related-link strong { display: block; color: var(--color-sea-deep); margin-bottom: 0.25rem; }
-        .related-link span { color: var(--color-text-light); font-size: 0.9rem; }
-
-        .site-footer {
-            padding: var(--space-lg) 0;
-            background-color: var(--color-sand);
-            text-align: center;
-        }
-
-        .site-footer__text {
-            font-size: 0.875rem;
-            color: var(--color-text-light);
-        }
-
-        .site-footer__text a {
-            color: var(--color-text-light);
-        }
-
-        .site-footer__legal {
-            font-size: 0.8125rem;
-            color: var(--color-text-light);
-            margin-top: var(--space-sm);
-        }
-
-        .site-footer__legal a {
-            color: var(--color-text-light);
-        }
-
-        /* Responsive */
-        @media (min-width: 640px) {
-            .cta-group {
-                flex-direction: row;
-                align-items: center;
-            }
-
-            .features-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            section {
-                padding: var(--space-xxl) 0;
-            }
-
-            .hero {
-                padding: var(--space-xxl) 0 var(--space-xl);
-            }
-        }
-
-        /* Accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            .btn {
-                transition: none;
-            }
-        }
-
-        a:focus-visible,
-        .btn:focus-visible {
-            outline: 2px solid var(--color-sea-medium);
-            outline-offset: 2px;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            background: var(--color-sea-deep);
-            color: var(--color-white);
-            padding: var(--space-xs) var(--space-sm);
-            z-index: 100;
-            text-decoration: none;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-        /* Hero Image */
-        .breadcrumb { padding: 1rem 0; background: var(--color-sand); }
-        .breadcrumb__list { display: flex; gap: 0.5rem; list-style: none; font-size: 0.9rem; }
-        .breadcrumb__item { display: flex; align-items: center; }
-        .breadcrumb__item:not(:last-child)::after { content: "›"; margin-left: 0.5rem; color: var(--color-text-light); }
-        .breadcrumb__item a { color: var(--color-sea-medium); text-decoration: none; }
-        .breadcrumb__item a:hover { text-decoration: underline; }
-        .breadcrumb__item span { color: var(--color-text-light); }
-
-        .hero-image {
-            width: 100%;
-            height: 60vh;
-            min-height: 400px;
-            max-height: 600px;
-            overflow: hidden;
-            padding: 0;
-        }
-
-        .hero-image__img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Gallery */
-        .gallery {
-            padding: var(--space-xl) 0;
-        }
-
-        .gallery__grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: var(--space-sm);
-            padding-bottom: var(--space-sm);
-            -webkit-overflow-scrolling: touch;
-        }
-        .gallery__grid::-webkit-scrollbar {
-            height: 8px;
-        }
-        .gallery__grid::-webkit-scrollbar-track {
-            background: var(--color-sand);
-            border-radius: 4px;
-        }
-        .gallery__grid::-webkit-scrollbar-thumb {
-            background: var(--color-sand-dark);
-            border-radius: 4px;
-        }
-        .gallery__grid-OLD {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-sm);
-            margin-top: var(--space-lg);
-        }
-
-        .gallery__item {
-            flex: 0 0 85%;
-            scroll-snap-align: center;
-            aspect-ratio: 4/3;
-            overflow: hidden;
-            border-radius: 8px;
-        }
-        @media (min-width: 640px) {
-            .gallery__item { flex: 0 0 45%; }
-        }
-        @media (min-width: 1024px) {
-            .gallery__item { flex: 0 0 30%; }
-        }
-        .gallery__item-OLD {
-            aspect-ratio: 4/3;
-            overflow: hidden;
-            border-radius: 8px;
-        }
-
-        .gallery__item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery__item:hover img {
-            transform: scale(1.03);
-        }
-
-        @media (min-width: 640px) {
-            .gallery__grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: var(--space-sm);
-            padding-bottom: var(--space-sm);
-            -webkit-overflow-scrolling: touch;
-        }
-        .gallery__grid::-webkit-scrollbar {
-            height: 8px;
-        }
-        .gallery__grid::-webkit-scrollbar-track {
-            background: var(--color-sand);
-            border-radius: 4px;
-        }
-        .gallery__grid::-webkit-scrollbar-thumb {
-            background: var(--color-sand-dark);
-            border-radius: 4px;
-        }
-        .gallery__grid-OLD {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .gallery__grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: var(--space-sm);
-            padding-bottom: var(--space-sm);
-            -webkit-overflow-scrolling: touch;
-        }
-        .gallery__grid::-webkit-scrollbar {
-            height: 8px;
-        }
-        .gallery__grid::-webkit-scrollbar-track {
-            background: var(--color-sand);
-            border-radius: 4px;
-        }
-        .gallery__grid::-webkit-scrollbar-thumb {
-            background: var(--color-sand-dark);
-            border-radius: 4px;
-        }
-        .gallery__grid-OLD {
-                grid-template-columns: repeat(4, 1fr);
-                gap: var(--space-md);
-            }
-
-            .hero-image {
-                height: 70vh;
-                max-height: 700px;
-            }
-        }
-            /* WHATSAPP STICKY */
-        .whatsapp-sticky {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
-            border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 1000;
-            transition: transform 0.2s;
-        }
-        .whatsapp-sticky:hover {
-            transform: scale(1.1);
-        }
-        @media (min-width: 1024px) {
-            .whatsapp-sticky { display: none; }
-        }
-    .distances { background: #f5f1eb; padding: 2rem; border-radius: 8px; margin-top: 2rem; }
-        .distances h3 { font-size: 1.2rem; margin-bottom: 1rem; color: #8B7355; }
-        .distances-list { list-style: none; margin: 0; padding: 0; }
-        .distances-list li { padding: 0.5rem 0; border-bottom: 1px solid #d9d2c7; display: flex; justify-content: space-between; }
-        .distances-list li:last-child { border-bottom: none; }
-        .distances-list strong { color: #2c2c2c; }
-        .distances-list span { color: #5a5a5a; }.reviews-section{padding:4rem 1.5rem;background:var(--color-sand)}.reviews-section h2{text-align:center;color:var(--color-sea-deep);margin-bottom:2rem}.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}.review-card{background:#fff;padding:1.5rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}.review-card__header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}.review-card__avatar{width:48px;height:48px;border-radius:50%;background:var(--color-sea-light);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--color-sea-deep)}.review-card__name{font-weight:600}.review-card__location{font-size:0.85rem;color:var(--color-text-light)}.review-card__stars{color:#f5a623;margin-bottom:0.75rem}.review-card__text{color:var(--color-text-light);font-size:0.95rem;line-height:1.6;font-style:italic}</style>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "VacationRental",
-      "@id": "https://www.algherofrontemare.it/lido-113-fronte-mare#casa",
-      "identifier": "lido-113-fronte-mare",
-      "name": "Lido 113 · Fronte Mare",
-      "description": "Appartamento al secondo piano in prima linea sul mare ad Alghero, in Via Lido 113: 65 m², 2 camere (una matrimoniale e una con letto a castello), 1 bagno, terrazza vista mare, 4 posti letto. Spiaggia del Lido a 10 metri, parcheggio privato gratuito, animali ammessi. Gestito direttamente dal proprietario, Federico.",
-      "url": "https://www.algherofrontemare.it/lido-113-fronte-mare",
-      "image": [
-        "https://www.algherofrontemare.it/images/fronte-mare/hero-terrazza.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/soggiorno-vista-mare.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/soggiorno-cucina.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/cucina.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/camera-matrimoniale-1.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/camera-matrimoniale-2.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/cameretta-1.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/bagno-1.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/terrazza-mare-1.webp",
-        "https://www.algherofrontemare.it/images/fronte-mare/vista-alghero.webp"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Via Lido 113",
-        "addressLocality": "Alghero",
-        "addressRegion": "SS",
-        "postalCode": "07041",
-        "addressCountry": "IT"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 40.57744,
-        "longitude": 8.31382
-      },
-      "latitude": 40.57744,
-      "longitude": 8.31382,
-      "telephone": "+393293370792",
-      "email": "algherovistamare@gmail.com",
-      "priceRange": "€100-€500",
-      "checkinTime": "15:00",
-      "checkoutTime": "10:00",
-      "petsAllowed": true,
-      "parentOrganization": {
-        "@id": "https://www.algherofrontemare.it/#business"
-      },
-      "containsPlace": {
-        "@type": "Accommodation",
-        "additionalType": "EntirePlace",
-        "occupancy": {
-          "@type": "QuantitativeValue",
-          "value": 4
-        },
-        "numberOfBedrooms": 2,
-        "numberOfBathroomsTotal": 1,
-        "floorLevel": "2",
-        "floorSize": {
-          "@type": "QuantitativeValue",
-          "value": 65,
-          "unitCode": "MTK"
-        },
-        "bed": [
-          {
-            "@type": "BedDetails",
-            "numberOfBeds": 1,
-            "typeOfBed": "Double"
-          },
-          {
-            "@type": "BedDetails",
-            "numberOfBeds": 1,
-            "typeOfBed": "Bunk bed"
-          }
-        ],
-        "amenityFeature": [
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Terrazza vista mare",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Aria condizionata",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Wi-Fi gratuito",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Cucina attrezzata",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Lavatrice",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Biancheria e asciugamani",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Parcheggio privato gratuito",
-            "value": true
-          }
-        ],
-        "petsAllowed": true,
-        "smokingAllowed": false
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "A che ora posso fare il check-in e il check-out?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Check-in dalle 15:00, check-out entro le 10:00. Se hai esigenze diverse, scrivimi e vediamo di organizzarci."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "C'è il parcheggio?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sì, hai un posto auto riservato nel parcheggio privato del palazzo. Gratuito e sempre disponibile."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "L'appartamento ha l'aria condizionata?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sì, c'è l'aria condizionata in tutti gli ambienti."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Posso portare animali?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sì, gli animali domestici sono benvenuti. Fammelo sapere al momento della prenotazione."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quanto dista la spiaggia?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La spiaggia è proprio davanti casa, a 10 metri: attraversi la strada sulle strisce pedonali e sei sulla sabbia."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "C'è il Wi-Fi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sì, Wi-Fi veloce e gratuito incluso."
-          }
-        }
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.algherofrontemare.it/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Le case",
-          "item": "https://www.algherofrontemare.it/case-vacanze-alghero"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Lido 113 · Fronte Mare",
-          "item": "https://www.algherofrontemare.it/lido-113-fronte-mare"
-        }
-      ]
-    }
-    </script>
-
-    <link rel="stylesheet" href="/calendario-disponibilita.css">
-    <script src="/calendario-disponibilita.js" defer></script>
-    <style>.rating-summary{display:inline-flex;flex-direction:column;gap:.15rem;margin:0 0 1.5rem;padding:.75rem 1.25rem;background:#fff;border:1px solid var(--color-sand-dark);border-radius:12px;line-height:1.4}.rating-summary__stars{color:#f5a623;letter-spacing:2px;margin-right:.35rem}.rating-summary__score{color:var(--color-text)}.rating-summary__score strong{font-size:1.35rem;color:var(--color-sea-deep)}.rating-summary__count{font-size:.875rem;color:var(--color-text-light)}.reviews-section .rating-summary{display:flex;width:fit-content;margin:-1rem auto 2rem;align-items:center;text-align:center}</style>
-    <style>
-/* Selettore lingua */
-.lang-dropdown{position:relative}
-.lang-dropdown__toggle{background:none;border:none;cursor:pointer;font-size:1.5rem;line-height:1;padding:4px 8px;border-radius:30px;transition:background .2s}
-.lang-dropdown__toggle:hover,.lang-dropdown__toggle:focus-visible,.lang-dropdown--open .lang-dropdown__toggle{background:#f5f1eb}
-.lang-dropdown__menu{position:absolute;top:100%;right:0;margin-top:4px;min-width:150px;background:#fff;border:1px solid #d9d2c7;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);display:none;z-index:1001;overflow:hidden}
-.lang-dropdown--open .lang-dropdown__menu{display:block}
-@media (hover:hover) and (pointer:fine){.lang-dropdown:hover .lang-dropdown__menu{display:block}}
-.lang-dropdown__menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#2c2c2c;font-size:.95rem;text-decoration:none;background:none}
-.lang-dropdown__menu a:hover{background:#f5f1eb}
-.lang-dropdown__menu a.active{background:#E8DCC8;font-weight:600}
-.lang-dropdown__flag{font-size:1.2rem}
-.lang-dropdown--float{position:absolute;top:12px;right:16px;z-index:1001}
-.lang-dropdown--float .lang-dropdown__toggle{background:#fff;border:1px solid #d9d2c7;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-    </style>
-    <script src="/selettore-lingua.js" defer></script>
-    <script defer src="/_vercel/insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fronte Mare, appartamento sulla spiaggia ad Alghero</title>
+<meta name="description" content="Due camere, terrazza sulla sabbia e spiaggia del Lido a 10 metri. Posto auto privato compreso. Date libere e prezzo di ogni notte.">
+<link rel="canonical" href="https://www.algherofrontemare.it/lido-113-fronte-mare">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="alternate" hreflang="en" href="https://www.algherofrontemare.it/en/lido-113-fronte-mare"><link rel="alternate" hreflang="it" href="https://www.algherofrontemare.it/lido-113-fronte-mare"><link rel="alternate" hreflang="de" href="https://www.algherofrontemare.it/de/lido-113-fronte-mare"><link rel="alternate" hreflang="fr" href="https://www.algherofrontemare.it/fr/lido-113-fronte-mare"><link rel="alternate" hreflang="es" href="https://www.algherofrontemare.it/es/lido-113-fronte-mare"><link rel="alternate" hreflang="x-default" href="https://www.algherofrontemare.it/en/lido-113-fronte-mare">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:site_name" content="Alghero Fronte Mare">
+<meta property="og:title" content="Fronte Mare, appartamento sulla spiaggia ad Alghero"><meta property="og:description" content="Due camere, terrazza sulla sabbia e spiaggia del Lido a 10 metri. Posto auto privato compreso. Date libere e prezzo di ogni notte."><meta property="og:url" content="https://www.algherofrontemare.it/lido-113-fronte-mare"><meta property="og:image" content="https://www.algherofrontemare.it/icone/og-fronte-mare.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/caratteri/ysabeau.woff2" crossorigin>
+<style>@font-face{font-family:Ysabeau;font-style:normal;font-weight:250 600;font-display:swap;src:url(/caratteri/ysabeau.woff2) format('woff2')}
+@font-face{font-family:'Ysabeau ripiego';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:93.2%;ascent-override:113.1%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:'Ysabeau ripiego Android';src:local('Roboto'),local('Roboto Regular'),local('Roboto-Regular');size-adjust:93.5%;ascent-override:112.7%;descent-override:30.9%;line-gap-override:0%}
+:root {
+--ink: #13252f;
+--ink2: #526068;
+--spento: #76828a;
+--filo: #d3d8db;
+--velo: #eef1f2;
+--m: clamp(20px,5vw,88px);
+--gap: clamp(16px,2.2vw,36px);
+--sez: clamp(84px,11vw,176px);
+--testa: 72px;
+}
+*,*::before,*::after{box-sizing: border-box}
+html{-webkit-text-size-adjust: 100%;text-size-adjust: 100%;scroll-padding-top: calc(var(--testa) + 24px)}
+body {
+margin: 0;background: #fff;color: var(--ink);
+font: 420 20px/1.52 Ysabeau,'Ysabeau ripiego',sans-serif;
+font-variant-numeric: lining-nums proportional-nums;font-synthesis: none;
+-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overflow-wrap: break-word;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin: 0;padding: 0}
+ul,ol{list-style: none}
+img,svg{display: block}
+img{max-width: 100%;height: auto;background: var(--velo)}
+a{color: inherit;text-decoration-line: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+a:hover{text-decoration-thickness: 2px}
+button,input,select,textarea{font: inherit;color: inherit;border-radius: 0}
+button{background: none;border: 0;padding: 0;cursor: pointer}
+table{border-collapse: collapse}
+th{font-weight: inherit;text-align: left}
+address{font-style: normal}
+[hidden]{display: none !important}
+:focus-visible{outline: 2px solid var(--ink);outline-offset: 3px}
+::selection{background: var(--ink);color: #fff}
+h1{font-size: clamp(42px,5.3vw,88px);line-height: 1;font-weight: 290;letter-spacing: -.014em;text-wrap: balance}
+h2{font-size: clamp(33px,3.9vw,62px);line-height: 1.06;font-weight: 300;letter-spacing: -.01em;text-wrap: balance}
+h3{font-size: 25px;line-height: 1.25;font-weight: 420}
+p{text-wrap: pretty}
+small,.piccolo{font-size: 17px;line-height: 1.45;color: var(--ink2);font-weight: 430}
+.unito{white-space: nowrap}
+.solo-voce{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap}
+.griglia{display: grid;grid-template-columns: repeat(12,minmax(0,1fr));column-gap: var(--gap);padding-inline: var(--m)}
+.griglia > *{grid-column: 1 / -1}
+.guida-testo{font-size: clamp(21px,1.75vw,27px);line-height: 1.42;font-weight: 400}
+.btn {
+display: inline-flex;align-items: center;justify-content: center;min-height: 54px;padding: 4px 30px;
+background: var(--ink);color: #fff;box-shadow: inset 0 0 0 1px var(--ink);font-size: 19px;line-height: 1.2;font-weight: 480;text-align: center;text-decoration: none;
+transition: background-color .18s,color .18s;
+}
+.btn:hover{background: #fff;color: var(--ink)}
+.btn-2{background: #fff;color: var(--ink)}
+.btn-2:hover{background: var(--ink);color: #fff}
+.testuale{min-height: 44px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.testuale:hover{text-decoration-thickness: 2px}
+.azioni{margin-top: 34px}
+.testa{--h: 18.75px;--oy: 53px;position: sticky;top: 0;z-index: 30;height: var(--testa);background: #fff}
+.salta{position: absolute;left: var(--m);top: -80px;z-index: 5;background: var(--ink);color: #fff;padding: 12px 18px}
+.salta:focus{top: 6px}
+.orizzonte{position: absolute;inset: 0;overflow: hidden;pointer-events: none}
+.or-sx{position: absolute;left: 0;top: var(--oy);height: 1px;width: calc(var(--m) + var(--h) * .19);background: var(--ink)}
+.or-dx{position: absolute;left: calc(var(--m) + var(--h) * 16.898);right: 0;top: calc(var(--oy) - 17.5px);height: 19px;display: flex;align-items: flex-end}
+.or-dx i{height: 1px;background: var(--ink);width: clamp(24px,calc((100vw - 1340px) * .5 + 24px),150px);margin-bottom: .5px}
+.or-dx i:last-child{flex: 1;width: auto}
+.firma-costa{flex: none;overflow: visible}
+.firma{position: absolute;left: var(--m);top: calc(var(--oy) + .5px - var(--h) * .64);color: var(--ink);transition: opacity .3s}
+.firma::after{content: '';position: absolute;inset: -20px -12px -14px}
+.firma-nome{height: var(--h);width: calc(var(--h) * 16.9558);overflow: visible}
+.simbolo{width: 46px;height: 46px}
+.firma .simbolo{display: none}
+.menu{position: absolute;right: calc(var(--m) + 196px);top: 0;height: var(--oy);display: flex;gap: clamp(18px,2.2vw,38px)}
+.menu a{display: flex;align-items: flex-end;padding: 0 2px 9px;font-size: 19px;line-height: 1.2;text-decoration: none;white-space: nowrap}
+.menu a:hover,.menu a[aria-current]{text-decoration: underline}
+.btn-testa{position: absolute;right: var(--m);top: 9px;min-height: 45px;width: 176px;padding: 2px 12px;font-size: 18px}
+.apri-menu,.menu .solo-menu{display: none}
+.lingue{position: relative;display: flex}
+.lingue summary{display: flex;align-items: flex-end;height: 100%;padding: 0 2px 9px;font-size: 19px;line-height: 1.2;cursor: pointer;list-style: none}
+.lingue summary::-webkit-details-marker{display: none}
+.lingue summary::after{content: '';width: 7px;height: 7px;margin: 0 2px 7px 8px;border: solid var(--ink);border-width: 0 1px 1px 0;transform: rotate(45deg)}
+.lingue[open] summary::after{margin-bottom: 3px;transform: rotate(225deg)}
+.lingue summary:hover{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.lingue ul{position: absolute;top: calc(100% + 1px);right: -18px;z-index: 2;min-width: 172px;background: #fff;border: 1px solid var(--ink);padding: 8px 0}
+.lingue ul a{align-items: center;min-height: 44px;padding: 4px 20px}
+.proposta{position: absolute;top: var(--testa);left: 0;right: 0;z-index: 20;display: flex;justify-content: center;align-items: center;gap: 6px 28px;min-height: 44px;padding: 0 var(--m);background: var(--velo);font-size: 17px;line-height: 1.3}
+.proposta a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 480}
+.testa-casa:not(.scorsa) .firma-nome{opacity: 0}
+.testa-casa:not(.scorsa) .firma{top: calc(var(--oy) + .5px - 46px * .6);height: 46px}
+.testa-casa:not(.scorsa) .firma .simbolo{display: block}
+.testa-casa:not(.scorsa) .firma-nome{position: absolute}
+.testa-casa:not(.scorsa) .or-sx{width: var(--m)}
+.testa-casa:not(.scorsa) .or-dx{left: calc(var(--m) + 46px)}
+.eroe{position: relative;overflow: hidden;aspect-ratio: 1352 / 643;width: 100%;max-height: max(360px,calc(100vh - var(--testa) - 100px));max-height: max(360px,calc(100svh - var(--testa) - 100px));background: #dcdddc}
+.eroe picture,.eroe img{width: 100%;height: 100%;object-fit: cover;background: none}
+.eroe-nome{position: absolute;inset: 0;width: 100%;height: 100%}
+.solo-stretto{display: none}
+.fascia{display: grid;grid-template-columns: 1fr 1fr 1.1fr minmax(240px,.9fr);border-bottom: 1px solid var(--filo);padding-left: calc(var(--m) - 24px)}
+.fascia > *{min-height: 100px}
+.fascia button[data-apri],.fascia .passo{display: flex;flex-direction: column;justify-content: center;align-items: flex-start;text-align: left;padding: 10px 24px;border-right: 1px solid var(--filo)}
+.fascia button[data-apri]:hover{background: var(--velo)}
+.fascia button[data-apri] span,.fascia .passo > span:first-child{font-size: 17px;line-height: 1.3;color: var(--ink2)}
+.fascia b{font-size: 25px;line-height: 1.3;font-weight: 400}
+.fascia .passo{flex-direction: column;border-right: 0;gap: 0}
+.fascia .passo-tasti output{font-size: 25px}
+.fascia .btn{font-size: 20px}
+.passo{display: flex;align-items: center;justify-content: space-between;gap: 16px}
+.passo small{display: block}
+.passo-tasti{display: inline-flex;align-items: center;margin-left: -14px}
+.passo-tasti button{width: 44px;height: 44px;font-size: 26px;line-height: 1;font-weight: 300}
+.passo-tasti button:hover{background: var(--velo)}
+.passo-tasti button:disabled{color: var(--filo);cursor: default;background: none}
+.passo-tasti output{min-width: 28px;text-align: center;font-variant-numeric: lining-nums tabular-nums}
+.apertura{padding-block: clamp(72px,9.5vw,160px) clamp(64px,8vw,130px);align-items: end;row-gap: 32px}
+.apertura h1{grid-column: 1 / 8}
+.apertura .guida-testo{grid-column: 8 / -1}
+.briciole{font-size: 18px;line-height: 1.3;align-self: start}
+.briciole a{display: inline-flex;align-items: center;min-height: 40px}
+.apertura.tema{padding-block: clamp(48px,5vw,84px) clamp(48px,5.5vw,92px)}
+.fatti{display: grid;grid-template-columns: repeat(3,1fr);column-gap: var(--gap);margin-top: clamp(40px,5vw,84px)}
+.fatti li{border-top: 1px solid var(--ink);padding-top: 18px}
+.fatti b{display: block;font-size: clamp(36px,3.6vw,58px);line-height: 1.1;font-weight: 290;letter-spacing: -.01em}
+.fatti span{display: block;max-width: 24em;color: var(--ink2);margin-top: 6px}
+.testa-sezione{align-items: end;row-gap: 20px;padding-bottom: clamp(36px,4vw,64px)}
+.testa-sezione > :first-child{grid-column: 1 / 8}
+.testa-sezione > :nth-child(2){grid-column: 8 / -1}
+.striscia{display: grid;grid-template-columns: repeat(var(--quante),minmax(0,1fr))}
+.striscia a{display: block;text-decoration: none}
+.striscia img{width: 100%;aspect-ratio: 560 / 960;object-fit: cover;transition: opacity .35s}
+.altre .striscia img{aspect-ratio: 560 / 760;object-position: 50% 32%}
+.striscia:has(a:hover) a:not(:hover) img{opacity: .55}
+.st-testo{display: block;padding: 20px 10px 0 22px}
+.st-testo b{display: block;font-size: 25px;line-height: 1.25;font-weight: 420}
+.st-testo a:hover b,.striscia a:hover b{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .2em}
+.st-testo > span{display: block;font-size: 18px;line-height: 1.4;color: var(--ink2)}
+.da b{font-weight: 480;font-size: inherit;display: inline;color: var(--ink)}
+.ospite{padding-block: var(--sez) 0;align-items: center;row-gap: 48px}
+.ospite-foto{grid-column: 1 / 6}
+.ospite-foto img{width: 100%;aspect-ratio: 4 / 5;object-fit: cover;object-position: 8% 50%}
+.ospite-testo{grid-column: 7 / -1}
+.ospite-testo blockquote p{font-size: clamp(34px,4.1vw,66px);line-height: 1.06;font-weight: 290;letter-spacing: -.012em;text-wrap: balance}
+.ospite-testo blockquote footer{margin: 22px 0 clamp(40px,5vw,84px);color: var(--ink2)}
+.ospite-testo > p{max-width: 33em;margin-top: 18px}
+.prezzo{padding-block: var(--sez) 0;row-gap: 48px}
+.prezzo > :first-child{grid-column: 1 / 7}
+.prezzo > :last-child{grid-column: 8 / -1}
+.prezzo > :first-child > p:first-of-type{margin-top: 26px;max-width: 32em}
+.righe li{border-top: 1px solid var(--filo);padding: 12px 0;display: flex;justify-content: space-between;gap: 20px;align-items: baseline}
+.righe li:last-child{border-bottom: 1px solid var(--filo)}
+.righe small{text-align: right;white-space: nowrap}
+.prezzo h3{margin-bottom: 18px}
+.righe + .piccolo,.compreso .piccolo{margin-top: 18px}
+.mare{padding-top: var(--sez)}
+.mare .testa-sezione{padding-bottom: 0}
+.mesi-mare{position: relative;height: clamp(420px,38vw,560px)}
+.onda{position: absolute;inset: 0;width: 100%;height: 100%}
+.mesi-mare ol{position: relative;display: grid;grid-template-columns: repeat(12,1fr);height: 100%}
+.mesi-mare li{position: relative}
+.mesi-mare a{position: absolute;inset: 0;display: flex;flex-direction: column;justify-content: flex-end;align-items: center;padding: 0 2px 26px;text-align: center;text-decoration: none;color: #fff;line-height: 1.35}
+.mesi-mare a:hover .mm-nome,.mesi-mare a:focus-visible .mm-nome{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.mesi-mare a:focus-visible{outline-color: #fff;outline-offset: -5px}
+.mm-mare{position: absolute;left: 0;right: 0;bottom: calc(var(--f) * 100% + 10px + var(--s) * 70px);color: var(--ink);font-size: clamp(22px,2vw,32px);line-height: 1.1;font-weight: 320}
+.mesi-mare i{display: none}
+.mm-nome{font-size: 20px;font-weight: 450}
+.mm-aria{font-size: 17px;color: #c3ccd1}
+.mm-prezzo{font-size: 17px}
+.mare-nota{background: var(--ink);color: #c3ccd1;padding: 0 var(--m) 40px;text-align: center}
+.arrivare{padding-block: var(--sez) 0;row-gap: 40px}
+.arrivare > :first-child{grid-column: 1 / 7}
+.arrivare > :last-child{grid-column: 8 / -1}
+.arrivare > :first-child p{margin-top: 26px;max-width: 32em}
+.voli{width: 100%}
+.voli th,.voli td{border-top: 1px solid var(--filo);padding: 13px 0;vertical-align: top}
+.voli tr:last-child > *{border-bottom: 1px solid var(--filo)}
+.voli th{width: 42%;padding-right: 16px}
+.voli small{display: block}
+.voli + .piccolo{margin-top: 18px}
+.citta{padding-top: var(--sez)}
+.piena img{width: 100%;aspect-ratio: 21 / 10;object-fit: cover}
+.piena.bassa img{aspect-ratio: 21 / 8;object-position: 50% 42%}
+.citta .testa-sezione{padding-top: clamp(40px,5vw,80px)}
+.tre{row-gap: 32px}
+.tre > *{grid-column: span 4;border-top: 1px solid var(--ink);padding-top: 18px}
+.tre h3{margin-bottom: 8px}
+.tre h2{font-size: 30px;font-weight: 380;margin-bottom: 10px;letter-spacing: 0}
+.temi-riga{display: flex;flex-wrap: wrap;gap: 0 clamp(22px,2.4vw,40px);padding-inline: var(--m);font-size: clamp(23px,1.9vw,30px);line-height: 1.3;font-weight: 360}
+.temi-riga a{display: inline-flex;align-items: center;min-height: 52px}
+.citta .temi-riga{margin-top: clamp(36px,4vw,60px)}
+.brevi{padding-block: var(--sez) 0;row-gap: 40px}
+.brevi > h2{grid-column: 1 / 5}
+.brevi > div{grid-column: 6 / -1}
+.brevi > div > p{margin-top: 26px}
+.brevi > div > p:first-child{margin-top: 0}
+.domande > div{border-top: 1px solid var(--filo);padding: 22px 0 24px}
+.domande > div:last-child{border-bottom: 1px solid var(--filo)}
+.domande dt{font-size: 24px;line-height: 1.28;font-weight: 420}
+.domande dd{margin-top: 8px;max-width: 38em;color: var(--ink2)}
+.chiudi{padding-block: var(--sez) clamp(70px,8vw,130px);row-gap: 32px;align-items: start}
+.chiudi h2{grid-column: 1 / 8;font-size: clamp(38px,5.4vw,86px);line-height: 1;font-weight: 290}
+.chiudi > div{grid-column: 8 / -1}
+.contatti{margin-top: 26px}
+.contatti a{display: inline-flex;align-items: center;min-height: 40px}
+.casa-testa{padding-block: clamp(48px,5vw,84px) clamp(30px,3vw,48px);align-items: end;row-gap: 26px}
+.casa-testa > :nth-child(2){grid-column: 1 / 8}
+.casa-testa > :nth-child(3){grid-column: 8 / -1}
+.sotto{font-size: clamp(22px,2vw,31px);line-height: 1.3;font-weight: 340;margin-top: 14px}
+.dati{display: flex;flex-wrap: wrap;gap: 2px 24px;margin-bottom: 8px}
+.casa-testa .da b{font-size: 25px;font-weight: 420}
+.casa-foto img{aspect-ratio: 1352 / 643;max-height: calc(100vh - var(--testa) - 40px);max-height: calc(100svh - var(--testa) - 40px)}
+.casa-intro{padding-block: clamp(64px,8vw,130px);row-gap: 36px}
+.grande{grid-column: 1 / 8 !important;font-size: clamp(25px,2.7vw,42px);line-height: 1.24;font-weight: 320;letter-spacing: -.005em}
+.casa-intro dl{grid-column: 9 / -1}
+.casa-intro dl > div{border-top: 1px solid var(--ink);padding: 14px 0 26px}
+.casa-intro dt{font-weight: 480}
+.casa-intro dd{color: var(--ink2)}
+.stanza{padding-bottom: clamp(48px,5.5vw,92px);row-gap: 22px}
+.stanza-testo{grid-column: 1 / 5;position: sticky;top: calc(var(--testa) + 30px);align-self: start}
+.stanza-testo h2{font-size: clamp(27px,2.3vw,36px);font-weight: 360;margin-bottom: 12px}
+.stanza-testo p{max-width: 24em;color: var(--ink2)}
+.stanza-foto{grid-column: 5 / -1;display: grid;grid-template-columns: 1fr 1fr;gap: 10px;margin-right: calc(var(--m) * -1)}
+.apri-foto{display: block;width: 100%;overflow: hidden;cursor: zoom-in}
+.apri-foto img{width: 100%;aspect-ratio: 3 / 2;object-fit: cover;transition: opacity .25s}
+.apri-foto:hover img{opacity: .88}
+.apri-foto:focus-visible{outline-offset: -4px;outline-color: #fff;box-shadow: 0 0 0 3px var(--ink)}
+.quante-1 .apri-foto,.quante-3 .apri-foto:first-child{grid-column: 1 / -1}
+.date-prezzi{padding-top: clamp(40px,5vw,80px);border-top: 1px solid var(--filo);margin-top: 24px}
+.tabella-mesi{width: calc(100% - var(--m) * 2);margin: clamp(48px,5vw,80px) var(--m) 0;table-layout: fixed}
+.tabella-mesi caption{text-align: left;padding-bottom: 12px;color: var(--ink2)}
+.tabella-mesi th,.tabella-mesi td{border-top: 1px solid var(--filo);padding: 10px 0}
+.tabella-mesi td{border-bottom: 1px solid var(--filo);font-size: 22px}
+.tabella-mesi abbr{text-decoration: none}
+.compreso{padding-top: var(--sez);row-gap: 30px}
+.compreso > h2{grid-column: 1 / 5}
+.compreso > .due{grid-column: 6 / -1;display: grid;grid-template-columns: 1fr 1fr;gap: 0 var(--gap)}
+.compreso .piccolo{grid-column: 1 / -1}
+.dove{padding-top: var(--sez);row-gap: 40px;align-items: start}
+.dove > :first-child{grid-column: 1 / 6}
+.dove > figure{grid-column: 7 / -1;margin-right: calc(var(--m) * -1)}
+.dove > figure img{width: 100%}
+.dove p{margin-top: 18px}
+.dove figcaption,.mappa figcaption{font-size: 17px;color: var(--ink2);padding-top: 10px}
+.distanze{width: 100%;margin-top: 30px}
+.distanze th,.distanze td{border-top: 1px solid var(--filo);padding: 11px 0;vertical-align: top}
+.distanze tr:last-child > *{border-bottom: 1px solid var(--filo)}
+.distanze th{width: 44%;padding-right: 16px}
+.distanze td{color: var(--ink2)}
+.voci-ospiti{padding-top: var(--sez);row-gap: 40px}
+.voci-ospiti > h2{grid-column: 1 / 6}
+.voci-ospiti > div{grid-column: 7 / -1;display: grid;gap: 44px}
+.recensione blockquote{font-size: clamp(22px,1.9vw,28px);line-height: 1.38;font-weight: 340}
+.recensione figcaption{margin-top: 12px;color: var(--ink2)}
+.recensione small{display: block}
+.altre{padding-top: var(--sez)}
+.cin{padding: 60px var(--m) 90px;font-size: 17px;color: var(--ink2)}
+.confronto-scorri{overflow-x: auto;padding-left: var(--m)}
+.confronto{width: 100%;min-width: 960px;table-layout: fixed}
+@media (max-width: 1009px){.confronto{min-width: max(960px,125vw)} }
+.confronto thead td{width: 11%}
+.confronto thead th{padding: 0 0 26px;vertical-align: top;font-size: 18px;color: var(--ink2)}
+.confronto thead img{width: 100%;aspect-ratio: 560 / 640;object-fit: cover;object-position: 50% 30%}
+.confronto thead a b{display: block;font-size: 24px;font-weight: 420;color: var(--ink);padding: 16px 14px 0 0}
+.confronto thead a{text-decoration: none}
+.confronto thead .da{padding-right: 10px;display: block}
+.confronto thead a:hover b{text-decoration: underline;text-decoration-thickness: 1px}
+.confronto tbody th,.confronto tbody td{border-top: 1px solid var(--filo);padding: 14px 18px 16px 0;vertical-align: top;font-size: 18px;line-height: 1.4}
+.confronto tbody tr:last-child > *{border-bottom: 1px solid var(--filo)}
+.confronto tbody th{color: var(--ink2)}
+.due-insieme{padding-top: var(--sez);align-items: start}
+.testa-pagina{padding-block: clamp(48px,5.5vw,92px) clamp(36px,4vw,60px);align-items: end;row-gap: 22px}
+.testa-pagina h1{grid-column: 1 / 8}
+.testa-pagina .guida-testo{grid-column: 8 / -1}
+.pr{display: grid;grid-template-columns: minmax(0,1fr) minmax(330px,31%);column-gap: clamp(36px,5vw,88px);padding-inline: var(--m);align-items: start}
+.pr-sx{min-width: 0}
+.pr-dx{grid-column: 2;grid-row: 1 / span 2;position: sticky;top: calc(var(--testa) + 20px)}
+.pr-lista{grid-column: 1;margin-top: 56px}
+.pr-guida{display: flex;justify-content: space-between;align-items: baseline;gap: 20px;min-height: 62px;border-top: 1px solid var(--ink);padding-top: 14px;margin-bottom: 10px}
+.pr-guida p{font-size: 23px;line-height: 1.3}
+.pr-guida .testuale{flex: none}
+.pr-ospiti{margin-bottom: 14px}
+.pr-ospiti .passo{justify-content: flex-start;gap: 26px}
+.pr-ospiti .passo > span:first-child{font-size: 23px}
+.pr-ospiti output{font-size: 23px}
+.pr-nota{margin-top: 18px;font-size: 17px;line-height: 1.45;color: var(--ink2)}
+.pr-nota .testuale{display: block;color: var(--ink)}
+.cal{display: grid;grid-template-columns: 1fr 1fr;column-gap: clamp(28px,3.4vw,60px)}
+.cal[data-uno]{grid-template-columns: 1fr}
+.mese-testa{display: flex;align-items: center;justify-content: space-between;min-height: 48px}
+.mese-testa :is(h2,h3){font-size: 23px;font-weight: 420;line-height: 1.25;letter-spacing: 0;flex: 1}
+.freccia{width: 44px;height: 44px;display: grid;place-items: center}
+.freccia svg{width: 22px;height: 22px;fill: none;stroke: currentColor;stroke-width: 1.4}
+.freccia:hover{background: var(--velo)}
+.freccia:disabled{color: var(--filo);background: none;cursor: default}
+.freccia[data-passo='-1']{margin-left: -14px}
+.freccia[data-passo='1']{margin-right: -14px}
+.mese-testa small{margin-left: 12px;font-size: 16px}
+.mese table{width: 100%;table-layout: fixed}
+.mese th{font-size: 16px;line-height: 1;color: var(--ink2);text-align: center;padding: 10px 0}
+.mese td{padding: 0}
+.g{width: 100%;height: 62px;display: flex;flex-direction: column;align-items: center;justify-content: center;line-height: 1.15;font-variant-numeric: lining-nums tabular-nums}
+.g b{font-size: 20px;font-weight: 440}
+.g span{font-size: 14.5px;font-weight: 450;color: var(--ink2);min-height: 17px;letter-spacing: -.01em}
+@media (hover: hover){.g:hover:not(:disabled,[aria-disabled]){box-shadow: inset 0 0 0 1px var(--ink)} }
+.g:focus-visible{outline-offset: -3px}
+.g:disabled{cursor: default}
+.g.passato b{color: #b9c0c4}
+.g.pieno b{color: var(--spento);font-weight: 400;text-decoration: line-through;text-decoration-thickness: 1px}
+.g.no-qui{cursor: default}
+.g.no-qui b,.g.no-qui span{color: var(--spento)}
+.g.dentro{background: var(--velo)}
+.g.capo{background: var(--ink);color: #fff}
+.g.capo b{color: #fff;font-weight: 480;text-decoration: none}
+.g.capo span{color: #fff}
+.conto{border-top: 1px solid var(--ink);padding-top: 14px}
+.conto h3{font-size: 27px;font-weight: 380}
+.conto h3 + p{margin-top: 6px}
+.conto-quando{color: var(--ink2)}
+.conto-voci{margin-top: 18px}
+.conto-voci div{display: flex;justify-content: space-between;gap: 18px;padding: 9px 0;border-top: 1px solid var(--filo)}
+.conto-voci dd{font-variant-numeric: lining-nums tabular-nums;white-space: nowrap}
+.conto-voci .tot{border-top-color: var(--ink);align-items: baseline;padding: 12px 0 4px}
+.conto-voci .tot dd{font-size: 40px;line-height: 1.1;font-weight: 340;letter-spacing: -.01em}
+.conto-cambio{display: flex;justify-content: space-between;align-items: center;gap: 12px;font-size: 17px;color: var(--ink2);min-height: 44px}
+.conto select{font-size: 17px;background: #fff;border: 0;border-bottom: 1px solid var(--filo);padding: 8px 2px;min-height: 44px;max-width: 60%}
+.conto-giorni{margin-top: 18px;padding: 16px 0;border-top: 1px solid var(--filo);font-size: 18px;color: var(--ink2)}
+.conto-giorni b{color: var(--ink);font-weight: 480}
+.conto-giorni p + p{margin-top: 8px}
+.conto-imposta{padding-bottom: 14px}
+.conto-ospiti{border-top: 1px solid var(--filo);padding: 6px 0}
+.conto-ospiti .passo{min-height: 50px}
+.conto-ospiti .passo-tasti{margin: 0 -14px 0 0}
+.spunta{display: flex;align-items: center;gap: 12px;min-height: 48px;cursor: pointer}
+.spunta input{appearance: none;width: 22px;height: 22px;border: 1px solid var(--ink);margin: 0;display: grid;place-content: center;background: #fff}
+.spunta input:checked{background: var(--ink)}
+.spunta input:checked::after{content: '';width: 11px;height: 6px;border: solid #fff;border-width: 0 0 2px 2px;transform: translateY(-2px) rotate(-45deg)}
+.campo{display: block;margin-top: 14px;font-size: 17px;color: var(--ink2)}
+.campo input{display: block;width: 100%;min-height: 50px;border: 0;border-bottom: 1px solid var(--ink);padding: 6px 0;font-size: 21px;color: var(--ink);background: none}
+.campo input:focus{outline: 0;box-shadow: inset 0 -1px 0 var(--ink)}
+.conto-invio{display: grid;gap: 10px;margin-top: 24px}
+.conto-invio + .piccolo{margin-top: 14px}
+.conto-testo{margin-top: 16px}
+.conto-testo summary{cursor: pointer;min-height: 44px;display: flex;align-items: center;font-size: 18px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.conto-testo p{font-size: 18px;line-height: 1.45}
+.conto-testo [data-testo-msg]{border-left: 1px solid var(--ink);padding: 2px 0 2px 16px;white-space: pre-line}
+.avviso{border-top: 1px solid var(--ink);border-bottom: 1px solid var(--ink);padding: 14px 0;margin-bottom: 22px;font-size: 18px;line-height: 1.45}
+.prova{display: block;margin-top: 8px;color: var(--ink)}
+.pr-nota .avviso{display: block;margin: 0;color: var(--ink)}
+.conto-dubbio{margin-top: 18px;padding-top: 14px;border-top: 1px solid var(--filo)}
+.conto-rate{margin-top: 8px;font-size: 18px;color: var(--ink2)}
+.conto-recapiti{margin-top: 6px}
+.altrove{margin-top: 6px}
+.altrove li{display: flex;justify-content: space-between;gap: 16px;border-top: 1px solid var(--filo);padding: 11px 0}
+.vicine{display: flex;flex-wrap: wrap;gap: 0 22px}
+:is(.vicine,.sc-via) button{text-align: left}
+.pr-lista h2{font-size: clamp(28px,2.5vw,38px);font-weight: 340;margin-bottom: 20px}
+.scelta{display: grid;grid-template-columns: 190px minmax(0,1fr) auto;gap: 0 26px;align-items: center;border-top: 1px solid var(--filo);padding: 18px 0;width: 100%;text-align: left}
+.pr-lista li:last-child .scelta{border-bottom: 1px solid var(--filo)}
+.scelta img{width: 190px;aspect-ratio: 3 / 2;object-fit: cover}
+.scelta b{display: block;font-size: 25px;line-height: 1.25;font-weight: 420}
+.scelta .sc-dati{color: var(--ink2);font-size: 18px;line-height: 1.4;display: block}
+.scelta .sc-via{display: flex;flex-wrap: wrap;gap: 0 22px;margin-top: 4px}
+.sc-prezzo{text-align: right}
+.sc-prezzo strong{display: block;font-size: 30px;line-height: 1.15;font-weight: 360}
+.sc-prezzo small{display: block}
+.sc-prezzo .da b{display: inline;font-size: 23px}
+.sc-prezzo .btn{margin-top: 10px;min-height: 46px;padding: 2px 22px;font-size: 18px}
+.scelta.via img{opacity: .45}
+.scelta.via b{color: var(--ink2)}
+.scelta.presa{border-top-color: var(--ink);box-shadow: inset 0 1px 0 var(--ink)}
+.come{padding-block: var(--sez) clamp(80px,9vw,150px)}
+.tre-giorni{padding-top: var(--sez);align-items: start;row-gap: 48px}
+.tre-giorni > :first-child{grid-column: 1 / 7}
+.tre-giorni ol{margin-top: 34px}
+.tre-giorni li{border-top: 1px solid var(--filo);padding: 20px 0 24px}
+.tre-giorni li p{color: var(--ink2);margin-top: 6px;max-width: 34em}
+.mappa{position: relative;grid-column: 8 / -1}
+.dove > .mappa{margin-right: 0}
+.mappa > svg{width: 100%}
+.mappa ul{position: absolute;inset: 0 0 auto;aspect-ratio: 24 / 28}
+.mappa li{position: absolute;width: 0;height: 0;color: var(--ink)}
+.mappa li::before{content: '';position: absolute;left: -4px;top: -4px;width: 8px;height: 8px;background: var(--ink);border-radius: 50%;box-shadow: 0 0 0 2px #fff}
+.mappa li :is(a,span){position: absolute;top: calc(-.7em - 5px + var(--y,0px));left: var(--x,0);padding-block: 5px;white-space: nowrap;font-size: 17px;line-height: 1.4;font-weight: 460;text-decoration: none}
+.mappa li a:hover{text-decoration: underline;text-decoration-thickness: 1px}
+.mappa li.m a:focus-visible{outline-color: #fff}
+.mappa li.s :is(a,span){left: auto;right: calc(var(--x,0px) * -1)}
+.mappa li.c :is(a,span){transform: translateX(-50%)}
+.mappa li.m{color: #fff}
+.mappa li.vuoto::before{background: #fff;box-shadow: 0 0 0 1.5px var(--ink)}
+.mappa .qui::before{content: none}
+.mappa .qui .simbolo{position: absolute;left: -15px;top: -18px;width: 30px;height: 30px;max-width: none}
+.mappa .qui span{left: 21px;font-weight: 560}
+.indice-guida{padding-top: clamp(20px,2.5vw,44px)}
+.indice li{padding-block: clamp(24px,2.4vw,40px);border-bottom: 1px solid var(--filo);row-gap: 12px;align-items: baseline}
+.indice h2{grid-column: 1 / 8;font-size: clamp(38px,4.8vw,78px);line-height: 1.04;font-weight: 290}
+.indice h2 a{display: block;text-decoration: none}
+.indice h2 a:hover{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .12em}
+.indice li > div{grid-column: 8 / -1}
+.indice .piccolo{margin-top: 6px}
+.scelte{row-gap: 40px;align-items: start}
+.scelte dl{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr));gap: 30px var(--gap)}
+.scelte dl > div{border-top: 1px solid var(--ink);padding-top: 14px}
+.scelte dt{font-size: 24px;line-height: 1.28;font-weight: 420}
+.scelte dd{margin-top: 6px;color: var(--ink2)}
+.tema-foto + .scelte{padding-top: clamp(48px,5.5vw,92px)}
+.con-mappa dl{grid-column: 1 / 7;grid-template-columns: 1fr;gap: 0}
+.con-mappa dl > div{border-top-color: var(--filo);padding: 20px 0 24px}
+.con-mappa dl > div:last-child{border-bottom: 1px solid var(--filo)}
+.elenco{padding-top: clamp(64px,7vw,116px)}
+.posti li{display: grid;grid-template-columns: repeat(12,minmax(0,1fr));column-gap: var(--gap);border-top: 1px solid var(--filo);padding: 24px 0 30px}
+.posti li:last-child{border-bottom: 1px solid var(--filo)}
+.posti li:target{border-top-color: var(--ink);box-shadow: inset 0 1px 0 var(--ink)}
+.posti li > :first-child{grid-column: 1 / 8}
+.posti li > :last-child{grid-column: 8 / -1}
+.posti h2{font-size: clamp(27px,2.5vw,40px);line-height: 1.12;font-weight: 340}
+.posto-dove{font-size: 17px;line-height: 1.4;color: var(--ink2);margin-top: 6px}
+.posto-via{display: flex;flex-wrap: wrap;gap: 0 24px;margin-top: 4px;font-size: 18px}
+.posto-via a{min-height: 44px;display: inline-flex;align-items: center}
+.tramonti{padding-top: var(--sez)}
+.tramonti .testa-sezione{padding-bottom: 0}
+.tramonti .tabella-mesi{margin-top: clamp(30px,3vw,48px)}
+.tabella-ore td{font-size: 19px}
+.altri-temi{padding-top: var(--sez)}
+.altri-temi h2{font-size: clamp(27px,2.4vw,38px);font-weight: 340;margin-bottom: 10px}
+.tre-case{padding-top: var(--sez)}
+.tre-case h3 a{text-decoration: none}
+.tre-case h3 a:hover{text-decoration: underline;text-decoration-thickness: 1px}
+.tre-case .tre > div > .piccolo{margin-bottom: 2px}
+.tre-case .tre .da{display: block;margin-top: 8px;color: var(--ink2)}
+.gruppo{padding-bottom: clamp(56px,6vw,100px);row-gap: 22px}
+.gruppo > h2{grid-column: 1 / 5;font-size: clamp(27px,2.4vw,38px);font-weight: 340}
+.gruppo > dl,.gruppo > div{grid-column: 5 / -1}
+.legale > div > p{max-width: 42em;color: var(--ink2)}
+.legale > div > p + p{margin-top: 14px}
+.legale .testuale{color: var(--ink)}
+.tabella-cookie{width: 100%;margin-bottom: 20px;font-size: 18px;line-height: 1.4}
+.tabella-cookie th,.tabella-cookie td{border-top: 1px solid var(--filo);padding: 12px 20px 12px 0;vertical-align: top}
+.tabella-cookie tbody tr:last-child > *{border-bottom: 1px solid var(--filo)}
+.tabella-cookie thead th{border-top: 0;padding-top: 0;color: var(--ink2)}
+.tabella-cookie tbody th{width: 24%}
+.tabella-cookie td:last-child{width: 26%}
+code{font: inherit}
+.gruppo .domande > div{display: grid;grid-template-columns: 5fr 7fr;column-gap: var(--gap)}
+.gruppo .domande dd{margin-top: 0}
+.piede{--pw: 64vw;overflow: hidden}
+.piede-riga{position: relative;z-index: 1;padding: 6px 0 0 var(--m);margin-bottom: calc(var(--pw) * -.021597)}
+.piede-nome{width: var(--pw);overflow: visible}
+.piede-mare{background: var(--ink);color: #fff;padding: clamp(80px,9vw,150px) var(--m) 40px}
+.piede-mare :focus-visible{outline-color: #fff}
+.piede-colonne{display: grid;grid-template-columns: repeat(4,1fr);gap: 40px var(--gap)}
+.piede h2{font-size: 18px;line-height: 1.4;font-weight: 420;letter-spacing: 0;color: #aab6bc;margin-bottom: 6px}
+.piede li a{display: inline-flex;align-items: center;min-height: 40px;text-decoration: none}
+.piede li a:hover{text-decoration: underline}
+.piede-lingue{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 48px}
+.piede-lingue a[aria-current]{text-decoration: underline}
+.piede-legale a,.piede-legale button{display: inline-flex;align-items: center;min-height: 32px;margin-right: 22px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.piede-legale{margin-top: 22px;padding-top: 22px;border-top: 1px solid #42525b;font-size: 16px;line-height: 1.5;color: #aab6bc;display: grid;gap: 8px}
+.barra{position: fixed;inset: auto 0 0;z-index: 25;display: none;background: #fff;border-top: 1px solid var(--ink);padding: 10px var(--m) calc(10px + env(safe-area-inset-bottom));align-items: center;justify-content: space-between;gap: 16px}
+.barra p{font-size: 18px;line-height: 1.25}
+.barra b{font-weight: 480}
+.barra .btn{min-height: 48px;padding: 2px 24px}
+.consenso{position: fixed;left: var(--m);bottom: 24px;z-index: 26;width: min(470px,calc(100vw - 2 * var(--m)));background: #fff;border: 1px solid var(--ink);padding: 20px 22px 22px;font-size: 18px;line-height: 1.42}
+.consenso div{display: grid;grid-template-columns: 1fr 1fr;gap: 10px;margin-top: 16px}
+.consenso .btn{min-height: 48px;padding: 4px 12px;font-size: 18px}
+.persa header{padding: 34px var(--m) 0}
+.firma-persa{display: inline-flex;align-items: center;gap: 18px;color: var(--ink)}
+.firma-persa .firma-nome{--h: clamp(12px,3.6vw,18.75px);height: var(--h);width: calc(var(--h) * 16.9558);overflow: visible}
+.persa main section{padding-block: clamp(90px,14vw,220px);row-gap: 26px}
+.persa .guida-testo{max-width: 34em}
+.persa .temi-riga{padding: 0}
+dialog{border: 0;padding: 0;color: var(--ink);background: #fff;max-width: none;max-height: none}
+dialog::backdrop{background: rgb(19 37 47 / .5)}
+.foglio{width: min(940px,calc(100vw - 48px));padding: 26px 40px 30px}
+.foglio-testa{display: grid;grid-template-columns: 1fr auto;align-items: baseline;margin-bottom: 14px}
+.foglio-testa h2{font-size: 32px;font-weight: 340}
+.foglio-testa p{grid-column: 1 / -1;grid-row: 2;color: var(--ink2);min-height: 1.5em}
+.foglio-testa .chiudi-x{grid-column: 2;grid-row: 1}
+.chiudi-x{min-height: 44px;padding: 0 4px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+.foglio-piede{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-top: 20px;border-top: 1px solid var(--filo);padding-top: 20px}
+.lente{width: 100vw;height: 100vh;height: 100dvh}
+.lente[open]{display: grid;grid-template-rows: minmax(0,1fr) auto}
+.lente-nastro{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior: contain}
+.lente-nastro::-webkit-scrollbar{display: none}
+.lente-nastro figure{flex: 0 0 100%;min-width: 0;scroll-snap-align: center;display: grid;place-items: center;padding: 60px clamp(0px,6vw,100px) 10px}
+.lente-nastro img{max-width: 100%;max-height: calc(100vh - 150px);max-height: calc(100dvh - 150px);width: auto;height: auto;object-fit: contain}
+.lente-testo{text-align: center;color: var(--ink2);font-size: 18px;line-height: 1.4;padding: 8px 84px 26px;min-height: 60px}
+.lente .chiudi-x{position: absolute;right: var(--m);top: 8px}
+.lente-prec,.lente-succ{position: absolute;top: calc(50% - 40px);width: 64px;height: 80px;display: grid;place-items: center}
+.lente-prec{left: 6px} .lente-succ{right: 6px}
+.lente-prec svg,.lente-succ svg{width: 30px;height: 30px;fill: none;stroke: currentColor;stroke-width: 1.2}
+html.fermo{overflow: hidden}
+@media (max-width: 1379px) {
+.firma-costa,.or-dx i:first-child{display: none}
+}
+@media (max-width: 1240px) {
+.menu{gap: 20px}
+.menu a,.lingue summary{font-size: 18px}
+}
+@media (max-width: 1179px) {
+.testa{--h: 15.625px}
+}
+@media (max-width: 1079px) {
+.menu{position: fixed;inset: var(--testa) 0 0;height: auto;flex-direction: column;gap: 0;background: #fff;padding: 20px var(--m);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
+.menu-aperto .menu{visibility: visible;opacity: 1}
+.menu a{font-size: 34px;font-weight: 320;padding: 16px 0;border-bottom: 1px solid var(--filo);white-space: normal}
+.lingue{display: none}
+.menu .lingue-menu{display: flex;flex-wrap: wrap;gap: 0 26px;padding-top: 18px}
+.menu .lingue-menu a{font-size: 21px;font-weight: 420;border: 0;min-height: 48px;align-items: center;padding: 0}
+.apri-menu{display: flex;align-items: flex-end;position: absolute;right: var(--m);top: calc(var(--oy) - 45px);height: 45px;min-width: 48px;justify-content: flex-end;padding: 0 0 8px;font-size: 19px;line-height: 1.2}
+.btn-testa{right: calc(var(--m) + 74px)}
+.mesi-mare{height: auto;padding-inline: var(--m);margin-top: 26px}
+.onda{display: none}
+.mesi-mare ol{display: block;height: auto}
+.mesi-mare a{position: static;display: grid;grid-template-columns: 104px 1fr 92px;grid-template-rows: 1fr auto auto 1fr;grid-template-areas: '. barra prezzo' 'nome barra prezzo' 'aria barra prezzo' '. barra prezzo';align-items: center;column-gap: 12px;padding: 0;min-height: 62px;text-align: left;color: var(--ink);border-top: 1px solid var(--filo)}
+.mesi-mare li:last-child a{border-bottom: 1px solid var(--filo)}
+.mm-nome{grid-area: nome}
+.mesi-mare i{display: block;grid-area: barra;align-self: stretch;background: var(--ink);width: calc(34px + var(--f) * 74%)}
+.mm-mare{position: static;grid-area: barra;z-index: 1;color: #fff;font-size: 21px;font-weight: 400;padding-left: 12px}
+.mm-nome{line-height: 1.2}
+.mm-aria{grid-area: aria;color: var(--ink2);font-size: 16px;line-height: 1.25}
+.mm-prezzo{grid-area: prezzo;text-align: right}
+.mare-nota{background: none;color: var(--ink2);text-align: left;padding: 16px var(--m) 0}
+.mesi-mare a:focus-visible{outline-color: var(--ink)}
+.pr{grid-template-columns: minmax(0,1fr)}
+.pr-dx{grid-column: 1;grid-row: auto;position: static;margin-top: 44px}
+.pr-tutte .pr-lista{order: 2} .pr-tutte .pr-dx{order: 3}
+.cal{column-gap: 32px}
+}
+@media (max-width: 899px) {
+.apertura h1,.apertura .guida-testo,.testa-sezione > *,.testa-sezione > :first-child,.testa-sezione > :nth-child(2),.casa-testa > :nth-child(2),.casa-testa > :nth-child(3),
+.prezzo > *,.prezzo > :first-child,.prezzo > :last-child,.arrivare > :first-child,.arrivare > :last-child,.brevi > h2,.brevi > div,.chiudi h2,.chiudi > div,.casa-intro dl,.grande,
+.compreso > h2,.compreso > .due,.dove > :first-child,.dove > figure,.voci-ospiti > h2,.voci-ospiti > div,.tre-giorni > :first-child,.mappa,.gruppo > h2,.gruppo > dl,.gruppo > div,.con-mappa dl,.indice h2,.indice li > div,.posti li > :first-child,.posti li > :last-child,
+.testa-pagina h1,.testa-pagina .guida-testo,.stanza-testo,.stanza-foto,.ospite-foto,.ospite-testo,.tre > *{grid-column: 1 / -1 !important}
+.stanza-testo{position: static}
+.posti li{row-gap: 10px}
+.tabella-mesi{table-layout: auto}
+.tabella-mesi thead,.tabella-mesi tbody,.tabella-mesi tr{display: block}
+.tabella-mesi{display: grid;grid-template-columns: auto 1fr}
+.tabella-mesi caption{grid-column: 1 / -1}
+.tabella-mesi th,.tabella-mesi td{display: block;padding: 9px 0;height: 48px;font-size: 19px;line-height: 30px;border-bottom: 0}
+.tabella-mesi td{text-align: right}
+.stanza-foto{margin-inline: calc(var(--m) * -1);gap: 4px}
+.quante-2 .apri-foto,.quante-4 .apri-foto:nth-child(-n + 2){grid-column: 1 / -1}
+.dove > figure{margin-inline: calc(var(--m) * -1)}
+.dove > figure figcaption{padding-inline: var(--m)}
+.dove > .mappa{margin-inline: 0}
+.dove > .mappa figcaption{padding-inline: 0}
+.ospite{padding-top: var(--sez)}
+.ospite-foto{margin-inline: calc(var(--m) * -1)}
+.ospite-foto img{aspect-ratio: 3 / 2;object-position: 50% 50%}
+.piede-colonne{grid-template-columns: 1fr 1fr}
+.gruppo .domande > div{display: block}
+.gruppo .domande dd{margin-top: 8px}
+.striscia{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior-x: contain}
+.striscia::-webkit-scrollbar{display: none}
+.striscia li{flex: 0 0 min(66vw,330px);scroll-snap-align: start}
+}
+@media (max-width: 719px) {
+:root{--testa: 58px}
+body{font-size: 19px}
+.testa{--h: 14.0625px;--oy: 41px}
+.btn-testa{display: none}
+.menu a.solo-menu{display: flex}
+.proposta{justify-content: space-between}
+.proposta span{display: none}
+.consenso{left: 0;bottom: 0;width: 100%;border-width: 1px 0 0;padding: 18px var(--m) calc(18px + env(safe-area-inset-bottom));font-size: 17px}
+.apri-menu{padding-bottom: 7px}
+.testa-casa:not(.scorsa) .firma{top: calc(var(--oy) + .5px - 36px * .6);height: 36px}
+.testa-casa:not(.scorsa) .simbolo{width: 36px;height: 36px}
+.testa-casa:not(.scorsa) .or-dx{left: calc(var(--m) + 36px)}
+.solo-largo{display: none} .solo-stretto{display: block}
+.eroe{aspect-ratio: 1020 / 1067;max-height: 62vh;max-height: 62svh}
+.fascia{grid-template-columns: 1fr 1fr;padding-left: 0}
+.fascia > *{min-height: 82px}
+.fascia button[data-apri]{padding-inline: var(--m)}
+.fascia button[data-apri]:nth-child(2){border-right: 0}
+.fascia b{font-size: 22px}
+.fascia .passo{grid-column: 1 / -1;flex-direction: row;align-items: center;justify-content: space-between;border-top: 1px solid var(--filo);padding: 8px var(--m);min-height: 66px}
+.fascia .passo > span:first-child{font-size: 19px;color: var(--ink)}
+.fascia .passo-tasti{margin-right: -14px}
+.fascia .passo-tasti output{font-size: 22px}
+.fascia .btn{grid-column: 1 / -1;min-height: 60px}
+.fatti{grid-template-columns: 1fr;row-gap: 26px}
+.fatti li{display: grid;grid-template-columns: 8.2em 1fr;gap: 14px;align-items: baseline;padding-top: 14px}
+.fatti b{font-size: 31px}
+.piena img,.casa-foto img{aspect-ratio: 4 / 3}
+.piena.bassa img{aspect-ratio: 3 / 2}
+.cal{grid-template-columns: 1fr}
+.g{height: 58px}
+.compreso > .due{grid-template-columns: 1fr}
+.compreso .righe + .righe{margin-top: -1px}
+.righe li{padding-block: 9px}
+.scelta{grid-template-columns: 96px minmax(0,1fr);gap: 0 16px;align-items: start}
+.scelta img{width: 96px;aspect-ratio: 4 / 5;grid-row: 1 / span 2}
+.scelta b{font-size: 23px}
+.scelta .btn{padding-inline: 15px}
+.sc-prezzo{grid-column: 2;text-align: left;margin-top: 6px;display: grid;grid-template-columns: minmax(0,1fr) auto;align-items: center}
+.sc-prezzo strong{font-size: 27px}
+.sc-prezzo .da{grid-column: 1 / -1}
+.sc-prezzo .btn{grid-column: 2;grid-row: 1 / span 2;margin: 0}
+.piede{--pw: calc(100vw - 2 * var(--m))}
+.piede-mare{padding-top: 70px;padding-bottom: 120px}
+.barra:not([hidden]){display: flex}
+.foglio{width: 100vw;height: 100vh;height: 100dvh;margin: 0;padding: 14px var(--m) 18px}
+.foglio[open]{display: flex;flex-direction: column}
+.foglio .cal{flex: 1;overflow: hidden auto;margin-inline: calc(var(--m) * -1);padding-inline: var(--m);align-content: start}
+.foglio-piede{margin-top: 8px;padding-top: 14px}
+.lente-prec,.lente-succ{top: auto;bottom: 14px}
+.tabella-cookie thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
+.tabella-cookie :is(tbody,tr){display: block}
+.tabella-cookie :is(tbody th,td){display: block;width: auto;border: 0;padding: 0}
+.tabella-cookie tr{border-top: 1px solid var(--filo);padding: 14px 0 16px}
+.tabella-cookie tbody tr:last-child > *{border: 0}
+.tabella-cookie tbody tr:last-child{border-bottom: 1px solid var(--filo)}
+.tabella-cookie td:last-child{width: auto;color: var(--ink2)}
+.mappa{margin-left: calc(var(--m) * -1)}
+.mappa > svg,.mappa ul{width: calc(100% - 26px)}
+.mappa figcaption{padding-left: var(--m)}
+.mappa li:not(.t) :is(a,span){display: none}
+.mappa li :is(a,span){font-size: 15px}
+}
+@media (max-width: 379px) {
+.scelta{grid-template-columns: 68px minmax(0,1fr);gap: 0 14px}
+.scelta img{width: 68px}
+}
+@media (max-width: 420px) {
+.piede-colonne{grid-template-columns: 1fr;gap: 28px}
+.fatti li{grid-template-columns: 1fr;gap: 2px}
+}
+@media (prefers-reduced-motion: no-preference) {
+html{scroll-behavior: smooth}
+}
+@media print{.testa,.barra,.fascia,.pr,.consenso,.proposta{display: none} }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Cinque case vacanza vista mare ad Alghero, in Sardegna, prenotabili direttamente. Due sono in Via Lido 113, a 10 metri dalla spiaggia del Lido.","url":"https://www.algherofrontemare.it/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/terrazza-mare-2-1600.webp","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/chi-sono","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"WebPage","@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#pagina","url":"https://www.algherofrontemare.it/lido-113-fronte-mare","name":"Fronte Mare, appartamento sulla spiaggia ad Alghero","description":"Due camere, terrazza sulla sabbia e spiaggia del Lido a 10 metri. Posto auto privato compreso. Date libere e prezzo di ogni notte.","inLanguage":"it","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-24","mainEntity":{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"}},{"@type":"VacationRental","@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa","additionalType":"Apartment","identifier":"IT090003B4000F3434","name":"Fronte Mare","description":"Fronte Mare è un appartamento con due camere per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti.","url":"https://www.algherofrontemare.it/lido-113-fronte-mare","image":["https://www.algherofrontemare.it/foto/fronte-mare/terrazza-mare-2-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/terrazza-mare-1-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/soggiorno-vista-mare-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/dettaglio-specchio-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/cucina-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/camera-matrimoniale-1-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/camera-matrimoniale-2-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/cameretta-1-1600.webp","https://www.algherofrontemare.it/foto/fronte-mare/bagno-2-1600.webp"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"latitude":40.57744,"longitude":8.31382,"telephone":"+393293370792","priceRange":"€194–€720","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"parentOrganization":{"@id":"https://www.algherofrontemare.it/#attivita"},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","floorLevel":"2","floorSize":{"@type":"QuantitativeValue","value":65,"unitCode":"MTK"},"occupancy":{"@type":"QuantitativeValue","value":4},"numberOfBedrooms":2,"numberOfBathroomsTotal":1,"bed":[{"@type":"BedDetails","typeOfBed":"Double","numberOfBeds":1},{"@type":"BedDetails","typeOfBed":"Bunk bed","numberOfBeds":1}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"ac","value":true},{"@type":"LocationFeatureSpecification","name":"wifi","value":true},{"@type":"LocationFeatureSpecification","name":"balcony","value":true},{"@type":"LocationFeatureSpecification","name":"beachAccess","value":true},{"@type":"LocationFeatureSpecification","name":"childFriendly","value":true},{"@type":"LocationFeatureSpecification","name":"internetType","value":"Free"},{"@type":"LocationFeatureSpecification","name":"parkingType","value":"Free"},{"@type":"LocationFeatureSpecification","name":"licenseNum","value":"IT090003B4000F3434"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/"},{"@type":"ListItem","position":2,"name":"Le case","item":"https://www.algherofrontemare.it/case-vacanze-alghero"},{"@type":"ListItem","position":3,"name":"Fronte Mare"}]}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
-
-    <!-- HEADER -->
-    <header class="site-header">
-        <div class="container site-header__inner" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="/" class="site-logo">Alghero Fronte Mare</a>
-            <div class="lang-dropdown">
-                <button type="button" class="lang-dropdown__toggle" aria-label="Seleziona lingua" aria-expanded="false" aria-haspopup="true">🇮🇹</button>
-                <div class="lang-dropdown__menu">
-                    <a href="/lido-113-fronte-mare" hreflang="it" lang="it" class="active" aria-current="page"><span class="lang-dropdown__flag">🇮🇹</span> Italiano</a>
-                    <a href="/en/lido-113-fronte-mare" hreflang="en" lang="en"><span class="lang-dropdown__flag">🇬🇧</span> English</a>
-                    <a href="/de/lido-113-fronte-mare" hreflang="de" lang="de"><span class="lang-dropdown__flag">🇩🇪</span> Deutsch</a>
-                    <a href="/fr/lido-113-fronte-mare" hreflang="fr" lang="fr"><span class="lang-dropdown__flag">🇫🇷</span> Français</a>
-                    <a href="/es/lido-113-fronte-mare" hreflang="es" lang="es"><span class="lang-dropdown__flag">🇪🇸</span> Español</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- NAV BAR -->
-    <nav class="site-nav-bar">
-        <div class="container">
-            <a href="/case-vacanze-alghero">Le case</a>
-            <a href="/chi-sono">Chi sono</a>
-            <a href="/guida-alghero">Guida</a>
-            <a href="/info-utili">Info</a>
-        </div>
-    </nav>
-
-    <!-- MAIN -->
-    <main id="main-content">
-
-        <!-- BREADCRUMB -->
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <div class="container">
-                <ol class="breadcrumb__list">
-                    <li class="breadcrumb__item"><a href="/">Home</a></li>
-                    <li class="breadcrumb__item"><a href="/case-vacanze-alghero">Le case</a></li>
-                    <li class="breadcrumb__item"><span>Lido 113 Fronte Mare</span></li>
-                </ol>
-            </div>
-        </nav>
-
-        <!-- HERO IMAGE -->
-        <section class="hero-image">
-            <img src="/images/fronte-mare/hero-terrazza.webp" srcset="/images/fronte-mare/hero-terrazza-800.webp 800w, /images/fronte-mare/hero-terrazza-1200.webp 1200w, /images/fronte-mare/hero-terrazza.webp 1600w" sizes="100vw" alt="Terrazza fronte mare con vista sul mare di Alghero" class="hero-image__img" fetchpriority="high" width="1600" height="1067">
-        </section>
-
-        <!-- HERO -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero__content">
-                    <span class="hero__label">Gestione diretta</span>
-                    <h1 class="hero__title">Lido 113 · Fronte Mare</h1>
-                    <p class="hero__subtitle">Appartamento al secondo piano, direttamente sul mare. Apri la porta della terrazza e sei a pochi metri dall'acqua. Quattro posti letto, tutto quello che ti serve, niente di superfluo.</p>
-                    
-                    <div class="cta-group">
-                        <a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Sono%20interessato%20a%20Lido%20113%20Fronte%20Mare.%20Vorrei%20sapere%20la%20disponibilit%C3%A0." class="btn btn--primary">Scrivimi su WhatsApp</a>
-                        <a href="#dettagli" class="btn btn--secondary">Scopri i dettagli</a>
-                    </div>
-                </div>
-
-                <!-- AI Anchor Phrase -->
-                <aside class="anchor-phrase">
-                    <span class="anchor-phrase__label">In sintesi</span>
-                    <p class="anchor-phrase__text">Lido 113 · Fronte Mare è un appartamento al secondo piano situato in prima linea sul mare ad Alghero. Ha 4 posti letto, 1 bagno, una terrazza vivibile affacciata sul mare ed è completamente attrezzato. È gestito direttamente da Federico ed è prenotabile via WhatsApp.</p>
-                </aside>
-            </div>
-        </section>
-
-        <!-- DETTAGLI -->
-        <section id="dettagli" class="content-section">
-            <div class="container container--narrow">
-                <h2>I dettagli</h2>
-                
-                <div class="features-grid">
-                    <div class="feature">
-                        <span class="feature__icon">👥</span>
-                        <div class="feature__text">
-                            <span class="feature__label">4 posti letto</span>
-                        </div>
-                    </div>
-                    <div class="feature">
-                        <span class="feature__icon">🚿</span>
-                        <div class="feature__text">
-                            <span class="feature__label">1 bagno</span>
-                        </div>
-                    </div>
-                    <div class="feature">
-                        <span class="feature__icon">🏠</span>
-                        <div class="feature__text">
-                            <span class="feature__label">Secondo piano</span>
-                        </div>
-                    </div>
-                    <div class="feature">
-                        <span class="feature__icon">🌊</span>
-                        <div class="feature__text">
-                            <span class="feature__label">Fronte mare</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- DISPONIBILITÀ -->
-        <section class="content-section section--alt">
-            <div class="container container--narrow">
-                <h2>Disponibilità</h2>
-                <p>Il calendario si aggiorna automaticamente. Le date in verde sono libere.</p>
-                <div id="calendario-disponibilita" data-appartamento="lido-113-fronte-mare" style="margin-top: 1.5rem;"></div>
-            </div>
-        </section>
-
-        <!-- GALLERIA FOTO -->
-        <section class="gallery section--alt">
-            <div class="container">
-                <h2>Le foto</h2>
-                <div class="gallery__grid">
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/soggiorno-vista-mare.webp" alt="Soggiorno con vista mare" loading="lazy" srcset="/images/fronte-mare/soggiorno-vista-mare-800.webp 800w, /images/fronte-mare/soggiorno-vista-mare-1200.webp 1200w, /images/fronte-mare/soggiorno-vista-mare.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/soggiorno-cucina.webp" alt="Soggiorno e angolo cucina" loading="lazy" srcset="/images/fronte-mare/soggiorno-cucina-800.webp 800w, /images/fronte-mare/soggiorno-cucina-1200.webp 1200w, /images/fronte-mare/soggiorno-cucina.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/cucina.webp" alt="Cucina attrezzata" loading="lazy" srcset="/images/fronte-mare/cucina-800.webp 800w, /images/fronte-mare/cucina-1200.webp 1200w, /images/fronte-mare/cucina.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/dettaglio-specchio.webp" alt="Dettaglio specchio e soggiorno" loading="lazy" srcset="/images/fronte-mare/dettaglio-specchio-800.webp 800w, /images/fronte-mare/dettaglio-specchio-1200.webp 1200w, /images/fronte-mare/dettaglio-specchio.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/camera-matrimoniale-1.webp" alt="Camera matrimoniale" loading="lazy" srcset="/images/fronte-mare/camera-matrimoniale-1-800.webp 800w, /images/fronte-mare/camera-matrimoniale-1-1200.webp 1200w, /images/fronte-mare/camera-matrimoniale-1.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/camera-matrimoniale-2.webp" alt="Camera matrimoniale altra vista" loading="lazy" srcset="/images/fronte-mare/camera-matrimoniale-2-800.webp 800w, /images/fronte-mare/camera-matrimoniale-2-1200.webp 1200w, /images/fronte-mare/camera-matrimoniale-2.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/bagno-1.webp" alt="Bagno" loading="lazy" srcset="/images/fronte-mare/bagno-1-800.webp 800w, /images/fronte-mare/bagno-1-1200.webp 1200w, /images/fronte-mare/bagno-1.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/bagno-2.webp" alt="Bagno con finestra" loading="lazy" srcset="/images/fronte-mare/bagno-2-800.webp 800w, /images/fronte-mare/bagno-2-1200.webp 1200w, /images/fronte-mare/bagno-2.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/cameretta-1.webp" alt="Cameretta con letti a castello" loading="lazy" srcset="/images/fronte-mare/cameretta-1-800.webp 800w, /images/fronte-mare/cameretta-1-1200.webp 1200w, /images/fronte-mare/cameretta-1.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/cameretta-2.webp" alt="Cameretta altra vista" loading="lazy" srcset="/images/fronte-mare/cameretta-2-800.webp 800w, /images/fronte-mare/cameretta-2-1200.webp 1200w, /images/fronte-mare/cameretta-2.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                    <div class="gallery__item">
-                        <img src="/images/fronte-mare/vista-alghero.webp" alt="Vista su Alghero dalla terrazza" loading="lazy" srcset="/images/fronte-mare/vista-alghero-800.webp 800w, /images/fronte-mare/vista-alghero-1200.webp 1200w, /images/fronte-mare/vista-alghero.webp 1600w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 51vw, 96vw" width="1600" height="1067">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- COSA TROVI -->
-        <section class="content-section section--alt">
-            <div class="container container--narrow">
-                <h2>Cosa trovi</h2>
-                <p>L'appartamento è attrezzato con tutto quello che serve per una vacanza senza pensieri. Non devi portare niente, trovi già tutto.</p>
-                
-                <ul class="highlights">
-                    <li>Terrazza vivibile con vista mare</li>
-                    <li>Cucina completa di tutto</li>
-                    <li>Aria condizionata</li>
-                    <li>Wi-Fi veloce</li>
-                    <li>Biancheria e asciugamani</li>
-                    <li>Lavatrice</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- LA POSIZIONE -->
-        <section class="content-section">
-            <div class="container container--narrow">
-                <h2>La posizione</h2>
-                <p>L'appartamento si trova in Via Lido, sulla prima linea di costa. Il mare lo vedi dalla terrazza, lo senti dalla camera. Non c'è nessun edificio tra te e l'acqua.</p>
-                <p>Il centro storico di Alghero è a 2 km, circa 25 minuti a piedi sul lungomare. La spiaggia è a 10 metri: attraversi la strada sulle strisce pedonali e sei sulla sabbia.</p>
-                
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d616.3008414266602!2d8.313761798737035!3d40.577331718968864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12dcf1ff4f24854f%3A0x31cae38a42c80bf5!2sVia%20Lido%2C%20113%2C%2007041%20Alghero%20SS!5e1!3m2!1sit!2sit!4v1792597163059!5m2!1sit!2sit" width="100%" height="300" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mappa Via Lido 113, Alghero"></iframe>
-                    <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&query=Via+Lido+113,+Alghero,+Italy" target="_blank" rel="noopener">Apri in Google Maps →</a></p>
-                </div>
-
-                <div class="distances">
-                    <h3>Distanze</h3>
-                    <ul class="distances-list">
-                        <li><strong>Spiaggia del Lido</strong><span>10 metri</span></li>
-                        <li><strong>Ristoranti zona Lido</strong><span>50 metri</span></li>
-                        <li><strong>Supermercato</strong><span>200 metri</span></li>
-                        <li><strong>Centro storico</strong><span>2 km</span></li>
-                        <li><strong>Aeroporto Fertilia</strong><span>12 km</span></li>
-                        <li><strong>Spiaggia Le Bombarde</strong><span>8 km</span></li>
-                        <li><strong>Spiaggia La Pelosa</strong><span>45 km</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- PREZZI -->
-        <section class="content-section">
-            <div class="container container--narrow">
-                <h2>Prezzi indicativi</h2>
-                <p>I prezzi variano in base al periodo. Scrivimi le date su WhatsApp per un preventivo esatto — spesso posso farti un'offerta speciale.</p>
-                
-                <div class="pricing-table">
-                    <div class="pricing-row"><span class="pricing-month">Marzo</span><span class="pricing-price">da €100/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Aprile</span><span class="pricing-price">da €170/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Maggio</span><span class="pricing-price">da €200/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Giugno</span><span class="pricing-price">da €300/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Luglio</span><span class="pricing-price">da €400/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Agosto</span><span class="pricing-price">da €500/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Settembre</span><span class="pricing-price">da €400/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Ottobre</span><span class="pricing-price">da €250/notte</span></div>
-                    <div class="pricing-row"><span class="pricing-month">Novembre</span><span class="pricing-price">da €200/notte</span></div>
-                </div>
-                
-                <div class="pricing-includes">
-                    <p><strong>Sempre incluso:</strong></p>
-                    <ul>
-                        <li>✓ Pulizia finale</li>
-                        <li>✓ Biancheria e asciugamani</li>
-                        <li>✓ Wi-Fi</li>
-                        <li>✓ Aria condizionata</li>
-                    </ul>
-                    <p><strong>Soggiorno minimo:</strong> 3 notti</p>
-                </div>
-                
-                <p class="pricing-cta"><a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Sono%20interessato%20a%20Lido%20113%20Fronte%20Mare.%20Vorrei%20un%20preventivo%20per%20[DATE]%20per%20[N]%20persone." class="btn btn--primary">Richiedi preventivo esatto</a></p>
-            </div>
-        </section>
-
-        <!-- L'ALTRA CASA -->
-        <section class="content-section section--alt">
-            <div class="container container--narrow">
-                <h2>Le mie case</h2>
-                <p>Gestisco due appartamenti nello stesso edificio. Se questo non è disponibile nelle tue date, c'è un'altra opzione.</p>
-                
-                <div class="other-apartment">
-                    <h3>Lido 113 · Loft Fronte Mare</h3>
-                    <p>Al terzo piano, stesso edificio. Mansardato, con una vista ancora più alta sul mare. Stessi servizi, stesso standard, stesso riferimento: io.</p>
-                    <p><a href="/lido-113-loft">Scopri Lido 113 · Loft Fronte Mare →</a></p>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="content-section">
-            <div class="container container--narrow">
-                <h2>Domande frequenti</h2>
-                
-                <div class="faq">
-                    <details class="faq__item">
-                        <summary class="faq__question">A che ora posso fare il check-in e il check-out?</summary>
-                        <p class="faq__answer">Check-in dalle 15:00, check-out entro le 10:00. Se hai esigenze diverse, scrivimi e vediamo di organizzarci.</p>
-                    </details>
-                    
-                    <details class="faq__item">
-                        <summary class="faq__question">C'è il parcheggio?</summary>
-                        <p class="faq__answer">Sì, hai un posto auto riservato nel parcheggio privato del palazzo. Gratuito e sempre disponibile.</p>
-                    </details>
-                    
-                    <details class="faq__item">
-                        <summary class="faq__question">L'appartamento ha l'aria condizionata?</summary>
-                        <p class="faq__answer">Sì, c'è l'aria condizionata in tutti gli ambienti.</p>
-                    </details>
-                    
-                    <details class="faq__item">
-                        <summary class="faq__question">Posso portare animali?</summary>
-                        <p class="faq__answer">Sì, gli animali domestici sono benvenuti. Fammelo sapere al momento della prenotazione.</p>
-                    </details>
-                    
-                    <details class="faq__item">
-                        <summary class="faq__question">Quanto dista la spiaggia?</summary>
-                        <p class="faq__answer">La spiaggia è proprio davanti casa, a 10 metri: attraversi la strada sulle strisce pedonali e sei sulla sabbia.</p>
-                    </details>
-                    
-                    <details class="faq__item">
-                        <summary class="faq__question">C'è il Wi-Fi?</summary>
-                        <p class="faq__answer">Sì, Wi-Fi veloce e gratuito incluso.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA FINALE -->
-
-        <!-- RECENSIONI -->
-        <section class="reviews-section">
-            <h2>Cosa dicono gli ospiti</h2>
-            <div class="rating-summary">
-                <span class="rating-summary__score"><span class="rating-summary__stars" aria-hidden="true">★★★★★</span> <strong>4,99</strong> su 5</span>
-                <span class="rating-summary__count">108 recensioni di questo appartamento</span>
-            </div>
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <div class="review-card__header">
-                        <div class="review-card__avatar">M</div>
-                        <div>
-                            <div class="review-card__name">Matt</div>
-                            <div class="review-card__location">Texas, USA</div>
-                        </div>
-                    </div>
-                    <div class="review-card__stars">★★★★★</div>
-                    <p class="review-card__text">"This is a wonderful place and Federico may just be the nicest human on planet earth. He welcomed us in, gave us all the recommendations we needed. The location is perfect and the private gated parking is a huge plus!"</p>
-                </div>
-                <div class="review-card">
-                    <div class="review-card__header">
-                        <div class="review-card__avatar">M</div>
-                        <div>
-                            <div class="review-card__name">Marlén</div>
-                            <div class="review-card__location">Airbnb</div>
-                        </div>
-                    </div>
-                    <div class="review-card__stars">★★★★★</div>
-                    <p class="review-card__text">"We, a family of four, had a fantastic time. The apartment was very well equipped with everything you need. Federico was an amazing host, friendly, helpful and easy to communicate with. We highly recommend!"</p>
-                </div>
-                <div class="review-card">
-                    <div class="review-card__header">
-                        <div class="review-card__avatar">P</div>
-                        <div>
-                            <div class="review-card__name">Phil</div>
-                            <div class="review-card__location">Germania</div>
-                        </div>
-                    </div>
-                    <div class="review-card__stars">★★★★★</div>
-                    <p class="review-card__text">"Wir hatten einen wunderschönen Urlaub! Federico ist ein außergewöhnlicher Mensch, kümmert sich um jedes Anliegen. Die Wohnung ist sauber und hervorragend ausgestattet. Danke Federico!"</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-final">
-            <h2>Vuoi sapere se è disponibile?</h2>
-            <p>Scrivimi su WhatsApp con le date e il numero di persone. Ti rispondo io, di solito in pochi minuti.</p>
-            <a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Sono%20interessato%20a%20Lido%20113%20Fronte%20Mare.%20Vorrei%20sapere%20la%20disponibilit%C3%A0." class="btn btn--primary">Scrivimi su WhatsApp</a>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <!-- POTREBBE INTERESSARTI -->
-    <section class="section">
-        <div class="container container--narrow">
-            <h2>Potrebbe interessarti</h2>
-            <div class="related-links">
-                <a href="/vacanze-alghero-bambini-famiglia" class="related-link">
-                    <strong>Vacanze ad Alghero con bambini</strong>
-                    <span>Guida completa per famiglie: spiagge sicure, cosa fare, consigli pratici</span>
-                </a>
-                <a href="/prenotazione-diretta-alghero" class="related-link">
-                    <strong>Perché prenotare direttamente</strong>
-                    <span>Vantaggi rispetto a Booking e Airbnb: prezzi, flessibilità, contatto diretto</span>
-                </a>
-                <a href="/last-minute-alghero" class="related-link">
-                    <strong>Last minute Alghero</strong>
-                    <span>Disponibilità immediata e risposta rapida per prenotazioni dell'ultimo minuto</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p class="site-footer__text">Alghero Fronte Mare — Case fronte mare gestite da Federico</p>
-            <p class="site-footer__text">CIN: IT090003B4000F3434</p>
-            <p class="site-footer__text">
-                <a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a> · 
-                <a href="tel:+393293370792">+39 329 337 0792</a> · <a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Sono%20interessato%20a%20Lido%20113%20Fronte%20Mare.%20Vorrei%20sapere%20la%20disponibilit%C3%A0.">WhatsApp</a>
-            </p>
-            <p class="site-footer__legal">
-                <a href="/privacy-policy">Privacy Policy</a> · 
-                <a href="/cookie-policy">Cookie Policy</a>
-            </p>
-        </div>
-    </footer>
-
-    <style>
-            /* WHATSAPP STICKY */
-        .whatsapp-sticky {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
-            border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 1000;
-            transition: transform 0.2s;
-        }
-        .whatsapp-sticky:hover {
-            transform: scale(1.1);
-        }
-        @media (min-width: 1024px) {
-            .whatsapp-sticky { display: none; }
-        }
-    .distances { background: #f5f1eb; padding: 2rem; border-radius: 8px; margin-top: 2rem; }
-        .distances h3 { font-size: 1.2rem; margin-bottom: 1rem; color: #8B7355; }
-        .distances-list { list-style: none; margin: 0; padding: 0; }
-        .distances-list li { padding: 0.5rem 0; border-bottom: 1px solid #d9d2c7; display: flex; justify-content: space-between; }
-        .distances-list li:last-child { border-bottom: none; }
-        .distances-list strong { color: #2c2c2c; }
-        .distances-list span { color: #5a5a5a; }
-/* Cookie Banner */
-.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:0 1rem 1rem;pointer-events:none;opacity:0;transform:translateY(100%);transition:opacity .3s ease,transform .3s ease}.cookie-banner--visible{opacity:1;transform:translateY(0);pointer-events:auto}.cookie-banner__content{max-width:480px;margin:0 auto;background:#1a3a4a;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 8px 32px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem}.cookie-banner__icon{font-size:2rem;line-height:1}.cookie-banner__text{color:#fff;font-size:1rem;line-height:1.5;margin:0}.cookie-banner__buttons{display:flex;gap:.75rem;width:100%;margin-top:.25rem}.cookie-banner__btn{flex:1;padding:.75rem 1rem;border:none;border-radius:25px;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;font-family:inherit}.cookie-banner__btn:hover{transform:scale(1.03)}.cookie-banner__btn--reject{background:transparent;color:#a0b4bc;border:1.5px solid #a0b4bc}.cookie-banner__btn--reject:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}.cookie-banner__btn--accept{background:#c4956a;color:#fff;box-shadow:0 4px 12px rgba(196,149,106,.3)}.cookie-banner__btn--accept:hover{background:#d4a57a;box-shadow:0 6px 16px rgba(196,149,106,.4)}.cookie-banner__link{color:#a0b4bc;font-size:.8rem;text-decoration:none;margin-top:.25rem}.cookie-banner__link:hover{color:#fff;text-decoration:underline}@media(max-width:520px){.cookie-banner{padding:0 .75rem .75rem}.cookie-banner__content{border-radius:12px;padding:1rem 1.25rem}.cookie-banner__text{font-size:.95rem}.cookie-banner__btn{padding:.7rem .75rem;font-size:.9rem}}
-    </style>
-
-
-    <!-- WHATSAPP STICKY -->
-    <a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Sono%20interessato%20a%20Lido%20113%20Fronte%20Mare.%20Vorrei%20sapere%20la%20disponibilit%C3%A0." class="whatsapp-sticky" aria-label="Contattaci su WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </a>
-
-
-<!-- Cookie Banner -->
-<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <div class="cookie-banner__content">
-        <span class="cookie-banner__icon">🍪</span>
-        <p class="cookie-banner__text">Uso i cookie per capire quali pagine funzionano meglio. Posso?</p>
-        <div class="cookie-banner__buttons">
-            <button id="cookie-reject" class="cookie-banner__btn cookie-banner__btn--reject">No grazie</button>
-            <button id="cookie-accept" class="cookie-banner__btn cookie-banner__btn--accept">Sì, va bene</button>
-        </div>
-        <a href="/cookie-policy" class="cookie-banner__link">Cookie Policy</a>
-    </div>
+<body data-l="it">
+<header class="testa" data-testa>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="orizzonte" aria-hidden="true"><i class="or-sx"></i><span class="or-dx"><i></i><svg class="firma-costa" viewBox="0 -18 187 19" width="187" height="19" aria-hidden="true"><path d="M0 0C0.23 0 1.05 0.87 1.36 0C1.67 -0.87 1.64 -4.02 1.87 -5.2C2.1 -6.38 2.24 -6.66 2.72 -7.07C3.2 -7.49 4.08 -7.66 4.76 -7.7C5.44 -7.73 6.18 -7.52 6.8 -7.28C7.42 -7.04 8.02 -6.65 8.5 -6.24C8.98 -5.83 9.24 -5.04 9.69 -4.84C10.14 -4.63 10.57 -4.76 11.22 -4.99C11.87 -5.23 12.3 -5.77 13.6 -6.24C14.9 -6.71 17.23 -7.19 19.04 -7.8C20.85 -8.41 22.67 -9.24 24.48 -9.88C26.29 -10.52 28.45 -11.28 29.92 -11.65C31.39 -12.02 32.19 -12.17 33.32 -12.12C34.45 -12.06 35.36 -11.76 36.72 -11.34C38.08 -10.91 40.12 -9.88 41.48 -9.57C42.84 -9.26 43.63 -9.33 44.88 -9.46C46.13 -9.6 47.49 -10 48.96 -10.4C50.43 -10.8 52.13 -11.49 53.72 -11.86C55.31 -12.22 56.67 -12.43 58.48 -12.58C60.29 -12.74 62.67 -12.88 64.6 -12.79C66.53 -12.71 68.11 -12.24 70.04 -12.06C71.97 -11.89 74.23 -11.83 76.16 -11.75C78.09 -11.67 79.33 -11.73 81.6 -11.6C83.87 -11.46 86.93 -11.16 89.76 -10.92C92.59 -10.68 96.22 -10.24 98.6 -10.14C100.98 -10.04 102.23 -10.27 104.04 -10.3C105.85 -10.32 107.67 -10.17 109.48 -10.3C111.29 -10.42 113.22 -10.73 114.92 -11.02C116.62 -11.32 118.32 -11.87 119.68 -12.06C121.04 -12.25 121.72 -12.27 123.08 -12.17C124.44 -12.06 126.14 -11.94 127.84 -11.44C129.54 -10.94 131.69 -9.79 133.28 -9.15C134.87 -8.51 135.77 -8.03 137.36 -7.59C138.95 -7.16 140.76 -6.81 142.8 -6.55C144.84 -6.29 146.77 -6.17 149.6 -6.03C152.43 -5.89 158.1 -5.77 159.8 -5.72C169.32 -5.72 174.76 0 187 0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg><i></i></span></div>
+<a class="firma" href="/" aria-label="Alghero Fronte Mare, pagina iniziale"><svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#fff"/><path fill="currentColor" fill-rule="evenodd" d="M100 50Q100 51.26 99.94 52.52Q99.87 53.77 99.75 55.03Q99.62 56.28 99.43 57.52Q99.24 58.77 98.99 60Q98.89 60.47 98.79 60.95Q98.68 61.42 98.57 61.89Q98.45 62.36 98.33 62.83Q98.2 63.29 98.07 63.76Q95.83 71.59 91.22 78.3Q86.61 85.02 80.1 89.92Q73.6 94.83 65.87 97.41Q58.15 100 50 100Q41.36 100 33.21 97.1Q25.07 94.2 18.38 88.73Q11.68 83.26 7.21 75.87Q2.74 68.47 1.01 60Q0.76 58.77 0.57 57.52Q0.38 56.28 0.25 55.03Q0.13 53.77 0.06 52.52Q0 51.26 0 50Q0 40.05 3.81 30.87Q7.61 21.68 14.64 14.64Q21.68 7.61 30.87 3.81Q40.05 0 50 0Q59.95 0 69.13 3.81Q78.32 7.61 85.36 14.64Q92.39 21.68 96.19 30.87Q100 40.05 100 50ZM3.46 60Q3.2 58.77 3 57.52Q2.8 56.28 2.67 55.03Q2.53 53.78 2.47 52.52Q2.4 51.26 2.4 50Q2.4 40.53 6.02 31.78Q9.65 23.04 16.34 16.34Q23.04 9.65 31.78 6.02Q40.53 2.4 50 2.4Q59.47 2.4 68.22 6.02Q76.96 9.65 83.66 16.34Q90.35 23.04 93.98 31.78Q97.6 40.53 97.6 50Q97.6 51.26 97.53 52.52Q97.47 53.78 97.33 55.03Q97.2 56.28 97 57.52Q96.8 58.77 96.54 60L71.77 60L51.9 15.68L48.1 15.68L28.23 60L3.46 60ZM17.23 84.53L28.23 60L34.19 60L22.64 85.76L18.58 85.76Q18.41 85.61 18.24 85.46Q18.07 85.3 17.9 85.15Q17.73 85 17.57 84.84Q17.4 84.68 17.23 84.53ZM81.42 85.76L77.36 85.76L65.81 60L71.77 60L82.77 84.53Q82.6 84.68 82.43 84.84Q82.27 85 82.1 85.15Q81.93 85.3 81.76 85.46Q81.59 85.61 81.42 85.76ZM65.81 60L34.19 60L50 24.73L65.81 60Z"/></svg><svg class="firma-nome" viewBox="0 0 1695.58 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M92.25 102.7L76.11 66.7L20.89 66.7L4.75 102.7L-1.17 102.7L46.53 -3.7L50.47 -3.7L98.17 102.7L92.25 102.7ZM73.69 61.3L48.5 5.1L23.31 61.3L73.69 61.3ZM120.04 102.7L165.74 102.7L165.74 97.3L125.44 97.3L125.44 0L120.04 0L120.04 102.7ZM270.16 19.21Q257.41 3.69 237.41 1.73Q217.42 -0.23 201.9 12.52Q186.38 25.28 184.42 45.27Q182.46 65.26 195.21 80.79Q207.96 96.31 227.95 98.27Q247.95 100.23 263.47 87.48Q273.78 79.01 278.23 66.7L237.68 66.7L237.68 61.3L281.93 61.3L281.93 64L284.53 64.74Q279.92 80.95 266.9 91.65Q249.65 105.82 227.43 103.64Q205.21 101.47 191.04 84.21Q176.86 66.96 179.04 44.74Q181.22 22.52 198.47 8.35Q215.72 -5.82 237.94 -3.64Q260.16 -1.47 274.33 15.79L270.16 19.21ZM313.35 61.3L313.35 0L307.95 0L307.95 100L313.35 100L313.35 66.7L377.95 66.7L377.95 100L383.35 100L383.35 0L377.95 0L377.95 61.3L313.35 61.3ZM419.2 102.7L465.9 102.7L465.9 97.3L424.6 97.3L424.6 66.7L459.9 66.7L459.9 61.3L424.6 61.3L424.6 2.7L465.9 2.7L465.9 -2.7L419.2 -2.7L419.2 102.7ZM551.68 102.7L544.35 102.7L511.35 66.7L492.24 66.7L492.24 100L486.84 100L486.84 -2.7L513.54 -2.7Q527.91 -2.7 538.07 7.46Q548.24 17.63 548.24 32Q548.24 46.37 538.07 56.54Q529.67 64.94 518.4 66.39L551.68 102.7ZM513.54 61.3L492.24 61.3L492.24 2.7L513.54 2.7Q525.67 2.7 534.26 11.28Q542.84 19.86 542.84 32Q542.84 44.14 534.26 52.72Q525.67 61.3 513.54 61.3ZM662.47 88.11Q678.26 72.33 678.26 50Q678.26 27.67 662.47 11.89Q646.69 -3.9 624.36 -3.9Q602.03 -3.9 586.25 11.89Q570.46 27.67 570.46 50Q570.46 72.33 586.25 88.11Q602.03 103.9 624.36 103.9Q646.69 103.9 662.47 88.11ZM658.65 15.71Q672.86 29.91 672.86 50Q672.86 70.09 658.65 84.29Q644.45 98.5 624.36 98.5Q604.27 98.5 590.07 84.29Q575.86 70.09 575.86 50Q575.86 29.91 590.07 15.71Q604.27 1.5 624.36 1.5Q644.45 1.5 658.65 15.71ZM784.66 -2.7L739.96 -2.7L739.96 100L745.36 100L745.36 66.7L778.66 66.7L778.66 61.3L745.36 61.3L745.36 2.7L784.66 2.7L784.66 -2.7ZM869.98 102.7L862.66 102.7L829.65 66.7L810.54 66.7L810.54 100L805.14 100L805.14 -2.7L831.84 -2.7Q846.22 -2.7 856.38 7.46Q866.54 17.63 866.54 32Q866.54 46.37 856.38 56.54Q847.98 64.94 836.7 66.39L869.98 102.7ZM831.84 61.3L810.54 61.3L810.54 2.7L831.84 2.7Q843.98 2.7 852.56 11.28Q861.14 19.86 861.14 32Q861.14 44.14 852.56 52.72Q843.98 61.3 831.84 61.3ZM980.78 88.11Q996.56 72.33 996.56 50Q996.56 27.67 980.78 11.89Q964.99 -3.9 942.66 -3.9Q920.34 -3.9 904.55 11.89Q888.76 27.67 888.76 50Q888.76 72.33 904.55 88.11Q920.34 103.9 942.66 103.9Q964.99 103.9 980.78 88.11ZM976.96 15.71Q991.16 29.91 991.16 50Q991.16 70.09 976.96 84.29Q962.75 98.5 942.66 98.5Q922.57 98.5 908.37 84.29Q894.16 70.09 894.16 50Q894.16 29.91 908.37 15.71Q922.57 1.5 942.66 1.5Q962.75 1.5 976.96 15.71ZM1029.61 -2.7L1025.55 -2.7L1025.55 100L1030.95 100L1030.95 8.19L1100.89 102.7L1104.95 102.7L1104.95 0L1099.55 0L1099.55 91.81L1029.61 -2.7ZM1186.8 -2.7L1124.8 -2.7L1124.8 2.7L1153.1 2.7L1153.1 100L1158.5 100L1158.5 2.7L1186.8 2.7L1186.8 -2.7ZM1206.65 102.7L1253.35 102.7L1253.35 97.3L1212.05 97.3L1212.05 66.7L1247.35 66.7L1247.35 61.3L1212.05 61.3L1212.05 2.7L1253.35 2.7L1253.35 -2.7L1206.65 -2.7L1206.65 102.7ZM1328.82 -2.7L1324.9 -2.7L1314.88 102.7L1320.31 102.7L1329.31 7.97L1367.35 66.58L1405.4 7.97L1414.4 102.7L1419.82 102.7L1409.81 -2.7L1405.89 -2.7L1367.35 56.66L1328.82 -2.7ZM1530.91 102.7L1514.78 66.7L1459.55 66.7L1443.41 102.7L1437.5 102.7L1485.19 -3.7L1489.14 -3.7L1536.83 102.7L1530.91 102.7ZM1512.35 61.3L1487.16 5.1L1461.97 61.3L1512.35 61.3ZM1623.55 102.7L1616.22 102.7L1583.22 66.7L1564.1 66.7L1564.1 100L1558.71 100L1558.71 -2.7L1585.41 -2.7Q1599.78 -2.7 1609.94 7.46Q1620.1 17.63 1620.1 32Q1620.1 46.37 1609.94 56.54Q1601.54 64.94 1590.26 66.39L1623.55 102.7ZM1585.41 61.3L1564.1 61.3L1564.1 2.7L1585.41 2.7Q1597.54 2.7 1606.12 11.28Q1614.71 19.86 1614.71 32Q1614.71 44.14 1606.12 52.72Q1597.54 61.3 1585.41 61.3ZM1649.13 102.7L1695.83 102.7L1695.83 97.3L1654.53 97.3L1654.53 66.7L1689.83 66.7L1689.83 61.3L1654.53 61.3L1654.53 2.7L1695.83 2.7L1695.83 -2.7L1649.13 -2.7L1649.13 102.7Z"/></svg></a>
+<nav class="menu" id="it-menu" aria-label="Principale"><a class="solo-menu" href="/lido-113-fronte-mare#date" data-cta>Date e prezzi</a><a href="/case-vacanze-alghero" data-voce="case" aria-current="true">Le case</a><a href="/guida-alghero" data-voce="guida">Alghero</a><a href="/chi-sono" data-voce="chi">Chi ti ospita</a><a href="/info-utili" data-voce="info">Domande</a><details class="lingue" data-lingue><summary>IT<span class="solo-voce"> Lingua: Italiano</span></summary><ul><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it" aria-current="true">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></details><ul class="lingue-menu solo-menu" aria-label="Lingua"><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it" aria-current="true">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></nav>
+<button class="apri-menu" type="button" aria-expanded="false" aria-controls="it-menu" data-menu data-altro="Chiudi">Menu</button>
+<a class="btn btn-testa" href="/lido-113-fronte-mare#date" data-cta>Date e prezzi</a>
+</header>
+<aside class="proposta" data-proposta hidden></aside>
+<main id="contenuto" tabindex="-1">
+<section class="griglia casa-testa"><nav class="briciole" aria-label="Sei qui"><a href="/case-vacanze-alghero">Le case</a></nav><div><h1>Fronte Mare</h1><p class="sotto">Due piani sopra la sabbia.</p></div><div><ul class="dati"><li>4 posti letto</li><li>2 camere</li><li>1 bagno</li><li>65 m²</li><li>Secondo piano</li></ul><p><span class="da" data-da="fronte">Da <b>194 €</b> a notte</span></p></div></section>
+<figure class="piena casa-foto"><img src="/foto/fronte-mare/terrazza-mare-2-800.webp" srcset="/foto/fronte-mare/terrazza-mare-2-800.webp 800w, /foto/fronte-mare/terrazza-mare-2-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Due piani sopra la sabbia." fetchpriority="high"></figure>
+<section class="griglia casa-intro"><p class="grande">Il mare lo vedi dal divano. Apri la porta finestra e lo senti. Una terrazza con il tavolo per quattro, un faro rosso sul suo isolotto e Capo Caccia che chiude l’orizzonte.</p><dl><div><dt>Sceglila se</dt><dd>viaggi con bambini piccoli, o vuoi due camere vere.</dd></div><div><dt>Da sapere</dt><dd>È la più richiesta delle cinque. Per luglio e agosto conviene scrivere presto.</dd></div></dl></section>
+<section class="stanze" aria-label="Stanza per stanza"><div class="griglia stanza"><div class="stanza-testo"><h2>La terrazza</h2><p>Tenda da sole, tavolo e quattro sedie. Davanti hai la spiaggia, gli scogli, l’isolotto con il faro rosso e, in fondo, Capo Caccia.</p></div><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/hero-terrazza-1600.webp" data-testo="La terrazza di Fronte Mare apparecchiata, con la spiaggia del Lido e Capo Caccia all’orizzonte"><img src="/foto/fronte-mare/hero-terrazza-800.webp" srcset="/foto/fronte-mare/hero-terrazza-800.webp 800w, /foto/fronte-mare/hero-terrazza-1600.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="La terrazza di Fronte Mare apparecchiata, con la spiaggia del Lido e Capo Caccia all’orizzonte" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/terrazza-mare-1-1600.webp" data-testo="Il mare e l’isolotto con il faro visti dal soggiorno"><img src="/foto/fronte-mare/terrazza-mare-1-800.webp" srcset="/foto/fronte-mare/terrazza-mare-1-800.webp 800w, /foto/fronte-mare/terrazza-mare-1-1600.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Il mare e l’isolotto con il faro visti dal soggiorno" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Soggiorno e cucina</h2><p>Un ambiente unico: divano, tavolo rotondo e una porta finestra sulla terrazza. In cucina trovi piano cottura, forno, frigorifero grande, macchina del caffè e tutto per cucinare.</p></div><div class="stanza-foto quante-3"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/soggiorno-vista-mare-1600.webp" data-testo="Soggiorno con divano e porta finestra sulla terrazza e sul mare"><img src="/foto/fronte-mare/soggiorno-vista-mare-800.webp" srcset="/foto/fronte-mare/soggiorno-vista-mare-800.webp 800w, /foto/fronte-mare/soggiorno-vista-mare-1600.webp 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Soggiorno con divano e porta finestra sulla terrazza e sul mare" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/dettaglio-specchio-1600.webp" data-testo="Specchio rotondo che riflette la terrazza e il mare"><img src="/foto/fronte-mare/dettaglio-specchio-800.webp" srcset="/foto/fronte-mare/dettaglio-specchio-800.webp 800w, /foto/fronte-mare/dettaglio-specchio-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="1600" height="1067" alt="Specchio rotondo che riflette la terrazza e il mare" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cucina-1600.webp" data-testo="Cucina con tavolo rotondo e frigorifero grande"><img src="/foto/fronte-mare/cucina-800.webp" srcset="/foto/fronte-mare/cucina-800.webp 800w, /foto/fronte-mare/cucina-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="1600" height="1067" alt="Cucina con tavolo rotondo e frigorifero grande" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Camera matrimoniale</h2><p>Letto matrimoniale, armadio a muro, tende chiare e aria condizionata.</p></div><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-1-1600.webp" data-testo="Camera matrimoniale con pareti verde acqua"><img src="/foto/fronte-mare/camera-matrimoniale-1-800.webp" srcset="/foto/fronte-mare/camera-matrimoniale-1-800.webp 800w, /foto/fronte-mare/camera-matrimoniale-1-1600.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Camera matrimoniale con pareti verde acqua" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-2-1600.webp" data-testo="Camera matrimoniale, sul fondo il soggiorno e il mare"><img src="/foto/fronte-mare/camera-matrimoniale-2-800.webp" srcset="/foto/fronte-mare/camera-matrimoniale-2-800.webp 800w, /foto/fronte-mare/camera-matrimoniale-2-1600.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Camera matrimoniale, sul fondo il soggiorno e il mare" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Seconda camera</h2><p>Un letto a castello, una cassettiera e la sua porta finestra. Per bambini, ragazzi o due amici.</p></div><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cameretta-1-1600.webp" data-testo="Seconda camera con letto a castello bianco e porta finestra"><img src="/foto/fronte-mare/cameretta-1-800.webp" srcset="/foto/fronte-mare/cameretta-1-800.webp 800w, /foto/fronte-mare/cameretta-1-1600.webp 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Seconda camera con letto a castello bianco e porta finestra" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Bagno</h2><p>Piastrelle verde acqua, doccia e finestra.</p></div><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/bagno-2-1600.webp" data-testo="Bagno con piastrelle verde acqua, specchio rotondo e finestra"><img src="/foto/fronte-mare/bagno-2-800.webp" srcset="/foto/fronte-mare/bagno-2-800.webp 800w, /foto/fronte-mare/bagno-2-1600.webp 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Bagno con piastrelle verde acqua, specchio rotondo e finestra" loading="lazy" decoding="async"></button></div></div></section>
+<section class="date-prezzi" id="date"><div class="griglia testa-sezione"><h2>Date e prezzi</h2><p>Ogni notte mostra il suo prezzo, tutto compreso. Scegli il giorno di arrivo e quello di partenza: il totale compare subito.</p></div><div class="pr" data-pr data-casa="fronte">
+<div class="pr-sx"><div class="pr-guida"><p data-guida aria-live="polite">Scegli il giorno di arrivo.</p><button type="button" class="testuale" data-azzera hidden>Cancella le date</button></div>
+<div class="cal" data-cal></div>
+<p class="pr-nota" data-nota>Prezzo a notte, tutto compreso. Soggiorno minimo tre notti.</p></div>
+<div class="pr-dx" data-conto></div>
+<noscript><p>Il calendario ha bisogno di JavaScript. Puoi scrivere a Federico con le tue date: <a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></p></noscript></div><table class="tabella-mesi"><caption>Prezzo più basso a notte, mese per mese</caption><thead><tr><th scope="col"><abbr title="marzo">mar</abbr></th><th scope="col"><abbr title="aprile">apr</abbr></th><th scope="col"><abbr title="maggio">mag</abbr></th><th scope="col"><abbr title="giugno">giu</abbr></th><th scope="col"><abbr title="luglio">lug</abbr></th><th scope="col"><abbr title="agosto">ago</abbr></th><th scope="col"><abbr title="settembre">set</abbr></th><th scope="col"><abbr title="ottobre">ott</abbr></th><th scope="col"><abbr title="novembre">nov</abbr></th></tr></thead><tbody><tr><td data-da-mese="fronte-3">203 €</td><td data-da-mese="fronte-4">234 €</td><td data-da-mese="fronte-5">275 €</td><td data-da-mese="fronte-6">414 €</td><td data-da-mese="fronte-7">531 €</td><td data-da-mese="fronte-8">522 €</td><td data-da-mese="fronte-9">465 €</td><td data-da-mese="fronte-10">221 €</td><td data-da-mese="fronte-11">194 €</td></tr></tbody></table></section>
+<section class="griglia compreso"><h2>Già nel prezzo</h2><div class="due"><ul class="righe"><li><span>Posto auto privato nel palazzo</span></li><li><span>Teli mare, ombrellone e sedie</span></li><li><span>Pulizia finale</span></li><li><span>Lenzuola e asciugamani</span></li><li><span>Aria condizionata</span></li><li><span><span class="unito">Wi-Fi</span> veloce</span></li><li><span>Lavatrice</span></li></ul><ul class="righe"><li><span>Cucina attrezzata</span></li><li><span>Tenda da sole in terrazza</span></li><li><span>Moka e caffè in capsule</span></li><li><span>Smart TV</span></li><li><span>Asciugacapelli</span></li><li><span>Borsa frigo per la spiaggia</span></li><li><span>Ferro da stiro, su richiesta</span></li></ul><p class="piccolo">Da aggiungere c’è solo l’imposta di soggiorno di Alghero: nel 2026, 2 € a persona a notte per le prime sette notti. Gli animali sono benvenuti: basta dirlo a Federico.</p></div></section>
+<section class="griglia dove"><div><h2>Dov’è</h2><p>Via Lido 113, 07041 Alghero. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Lido%20113%2C%20Alghero%2C%20Italy" target="_blank" rel="noopener">Apri in Google Maps</a></p><table class="distanze"><caption class="solo-voce">Distanze</caption><tbody><tr><th scope="row">Spiaggia del Lido</th><td>10 m, dall’altra parte della strada</td></tr><tr><th scope="row">Ristoranti del Lido</th><td>50 m</td></tr><tr><th scope="row">Supermercato</th><td>200 m</td></tr><tr><th scope="row">Farmacia</th><td>300 m</td></tr><tr><th scope="row">Centro storico</th><td>2 km, 25 minuti a piedi lungo il mare</td></tr><tr><th scope="row">Aeroporto di Alghero</th><td>12 km, 15 minuti in auto</td></tr></tbody></table></div><figure><img src="/foto/alghero/lido-800.webp" srcset="/foto/alghero/lido-800.webp 800w, /foto/alghero/lido-1600.webp 1600w" sizes="(min-width:900px) 55vw, 100vw" width="1600" height="1067" alt="La spiaggia del Lido dall’alto: Via Lido corre subito dietro la sabbia" loading="lazy" decoding="async"><figcaption>La spiaggia del Lido. Via Lido è la strada subito dietro la sabbia.</figcaption></figure></section>
+<section class="griglia voci-ospiti"><h2>4,99 su 5, in 108 recensioni di questa casa</h2><div><figure class="recensione"><blockquote><p>Un posto meraviglioso, e Federico potrebbe essere la persona più gentile del pianeta. Ci ha accolti e ci ha dato tutti i consigli che ci servivano. La posizione è perfetta e il parcheggio privato è un grande vantaggio!</p></blockquote><figcaption>Matt, Texas, Stati Uniti<small>Tradotta dall’inglese</small></figcaption></figure><figure class="recensione"><blockquote><p>Siamo una famiglia di quattro persone e siamo stati benissimo. L’appartamento aveva davvero tutto quello che serve. Federico è stato un padrone di casa fantastico: gentile, disponibile, facile da contattare. Lo consigliamo!</p></blockquote><figcaption>Marlén, una famiglia di quattro<small>Tradotta dall’inglese</small></figcaption></figure></div></section>
+<section class="fascia-case altre"><div class="griglia testa-sezione"><h2>Le altre quattro</h2><p><a href="/case-vacanze-alghero">Confronta tutte e cinque</a></p></div><ul class="striscia" style="--quante:4"><li><a href="/lido-113-loft"><img src="/foto/striscia/loft-560.webp" width="560" height="960" alt="La terrazza di Sopra il Mare, davanti al mare" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sopra il Mare</b><span>Terzo piano, 4 posti letto</span><span class="da" data-da="sopra">Da <b>167 €</b> a notte</span></span></a></li><li><a href="/orti-36-sky-suite"><img src="/foto/striscia/sky-suite-560.webp" width="560" height="960" alt="La terrazza di Sky Suite, davanti al mare" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sky Suite</b><span>Quarto piano, 2 posti letto</span><span class="da" data-da="sky">Da <b>99 €</b> a notte</span></span></a></li><li><a href="/orti-36-sea-suite"><img src="/foto/striscia/sea-suite-560.webp" width="560" height="960" alt="La terrazza di Sea Suite, davanti al mare" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sea Suite</b><span>Terzo piano, 2 posti letto</span><span class="da" data-da="sea">Da <b>86 €</b> a notte</span></span></a></li><li><a href="/attico-vista-mare"><img src="/foto/striscia/attico-560.webp" width="560" height="960" alt="La terrazza di Attico Vista Mare, davanti al mare" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Attico Vista Mare</b><span>Sesto piano, 6 posti letto</span><span class="da" data-da="attico">Da <b>194 €</b> a notte</span></span></a></li></ul></section>
+<p class="cin">Codice identificativo nazionale (CIN): IT090003B4000F3434</p></main>
+<footer class="piede" data-piede><div class="piede-riga"><svg class="piede-nome" viewBox="0 0 1666.92 100" aria-hidden="true"><defs><clipPath id="p-it-su"><path d="M-9 -9H2560V64H-9Z"/></clipPath><clipPath id="p-it-giu"><path d="M-9 64H2560V109H-9Z"/></clipPath></defs><path class="piede-costa" fill="var(--ink)" transform="translate(1916.92 64)" d="M0 0C0.95 0 4.38 3.17 5.68 0C6.98 -3.17 6.86 -14.69 7.81 -19C8.76 -23.31 9.35 -24.32 11.36 -25.84C13.37 -27.36 17.04 -27.99 19.88 -28.12C22.72 -28.25 25.8 -27.49 28.4 -26.6C31 -25.71 33.49 -24.29 35.5 -22.8C37.51 -21.31 38.58 -18.43 40.47 -17.67C42.36 -16.91 44.14 -17.38 46.86 -18.24C49.58 -19.09 51.36 -21.09 56.8 -22.8C62.24 -24.51 71.95 -26.28 79.52 -28.5C87.09 -30.72 94.67 -33.76 102.24 -36.1C109.81 -38.44 118.81 -41.2 124.96 -42.56C131.11 -43.92 134.43 -44.46 139.16 -44.27C143.89 -44.08 147.68 -42.97 153.36 -41.42C159.04 -39.87 167.56 -36.1 173.24 -34.96C178.92 -33.82 182.23 -34.07 187.44 -34.58C192.65 -35.09 198.33 -36.54 204.48 -38C210.63 -39.46 217.73 -41.99 224.36 -43.32C230.99 -44.65 236.67 -45.41 244.24 -45.98C251.81 -46.55 261.75 -47.06 269.8 -46.74C277.85 -46.42 284.47 -44.71 292.52 -44.08C300.57 -43.45 310.03 -43.22 318.08 -42.94C326.13 -42.65 331.33 -42.88 340.8 -42.37C350.27 -41.86 363.05 -40.79 374.88 -39.9C386.71 -39.01 401.86 -37.43 411.8 -37.05C421.74 -36.67 426.95 -37.52 434.52 -37.62C442.09 -37.71 449.67 -37.18 457.24 -37.62C464.81 -38.06 472.86 -39.2 479.96 -40.28C487.06 -41.36 494.16 -43.38 499.84 -44.08C505.52 -44.78 508.36 -44.84 514.04 -44.46C519.72 -44.08 526.82 -43.64 533.92 -41.8C541.02 -39.96 550.01 -35.78 556.64 -33.44C563.27 -31.1 567.05 -29.32 573.68 -27.74C580.31 -26.16 587.88 -24.89 596.4 -23.94C604.92 -22.99 612.97 -22.55 624.8 -22.04C636.63 -21.53 660.3 -21.09 667.4 -20.9C697.22 -20.9 714.26 0 752.6 0Z"/><g clip-path="url(#p-it-su)"><path fill="var(--ink)" fill-rule="evenodd" d="M91.83 101.8L75.69 65.8L19.31 65.8L3.17 101.8L-0.78 101.8L46.11 -2.8L48.89 -2.8L95.78 101.8L91.83 101.8ZM74.08 62.2L47.5 2.9L20.92 62.2L74.08 62.2ZM117.95 101.8L162.75 101.8L162.75 98.2L121.55 98.2L121.55 0L117.95 0L117.95 101.8ZM266.68 18.64Q253.69 2.83 233.32 0.84Q212.96 -1.16 197.15 11.83Q181.34 24.82 179.34 45.18Q177.35 65.55 190.33 81.36Q203.32 97.17 223.69 99.16Q244.05 101.16 259.86 88.17Q270.87 79.13 275.32 65.8L233.51 65.8L233.51 62.2L277.76 62.2L277.76 64L279.49 64.49Q274.95 80.43 262.15 90.95Q245.19 104.89 223.34 102.75Q201.49 100.61 187.55 83.64Q173.62 66.68 175.76 44.83Q177.9 22.98 194.86 9.05Q211.83 -4.89 233.68 -2.75Q255.52 -0.61 269.46 16.36L266.68 18.64ZM306.26 62.2L306.26 0L302.66 0L302.66 100L306.26 100L306.26 65.8L372.66 65.8L372.66 100L376.26 100L376.26 0L372.66 0L372.66 62.2L306.26 62.2ZM411.91 101.8L457.71 101.8L457.71 98.2L415.51 98.2L415.51 65.8L451.71 65.8L451.71 62.2L415.51 62.2L415.51 1.8L457.71 1.8L457.71 -1.8L411.91 -1.8L411.91 101.8ZM539.88 101.8L535 101.8L502 65.8L481.59 65.8L481.59 100L477.99 100L477.99 -1.8L503.79 -1.8Q517.79 -1.8 527.69 8.1Q537.59 18 537.59 32Q537.59 46 527.69 55.9Q518.86 64.73 506.77 65.68L539.88 101.8ZM503.79 62.2L481.59 62.2L481.59 1.8L503.79 1.8Q516.3 1.8 525.14 10.65Q533.99 19.49 533.99 32Q533.99 44.51 525.14 53.35Q516.3 62.2 503.79 62.2ZM649.88 87.48Q665.4 71.95 665.4 50Q665.4 28.05 649.88 12.52Q634.35 -3 612.4 -3Q590.45 -3 574.92 12.52Q559.4 28.05 559.4 50Q559.4 71.95 574.92 87.48Q590.45 103 612.4 103Q634.35 103 649.88 87.48ZM647.33 15.07Q661.8 29.54 661.8 50Q661.8 70.46 647.33 84.93Q632.86 99.4 612.4 99.4Q591.94 99.4 577.47 84.93Q563 70.46 563 50Q563 29.54 577.47 15.07Q591.94 0.6 612.4 0.6Q632.86 0.6 647.33 15.07ZM770.95 -1.8L727.15 -1.8L727.15 100L730.75 100L730.75 65.8L764.95 65.8L764.95 62.2L730.75 62.2L730.75 1.8L770.95 1.8L770.95 -1.8ZM852.83 101.8L847.95 101.8L814.95 65.8L794.54 65.8L794.54 100L790.94 100L790.94 -1.8L816.74 -1.8Q830.74 -1.8 840.64 8.1Q850.54 18 850.54 32Q850.54 46 840.64 55.9Q831.81 64.73 819.72 65.68L852.83 101.8ZM816.74 62.2L794.54 62.2L794.54 1.8L816.74 1.8Q829.25 1.8 838.09 10.65Q846.94 19.49 846.94 32Q846.94 44.51 838.09 53.35Q829.25 62.2 816.74 62.2ZM962.83 87.48Q978.35 71.95 978.35 50Q978.35 28.05 962.83 12.52Q947.3 -3 925.35 -3Q903.4 -3 887.87 12.52Q872.35 28.05 872.35 50Q872.35 71.95 887.87 87.48Q903.4 103 925.35 103Q947.3 103 962.83 87.48ZM960.28 15.07Q974.75 29.54 974.75 50Q974.75 70.46 960.28 84.93Q945.81 99.4 925.35 99.4Q904.89 99.4 890.42 84.93Q875.95 70.46 875.95 50Q875.95 29.54 890.42 15.07Q904.89 0.6 925.35 0.6Q945.81 0.6 960.28 15.07ZM1009.91 -1.8L1007.2 -1.8L1007.2 100L1010.8 100L1010.8 5.46L1082.09 101.8L1084.8 101.8L1084.8 0L1081.2 0L1081.2 94.54L1009.91 -1.8ZM1166.39 -1.8L1104.39 -1.8L1104.39 1.8L1133.59 1.8L1133.59 100L1137.19 100L1137.19 1.8L1166.39 1.8L1166.39 -1.8ZM1185.98 101.8L1231.78 101.8L1231.78 98.2L1189.58 98.2L1189.58 65.8L1225.78 65.8L1225.78 62.2L1189.58 62.2L1189.58 1.8L1231.78 1.8L1231.78 -1.8L1185.98 -1.8L1185.98 101.8ZM1305.76 -1.8L1303.14 -1.8L1293.3 101.8L1296.91 101.8L1306.07 5.36L1344.78 65.75L1383.48 5.36L1392.64 101.8L1396.25 101.8L1386.41 -1.8L1383.79 -1.8L1344.78 59.08L1305.76 -1.8ZM1507.01 101.8L1490.87 65.8L1434.48 65.8L1418.34 101.8L1414.4 101.8L1461.29 -2.8L1464.07 -2.8L1510.95 101.8L1507.01 101.8ZM1489.26 62.2L1462.68 2.9L1436.1 62.2L1489.26 62.2ZM1595.02 101.8L1590.14 101.8L1557.13 65.8L1536.72 65.8L1536.72 100L1533.12 100L1533.12 -1.8L1558.92 -1.8Q1572.92 -1.8 1582.82 8.1Q1592.72 18 1592.72 32Q1592.72 46 1582.82 55.9Q1574 64.73 1561.91 65.68L1595.02 101.8ZM1558.92 62.2L1536.72 62.2L1536.72 1.8L1558.92 1.8Q1571.43 1.8 1580.28 10.65Q1589.12 19.49 1589.12 32Q1589.12 44.51 1580.28 53.35Q1571.43 62.2 1558.92 62.2ZM1621.37 101.8L1667.17 101.8L1667.17 98.2L1624.97 98.2L1624.97 65.8L1661.17 65.8L1661.17 62.2L1624.97 62.2L1624.97 1.8L1667.17 1.8L1667.17 -1.8L1621.37 -1.8L1621.37 101.8Z"/></g><g clip-path="url(#p-it-giu)"><path fill="#fff" fill-rule="evenodd" d="M91.83 101.8L75.69 65.8L19.31 65.8L3.17 101.8L-0.78 101.8L46.11 -2.8L48.89 -2.8L95.78 101.8L91.83 101.8ZM74.08 62.2L47.5 2.9L20.92 62.2L74.08 62.2ZM117.95 101.8L162.75 101.8L162.75 98.2L121.55 98.2L121.55 0L117.95 0L117.95 101.8ZM266.68 18.64Q253.69 2.83 233.32 0.84Q212.96 -1.16 197.15 11.83Q181.34 24.82 179.34 45.18Q177.35 65.55 190.33 81.36Q203.32 97.17 223.69 99.16Q244.05 101.16 259.86 88.17Q270.87 79.13 275.32 65.8L233.51 65.8L233.51 62.2L277.76 62.2L277.76 64L279.49 64.49Q274.95 80.43 262.15 90.95Q245.19 104.89 223.34 102.75Q201.49 100.61 187.55 83.64Q173.62 66.68 175.76 44.83Q177.9 22.98 194.86 9.05Q211.83 -4.89 233.68 -2.75Q255.52 -0.61 269.46 16.36L266.68 18.64ZM306.26 62.2L306.26 0L302.66 0L302.66 100L306.26 100L306.26 65.8L372.66 65.8L372.66 100L376.26 100L376.26 0L372.66 0L372.66 62.2L306.26 62.2ZM411.91 101.8L457.71 101.8L457.71 98.2L415.51 98.2L415.51 65.8L451.71 65.8L451.71 62.2L415.51 62.2L415.51 1.8L457.71 1.8L457.71 -1.8L411.91 -1.8L411.91 101.8ZM539.88 101.8L535 101.8L502 65.8L481.59 65.8L481.59 100L477.99 100L477.99 -1.8L503.79 -1.8Q517.79 -1.8 527.69 8.1Q537.59 18 537.59 32Q537.59 46 527.69 55.9Q518.86 64.73 506.77 65.68L539.88 101.8ZM503.79 62.2L481.59 62.2L481.59 1.8L503.79 1.8Q516.3 1.8 525.14 10.65Q533.99 19.49 533.99 32Q533.99 44.51 525.14 53.35Q516.3 62.2 503.79 62.2ZM649.88 87.48Q665.4 71.95 665.4 50Q665.4 28.05 649.88 12.52Q634.35 -3 612.4 -3Q590.45 -3 574.92 12.52Q559.4 28.05 559.4 50Q559.4 71.95 574.92 87.48Q590.45 103 612.4 103Q634.35 103 649.88 87.48ZM647.33 15.07Q661.8 29.54 661.8 50Q661.8 70.46 647.33 84.93Q632.86 99.4 612.4 99.4Q591.94 99.4 577.47 84.93Q563 70.46 563 50Q563 29.54 577.47 15.07Q591.94 0.6 612.4 0.6Q632.86 0.6 647.33 15.07ZM770.95 -1.8L727.15 -1.8L727.15 100L730.75 100L730.75 65.8L764.95 65.8L764.95 62.2L730.75 62.2L730.75 1.8L770.95 1.8L770.95 -1.8ZM852.83 101.8L847.95 101.8L814.95 65.8L794.54 65.8L794.54 100L790.94 100L790.94 -1.8L816.74 -1.8Q830.74 -1.8 840.64 8.1Q850.54 18 850.54 32Q850.54 46 840.64 55.9Q831.81 64.73 819.72 65.68L852.83 101.8ZM816.74 62.2L794.54 62.2L794.54 1.8L816.74 1.8Q829.25 1.8 838.09 10.65Q846.94 19.49 846.94 32Q846.94 44.51 838.09 53.35Q829.25 62.2 816.74 62.2ZM962.83 87.48Q978.35 71.95 978.35 50Q978.35 28.05 962.83 12.52Q947.3 -3 925.35 -3Q903.4 -3 887.87 12.52Q872.35 28.05 872.35 50Q872.35 71.95 887.87 87.48Q903.4 103 925.35 103Q947.3 103 962.83 87.48ZM960.28 15.07Q974.75 29.54 974.75 50Q974.75 70.46 960.28 84.93Q945.81 99.4 925.35 99.4Q904.89 99.4 890.42 84.93Q875.95 70.46 875.95 50Q875.95 29.54 890.42 15.07Q904.89 0.6 925.35 0.6Q945.81 0.6 960.28 15.07ZM1009.91 -1.8L1007.2 -1.8L1007.2 100L1010.8 100L1010.8 5.46L1082.09 101.8L1084.8 101.8L1084.8 0L1081.2 0L1081.2 94.54L1009.91 -1.8ZM1166.39 -1.8L1104.39 -1.8L1104.39 1.8L1133.59 1.8L1133.59 100L1137.19 100L1137.19 1.8L1166.39 1.8L1166.39 -1.8ZM1185.98 101.8L1231.78 101.8L1231.78 98.2L1189.58 98.2L1189.58 65.8L1225.78 65.8L1225.78 62.2L1189.58 62.2L1189.58 1.8L1231.78 1.8L1231.78 -1.8L1185.98 -1.8L1185.98 101.8ZM1305.76 -1.8L1303.14 -1.8L1293.3 101.8L1296.91 101.8L1306.07 5.36L1344.78 65.75L1383.48 5.36L1392.64 101.8L1396.25 101.8L1386.41 -1.8L1383.79 -1.8L1344.78 59.08L1305.76 -1.8ZM1507.01 101.8L1490.87 65.8L1434.48 65.8L1418.34 101.8L1414.4 101.8L1461.29 -2.8L1464.07 -2.8L1510.95 101.8L1507.01 101.8ZM1489.26 62.2L1462.68 2.9L1436.1 62.2L1489.26 62.2ZM1595.02 101.8L1590.14 101.8L1557.13 65.8L1536.72 65.8L1536.72 100L1533.12 100L1533.12 -1.8L1558.92 -1.8Q1572.92 -1.8 1582.82 8.1Q1592.72 18 1592.72 32Q1592.72 46 1582.82 55.9Q1574 64.73 1561.91 65.68L1595.02 101.8ZM1558.92 62.2L1536.72 62.2L1536.72 1.8L1558.92 1.8Q1571.43 1.8 1580.28 10.65Q1589.12 19.49 1589.12 32Q1589.12 44.51 1580.28 53.35Q1571.43 62.2 1558.92 62.2ZM1621.37 101.8L1667.17 101.8L1667.17 98.2L1624.97 98.2L1624.97 65.8L1661.17 65.8L1661.17 62.2L1624.97 62.2L1624.97 1.8L1667.17 1.8L1667.17 -1.8L1621.37 -1.8L1621.37 101.8Z"/></g></svg></div>
+<div class="piede-mare"><div class="piede-colonne">
+<div><h2>Le case</h2><ul><li><a href="/lido-113-fronte-mare">Fronte Mare</a></li><li><a href="/lido-113-loft">Sopra il Mare</a></li><li><a href="/orti-36-sky-suite">Sky Suite</a></li><li><a href="/orti-36-sea-suite">Sea Suite</a></li><li><a href="/attico-vista-mare">Attico Vista Mare</a></li><li><a href="/case-vacanze-alghero">Confrontale</a></li></ul></div>
+<div><h2>Il soggiorno</h2><ul><li><a href="/prenota">Date e prezzi</a></li><li><a href="/info-utili">Domande e risposte</a></li><li><a href="/chi-sono">Chi ti ospita</a></li><li><a href="/vacanze-alghero-bambini-famiglia">Con i bambini</a></li></ul></div>
+<div><h2>Guida di Alghero</h2><ul><li><a href="/spiagge">Spiagge</a></li><li><a href="/dove-mangiare">Mangiare</a></li><li><a href="/bar-e-aperitivi">Aperitivi</a></li><li><a href="/gelaterie">Gelato</a></li><li><a href="/esperienze">Cose da fare</a></li><li><a href="/luoghi-segreti">Luoghi segreti</a></li><li><a href="/gite-da-alghero">Gite di un giorno</a></li></ul></div>
+<div><h2>Contatti</h2><ul><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li><li><a href="https://wa.me/393293370792" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+393293370792">+39 329 337 0792</a></li></ul></div>
 </div>
-<script>
-(function() {
-    var banner = document.getElementById('cookie-banner');
-    var consent = localStorage.getItem('cookie-consent');
-    if (consent) { banner.style.display = 'none'; return; }
-    banner.classList.add('cookie-banner--visible');
-    document.getElementById('cookie-accept').addEventListener('click', function() {
-        localStorage.setItem('cookie-consent', 'accepted');
-        banner.classList.remove('cookie-banner--visible');
-        setTimeout(function() { banner.style.display = 'none'; }, 300);
-        window.loadGA4();
-    });
-    document.getElementById('cookie-reject').addEventListener('click', function() {
-        localStorage.setItem('cookie-consent', 'rejected');
-        banner.classList.remove('cookie-banner--visible');
-        setTimeout(function() { banner.style.display = 'none'; }, 300);
-    });
-})();
-</script>
+<ul class="piede-lingue" aria-label="Lingua"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it" aria-current="true">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
+<div class="piede-legale"><p>Codici identificativi nazionali (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardegna. Partita IVA 02821390909.</p><p><a href="/privacy-policy">Privacy e cookie</a> <button type="button" data-consenso>Cambia la risposta sulle statistiche</button></p></div></div></footer>
+<aside class="barra" data-barra aria-label="La tua prenotazione" hidden><p data-barra-testo></p><a class="btn" href="/prenota" data-barra-via>Scegli le date</a></aside>
+<section class="consenso" data-domanda aria-label="Statistiche" hidden><p>Posso contare le visite con i cookie di Google Analytics? Mi dicono quali pagine servono davvero. Il sito funziona uguale anche senza. <a href="/privacy-policy#statistiche">Privacy e cookie</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">No, grazie</button><button type="button" class="btn btn-2" data-risposta="accepted">Sì, va bene</button></div></section>
+<dialog class="foglio" data-foglio aria-labelledby="it-foglio-t"><div class="foglio-testa"><h2 id="it-foglio-t">Le tue date</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Chiudi</button></div>
+<div class="cal" data-cal></div>
+<div class="foglio-piede"><button type="button" class="testuale" data-azzera>Cancella le date</button><a class="btn" href="/prenota" data-vedi>Vedi le case libere</a></div></dialog>
+<dialog class="lente" data-lente aria-label="Foto"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Chiudi</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Foto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Foto successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
+<script src="/script/sito-it.js?v=45bbadac46" defer></script>
 </body>
 </html>

@@ -1,0 +1,111 @@
+/**
+ * Le cinque lingue del sito: indirizzi delle pagine, nomi dei mesi, traduzioni.
+ *
+ * I testi nascono in coppia [inglese, italiano] dentro dati.mjs, pagine.mjs e privacy.mjs.
+ * Tedesco, francese e spagnolo stanno in lingue/<lingua>.json: { "testo inglese": "traduzione" }.
+ * Se cambi una frase inglese, cambia anche la chiave: il generatore si ferma e dice quali traduzioni mancano.
+ * Le parole fra graffe, come {sconto}, le riempie il generatore: vanno lasciate così anche nelle traduzioni.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const LINGUE = ['en', 'it', 'de', 'fr', 'es'];
+export const NOMI = { en: 'English', it: 'Italiano', de: 'Deutsch', fr: 'Français', es: 'Español' };
+export const LOCALE = { en: 'en_US', it: 'it_IT', de: 'de_DE', fr: 'fr_FR', es: 'es_ES' };
+
+/** Come si aprono e si chiudono le virgolette */
+export const VIRGOLETTE = { en: ['“', '”'], it: ['«', '»'], de: ['„', '“'], fr: ['«\u00a0', '\u00a0»'], es: ['«', '»'] };
+
+export const MESI = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+};
+export const MESI_CORTI = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  it: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+  de: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+};
+
+/* ---------------------------------------------------------------- indirizzi */
+
+const uguale = (x) => ({ en: x, it: x, de: x, fr: x, es: x });
+
+/** Gli indirizzi sono quelli che il sito ha sempre avuto, dove la pagina esisteva già: così Google non ricomincia da capo. */
+export const PAGINE = {
+  home: uguale('index'),
+  case: { en: 'holiday-apartment-alghero-beachfront', it: 'case-vacanze-alghero', de: 'ferienwohnung-alghero-am-meer', fr: 'appartement-vacances-alghero-mer', es: 'apartamento-vacaciones-alghero-mar' },
+  fronte: uguale('lido-113-fronte-mare'),
+  sopra: uguale('lido-113-loft'),
+  sky: uguale('orti-36-sky-suite'),
+  sea: uguale('orti-36-sea-suite'),
+  attico: uguale('attico-vista-mare'),
+  prenota: { en: 'book', it: 'prenota', de: 'buchen', fr: 'reserver', es: 'reservar' },
+  guida: { en: 'guide', it: 'guida-alghero', de: 'guide', fr: 'guide', es: 'guia' },
+  spiagge: { en: 'guide/beaches', it: 'spiagge', de: 'guide/straende', fr: 'guide/plages', es: 'guia/playas' },
+  mangiare: { en: 'guide/where-to-eat', it: 'dove-mangiare', de: 'guide/restaurants', fr: 'guide/restaurants', es: 'guia/restaurantes' },
+  bere: { en: 'guide/bars-aperitivo', it: 'bar-e-aperitivi', de: 'guide/bars-aperitivo', fr: 'guide/bars-aperitivo', es: 'guia/bares-aperitivo' },
+  gelato: { en: 'guide/gelato', it: 'gelaterie', de: 'guide/eis', fr: 'guide/glaces', es: 'guia/heladerias' },
+  esperienze: { en: 'guide/experiences', it: 'esperienze', de: 'guide/erlebnisse', fr: 'guide/experiences', es: 'guia/experiencias' },
+  nascosti: { en: 'guide/secret-spots', it: 'luoghi-segreti', de: 'guide/geheimtipps', fr: 'guide/coins-secrets', es: 'guia/rincones-secretos' },
+  gite: { en: 'guide/day-trips', it: 'gite-da-alghero', de: 'guide/ausfluege', fr: 'guide/excursions', es: 'guia/excursiones' },
+  famiglie: { en: 'alghero-holiday-with-children', it: 'vacanze-alghero-bambini-famiglia', de: 'alghero-urlaub-mit-kindern', fr: 'vacances-alghero-enfants-famille', es: 'vacaciones-alghero-ninos-familia' },
+  chi: { en: 'about', it: 'chi-sono', de: 'ueber-mich', fr: 'a-propos', es: 'sobre-mi' },
+  info: { en: 'info', it: 'info-utili', de: 'info', fr: 'infos', es: 'info' },
+  privacy: { en: 'privacy-policy', it: 'privacy-policy', de: 'datenschutz', fr: 'confidentialite', es: 'privacidad' },
+};
+
+/** Il percorso di una pagina: /, /en/, /guida-alghero, /en/guide, /de/guide/straende */
+export const percorso = (k, l) => {
+  const f = PAGINE[k][l];
+  const base = l === 'it' ? '/' : `/${l}/`;
+  return f === 'index' ? base : base + f;
+};
+/** L'ancora di un posto nella guida, uguale in tutte le lingue: «Neptune’s Grotto» -> neptunes-grotto */
+export const ancora = (nome) => (Array.isArray(nome) ? nome[0] : nome).normalize('NFD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Il file da scrivere per quella pagina */
+export const fileDi = (k, l) => `${l === 'it' ? '' : `${l}/`}${PAGINE[k][l]}.html`;
+
+/* -------------------------------------------------------------- traduzioni */
+
+const QUI = path.dirname(fileURLToPath(import.meta.url));
+const DIZIONARI = Object.fromEntries(['de', 'fr', 'es'].map((l) => {
+  const f = path.join(QUI, 'lingue', `${l}.json`);
+  return [l, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}];
+}));
+
+/** Tutti i testi incontrati scrivendo le pagine: inglese -> { it, nota }. Serve per l'elenco da tradurre. */
+export const incontrati = new Map();
+/** Le traduzioni che mancano, lingua per lingua */
+export const mancano = { de: new Set(), fr: new Set(), es: new Set() };
+/** La stessa frase inglese con due versioni italiane: chi traduce deve saperlo */
+export const doppi = new Map();
+export const inPiu = () => Object.fromEntries(Object.entries(DIZIONARI).map(([l, d]) => [l, Object.keys(d).filter((k) => !incontrati.has(k))]));
+
+const riempi = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => {
+  if (!v || v[k] === undefined) throw new Error(`Manca il valore {${k}} in «${s}»`);
+  return v[k];
+});
+
+/**
+ * La voce di una lingua.
+ *   _('inglese', 'italiano', { valori }, 'nota per chi traduce')
+ *   t(['inglese', 'italiano', 'nota'], { valori })   e lascia passare com'è quello che non è una coppia
+ */
+export function voce(l, sempre = {}) {
+  const _ = (en, it, v, nota) => {
+    const gia = incontrati.get(en);
+    if (gia && gia.it !== it) doppi.set(en, [...new Set([...(doppi.get(en) || []), gia.it, it])]);
+    if (!gia || (nota && !gia.nota)) incontrati.set(en, { it, ...(nota ? { nota } : {}) });
+    let s = l === 'en' ? en : l === 'it' ? it : DIZIONARI[l][en];
+    if (s === undefined || s === '') { if (en) mancano[l].add(en); s = en; }
+    return s.includes('{') ? riempi(s, { ...sempre, ...v }) : s;
+  };
+  const t = (x, v) => (Array.isArray(x) ? _(x[0], x[1], v, x[2]) : x);
+  return { _, t };
+}

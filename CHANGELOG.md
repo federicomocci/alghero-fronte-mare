@@ -4,6 +4,43 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ---
 
+## 24 Dicembre 2026
+
+### Sito rifatto da capo
+- 20 pagine in 5 lingue (inglese, italiano, tedesco, francese, spagnolo), tutte scritte dallo stesso programma: `node _sorgenti/genera.mjs`. Le istruzioni sono in `LEGGIMI.md`
+- Nuovo logo, un solo colore (blu mare) su bianco, un solo carattere, foto grandi
+- Pensato per chi arriva dall'America e dal Nord Europa: inglese come prima lingua, totali anche in dollari, sterline e altre valute, miglia e gradi Fahrenheit, voli diretti
+- Al telefono la barra in basso porta sempre a date e prezzi
+
+### Prenotazione
+- Una pagina sola: date, ospiti, casa, totale, acconto e saldo, messaggio già scritto da mandare per email o WhatsApp
+- Le due case del Lido si possono chiedere insieme, fino a otto persone
+- Chi scrive in tedesco, francese o spagnolo manda a Federico anche una riga in italiano con casa, date e totale
+
+### Prezzi e notti libere in diretta
+- Arrivano dall'app di gestione, uno per casa, tramite il server del sito (`/api/prezzi`). Il sito toglie il 10% dal prezzo di Airbnb
+- I link dell'app stanno solo nelle variabili d'ambiente di Vercel
+- Se l'app non risponde il sito tiene l'ultima risposta buona, per 24 ore al massimo
+- `/api/stato` dice casa per casa se il collegamento funziona. Ogni mattina GitHub lo controlla e apre una segnalazione se c'è qualcosa da sistemare
+- Tolto il vecchio calendario, che leggeva le notti occupate da una vista dell'app che non esiste più
+
+### Google e assistenti AI
+- Dati strutturati nuovi per ogni pagina: casa vacanza, domande frequenti, percorso, elenco delle case e dei posti
+- `llms.txt` e `llms-full.txt` riscritti dagli stessi dati delle pagine
+- Gli indirizzi delle pagine che restano non cambiano. Quelli tolti rimandano alla pagina più vicina (vedi `vercel.json`)
+- Titoli, descrizioni e collegamenti fra le lingue controllati da una prova automatica
+
+### Privacy
+- Google Analytics parte solo se il visitatore dice di sì, e la domanda arriva dopo che ha cominciato a leggere
+- La pagina dei cookie è confluita nella privacy policy
+
+### Correzioni ai testi
+- La Pelosa è a 55 km (prima 45)
+- L'imposta di soggiorno è spiegata: 2 euro a persona a notte per le prime sette notti, tariffa 2026
+- Tolta la frase sulle commissioni del 15-20% aggiunte dalle piattaforme
+
+---
+
 ## 21 Ottobre 2026
 
 ### Statistiche senza cookie e pagine legali

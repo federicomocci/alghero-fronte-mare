@@ -1,5 +1,6 @@
 node_modules/
 .vercel/
+.DS_Store
 # i link segreti dell'app stanno solo nelle variabili d'ambiente di Vercel
 .env*
 *.env

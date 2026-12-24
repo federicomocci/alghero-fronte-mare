@@ -1,0 +1,113 @@
+# Il sito di Alghero Fronte Mare
+
+Venti pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
+
+## Prima di metterlo in linea
+
+1. Su Vercel, metti i cinque link dell'app nelle variabili d'ambiente (tabella qui sotto) e ripubblica l'anteprima.
+2. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
+3. Prova una richiesta dal telefono: date, casa, totale, messaggio.
+4. Rispondi alle domande in fondo a questa pagina.
+5. Unisci questo ramo a `main`: Vercel lo mette in linea da solo.
+6. In Google Search Console invia di nuovo `sitemap.xml` e, dopo un paio di settimane, guarda la pagina «Indicizzazione».
+7. Fai lo stesso su Bing Webmaster Tools, che può importare il sito da Search Console: il motore di Bing serve anche ad alcuni assistenti AI.
+
+Per tornare indietro: su Vercel, Deployments, scegli la pubblicazione di prima e premi «Promote to Production».
+
+## I prezzi
+
+Ogni casa ha un link segreto dell'app, che dà le notti libere e il prezzo pieno di Airbnb. Lo legge solo il server del sito: il link non compare nelle pagine, nelle risposte né nei registri.
+
+**Lo sconto del 10% si toglie qui, e solo qui.** L'app deve continuare a dare il prezzo pieno, altrimenti lo sconto si conta due volte. Per cambiarlo: `SCONTO` in `api/_prezzi.mjs` e `regolePrezzo.sconto` in `_sorgenti/dati.mjs` (una prova controlla che siano uguali). Lo sconto da sette notti in su, il minimo di notti e l'acconto sono in `regolePrezzo`.
+
+### Dove vanno i link
+
+Su Vercel, nel progetto: Settings → Environment Variables. Una variabile per casa, valida per Production e Preview. Poi si ripubblica, perché Vercel le legge solo a ogni nuova pubblicazione.
+
+| Variabile | Casa nell'app |
+| --- | --- |
+| `PREZZI_FRONTE_MARE` | Alghero Fronte Mare |
+| `PREZZI_SOPRA_IL_MARE` | Alghero Sopra il Mare |
+| `PREZZI_SKY_SUITE` | Orti 36 SKY Suite |
+| `PREZZI_SEA_SUITE` | Orti 36 SEA Suite |
+| `PREZZI_ATTICO` | Attico Vista Mare |
+
+Questo repository è pubblico: i link non vanno mai scritti in un file del progetto.
+
+### Come sapere se funziona
+
+Apri `/api/stato`: dice casa per casa se il link risponde, senza mostrarlo.
+
+Ogni mattina lo fa da solo anche GitHub (`.github/workflows/controllo-prezzi.yml`): se c'è qualcosa da sistemare apre una segnalazione nella scheda Issues, e GitHub manda un'email a chi segue il progetto (pulsante «Watch» in alto). Quando è tutto a posto la chiude. Funziona da quando il ramo è unito a `main`. Per provarlo subito: scheda Actions, «Controllo dei prezzi», «Run workflow».
+
+| Che cosa succede | Che cosa fa il sito |
+| --- | --- |
+| Tutto bene | Prezzi aggiornati ogni 10 minuti |
+| L'app non risponde (429, 503, rete) | Tiene l'ultima risposta buona, per 24 ore al massimo |
+| Link cambiato o disattivato (404) | «Prezzo su richiesta» per quella casa, e avviso |
+| Due link scambiati | Se ne accorge dal nome della casa, non mostra i prezzi dell'altra e avvisa |
+| Prezzo non ancora deciso | «Prezzo su richiesta» per quella notte |
+
+In tutti i casi le date si possono scegliere e la richiesta parte lo stesso.
+
+### I prezzi «da …» scritti nelle pagine
+
+Quelli che leggono Google e gli assistenti AI stanno in `_sorgenti/prezzi-base.json`. La pagina li corregge da sola quando si apre, ma ogni tanto conviene rifarli, per esempio a inizio stagione: le istruzioni sono all'inizio di `_sorgenti/leggi-prezzi.mjs`.
+
+## Come si cambia il sito
+
+I file `.html`, `script/`, `sitemap.xml`, `llms.txt` e `llms-full.txt` li scrive un programma: non modificarli a mano. Si cambia un sorgente e poi:
+
+```bash
+node _sorgenti/genera.mjs
+```
+
+Serve solo Node 18 o più recente, senza installare niente.
+
+| Per cambiare | Apri |
+| --- | --- |
+| case, luoghi, domande, recensioni, voli | `_sorgenti/dati.mjs` |
+| frasi e struttura delle pagine | `_sorgenti/pagine.mjs`, `_sorgenti/pagine-guida.mjs`, `_sorgenti/privacy.mjs` |
+| tedesco, francese, spagnolo | `_sorgenti/lingue/de.json`, `fr.json`, `es.json` |
+| parole del calendario e messaggio per Federico | `_sorgenti/parole/` |
+| indirizzi delle pagine | `_sorgenti/lingue.mjs` e, per i rimandi dai vecchi, `vercel.json` |
+| aspetto | `_sorgenti/stile.css` |
+| calendario e richiesta | `_sorgenti/sito.js`, `_sorgenti/calcoli.mjs` |
+| dati per Google e per gli assistenti AI | `_sorgenti/schema.mjs`, `_sorgenti/testi-ai.mjs` |
+| logo, foto, icone | `_sorgenti/logo/logo.py`, `_sorgenti/foto.py`, `_sorgenti/icone.mjs` |
+
+### Le lingue
+
+Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace', 'La terrazza']`. Le altre tre lingue si agganciano alla frase inglese. Se la cambi, il programma si ferma e dice quale traduzione manca: aggiungila nei tre file di `_sorgenti/lingue/`, con la frase inglese nuova come chiave.
+
+### Le prove
+
+```bash
+npm install
+```
+
+```bash
+node --test "_sorgenti/prove/*.test.mjs"
+```
+
+Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, e che nessun link segreto sia finito in un file.
+
+## Da tenere aggiornato
+
+| Che cosa | Quando | Dove |
+| --- | --- | --- |
+| voli diretti | a inizio stagione | `voli` in `_sorgenti/dati.mjs` |
+| imposta di soggiorno | quando esce la tariffa del nuovo anno | `regolePrezzo.imposta` |
+| prenotazione della Pelosa | in primavera | `_sorgenti/pagine-guida.mjs` |
+| voto e numero di recensioni | ogni tanto | `_sorgenti/dati.mjs` |
+| data dell'ultima revisione | dopo ogni modifica importante | `sito.aggiornato` in `_sorgenti/dati.mjs` |
+
+## Da chiedere a Federico
+
+- Rileggere i testi in prima persona, i consigli mese per mese e il programma di tre giorni.
+- Sky Suite, Sea Suite e Attico: con quale ruolo le propone, e se pulizia compresa, minimo di tre notti e sconto settimanale valgono anche lì.
+- Condizioni di cancellazione scritte, cauzione, ascensore, culla, riscaldamento, orario del silenzio.
+- Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
+- Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
+- Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
+- Foto originali più grandi di 1600 pixel, un suo ritratto, qualche foto dei posti della guida.

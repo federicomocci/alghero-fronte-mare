@@ -22,9 +22,149 @@
       "permanent": true
     },
     {
-      "source": "/dove-siamo",
+      "source": "/dove-siamo{/}?",
       "destination": "/info-utili",
       "permanent": true
+    },
+    {
+      "source": "/appartamento-vacanze-alghero-mare{/}?",
+      "destination": "/case-vacanze-alghero",
+      "permanent": true
+    },
+    {
+      "source": "/affitto-casa-sardegna-nord-ovest{/}?",
+      "destination": "/case-vacanze-alghero",
+      "permanent": true
+    },
+    {
+      "source": "/last-minute-alghero{/}?",
+      "destination": "/prenota",
+      "permanent": true
+    },
+    {
+      "source": "/prenotazione-diretta-alghero{/}?",
+      "destination": "/prenota",
+      "permanent": true
+    },
+    {
+      "source": "/cosa-fare-alghero{/}?",
+      "destination": "/esperienze",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy{/}?",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/en/holiday-rental-sardinia-northwest{/}?",
+      "destination": "/en/holiday-apartment-alghero-beachfront",
+      "permanent": true
+    },
+    {
+      "source": "/en/last-minute-alghero{/}?",
+      "destination": "/en/book",
+      "permanent": true
+    },
+    {
+      "source": "/en/direct-booking-alghero{/}?",
+      "destination": "/en/book",
+      "permanent": true
+    },
+    {
+      "source": "/de/ferienhaus-sardinien-nordwesten{/}?",
+      "destination": "/de/ferienwohnung-alghero-am-meer",
+      "permanent": true
+    },
+    {
+      "source": "/de/last-minute-alghero{/}?",
+      "destination": "/de/buchen",
+      "permanent": true
+    },
+    {
+      "source": "/de/direktbuchung-alghero{/}?",
+      "destination": "/de/buchen",
+      "permanent": true
+    },
+    {
+      "source": "/fr/location-maison-sardaigne-nord-ouest{/}?",
+      "destination": "/fr/appartement-vacances-alghero-mer",
+      "permanent": true
+    },
+    {
+      "source": "/fr/last-minute-alghero{/}?",
+      "destination": "/fr/reserver",
+      "permanent": true
+    },
+    {
+      "source": "/fr/reservation-directe-alghero{/}?",
+      "destination": "/fr/reserver",
+      "permanent": true
+    },
+    {
+      "source": "/es/alquiler-casa-cerdena-noroeste{/}?",
+      "destination": "/es/apartamento-vacaciones-alghero-mar",
+      "permanent": true
+    },
+    {
+      "source": "/es/last-minute-alghero{/}?",
+      "destination": "/es/reservar",
+      "permanent": true
+    },
+    {
+      "source": "/es/reserva-directa-alghero{/}?",
+      "destination": "/es/reservar",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(foto|icone|logo|caratteri)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/script/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
