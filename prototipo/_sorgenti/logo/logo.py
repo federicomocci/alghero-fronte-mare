@@ -152,7 +152,7 @@ def doc(w, h, dentro, vb=None):
 
 def riga(L, colore):
     k = 1; x0, y0 = 420, 60
-    larga = x0 + L['w'] + 300 + 760 + 180
+    larga = int(x0 + L['fine'] + 300 + 760 + 180)  # finisce dove finisce la linea
     return doc(round(larga), 220, '<path fill="%s" fill-rule="evenodd" transform="translate(%d %d)" d="%s"/>%s' % (
         colore, x0, y0, L['d'], linea(L, k, x0, y0, 420 + L['inizio'], 300, 760, 1.35, 120, colore, L['s'])))
 
