@@ -1,0 +1,5 @@
+node_modules/
+.vercel/
+# i link segreti dell'app stanno solo nelle variabili d'ambiente di Vercel
+.env*
+*.env

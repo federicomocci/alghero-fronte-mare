@@ -1,127 +1,86 @@
 /**
- * Dati strutturati (schema.org) per Google e per gli assistenti AI.
+ * Dati strutturati (schema.org) per Google e per gli assistenti AI, nella lingua della pagina.
  * I nomi dei servizi sono quelli in inglese previsti da Google per le case vacanza.
  * I voti non ci sono di proposito: Google non accetta recensioni scritte dal sito su se stesso.
  */
-import { sito, case_, elencoCase, altre, domande, luoghi } from './dati.mjs';
+import { sito, case_, casa as perId, domande, luoghi } from './dati.mjs';
+import { percorso } from './pagine.mjs';
 
 const U = sito.url;
-const FED = { '@type': 'Person', '@id': `${U}/#federico`, name: 'Federico', url: `${U}/chi-sono`, telephone: sito.tel, email: sito.email };
+const FED = `${U}/#federico`;
+const ATT = `${U}/#attivita`;
+const idCasa = (c) => `${U}/${c.slug}#casa`;
+const foto = (c, n) => `${U}/foto/${c}/${n}-1600.webp`;
+const indirizzo = (via) => ({ '@type': 'PostalAddress', streetAddress: via, addressLocality: sito.citta, postalCode: sito.cap, addressRegion: sito.provincia, addressCountry: 'IT' });
 
-const indirizzo = { '@type': 'PostalAddress', streetAddress: sito.via, addressLocality: sito.citta, postalCode: sito.cap, addressRegion: sito.provincia, addressCountry: 'IT' };
-const url = (p) => (p.file === 'index' ? `${U}/` : `${U}/${p.file}`);
-const immagine = (c, n) => `${U}/images/${c}/${n}.webp`;
+export function datiStrutturati(k, p, l, base) {
+  const i = l === 'it' ? 1 : 0;
+  const t = (x) => (Array.isArray(x) ? x[i] : x);
+  const _ = (en, it) => (i ? it : en);
+  const url = (q) => U + percorso(q, l);
+  const fascia = (id) => { const v = Object.values(base.casa[id] || {}); return v.length ? `€${Math.min(...v)}–€${Math.max(...v)}` : undefined; };
+  const tutti = Object.values(base.casa).flatMap((x) => Object.values(x));
 
-function attivita() {
-  return {
-    '@type': 'LodgingBusiness',
-    '@id': `${U}/#attivita`,
-    name: sito.nome,
-    description: 'Due appartamenti in affitto per vacanza in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia del Lido, prenotabili direttamente dal proprietario.',
-    url: `${U}/`,
-    telephone: sito.tel,
-    email: sito.email,
-    image: [`${U}/images/og/alghero.jpg`, immagine('loft', 'terrazza-vista-mare'), immagine('fronte-mare', 'hero-terrazza')],
-    address: indirizzo,
-    geo: { '@type': 'GeoCoordinates', latitude: sito.lat, longitude: sito.lon },
-    priceRange: '€80–€500 a notte',
-    currenciesAccepted: 'EUR',
-    checkinTime: '15:00',
-    checkoutTime: '10:00',
-    petsAllowed: true,
-    founder: { '@id': `${U}/#federico` },
-    containsPlace: elencoCase.map((c) => ({ '@id': `${U}/${c.slug}#casa` })),
+  const attivita = {
+    '@type': 'LodgingBusiness', '@id': ATT, name: sito.nome,
+    description: _('Five sea-view homes for vacation rental in Alghero, Sardinia, booked directly with the host. Two are at Via Lido 113, ten meters (33 feet) from Lido beach.', 'Cinque case vacanza vista mare ad Alghero, in Sardegna, prenotabili direttamente. Due sono in Via Lido 113, a 10 metri dalla spiaggia del Lido.'),
+    url: url('home'), telephone: sito.tel, email: sito.email, logo: `${U}/logo/simbolo-quadrato.svg`,
+    image: [`${U}/icone/og-alghero.jpg`, ...case_.slice(0, 2).map((c) => foto(c.cartella, c.apertura))],
+    address: indirizzo(sito.via), geo: { '@type': 'GeoCoordinates', latitude: sito.lat, longitude: sito.lon },
+    ...(tutti.length ? { priceRange: `€${Math.min(...tutti)}–€${Math.max(...tutti)}` } : {}),
+    currenciesAccepted: 'EUR', checkinTime: '15:00', checkoutTime: '10:00', petsAllowed: true, availableLanguage: ['en', 'it'],
+    founder: { '@id': FED }, containsPlace: case_.map((c) => ({ '@id': idCasa(c) })),
   };
-}
+  const federico = { '@type': 'Person', '@id': FED, name: 'Federico', url: url('chi'), telephone: sito.tel, email: sito.email, worksFor: { '@id': ATT }, homeLocation: { '@type': 'City', name: 'Alghero' } };
 
-function casa(c) {
-  const foto = c.stanze.flatMap((s) => s.foto).map(([n]) => immagine(c.cartella, n));
-  const servizi = [
-    ['ac', true], ['wifi', true], ['balcony', true], ['beachAccess', true], ...(c.id === 'fronte' ? [['childFriendly', true]] : []),
-    ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin],
-  ].map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value }));
-  return {
-    '@type': 'VacationRental',
-    '@id': `${U}/${c.slug}#casa`,
-    additionalType: 'Apartment',
-    identifier: c.cin,
-    name: c.nome,
-    description: c.sintesi,
-    url: `${U}/${c.slug}`,
-    image: foto,
-    address: indirizzo,
-    latitude: sito.lat,
-    longitude: sito.lon,
-    telephone: sito.tel,
-    priceRange: `€${c.prezzi[3]}–€${c.prezzi[8]} a notte`,
-    checkinTime: '15:00',
-    checkoutTime: '10:00',
-    petsAllowed: true,
-    parentOrganization: { '@id': `${U}/#attivita` },
+  const casa = (c) => ({
+    '@type': 'VacationRental', '@id': idCasa(c), additionalType: c.id === 'attico' ? 'Penthouse' : 'Apartment', identifier: c.cin,
+    name: c.nome, description: t(c.sintesi), url: url(c.id),
+    image: [foto(c.cartella, c.apertura), ...c.spazi.flatMap((s) => s.foto).map(([n]) => foto(c.cartella, n))],
+    address: indirizzo(c.via), ...(c.lido ? { latitude: sito.lat, longitude: sito.lon } : {}),
+    telephone: sito.tel, ...(fascia(c.id) ? { priceRange: fascia(c.id) } : {}),
+    checkinTime: '15:00', checkoutTime: '10:00', petsAllowed: true, parentOrganization: { '@id': ATT },
     containsPlace: {
-      '@type': 'Accommodation',
-      additionalType: 'EntirePlace',
-      floorLevel: String(c.piano),
-      floorSize: { '@type': 'QuantitativeValue', value: c.mq, unitCode: 'MTK' },
+      '@type': 'Accommodation', additionalType: 'EntirePlace', floorLevel: String(c.piano),
+      ...(c.mq ? { floorSize: { '@type': 'QuantitativeValue', value: c.mq, unitCode: 'MTK' } } : {}),
       occupancy: { '@type': 'QuantitativeValue', value: c.posti },
-      numberOfBedrooms: c.camere,
-      numberOfBathroomsTotal: c.bagni,
-      bed: c.letti.map(([typeOfBed, numberOfBeds]) => ({ '@type': 'BedDetails', typeOfBed, numberOfBeds })),
-      amenityFeature: servizi,
+      ...(c.camere ? { numberOfBedrooms: c.camere } : {}), numberOfBathroomsTotal: c.bagni,
+      ...(c.letti ? { bed: c.letti.map(([typeOfBed, numberOfBeds]) => ({ '@type': 'BedDetails', typeOfBed, numberOfBeds })) } : {}),
+      amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ['washerDryer', true], ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
+        .filter(([n]) => n !== 'washerDryer').map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value })),
     },
-  };
-}
+  });
 
-const briciole = (voci) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: voci.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
-});
+  const briciole = (...voci) => ({ '@type': 'BreadcrumbList', itemListElement: [['Home', url('home')], ...voci].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, ...(item ? { item } : {}) })) });
+  const LE_CASE = _('Homes', 'Le case');
+  const TIPI = { spiagge: 'Beach', mangiare: 'Restaurant', bere: 'BarOrPub', gelato: 'IceCreamShop', nascosti: 'TouristAttraction', esperienze: 'TouristAttraction' };
 
-const TIPI = { spiagge: 'Beach', mangiare: 'Restaurant', bere: 'BarOrPub', gelato: 'IceCreamShop', nascosti: 'TouristAttraction', esperienze: 'TouristAttraction' };
-
-export function datiStrutturati(k, p, PAGINE) {
-  const u = url(PAGINE[k]);
   const pagina = {
     '@type': { info: 'FAQPage', chi: 'ProfilePage', case: 'CollectionPage' }[k] || 'WebPage',
-    '@id': `${u}#pagina`, url: u, name: p.titolo, description: p.descrizione, inLanguage: 'it', isPartOf: { '@id': `${U}/#sito` }, dateModified: sito.aggiornato,
+    '@id': `${url(k)}#pagina`, url: url(k), name: p.titolo, description: p.descrizione, inLanguage: l, isPartOf: { '@id': `${U}/#sito` }, dateModified: sito.aggiornato,
   };
-  const grafo = [
-    { '@type': 'WebSite', '@id': `${U}/#sito`, url: `${U}/`, name: sito.nome, inLanguage: 'it', publisher: { '@id': `${U}/#attivita` } },
-    attivita(),
-    FED,
-    pagina,
-  ];
-  const casaU = `${U}/`;
-  if (k === 'home') grafo.push(...elencoCase.map(casa));
-  if (k === 'fronte' || k === 'sopra') {
-    grafo.push(casa(case_[k]), briciole([['Home', casaU], ['Le case', `${U}/case-vacanze-alghero`], [case_[k].nome]]));
-    pagina.mainEntity = { '@id': `${U}/${case_[k].slug}#casa` };
+  const grafo = [{ '@type': 'WebSite', '@id': `${U}/#sito`, url: `${U}/`, name: sito.nome, inLanguage: ['en', 'it'], publisher: { '@id': ATT } }, attivita, federico, pagina];
+
+  if (k === 'home' || k === 'prenota' || k === 'case') grafo.push(...case_.map(casa));
+  if (perId[k]) {
+    grafo.push(casa(perId[k]), briciole([LE_CASE, url('case')], [perId[k].nome]));
+    pagina.mainEntity = { '@id': idCasa(perId[k]) };
   }
-  if (k === 'prenota') {
-    grafo.push(briciole([['Home', casaU], ['Date e prezzi']]));
-    pagina.about = elencoCase.map((c) => ({ '@id': `${U}/${c.slug}#casa` }));
-    grafo.push(...elencoCase.map(casa));
+  if (k === 'prenota') grafo.push(briciole([_('Dates and prices', 'Date e prezzi')]));
+  if (k === 'case') {
+    grafo.push(briciole([LE_CASE]), { '@type': 'ItemList', name: p.titolo, itemListElement: case_.map((c, n) => ({ '@type': 'ListItem', position: n + 1, url: url(c.id), name: c.nome })) });
   }
   if (k === 'guida') {
-    grafo.push(briciole([['Home', casaU], ['Guida di Alghero']]), {
-      '@type': 'ItemList', name: 'I posti di Alghero consigliati da Federico', numberOfItems: luoghi.length,
-      itemListElement: luoghi.map((l, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': TIPI[l.c], name: l.nome, description: l.testo, address: { '@type': 'PostalAddress', addressRegion: 'SS', addressCountry: 'IT' } } })),
+    pagina.author = { '@id': FED };
+    grafo.push(briciole([_('Alghero guide', 'Guida di Alghero')]), {
+      '@type': 'ItemList', name: _('Places in and around Alghero chosen by Federico', 'I posti di Alghero scelti da Federico'), numberOfItems: luoghi.length,
+      itemListElement: luoghi.map((x, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': TIPI[x.c] || 'Place', name: t(x.nome), description: t(x.testo), address: { '@type': 'PostalAddress', addressRegion: 'SS', addressCountry: 'IT' } } })),
     });
-    pagina.author = { '@id': `${U}/#federico` };
   }
   if (k === 'info') {
-    pagina.mainEntity = domande.flatMap((g) => g.voci).map(([d, r]) => ({ '@type': 'Question', name: d, acceptedAnswer: { '@type': 'Answer', text: r } }));
-    grafo.push(briciole([['Home', casaU], ['Domande']]));
+    pagina.mainEntity = domande.flatMap((g) => g.voci).filter((x) => !x.solo || x.solo === l).map((x) => ({ '@type': 'Question', name: t(x.d), acceptedAnswer: { '@type': 'Answer', text: t(x.r) } }));
+    grafo.push(briciole([_('Questions', 'Domande')]));
   }
-  if (k === 'case') {
-    grafo.push(briciole([['Home', casaU], ['Le case']]), ...elencoCase.map(casa), {
-      '@type': 'ItemList', name: 'Case vacanza ad Alghero',
-      itemListElement: [...elencoCase.map((c) => ({ url: `${U}/${c.slug}`, name: c.nome })), ...altre.map((a) => ({ url: `${U}/${a.slug}`, name: a.nome }))].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
-    });
-  }
-  if (k === 'chi') {
-    pagina.mainEntity = { '@id': `${U}/#federico` };
-    grafo.push(briciole([['Home', casaU], ['Chi sono']]));
-  }
+  if (k === 'chi') { pagina.mainEntity = { '@id': FED }; grafo.push(briciole([_('Your host', 'Chi ti ospita')])); }
   return { '@context': 'https://schema.org', '@graph': grafo };
 }

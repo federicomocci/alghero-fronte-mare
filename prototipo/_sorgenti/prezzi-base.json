@@ -1,0 +1,9 @@
+{
+  "nota": "Prezzo più basso a notte, mese per mese, scritto nelle pagine per Google e per gli assistenti. Appena il server legge l'app, la pagina lo sostituisce con quello del momento.",
+  "data": "2026-12-24",
+  "fonte": "sito attuale",
+  "casa": {
+    "fronte": { "3": 100, "4": 170, "5": 200, "6": 300, "7": 400, "8": 500, "9": 400, "10": 250, "11": 200 },
+    "sopra": { "3": 80, "4": 135, "5": 160, "6": 240, "7": 320, "8": 400, "9": 320, "10": 200, "11": 160 }
+  }
+}

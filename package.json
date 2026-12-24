@@ -1,0 +1,8 @@
+{
+  "name": "alghero-fronte-mare",
+  "private": true,
+  "description": "Il sito di Alghero Fronte Mare. Le pagine sono statiche; questo file serve solo alle funzioni in /api.",
+  "dependencies": {
+    "@vercel/functions": "^4.0.8"
+  }
+}

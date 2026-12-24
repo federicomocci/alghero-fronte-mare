@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const D = {"modo":"anteprima","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","minNotti":3,"acconto":30,"prezzi":{"fronte":{"3":100,"4":170,"5":200,"6":300,"7":400,"8":500,"9":400,"10":250,"11":200},"sopra":{"3":80,"4":135,"5":160,"6":240,"7":320,"8":400,"9":320,"10":200,"11":160}},"nomi":{"fronte":"Alghero Fronte Mare","sopra":"Alghero Sopra il Mare"},"brevi":{"fronte":"Fronte Mare","sopra":"Sopra il Mare"},"slug":{"fronte":"lido-113-fronte-mare","sopra":"lido-113-loft"},"mesi":[{"nome":"gennaio","mare":14,"aria":14},{"nome":"febbraio","mare":13,"aria":15},{"nome":"marzo","mare":14,"aria":17},{"nome":"aprile","mare":15,"aria":20},{"nome":"maggio","mare":18,"aria":25},{"nome":"giugno","mare":22,"aria":28},{"nome":"luglio","mare":23,"aria":32},{"nome":"agosto","mare":24,"aria":32},{"nome":"settembre","mare":23,"aria":28},{"nome":"ottobre","mare":21,"aria":24},{"nome":"novembre","mare":19,"aria":19},{"nome":"dicembre","mare":16,"aria":15}],"consigli":{"1":"Alghero è quieta: bastioni vuoti e ristoranti senza coda. Scrivimi, d’inverno il prezzo lo facciamo insieme.","2":"Fuori stagione vera. Per camminare a Punta Giglio è il momento giusto.","3":"Primi pranzi all’aperto. Il mare è ancora freddo, i prezzi sono i più bassi dell’anno.","4":"Il momento migliore per i sentieri: Punta Giglio e Capo Caccia senza il caldo.","5":"Giornate da spiaggia quasi vuote. Il bagno lo fa chi non teme i 18 gradi.","6":"Per me, con settembre, è il mese migliore: mare caldo, meno gente, prezzi più bassi di agosto.","7":"Le Bombarde si riempiono presto: vacci prima delle 9 o nel tardo pomeriggio.","8":"È tutto pieno e tutto vivo. Se vuoi spazio, a Porto Ferro il posto si trova sempre, anche a Ferragosto.","9":"Per me, con giugno, è il mese migliore: il mare è caldo come a luglio e la gente è andata via.","10":"Il mare è ancora a 21 gradi e le spiagge sono tornate degli algheresi.","11":"Cene in centro senza prenotare con giorni di anticipo e passeggiate sul lungomare.","12":"Bastioni, vino e tramonti alle cinque. Scrivimi, d’inverno il prezzo lo facciamo insieme."},"domande":[{"d":"Come si prenota?","r":"Scegli le date nel calendario e mandami la richiesta: parte un messaggio WhatsApp già scritto, oppure un’email. Ti confermo disponibilità e prezzo, di solito in pochi minuti. Con l’acconto la casa è tua."},{"d":"Quanto si paga per confermare?","r":"Un acconto del 30%, con bonifico o carta. Il resto lo saldi all’arrivo."},{"d":"Che cosa è compreso nel prezzo?","r":"Pulizia finale, lenzuola, asciugamani, teli mare, ombrellone e sedie da spiaggia, Wi-Fi, aria condizionata e posto auto nel palazzo."},{"d":"Ci sono costi in più?","r":"Solo l’imposta di soggiorno del Comune di Alghero, che si paga per persona e per notte. La trovi indicata nel preventivo."},{"d":"Qual è il soggiorno minimo?","r":"Tre notti, in tutte e due le case."},{"d":"È sicuro prenotare direttamente dal proprietario?","r":"Sì. Le case sono registrate, ognuna con il suo codice CIN, e ricevi regolare ricevuta. Le trovi anche su Airbnb e Booking, con le recensioni: è la stessa casa, ma qui parli con me."},{"d":"Perché prenotare qui e non su Airbnb o Booking?","r":"Perché le piattaforme aggiungono commissioni, in genere tra il 15 e il 20%, e qui no. E perché parli subito con me, non con un’assistenza clienti."},{"d":"Che succede se devo cancellare?","r":"Ne parliamo. Sono flessibile e cerchiamo sempre una soluzione, soprattutto se mi avvisi con un po’ di anticipo."},{"d":"Posso prenotare all’ultimo momento?","r":"Sì, anche poche ore prima se la casa è libera. A ridosso delle date il prezzo spesso è uguale o più basso."},{"d":"In quanti si può dormire?","r":"In 4 in ogni casa. Se siete di più, le due case sono nello stesso palazzo: insieme fanno 8 posti letto, comode per due famiglie."},{"d":"Come sono i letti?","r":"Fronte Mare ha una camera matrimoniale e una cameretta con letto a castello. Sopra il Mare ha una camera matrimoniale e due letti singoli sul soppalco."},{"d":"Quale delle due va meglio con bambini piccoli?","r":"Fronte Mare: ha due camere separate e soffitti dritti. In Sopra il Mare al soppalco si sale con una scala ripida, più adatta ai ragazzi."},{"d":"Posso portare il cane o il gatto?","r":"Sì, gli animali sono benvenuti in tutte e due le case. Scrivimelo quando prenoti."},{"d":"C’è l’aria condizionata?","r":"Sì, in tutte le stanze."},{"d":"C’è il Wi-Fi?","r":"Sì, veloce e compreso nel prezzo."},{"d":"Devo portare lenzuola, asciugamani o teli mare?","r":"No, trovi tutto in casa. Anche l’ombrellone e le sedie da spiaggia."},{"d":"La cucina è attrezzata?","r":"Sì: fornelli, forno, frigorifero, pentole, stoviglie e caffettiera. C’è anche la lavatrice."},{"d":"Si può fumare?","r":"Solo in terrazza, non dentro casa."},{"d":"Quanto dista la spiaggia?","r":"Dieci metri. Tra il palazzo e la spiaggia del Lido c’è solo Via Lido: attraversi sulle strisce pedonali e sei sulla sabbia."},{"d":"C’è il parcheggio?","r":"Sì, un posto auto riservato a te nel parcheggio privato del palazzo. È gratuito."},{"d":"Serve la macchina?","r":"Per la spiaggia, la spesa, i ristoranti del Lido e il centro storico no: si fa tutto a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo."},{"d":"Quanto dista l’aeroporto di Alghero?","r":"12 km, circa 15 minuti in auto. È l’aeroporto di Alghero-Fertilia (AHO)."},{"d":"Quanto dista il centro storico?","r":"2 km: 25 minuti a piedi, tutti sul lungomare."},{"d":"Dove faccio la spesa?","r":"C’è un supermercato a 200 metri e una farmacia a 300."},{"d":"E se arrivo in traghetto?","r":"Il porto più vicino è Porto Torres, a 35 km, collegato con Genova, Civitavecchia e Barcellona."},{"d":"A che ora posso arrivare?","r":"Dalle 15:00. Se arrivi prima puoi lasciare i bagagli e andare in spiaggia."},{"d":"Chi mi dà le chiavi?","r":"Io, di persona. Ti mostro la casa e ti lascio i miei consigli su Alghero."},{"d":"A che ora devo lasciare la casa?","r":"Entro le 10:00. Se quel giorno non arriva nessuno possiamo spostare l’orario: chiedimelo."},{"d":"Ci sono regole da rispettare?","r":"Silenzio dalle 22:00 alle 8:00, niente fumo in casa e raccolta differenziata."},{"d":"Qual è il mese migliore per una vacanza ad Alghero?","r":"Giugno e settembre: il mare è tra i 22 e i 23 gradi, c’è meno gente e i prezzi sono più bassi di agosto. Maggio e ottobre sono ottimi se non ti interessa fare il bagno ogni giorno."},{"d":"Quando si può fare il bagno ad Alghero?","r":"Da giugno a ottobre la temperatura media del mare sta tra i 21 e i 24 gradi. A maggio è intorno ai 18."},{"d":"Quanto costa una settimana?","r":"Dipende dal mese e dalla casa. Sopra il Mare parte da €1.120 a maggio, €1.680 a giugno e €2.800 ad agosto. Fronte Mare da €1.400 a maggio, €2.100 a giugno e €3.500 ad agosto."}],"luoghi":[{"nome":"Spiaggia del Lido","dove":"sotto casa","km":"10 m","testo":"Sabbia fine, fondale basso per decine di metri, bagnini in stagione. Attraversi la strada e ci sei: puoi tornare su per pranzo e scendere di nuovo.","q":"Spiaggia del Lido Alghero"},{"nome":"Maria Pia","dove":"subito a nord","km":"3 km","testo":"Pineta alle spalle, quindi ombra vera, sabbia bianca e tratti liberi senza stabilimenti. Ottima per un picnic.","q":"Spiaggia Maria Pia Alghero"},{"nome":"Le Bombarde","dove":"oltre Fertilia","km":"8 km","testo":"Acqua incredibile, fresca anche in pieno agosto. È piccola e si riempie: vacci prima delle 9 o nel tardo pomeriggio. Al chiosco J&B fanno le cozze con le patatine migliori di Alghero.","q":"Spiaggia Le Bombarde Alghero"},{"nome":"Lazzaretto","dove":"accanto a Le Bombarde","testo":"Vicinissima a Le Bombarde e molto simile: acqua spettacolare, affollata in estate.","q":"Spiaggia Lazzaretto Alghero"},{"nome":"Mugoni","dove":"baia di Porto Conte","km":"16 km","testo":"Baia grande e riparata, acqua calma: perfetta con i bambini. Se cammini verso nord trovi sempre spazio. Al tramonto è magica.","q":"Spiaggia Mugoni Alghero"},{"nome":"Porto Ferro","dove":"costa nord","testo":"La mia preferita. Grande, selvaggia, sabbia dorata, spesso ventosa: ci si fa surf. Qui il posto lo trovi sempre, anche il weekend di Ferragosto.","q":"Porto Ferro Alghero","preferito":true},{"nome":"Argentiera","dove":"costa nord","testo":"Acqua cristallina e fondali incredibili. C’è un chiosco che fa ottimi primi e secondi, di carne e di pesce.","q":"Argentiera Sardegna"},{"nome":"La Pelosa","dove":"Stintino","km":"55 km","testo":"Per me la più bella della Sardegna. I posti sono contati: da metà maggio a metà ottobre si entra solo su prenotazione, dal sito ufficiale.","q":"La Pelosa Stintino","link":["Prenota l’ingresso","https://spiaggialapelosa.it"]},{"nome":"Trattoria Lo Romanì","dove":"centro storico","testo":"La mia trattoria preferita. Cucina sarda autentica, porzioni abbondanti, qualità costante. D’estate prenota con qualche giorno di anticipo.","q":"Trattoria Lo Romani Alghero","preferito":true},{"nome":"Nautilus","dove":"centro storico","testo":"Bella vista sul porto turistico. Per una cena romantica o per mangiare guardando il tramonto.","q":"Nautilus Alghero"},{"nome":"Rafel","dove":"sulla spiaggia","testo":"Elegante, piatti raffinati, direttamente sul mare. Per un’occasione speciale.","q":"Rafel Restaurant Alghero"},{"nome":"Alguer Mia","dove":"zona Lido","testo":"Buona la pizza, buono il resto. La posizione non è il massimo, secondo me, ma il cibo sì.","q":"Alguer Mia Alghero"},{"nome":"Il Lido","dove":"sulla spiaggia","testo":"Pizza al metro: mezzo metro per due, un metro per quattro. Si mangia praticamente sulla sabbia.","q":"Il Lido Alghero"},{"nome":"Cajo","dove":"Alghero","testo":"Sapori sardi e cucina napoletana insieme. Se vuoi provare qualcosa di diverso.","q":"Cajo Alghero"},{"nome":"MoS","dove":"Alghero","testo":"Tapas molto buone e tante opzioni vegetariane. L’aperitivo che diventa cena.","q":"MoS Alghero"},{"nome":"Il Piccolo Lido","dove":"Alghero","testo":"Dalla pizza ai piatti più elaborati, con ottime scelte vegetariane. Mette d’accordo tutti.","q":"Il Piccolo Lido Alghero"},{"nome":"Vegamare","dove":"sulla spiaggia","testo":"Tutto vegetariano, direttamente sulla spiaggia. Se mangi veg, il posto è questo.","q":"Vegamare Alghero"},{"nome":"Il Milese","dove":"Alghero","testo":"Un’istituzione, ed economico. Prendi la focaccia «il milese»: la ricetta della salsa è segreta.","q":"Il Milese Alghero"},{"nome":"Agavy","dove":"Alghero","testo":"Ottimi cocktail e atmosfera rilassata. I proprietari sono amici miei: ti senti subito a tuo agio.","q":"Agavy Alghero"},{"nome":"Prosciutteria Sant Miquel","dove":"centro storico","testo":"Enoteca di marito e moglie: salsicce sarde, prosciutto, formaggi locali. L’aperitivo sardo vero.","q":"Prosciutteria Sant Miquel Alghero"},{"nome":"Riservato","dove":"vista tramonto","testo":"Posto incredibile per guardare il sole che scende con un bicchiere in mano.","q":"Riservato Alghero"},{"nome":"Rafel, al tramonto","dove":"sulla spiaggia","testo":"Beach bar curato: va bene per colazione e ancora meglio per l’aperitivo.","q":"Rafel Restaurant Alghero"},{"nome":"Maracaibo","dove":"lungomare","testo":"Sulla spiaggia, musica tutti i giorni. Vivace, con un tramonto spettacolare.","q":"Maracaibo Alghero"},{"nome":"Oops","dove":"zona Lido","testo":"Il mio preferito in assoluto, vicino a casa. Prova Golostacchio, Golosa o Pino.","q":"Oops Gelato Alghero","preferito":true},{"nome":"Re Gelato","dove":"centro storico","testo":"Ottima qualità, comodo se stai passeggiando tra i vicoli.","q":"Re Gelato Alghero"},{"nome":"Ice Cream Fever","dove":"centro storico","testo":"Artigianale. Una buona alternativa, sempre in centro.","q":"Ice Cream Fever Alghero"},{"nome":"Vasche di Ciù Peppì","dove":"strada per Bosa","testo":"Antiche cave di arenaria a filo d’acqua, dove si tagliava la pietra per costruire la città. Arrivarci è scomodo: scarpe chiuse e un po’ di spirito d’avventura.","q":"Vasche Ciu Peppi Alghero"},{"nome":"Calette del Lazzaretto","dove":"accanto al Lazzaretto","testo":"Piccole, intime, bellissime. Prima delle 9 forse ne trovi una libera, dopo no.","q":"Calette Lazzaretto Alghero"},{"nome":"Fine Mugoni","dove":"baia di Porto Conte","testo":"L’ultimo tratto di Mugoni, dove la gente non arriva. Acqua cristallina e ombra dei pini.","q":"Fine Mugoni Alghero"},{"nome":"Grotte di Nettuno","dove":"Capo Caccia","km":"24 km","testo":"Si arriva in barca o a piedi, scendendo i 654 gradini dell’Escala del Cabirol. Se puoi vai in barca: la costa vista dal mare vale da sola il viaggio.","q":"Grotte di Nettuno Alghero","link":["Orari ufficiali","https://grottadinettuno.it"]},{"nome":"Giro in barca","dove":"dal porto","testo":"Probabilmente la cosa più bella che puoi fare qui: grotte, calette, soste per il bagno. Se riesci scegli la giornata intera.","q":"Escursioni in barca Alghero","preferito":true},{"nome":"Centro storico e bastioni","dove":"25 minuti a piedi","km":"2 km","testo":"Vicoli, torri, la cupola di maioliche di San Michele e la passeggiata sul mare. Vacci al tramonto, con un gelato in mano.","q":"Centro Storico Alghero"},{"nome":"Punta Giglio","dove":"Parco di Porto Conte","testo":"Sentieri facili e un vecchio bunker della Seconda guerra mondiale diventato rifugio. Panorama sulla costa.","q":"Punta Giglio Alghero"},{"nome":"A cavallo a Porto Ferro","dove":"costa nord","testo":"Passeggiate in spiaggia per tutti i livelli. Al tramonto è un’altra cosa.","q":"Porto Ferro Alghero maneggio"},{"nome":"Museo del Corallo","dove":"Alghero","testo":"La storia del corallo rosso, che è la storia di questa città.","q":"Museo Corallo Alghero"},{"nome":"Nuraghe Palmavera","dove":"verso Porto Conte","testo":"Un villaggio nuragico ben conservato, a pochi minuti da Alghero. Piace anche ai bambini.","q":"Nuraghe Palmavera Alghero"},{"nome":"Asinara","dove":"da Porto Torres o Stintino","km":"50 km","testo":"L’isola parco nazionale, con gli asinelli bianchi. Serve una giornata intera e d’estate va prenotata.","q":"Parco nazionale Asinara"}],"altre":[{"nome":"Orti 36 Sky Suite","posti":2,"slug":"orti-36-sky-suite"},{"nome":"Orti 36 Sea Suite","posti":2,"slug":"orti-36-sea-suite"},{"nome":"Attico Vista Mare","posti":6,"slug":"attico-vista-mare"}],"segni":{"due":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 0H24L0 24Z\" fill=\"#A9D3C5\"/><path d=\"M24 0V24H0Z\" fill=\"#0B4EA2\"/><path d=\"M.75.75h22.500v22.500H.75Z\" fill=\"none\" stroke=\"#0B4EA2\" stroke-width=\"1.500\"/><\/svg>","fronte":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 0H24L0 24Z\" fill=\"#A9D3C5\"/><path d=\"M24 0V24H0Z\" fill=\"#fff\"/><path d=\"M.75.75h22.500v22.500H.75Z\" fill=\"none\" stroke=\"#0B4EA2\" stroke-width=\"1.500\"/><\/svg>","sopra":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 0H24L0 24Z\" fill=\"#fff\"/><path d=\"M24 0V24H0Z\" fill=\"#0B4EA2\"/><path d=\"M.75.75h22.500v22.500H.75Z\" fill=\"none\" stroke=\"#0B4EA2\" stroke-width=\"1.500\"/><\/svg>","niente":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 0H24L0 24Z\" fill=\"#fff\"/><path d=\"M24 0V24H0Z\" fill=\"#fff\"/><path d=\"M.75.75h22.500v22.500H.75Z\" fill=\"none\" stroke=\"#0B4EA2\" stroke-width=\"1.500\"/><\/svg>","pienaf":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M.75.75h22.5v22.5H.75Z\" fill=\"#A9D3C5\" stroke=\"#0B4EA2\" stroke-width=\"1.5\"/><\/svg>","pienas":"<svg class=\"segno\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M.75.75h22.5v22.5H.75Z\" fill=\"#0B4EA2\" stroke=\"#0B4EA2\" stroke-width=\"1.5\"/><\/svg>"},"icone":{"wa":"<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z\"/><\/svg>","prec":"<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15 4.500 7.500 12l7.500 7.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.600\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>","succ":"<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m9 4.500 7.500 7.500L9 19.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.600\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>","chiudi":"<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 5l14 14M19 5 5 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><\/svg>"},"link":{"prenota":"/prototipo/prenota"},"ids":{"lido-113-fronte-mare":"2fc80ddd-3898-444f-bf98-40a7eb641cee","lido-113-loft":"79d5e98c-4f22-4686-a43b-53300ab75271","orti-36-sea-suite":"82ab5050-54f1-4821-a80f-7b1ec0a61682","orti-36-sky-suite":"1950c5b5-ec4d-4b1d-b13b-1eff93ce0511","attico-vista-mare":"c33fd913-c8bd-4ea5-95bc-2ff7d1c71404"},"sb":{"url":"https://shnwkepqoivdiwtuncna.supabase.co","chiave":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNobndrZXBxb2l2ZGl3dHVuY25hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY3NTQwOTUsImV4cCI6MjA4MjMzMDA5NX0.ImH1ozQaNXHQozvCchI9shfr7FINYfT33Jm6jznBJqg"}};
+const D = {"modo":"anteprima","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"en":"Two floors up","it":"Secondo piano"},"foto":"fronte-mare/terrazza-mare-2-800.webp"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"en":"Three floors up","it":"Terzo piano"},"foto":"loft/terrazza-vista-mare-800.webp"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"en":"Four floors up","it":"Quarto piano"},"foto":"sky-suite/hero-terrazza-800.webp"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"en":"Three floors up","it":"Terzo piano"},"foto":"sea-suite/terrazza-vista-mare-800.webp"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"en":"Six floors up","it":"Sesto piano"},"foto":"attico/terrazza-lettini-800.webp"}],"mesi":{"en":["January","February","March","April","May","June","July","August","September","October","November","December"],"it":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},"stagione":[[14,14],[13,15],[14,17],[15,20],[18,25],[22,28],[23,32],[24,32],[23,28],[21,24],[19,19],[16,15]],"consigli":{"en":["Alghero at its quietest: empty ramparts, a table wherever you like.","True low season. The best light for walking at Punta Giglio.","First lunches outdoors. The sea is still cold, the prices are the lowest of the year.","The month for the trails: Punta Giglio and Capo Caccia without the heat.","Beach days with almost no one around. Swimming is for the brave.","With September, my favorite: warm water, fewer people, lower prices than August.","Go to Le Bombarde before nine, or late in the afternoon.","Everything is full and everything is alive. For space, drive up to Porto Ferro.","With June, my favorite: the sea is as warm as in July and the crowds have gone.","The sea is still swimmable, and the beaches belong to the locals again.","Dinner in the old town without booking days ahead, long walks along the sea.","Ramparts, wine and sunsets at five."],"it":["Alghero è quieta: bastioni vuoti e un tavolo dove vuoi.","Fuori stagione vera. Per camminare a Punta Giglio è il momento giusto.","Primi pranzi all’aperto. Il mare è ancora freddo, i prezzi sono i più bassi dell’anno.","Il mese dei sentieri: Punta Giglio e Capo Caccia senza il caldo.","Giornate da spiaggia quasi vuote. Il bagno è per chi non teme il fresco.","Con settembre, il mio mese preferito: mare caldo, meno gente, prezzi più bassi di agosto.","Alle Bombarde vacci prima delle nove, o nel tardo pomeriggio.","È tutto pieno e tutto vivo. Se vuoi spazio, vai a Porto Ferro.","Con giugno, il mio mese preferito: il mare è caldo come a luglio e la gente è andata via.","Si fa ancora il bagno, e le spiagge sono tornate degli algheresi.","Cene in centro senza prenotare giorni prima e lunghe passeggiate sul mare.","Bastioni, vino e tramonti alle cinque."]},"link":{"en":{"prenota":"/prototipo/en/book","fronte":"/prototipo/en/lido-113-fronte-mare","sopra":"/prototipo/en/lido-113-loft","sky":"/prototipo/en/orti-36-sky-suite","sea":"/prototipo/en/orti-36-sea-suite","attico":"/prototipo/en/attico-vista-mare"},"it":{"prenota":"/prototipo/prenota","fronte":"/prototipo/lido-113-fronte-mare","sopra":"/prototipo/lido-113-loft","sky":"/prototipo/orti-36-sky-suite","sea":"/prototipo/orti-36-sea-suite","attico":"/prototipo/attico-vista-mare"}},"foto":"/prototipo/foto","icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio"};
 
 const GG = 86400000;
 
@@ -23,755 +23,847 @@ function oggiAdAlghero(adesso = new Date()) {
   );
 }
 
-/** Da [[arrivo, partenza], …] all'insieme delle notti occupate. Il giorno di partenza resta libero. */
-function nottiOccupate(prenotazioni) {
-  const s = new Set();
-  for (const [da, a] of prenotazioni) for (let n = daIso(da); n < daIso(a); n++) s.add(n);
-  return s;
+/** Prezzo della notte, 0 se occupata, null se su richiesta, undefined se il calendario non arriva fin lì */
+function notte(cal, n) {
+  const i = n - cal.primo;
+  return i < 0 || i >= cal.notti.length ? undefined : cal.notti[i];
 }
+const dormibile = (cal, n) => { const v = notte(cal, n); return v !== undefined && v !== 0; };
 
-function libera(occupate, da, a) {
-  for (let n = da; n < a; n++) if (occupate.has(n)) return false;
+function libera(cal, da, a) {
+  for (let n = da; n < a; n++) if (!dormibile(cal, n)) return false;
   return true;
 }
 
-/** Totale notte per notte. Se una notte non ha prezzo (dicembre-febbraio) il totale è su richiesta. */
-function conto(prezzi, da, a) {
+/** Il conto di un soggiorno. Se anche una sola notte non ha un prezzo, il totale è su richiesta (null). */
+function conto(cal, da, a, regole) {
   const righe = [];
-  let totale = 0;
-  let suRichiesta = false;
-  for (let n = da; n < a; n++) {
-    const { m } = parti(n);
-    const p = prezzi[m];
-    if (!p) suRichiesta = true;
-    totale += p || 0;
-    const ultima = righe[righe.length - 1];
-    if (ultima && ultima.prezzo === (p || 0)) ultima.notti++;
-    else righe.push({ notti: 1, prezzo: p || 0, m });
+  let somma = 0;
+  let chiedi = !cal;
+  for (let n = da; cal && n < a; n++) {
+    const v = notte(cal, n);
+    if (!v) { chiedi = true; continue; }
+    somma += v;
+    const u = righe[righe.length - 1];
+    if (u && u.prezzo === v) u.notti++;
+    else righe.push({ prezzo: v, notti: 1 });
   }
-  return { totale: suRichiesta ? null : totale, righe, suRichiesta };
+  const sconto = !chiedi && a - da >= 7 ? Math.round((somma * regole.settimana) / 100) : 0;
+  return { notti: a - da, righe, somma, sconto, totale: chiedi ? null : somma - sconto };
 }
 
-/** Le finestre libere più vicine, stessa durata, entro `raggio` giorni prima e dopo */
-function vicine(occupate, da, notti, oggi, raggio = 21) {
+/** I soggiorni liberi più vicini, stessa durata, entro `raggio` giorni prima e dopo */
+function vicine(cal, da, notti, oggi, raggio = 28) {
   let prima = null;
   let dopo = null;
-  for (let k = 1; k <= raggio && !(prima !== null && dopo !== null); k++) {
-    if (prima === null && da - k >= oggi && libera(occupate, da - k, da - k + notti)) prima = da - k;
-    if (dopo === null && libera(occupate, da + k, da + k + notti)) dopo = da + k;
+  for (let k = 1; k <= raggio && (prima === null || dopo === null); k++) {
+    if (prima === null && da - k >= oggi && libera(cal, da - k, da - k + notti)) prima = da - k;
+    if (dopo === null && libera(cal, da + k, da + k + notti)) dopo = da + k;
   }
-  return [prima, dopo].filter((x) => x !== null).sort((x, y) => Math.abs(x - da) - Math.abs(y - da));
+  return [prima, dopo].filter((x) => x !== null);
 }
 
-/** Prima finestra libera che comincia in un certo giorno della settimana, da `da` in poi */
-function primaLibera(occupate, da, notti, settimana, limite = 60) {
-  for (let n = da; n < da + limite; n++) if (parti(n).s === settimana && libera(occupate, n, n + notti)) return n;
-  return null;
+/** Il prezzo più basso di ogni mese (1-12), fra le notti che hanno un prezzo */
+function minimiPerMese(cal) {
+  const m = {};
+  cal.notti.forEach((v, i) => {
+    if (!v) return;
+    const { m: k } = parti(cal.primo + i);
+    if (!m[k] || v < m[k]) m[k] = v;
+  });
+  return m;
 }
 
-/** Tramonto ad Alghero (formula NOAA): ora locale 'HH:MM' e azimut in gradi */
+/** Tramonto ad Alghero (formula NOAA): { ore, minuti } in ora locale */
 function tramonto(n, lat = 40.57744, lon = 8.31382) {
   const { a, m, g } = parti(n);
   const rad = Math.PI / 180;
   const y = ((2 * Math.PI) / 365) * (n - primoDelMese(a, 1) + 0.25);
-  const eq =
-    229.18 * (0.000075 + 0.001868 * Math.cos(y) - 0.032077 * Math.sin(y) - 0.014615 * Math.cos(2 * y) - 0.040849 * Math.sin(2 * y));
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(y) - 0.032077 * Math.sin(y) - 0.014615 * Math.cos(2 * y) - 0.040849 * Math.sin(2 * y));
   const dec =
     0.006918 - 0.399912 * Math.cos(y) + 0.070257 * Math.sin(y) - 0.006758 * Math.cos(2 * y) + 0.000907 * Math.sin(2 * y) -
     0.002697 * Math.cos(3 * y) + 0.00148 * Math.sin(3 * y);
   const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dec)) - Math.tan(lat * rad) * Math.tan(dec)) / rad;
   const minuti = 720 - 4 * (lon - ha) - eq;
-  const ora = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(
-    new Date(Date.UTC(a, m - 1, g, 0, Math.round(minuti)))
-  );
-  const azimut = 360 - Math.acos(Math.sin(dec) / Math.cos(lat * rad)) / rad;
-  return { ora, azimut };
+  const [ore, min] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', hour12: false })
+    .format(new Date(Date.UTC(a, m - 1, g, 0, Math.round(minuti)))).split(':').map(Number);
+  return { ore, min };
 }
 
-const euro = (n) => '€' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+/* ------------------------------------------------ come si scrivono le cose in ogni lingua */
 
-/** «12 → 19 giugno», «28 giugno → 5 luglio» */
-function periodo(da, a, nomi) {
+const migliaia = (n, l) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === 'it' ? '.' : ',');
+const euro = (n, l) => (l === 'it' ? `${migliaia(n, l)}\u00a0€` : `€${migliaia(n, l)}`);
+const gradi = (c, l) => (l === 'it' ? c : Math.round((c * 9) / 5 + 32));
+const ora = ({ ore, min }, l) =>
+  l === 'it' ? `${ore}:${String(min).padStart(2, '0')}` : `${ore % 12 || 12}:${String(min).padStart(2, '0')} ${ore < 12 ? 'AM' : 'PM'}`;
+
+/** «June 12 – 19», «June 28 – July 5» / «12 – 19 giugno», «28 giugno – 5 luglio» */
+function periodo(da, a, l, nomi) {
   const x = parti(da);
   const y = parti(a);
-  return x.m === y.m && x.a === y.a ? `${x.g} → ${y.g} ${nomi[y.m - 1]}` : `${x.g} ${nomi[x.m - 1]} → ${y.g} ${nomi[y.m - 1]}`;
+  const stesso = x.m === y.m && x.a === y.a;
+  if (l === 'it') return stesso ? `${x.g} – ${y.g} ${nomi[y.m - 1]}` : `${x.g} ${nomi[x.m - 1]} – ${y.g} ${nomi[y.m - 1]}`;
+  return stesso ? `${nomi[x.m - 1]} ${x.g} – ${y.g}` : `${nomi[x.m - 1]} ${x.g} – ${nomi[y.m - 1]} ${y.g}`;
 }
-
-/** Ricerca nelle domande: parole senza accenti, tagliate alla radice, con qualche sinonimo */
-const piatto = (s) =>
-  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, ' ').replace(/wi-fi/g, 'wifi').replace(/[^a-z0-9 ]+/g, ' ');
-
-const SINONIMI = {
-  cane: 'animali', cani: 'animali', gatto: 'animali', gatti: 'animali', cucciolo: 'animali',
-  macchina: 'auto parcheggio', auto: 'macchina parcheggio', garage: 'parcheggio', posteggio: 'parcheggio',
-  internet: 'wifi', connessione: 'wifi', caparra: 'acconto', anticipo: 'acconto', bonifico: 'acconto', carta: 'acconto', pagamento: 'pagare paga', pago: 'paga',
-  prezzo: 'costa costi prezzo', prezzi: 'costa costi prezzo', costo: 'costa costi', quanto: '', disdire: 'cancellare', disdetta: 'cancellare', annullare: 'cancellare', rimborso: 'cancellare',
-  mare: 'spiaggia mare bagno', aereo: 'aeroporto', volo: 'aeroporto', nave: 'traghetto porto', chiave: 'chiavi', orario: 'ora arrivare', orari: 'ora arrivare', checkin: 'arrivare', checkout: 'lasciare',
-  bimbi: 'bambini', bimbo: 'bambini', bambino: 'bambini', neonato: 'bambini piccoli', figli: 'bambini', sigaretta: 'fumare', fumo: 'fumare', clima: 'aria condizionata', caldo: 'aria condizionata',
-  supermercato: 'spesa supermercato', spesa: 'supermercato', centro: 'centro storico', persone: 'dormire', posti: 'dormire', letto: 'letti', lenzuola: 'lenzuola', piscina: 'spiaggia', tassa: 'imposta costi', tasse: 'imposta costi', gruppo: 'dormire', siamo: 'dormire', amici: 'dormire', famiglie: 'dormire', weekend: 'soggiorno minimo notti', notti: 'soggiorno minimo',
-};
-const VUOTE = new Set('il lo la i gli le un uno una di a da in con su per tra fra e o ma che chi cui non si se ci mi ti vi ne del della dei degli delle al alla ai alle dal dalla nel nella sul sulla sono è sei siete ho ha hai avete posso potete puoi c quanto quale quali come dove quando dista vostra casa'.split(' ').map(piatto));
-
-function cerca(testo, voci, quante = 5) {
-  const grezze = piatto(testo).split(/\s+/).filter((p) => p.length > 1);
-  let parole = [];
-  for (const p of grezze) {
-    if (!VUOTE.has(p)) parole.push([p, 1]);
-    if (SINONIMI[p]) for (const q of SINONIMI[p].split(' ')) if (q !== p) parole.push([q, 0.8]);
-  }
-  if (!parole.length) parole = grezze.filter((p) => p.length > 3).map((p) => [p, 0.5]);
-  // parole corte: solo la parola intera (cane/cani); parole lunghe: basta la radice
-  const prova = (p) =>
-    p.length > 5 ? new RegExp(' ' + p.slice(0, -2)) : new RegExp(' ' + (p.length > 3 ? p.slice(0, -1) : p) + '[a-z]?(?= |$)');
-  const esiti = [];
-  for (const v of voci) {
-    const dq = ' ' + piatto(v.d);
-    const dr = ' ' + piatto(v.r);
-    let punti = 0;
-    for (const [p, peso] of parole) {
-      const r = prova(p);
-      if (r.test(dq)) punti += 3 * peso;
-      if (r.test(dr)) punti += peso;
-    }
-    if (punti > 0) esiti.push([punti, v]);
-  }
-  esiti.sort((x, y) => y[0] - x[0]);
-  const massimo = esiti.length ? esiti[0][0] : 0;
-  return esiti.filter(([p]) => p >= massimo * 0.45).slice(0, quante).map(([, v]) => v);
-}
+const giorno = (n, l, nomi) => { const p = parti(n); return l === 'it' ? `${p.g} ${nomi[p.m - 1]}` : `${nomi[p.m - 1]} ${p.g}`; };
 
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const oggi = oggiAdAlghero();
-const MESI = D.mesi.map((m) => m.nome);
-const GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
-const CASE = ['fronte', 'sopra'];
 const art = D.modo === 'artefatto';
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const seg = (t) => D.segni[t];
-const linkWa = (t) => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
-const giornoLungo = (n) => { const p = parti(n); return `${GIORNI[p.s]} ${p.g} ${MESI[p.m - 1]}`; };
-const plurale = (n, uno, tanti) => `${n} ${n === 1 ? uno : tanti}`;
+const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CASE = D.case;
+const casaDi = Object.fromEntries(CASE.map((c) => [c.id, c]));
+const MIN = D.regole.minNotti;
+const linguaDi = (el) => el.closest('[data-l]').dataset.l;
+// Chi viene dagli Stati Uniti conta la settimana da domenica, chi viene dall'Europa da lunedì.
+const daDomenica = /^en(-(US|CA))?$/i.test(navigator.language || '');
 
-/* ------------------------------------------------------------------- memoria */
+/* ------------------------------------------------------------------- parole */
 
-const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, animali: false, nome: '' };
-const CHIAVE = 'afm-richiesta';
+const T = {
+  en: {
+    giorni: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    numeri: ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'],
+    notti: (n) => `${n} night${n === 1 ? '' : 's'}`,
+    adulti: (n) => `${n} adult${n === 1 ? '' : 's'}`,
+    bambini: (n) => `${n} child${n === 1 ? '' : 'ren'}`,
+    e: ' and ',
+    da: (p) => `From <b>${p}</b> a night`,
+    daCorto: (p) => `from ${p}`,
+    richiesta: 'Price on request',
+    passato: 'past', occupata: 'not free', chiedi: 'price on request', corta: 'fewer than three nights free', aNotte: (p) => `${p} a night`,
+    tuoArrivo: 'your arrival', tuaPartenza: 'your departure', dentro: 'part of your stay',
+    aggiungi: 'Add a date',
+    guida0: 'Choose the day you arrive.',
+    guida1: (g) => `Arriving ${g}. Now choose the day you leave.`,
+    minimo: 'The minimum stay is three nights, so the day you leave moved.',
+    mesePrec: 'Previous month', meseSucc: 'Next month',
+    nota: (c, p) => (c ? 'Price per night, everything included.' : p > 6 ? 'Price per night for Fronte Mare and Sopra il Mare together, everything included.' : `Lowest price per night among the homes that sleep ${p}, everything included.`) + ` Minimum stay three nights. From seven nights, ${D.regole.settimana}% less.`,
+    errore: 'The live prices aren’t loading right now. Choose your dates anyway: Federico confirms price and availability himself, usually within minutes.',
+    spenta: 'For this home, prices are on request at the moment. Choose your dates and Federico will answer.',
+    esempio: 'Prototype: the prices and free nights here are made up, to show how the page works.',
+    istantanea: (q) => `Prototype: real prices and free nights, read ${q}. On the website they update by themselves.`,
+    soggiorno: 'Your stay',
+    vuoto: 'Choose the day you arrive and the day you leave. The full total appears here.',
+    scegliCasa: 'Now choose a home.',
+    inPiu: (n) => `${n} nights`,
+    settimana: `${D.regole.settimana}% less from seven nights`,
+    totale: 'Total', tuttoCompreso: 'Everything included', dubbio: 'Federico will tell you the price for these nights.',
+    circa: (x) => `About ${x}. You pay in euros.`, valuta: 'Show the total in another currency too',
+    valute: { '': 'Euros only', USD: 'US dollars', GBP: 'British pounds', CHF: 'Swiss francs', DKK: 'Danish kroner', SEK: 'Swedish kronor', NOK: 'Norwegian kroner' },
+    acconto: `To hold it, ${D.regole.acconto}%`, saldo: 'When you arrive',
+    giorniQuelli: (m, a, t) => `<b>In those days</b> the sea is ${m}°F, highs reach ${a}°F and the sun sets at ${t}.`,
+    quantiAdulti: 'Adults', quantiBambini: 'Children', animali: 'We’re bringing a pet', nome: 'Your name',
+    meno: 'One fewer', piu: 'One more',
+    email: 'Send the request by email', wa: 'Send it on WhatsApp', emailPrima: true,
+    niente: 'Nothing to pay now. Federico answers himself, usually within minutes.',
+    leggi: 'Read or copy the message', copia: 'Copy the message', copiato: 'Copied', noCopia: 'Select the text above to copy it',
+    oppure: 'Or write to',
+    occupataTitolo: (c, p) => `${c} isn’t free for all of ${p}`, vicine: 'The nearest free dates:', altrove: 'Free on your dates:', nienteLibero: 'Federico may still find you something. Write to him with your dates.',
+    troppi: (c, x, n) => `${c} sleeps ${x}. For ${n} of you, look at:`,
+    lista0: 'The five homes', listaPer: (n) => `Homes for ${n}`, listaDue: (p) => `Both beach homes are free, ${p}`, lista: (n, p) => (n === 'No' ? `Nothing is free for all of ${p}` : `${n} ${n === 'One' ? 'home is' : 'homes are'} free, ${p}`),
+    dorme: (n) => `Sleeps ${n}`, media: (p) => `about ${p} a night`, scegli: 'Choose', scelta: 'Chosen', vedi: 'See the home', nonLibera: 'Not free on all these nights', prossime: 'Not free on all these nights. Nearest dates:', virgolette: (x) => `“${x}” Federico`,
+    insieme: 'Fronte Mare and Sopra il Mare, together', insiemeSotto: 'Same building, sleeps 8',
+    piccole: (n) => `Sky Suite and Sea Suite sleep two, so ${n > 4 ? 'they' : 'they'} aren’t in this list.`,
+    barra0: (p) => (p ? `From <b>${p}</b> a night` : 'Dates and prices'), barraVia0: 'Choose dates', barraVia1: 'See the homes', barraVia2: 'Request',
+    vaiCasa: 'See the total', cancella: 'Clear dates', oggetto: (c, p) => `${c}, ${p}`,
+    fotoDi: (a, b) => `${a} of ${b}`,
+  },
+  it: {
+    giorni: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'],
+    numeri: ['Nessuna', 'Una', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei'],
+    notti: (n) => `${n} nott${n === 1 ? 'e' : 'i'}`,
+    adulti: (n) => `${n} adult${n === 1 ? 'o' : 'i'}`,
+    bambini: (n) => `${n} bambin${n === 1 ? 'o' : 'i'}`,
+    e: ' e ',
+    da: (p) => `Da <b>${p}</b> a notte`,
+    daCorto: (p) => `da ${p}`,
+    richiesta: 'Prezzo su richiesta',
+    passato: 'passato', occupata: 'non libera', chiedi: 'prezzo su richiesta', corta: 'meno di tre notti libere', aNotte: (p) => `${p} a notte`,
+    tuoArrivo: 'il tuo arrivo', tuaPartenza: 'la tua partenza', dentro: 'nel tuo soggiorno',
+    aggiungi: 'Scegli',
+    guida0: 'Scegli il giorno di arrivo.',
+    guida1: (g) => `Arrivi ${g}. Ora scegli il giorno di partenza.`,
+    minimo: 'Il soggiorno minimo è di tre notti: la partenza si è spostata.',
+    mesePrec: 'Mese precedente', meseSucc: 'Mese successivo',
+    nota: (c, p) => (c ? 'Prezzo a notte, tutto compreso.' : p > 6 ? 'Prezzo a notte di Fronte Mare e Sopra il Mare insieme, tutto compreso.' : `Prezzo a notte più basso fra le case con almeno ${p} post${p === 1 ? 'o' : 'i'} letto, tutto compreso.`) + ` Soggiorno minimo tre notti. Da sette notti, il ${D.regole.settimana}% in meno.`,
+    errore: 'In questo momento i prezzi non si caricano. Scegli lo stesso le date: prezzo e disponibilità te li conferma Federico, di solito in pochi minuti.',
+    spenta: 'Per questa casa il prezzo al momento è su richiesta. Scegli le date e ti risponde Federico.',
+    esempio: 'Prototipo: i prezzi e le notti libere qui sono inventati, per mostrare come funziona la pagina.',
+    istantanea: (q) => `Prototipo: prezzi e notti libere veri, letti ${q}. Sul sito si aggiornano da soli.`,
+    soggiorno: 'Il tuo soggiorno',
+    vuoto: 'Scegli il giorno di arrivo e quello di partenza. Il totale completo compare qui.',
+    scegliCasa: 'Ora scegli la casa.',
+    inPiu: (n) => `${n} notti`,
+    settimana: `${D.regole.settimana}% in meno da sette notti`,
+    totale: 'Totale', tuttoCompreso: 'Tutto compreso', dubbio: 'Il prezzo di queste notti te lo dice Federico.',
+    circa: (x) => `Circa ${x}. Paghi in euro.`, valuta: 'Mostra il totale anche in un’altra valuta',
+    valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi' },
+    acconto: `Per confermare, il ${D.regole.acconto}%`, saldo: 'Quando arrivi',
+    giorniQuelli: (m, a, t) => `<b>In quei giorni</b> il mare è a ${m}°, le massime arrivano a ${a}° e il sole tramonta alle ${t}.`,
+    quantiAdulti: 'Adulti', quantiBambini: 'Bambini', animali: 'Portiamo un animale', nome: 'Il tuo nome',
+    meno: 'Uno in meno', piu: 'Uno in più',
+    email: 'Mandala per email', wa: 'Manda la richiesta su WhatsApp', emailPrima: false,
+    niente: 'Adesso non paghi niente. Ti risponde Federico, di solito in pochi minuti.',
+    leggi: 'Leggi o copia il messaggio', copia: 'Copia il messaggio', copiato: 'Copiato', noCopia: 'Seleziona il testo qui sopra per copiarlo',
+    oppure: 'Oppure scrivi a',
+    occupataTitolo: (c, p) => `${c} non è libera per tutto il periodo ${p}`, vicine: 'Le date libere più vicine:', altrove: 'Libere nelle tue date:', nienteLibero: 'Federico può comunque trovarti qualcosa. Scrivigli con le tue date.',
+    troppi: (c, x, n) => `${c} ha ${x} posti letto. In ${n} potete guardare:`,
+    lista0: 'Le cinque case', listaPer: (n) => `Case per ${n}`, listaDue: (p) => `Le due case sulla spiaggia sono libere, ${p}`, lista: (n, p) => (n === 'Nessuna' ? `Niente di libero per tutto il periodo ${p}` : `${n} ${n === 'Una' ? 'casa libera' : 'case libere'}, ${p}`),
+    dorme: (n) => `${n} posti letto`, media: (p) => `circa ${p} a notte`, scegli: 'Scegli', scelta: 'Scelta', vedi: 'Vedi la casa', nonLibera: 'Non è libera tutte queste notti', prossime: 'Non è libera tutte queste notti. Date vicine:', virgolette: (x) => `«${x}» Federico`,
+    insieme: 'Fronte Mare e Sopra il Mare insieme', insiemeSotto: 'Stesso palazzo, 8 posti letto',
+    piccole: () => 'Sky Suite e Sea Suite hanno due posti letto, quindi non sono in questo elenco.',
+    barra0: (p) => (p ? `Da <b>${p}</b> a notte` : 'Date e prezzi'), barraVia0: 'Scegli le date', barraVia1: 'Vedi le case', barraVia2: 'Richiedi',
+    vaiCasa: 'Vedi il totale', cancella: 'Cancella le date', oggetto: (c, p) => `${c}, ${p}`,
+    fotoDi: (a, b) => `${a} di ${b}`,
+  },
+};
+const quando = (l) => periodo(S.da, S.a, l, D.mesi[l]);
+const giornoLungo = (n, l) => (l === 'it' ? `${T.it.giorni[parti(n).s]} ` : `${T.en.giorni[parti(n).s]}, `) + giorno(n, l, D.mesi[l]);
+
+/* ------------------------------------------------------------------ memoria */
+
+const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK' };
+const LINGUE = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK' };
+const valutaDiCasa = () => { const [l, p] = (navigator.language || '').split('-'); return VALUTE[(p || '').toUpperCase()] || LINGUE[l] || ''; };
+
+const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, animali: false, nome: '', valuta: valutaDiCasa() };
+const persone = () => S.adulti + S.bambini;
+const CHIAVE = 'afm-soggiorno';
+const fermo = () => ({ ...S, da: S.da === null ? null : aIso(S.da), a: S.a === null ? null : aIso(S.a) });
+const numero = (v, min, max, se) => (Number.isInteger(+v) && +v >= min && +v <= max ? +v : se);
+
+function riprendi(v) {
+  if (!v || typeof v !== 'object') return;
+  const data = (x) => (/^\d{4}-\d{2}-\d{2}$/.test(x || '') ? daIso(x) : null);
+  const da = data(v.da), a = data(v.a);
+  if (da !== null && da >= oggi) { S.da = da; S.a = a !== null && a - da >= MIN ? a : null; }
+  S.adulti = numero(v.adulti, 1, 8, S.adulti);
+  S.bambini = numero(v.bambini, 0, 8 - S.adulti, S.bambini);
+  if (v.casa === 'due' || casaDi[v.casa]) S.casa = v.casa;
+  if (typeof v.animali === 'boolean') S.animali = v.animali;
+  if (typeof v.nome === 'string') S.nome = v.nome.slice(0, 60);
+  if (v.valuta === '' || Object.values(VALUTE).includes(v.valuta)) S.valuta = v.valuta;
+}
 function salva() {
-  try {
-    localStorage.setItem(CHIAVE, JSON.stringify({ ...S, da: S.da && aIso(S.da), a: S.a && aIso(S.a) }));
-  } catch { /* memoria non disponibile: si va avanti lo stesso */ }
+  try { localStorage.setItem(CHIAVE, JSON.stringify(fermo())); } catch { /* memoria non disponibile: si va avanti lo stesso */ }
+  if (art || !$('[data-pr]')) return;
+  // le date finiscono nell'indirizzo, così si può mandare il link a chi viene con te
+  const q = new URLSearchParams();
+  if (S.da !== null && S.a !== null) { q.set('arrivo', aIso(S.da)); q.set('partenza', aIso(S.a)); q.set('ospiti', persone()); if (S.casa) q.set('casa', S.casa); }
+  history.replaceState(null, '', location.pathname + (q.size ? `?${q}` : '') + location.hash);
 }
-(function ricorda() {
-  try {
-    const v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
-    if (v) {
-      Object.assign(S, v, { da: v.da ? daIso(v.da) : null, a: v.a ? daIso(v.a) : null });
-      if (S.da === null || S.da < oggi) S.da = S.a = null;
-    }
-  } catch { /* idem */ }
-  if (art) return;
+try { riprendi(JSON.parse(localStorage.getItem(CHIAVE) || 'null')); } catch { /* idem */ }
+if (!art) {
   const q = new URLSearchParams(location.search);
-  const buona = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '');
-  if (buona(q.get('arrivo')) && buona(q.get('partenza'))) {
-    const da = daIso(q.get('arrivo'));
-    const a = daIso(q.get('partenza'));
-    if (da >= oggi && a - da >= D.minNotti) { S.da = da; S.a = a; }
-  }
-  if (['fronte', 'sopra', 'due'].includes(q.get('casa'))) { S.casa = q.get('casa'); S.dueVoluto = S.casa === 'due'; }
-})();
-
-/* ------------------------------------------------------------- disponibilità */
-
-const occ = {};
-const stato = {}; // attesa | ok | esempio | errore
-const carichi = {};
-function carica(slug) {
-  if (carichi[slug]) return carichi[slug];
-  stato[slug] = 'attesa';
-  occ[slug] = new Set();
-  if (D.esempi) {
-    occ[slug] = nottiOccupate(D.esempi[slug] || []);
-    stato[slug] = 'esempio';
-    return (carichi[slug] = Promise.resolve());
-  }
-  const stop = new AbortController();
-  const tempo = setTimeout(() => stop.abort(), 9000);
-  return (carichi[slug] = fetch(`${D.sb.url}/rest/v1/disponibilita_pubblica?appartamento_id=eq.${D.ids[slug]}&select=data_checkin,data_checkout`, {
-    headers: { apikey: D.sb.chiave, Authorization: `Bearer ${D.sb.chiave}` },
-    signal: stop.signal,
-  })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((righe) => { occ[slug] = nottiOccupate(righe.map((x) => [x.data_checkin, x.data_checkout])); stato[slug] = 'ok'; })
-    .catch(() => { stato[slug] = 'errore'; })
-    .finally(() => clearTimeout(tempo)));
+  if (q.get('arrivo') || q.get('ospiti')) riprendi({ da: q.get('arrivo'), a: q.get('partenza'), adulti: q.get('ospiti') && +q.get('ospiti') !== persone() ? q.get('ospiti') : S.adulti, bambini: q.get('ospiti') && +q.get('ospiti') !== persone() ? 0 : S.bambini, casa: q.get('casa') });
 }
-const occDi = (c) => occ[D.slug[c]] || new Set();
-const pronto = () => CASE.every((c) => ['ok', 'esempio'].includes(stato[D.slug[c]]));
-const guasto = () => CASE.some((c) => stato[D.slug[c]] === 'errore');
 
-/* ------------------------------------------------------------- prenotazione */
+/* ------------------------------------------------ prezzi e notti, dal server */
+
+const cal = {}; // casa -> { primo, notti }
+const stato = {}; // casa -> attesa | ok | errore | altro (link cambiato, da sistemare)
+let letti = 0;
+
+async function carica(c) {
+  if (art) { cal[c] = { primo: daIso(D.dati.case[c].primo), notti: D.dati.case[c].notti }; stato[c] = 'ok'; return; }
+  if (!stato[c]) stato[c] = 'attesa';
+  try {
+    const r = await fetch(`${D.api}?casa=${c}`, { signal: AbortSignal.timeout(28000) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(r.status);
+    if (j.stato !== 'ok') { stato[c] = 'spenta'; delete cal[c]; return; }
+    // una risposta più vecchia di un giorno non vale più
+    if (Date.now() - Date.parse(j.letta_il) > 24 * 36e5) throw new Error('vecchia');
+    cal[c] = { primo: daIso(j.primo), notti: j.notti };
+    stato[c] = 'ok';
+  } catch {
+    if (!cal[c] || Date.now() - letti > 24 * 36e5) { delete cal[c]; stato[c] = 'errore'; }
+  }
+}
+function caricaTutte() {
+  return Promise.all(CASE.map((c) => carica(c.id).then(ridisegna))).then(() => { if (CASE.some((c) => stato[c.id] === 'ok')) letti = Date.now(); aggiornaPrezzi(); });
+}
+
+/** I prezzi «da» scritti nelle pagine, rimessi a posto con quelli appena letti */
+function aggiornaPrezzi() {
+  const minimi = {};
+  for (const c of CASE) {
+    const spenta = stato[c.id] === 'spenta'; // il link non vale più: anche i «da» scritti nella pagina diventano da chiedere
+    $$(`[data-da-mese^="${c.id}-"]`).forEach((x) => { x.closest('table').hidden = spenta; });
+    if (spenta) $$(`[data-da="${c.id}"]`).forEach((x) => { x.textContent = T[linguaDi(x)].richiesta; });
+    if (!cal[c.id]) continue;
+    const m = (minimi[c.id] = minimiPerMese(cal[c.id]));
+    const v = Object.values(m);
+    if (!v.length) continue;
+    $$(`[data-da="${c.id}"]`).forEach((x) => { const l = linguaDi(x); x.innerHTML = T[l].da(euro(Math.min(...v), l)); });
+    $$(`[data-da-mese^="${c.id}-"]`).forEach((x) => { const p = m[x.dataset.daMese.split('-')[1]]; if (p) x.textContent = euro(p, linguaDi(x)); });
+  }
+  $$('[data-da-tutte]').forEach((x) => {
+    const v = CASE.map((c) => minimi[c.id] && minimi[c.id][x.dataset.daTutte]).filter(Boolean);
+    if (v.length) { const l = linguaDi(x); x.textContent = T[l].daCorto(euro(Math.min(...v), l)); }
+  });
+}
+
+/* ------------------------------------------------------------- che cosa si può prenotare */
+
+const DUE = { id: 'due', case: ['fronte', 'sopra'] };
+const una = (c) => ({ id: c, case: [c] });
+const opzioniPer = (p) => [...CASE.filter((c) => c.posti >= p).map((c) => una(c.id)), ...(p > 4 ? [DUE] : [])];
+const opzione = (id) => (id === 'due' ? DUE : id ? una(id) : null);
+const nomeDi = (o, l) => o.case.map((c) => casaDi[c].nome).join(T[l].e);
+
+/** Prezzo di una notte: numero, 0 = occupata, null = su richiesta o ancora in arrivo, undefined = oltre il calendario */
+function valore(o, n) {
+  let somma = 0;
+  let chiedi = false;
+  for (const c of o.case) {
+    const v = cal[c] ? notte(cal[c], n) : n < oggi + 365 ? null : undefined;
+    if (v === 0 || v === undefined) return v;
+    if (v === null) chiedi = true; else somma += v;
+  }
+  return chiedi ? null : somma;
+}
+function aperta(o, da, a) {
+  for (let n = da; n < a; n++) { const v = valore(o, n); if (v === 0 || v === undefined) return false; }
+  return true;
+}
+function contoDi(o) {
+  const k = o.case.map((c) => conto(cal[c], S.da, S.a, D.regole));
+  if (k.length === 1) return k[0];
+  const chiedi = k.some((x) => x.totale === null);
+  const t = (f) => k.reduce((s, x) => s + x[f], 0);
+  return { notti: S.a - S.da, righe: [], case: k, somma: t('somma'), sconto: chiedi ? 0 : t('sconto'), totale: chiedi ? null : t('totale') };
+}
+function vicineDi(o) {
+  const n = S.a - S.da;
+  const r = [];
+  for (let k = 1; k <= 45 && r.length < 1; k++) if (S.da - k >= oggi && aperta(o, S.da - k, S.da - k + n)) r.push(S.da - k);
+  for (let k = 1, d = r.length; k <= 45 && r.length < d + 1; k++) if (aperta(o, S.da + k, S.da + k + n)) r.push(S.da + k);
+  return r;
+}
+
+/* ------------------------------------------------------------- calendari e conto */
 
 const istanze = [];
-const persone = () => S.adulti + S.bambini;
-
-function contoDi(quale) {
-  if (quale === 'due') {
-    const x = conto(D.prezzi.fronte, S.da, S.a);
-    const y = conto(D.prezzi.sopra, S.da, S.a);
-    return { totale: x.suRichiesta ? null : x.totale + y.totale, suRichiesta: x.suRichiesta, righe: [] };
-  }
-  return conto(D.prezzi[quale], S.da, S.a);
-}
-const righeConto = (c) => c.righe.map((r) => (r.prezzo ? `${euro(r.prezzo)} × ${plurale(r.notti, 'notte', 'notti')}` : `${plurale(r.notti, 'notte', 'notti')} su richiesta`)).join(' + ');
-
-function messaggio(extra) {
-  const n = S.a - S.da;
-  const x = parti(S.da);
-  const y = parti(S.a);
-  const quando = x.m === y.m ? `dal ${x.g} al ${y.g} ${MESI[y.m - 1]} ${y.a}` : `dal ${x.g} ${MESI[x.m - 1]} al ${y.g} ${MESI[y.m - 1]} ${y.a}`;
-  const cosa = extra || { fronte: D.nomi.fronte, sopra: D.nomi.sopra, due: 'tutte e due le case' }[S.casa];
-  const chi = S.bambini
-    ? `Siamo ${plurale(S.adulti, 'adulto', 'adulti')} e ${plurale(S.bambini, 'bambino', 'bambini')}`
-    : S.adulti === 1 ? 'Sono una persona sola' : `Siamo in ${S.adulti}`;
-  const c = extra ? null : contoDi(S.casa);
-  return [
-    'Ciao Federico!',
-    `Vorrei prenotare ${cosa} ${quando} (${plurale(n, 'notte', 'notti')}).`,
-    `${chi}${S.animali ? ', con un animale' : ''}.`,
-    c ? (c.totale === null ? 'Mi dici il prezzo per quel periodo?' : `Sul sito vedo da ${euro(c.totale)}.`) : '',
-    `È ancora libera?${S.nome.trim() ? ` Grazie, ${S.nome.trim()}` : ' Grazie!'}`.replace('libera?', S.casa === 'due' && !extra ? 'tutto libero?' : 'libera?'),
-  ].filter(Boolean).join(' ');
-}
-
-function prossimoMese(m) {
-  const o = parti(oggi);
-  return m < o.m ? { a: o.a + 1, m } : { a: o.a, m };
-}
+let conta = 0;
 
 function attiva(el) {
-  const I = { el, casa: el.dataset.casa, filtro: el.dataset.casa, durata: 0, mese: null, fuoco: null, avviso: '' };
-  const nodi = { mesi: $('[data-mesi]', el), esito: $('[data-esito]', el), guida: $('[data-guida]', el), leg: $('[data-legenda]', el), avv: $('[data-avviso]', el), voce: $('[data-voce]', el) };
-  I.nodi = nodi;
+  const l = linguaDi(el);
+  const t = T[l];
+  const foglio = el.matches('dialog');
+  const casa = el.dataset.casa || null;
+  const n0 = `s${++conta}`;
+  const nodi = { cal: $('[data-cal]', el), guida: $('[data-guida]', el), azzera: $('[data-azzera]', el), nota: $('[data-nota]', el), conto: $('[data-conto]', el), lista: $('[data-lista]', el) };
+  const hMese = foglio || casa ? 'h3' : 'h2'; // nella pagina delle prenotazioni i mesi vengono subito dopo il titolo
+  const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, avviso: '', toccato: false };
+  const opzioni = () => (casa ? [una(casa)] : opzioniPer(persone()));
+  I.opzioni = opzioni;
 
-  // si parte dalle date già scelte, altrimenti dal primo mese con un prezzo
-  const iniziale = () => {
-    if (S.da !== null) { const p = parti(S.da); return { a: p.a, m: p.m }; }
-    const o = parti(oggi);
-    let a = o.a, m = o.m;
-    if (giorniDelMese(a, m) - o.g < D.minNotti) { m++; if (m > 12) { m = 1; a++; } }
-    while (!D.prezzi.sopra[m]) { m++; if (m > 12) { m = 1; a++; } }
-    return { a, m };
-  };
-  I.mese = iniziale();
+  const quanti = () => (nodi.cal.clientWidth >= 560 ? 2 : 1);
+  const primoMese = () => { const o = parti(oggi); return o.a * 12 + o.m - 1; };
+  const ultimoMese = () => { const u = parti(oggi + 364); return u.a * 12 + u.m - 1; };
+  const indice = (n) => { const p = parti(n); return p.a * 12 + p.m - 1; };
 
-  const quanti = () => (nodi.mesi.clientWidth >= 634 ? 2 : 1);
-  const sposta = (k) => {
-    const t = I.mese.a * 12 + I.mese.m - 1 + k;
-    const o = parti(oggi);
-    const min = o.a * 12 + o.m - 1;
-    const x = Math.min(Math.max(t, min), min + 23);
-    I.mese = { a: Math.floor(x / 12), m: (x % 12) + 1 };
-  };
-  const visibile = (n) => {
-    const p = parti(n);
-    const d = p.a * 12 + p.m - (I.mese.a * 12 + I.mese.m);
-    return d >= 0 && d < quanti();
-  };
-  I.vaiMese = (m) => { I.mese = prossimoMese(m); I.disegna(); };
-
-  function statoGiorno(n) {
-    const f = !occDi('fronte').has(n);
-    const s = !occDi('sopra').has(n);
-    if (!pronto()) return ['incerto', 'disponibilità da confermare'];
-    if (I.filtro === 'fronte') return f ? ['lf', 'libera'] : ['pieno', 'occupata'];
-    if (I.filtro === 'sopra') return s ? ['ls', 'libera'] : ['pieno', 'occupata'];
-    if (f && s) return ['lf ls', 'libere tutte e due'];
-    if (f) return ['lf', 'libera solo Fronte Mare'];
-    if (s) return ['ls', 'libera solo Sopra il Mare'];
-    return ['pieno', 'occupate'];
+  /** Si parte dalle date scelte, altrimenti dal primo mese in cui c'è una notte con un prezzo */
+  function iniziale() {
+    if (S.da !== null) return indice(S.da);
+    const os = opzioni();
+    for (let n = oggi; n < oggi + 365; n++) if (os.some((o) => valore(o, n) > 0)) return indice(n);
+    return primoMese();
   }
+  const sposta = (k) => { I.toccato = true; I.mese = Math.min(Math.max(I.mese + k, primoMese()), Math.max(ultimoMese() - quanti() + 1, primoMese())); };
+  const visibile = (n) => { const d = indice(n) - I.mese; return d >= 0 && d < quanti(); };
+  I.vaiMese = (m) => {
+    const o = parti(oggi);
+    I.mese = (m < o.m ? o.a + 1 : o.a) * 12 + m - 1;
+    I.toccato = true;
+    I.fuoco = null;
+    I.disegna();
+  };
+  I.vaiDate = () => { if (S.da !== null && (I.mese === null || !visibile(S.da))) I.mese = indice(S.da); };
 
-  function meseHtml(a, m, i, n) {
+  /* un mese ------------------------------------------------------------------ */
+
+  function meseHtml(x, i, quante, os) {
+    const a = Math.floor(x / 12);
+    const m = (x % 12) + 1;
     const primo = primoDelMese(a, m);
     const giorni = giorniDelMese(a, m);
-    const vuoti = parti(primo).s;
-    const o = parti(oggi);
-    const pf = D.prezzi.fronte[m];
-    const ps = D.prezzi.sopra[m];
-    const prezzi = !pf ? 'prezzo su richiesta' : I.filtro ? `${euro(I.filtro === 'fronte' ? pf : ps)} a notte` : `Fronte Mare ${euro(pf)}, Sopra il Mare ${euro(ps)}`;
-    let celle = '';
-    for (let k = 0; k < vuoti; k++) celle += '<td></td>';
+    const colonna = (s) => (daDomenica && l === 'en' ? (s + 1) % 7 : s);
+    const vuoti = colonna(parti(primo).s);
+    const aspetta = S.da !== null && S.a === null;
+    let celle = '<td></td>'.repeat(vuoti);
+    let conPrezzo = false;
     for (let g = 1; g <= giorni; g++) {
-      const d = primo + g - 1;
-      const [cl, dice] = statoGiorno(d);
-      const passato = d < oggi;
-      const capo = d === S.da || d === S.a;
-      const dentro = S.da !== null && S.a !== null && d > S.da && d < S.a;
-      const cls = ['g', passato ? 'passato' : cl, d === oggi && 'oggi', capo && 'capo', dentro && 'dentro'].filter(Boolean).join(' ');
-      const nota = d === S.da ? ', il tuo arrivo' : d === S.a ? ', la tua partenza' : dentro ? ', nel tuo soggiorno' : '';
-      celle += `<td><button type="button" class="${cls}" data-g="${d}" tabindex="${d === I.fuoco ? 0 : -1}"${passato ? ' disabled' : ''} aria-label="${GIORNI[parti(d).s]} ${g} ${MESI[m - 1]}, ${passato ? 'passato' : dice}${nota}"${capo ? ` aria-pressed="true" data-nota="${d === S.da ? 'arrivo' : 'uscita'}"` : ''}><span>${g}</span></button></td>`;
+      const n = primo + g - 1;
+      const v = os.map((o) => valore(o, n));
+      const numeri = v.filter((y) => y > 0);
+      const min = numeri.length ? Math.min(...numeri) : v.includes(null) ? null : v.includes(0) ? 0 : undefined;
+      const passato = n < oggi || min === undefined;
+      const arrivo = !passato && os.some((o) => aperta(o, n, n + MIN));
+      const partenza = aspetta && n > S.da && os.some((o) => aperta(o, S.da, Math.max(n, S.da + MIN)));
+      const capo = n === S.da || n === S.a;
+      const dentro = S.da !== null && S.a !== null && n > S.da && n < S.a;
+      const pieno = min === 0 && !partenza && !capo;
+      const corta = !passato && !pieno && !arrivo && !partenza && !capo && !dentro;
+      if (min) conPrezzo = true;
+      const cls = ['g', passato && 'passato', !passato && pieno && 'pieno', corta && 'no-qui', capo && 'capo', dentro && 'dentro'].filter(Boolean).join(' ');
+      const dice = passato ? t.passato : pieno ? t.occupata : corta ? t.corta : min ? t.aNotte(euro(min, l)) : min === null ? t.chiedi : '';
+      const suo = n === S.da ? t.tuoArrivo : n === S.a ? t.tuaPartenza : dentro ? t.dentro : '';
+      const chiuso = passato || (!arrivo && !partenza);
+      celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[giornoLungo(n, l), dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span aria-hidden="true">${!passato && min && !corta ? euro(min, l) : ''}</span></button></td>`;
       if ((vuoti + g) % 7 === 0 && g < giorni) celle += '</tr><tr>';
     }
-    const id = `${el.id}-m${i}`;
-    const alMinimo = a === o.a && m === o.m;
-    return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="Mese precedente"${alMinimo ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<h3 id="${id}">${MESI[m - 1]} ${a}<small>${prezzi}</small></h3>${i === n - 1 ? `<button type="button" class="freccia freccia-s" data-passo="1" data-k="succ" aria-label="Mese successivo">${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${GIORNI.map((x) => `<th scope="col" abbr="${x}">${x.slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
+    const id = `${n0}-m${i}`;
+    const nomi = daDomenica && l === 'en' ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+    const carico = os.some((o) => o.case.some((c) => stato[c] === 'attesa'));
+    return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="${t.mesePrec}"${x <= primoMese() ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<${hMese} id="${id}">${D.mesi[l][m - 1].replace(/^./, (y) => y.toUpperCase())} ${a}${!conPrezzo && !carico ? `<small>${t.richiesta}</small>` : ''}</${hMese}>${i === quante - 1 ? `<button type="button" class="freccia" data-passo="1" data-k="succ" aria-label="${t.meseSucc}"${x >= ultimoMese() ? ' disabled' : ''}>${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${nomi.map((s) => `<th scope="col" abbr="${t.giorni[s]}">${t.giorni[s].slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
   }
 
-  /** Cambia il contenuto senza perdere il punto in cui si trova chi usa la tastiera */
+  /** Cambia il contenuto senza far perdere il punto a chi usa la tastiera */
   function metti(dove, html) {
     const f = document.activeElement;
-    const k = f && dove.contains(f) ? f.dataset.g ? `[data-g="${f.dataset.g}"]` : f.dataset.k ? `[data-k="${f.dataset.k}"]` : null : null;
+    const k = f && dove.contains(f) ? (f.dataset.g ? `[data-g="${f.dataset.g}"]` : f.dataset.k ? `[data-k="${f.dataset.k}"]` : null) : null;
+    const cursore = f && f.selectionStart;
     dove.innerHTML = html;
-    if (k) { const x = $(k, dove); if (x) x.focus({ preventScroll: true }); }
+    if (!k) return;
+    const x = $(k, dove);
+    if (!x) return;
+    x.focus({ preventScroll: true });
+    if (cursore != null && x.type === 'text') x.setSelectionRange(cursore, cursore);
   }
 
   function disegnaMesi() {
-    const n = quanti();
+    const os = opzioni();
+    const q = quanti();
+    if (I.mese === null || !I.toccato) { const x = iniziale(); if (I.mese === null || S.da === null) I.mese = x; }
+    I.mese = Math.min(Math.max(I.mese, primoMese()), Math.max(ultimoMese() - q + 1, primoMese()));
     if (I.fuoco === null || !visibile(I.fuoco)) {
-      const p = primoDelMese(I.mese.a, I.mese.m);
+      const p = primoDelMese(Math.floor(I.mese / 12), (I.mese % 12) + 1);
       I.fuoco = S.da !== null && visibile(S.da) ? S.da : Math.max(p, oggi);
     }
-    let h = '';
-    for (let i = 0; i < n; i++) {
-      const t = I.mese.a * 12 + I.mese.m - 1 + i;
-      h += meseHtml(Math.floor(t / 12), (t % 12) + 1, i, n);
-    }
-    metti(nodi.mesi, h);
-    const p = parti(primoDelMese(I.mese.a, I.mese.m));
-    $$('.pr-anno button', el).forEach((b) => {
-      const m = +b.dataset.m;
-      const vis = [...Array(n)].some((_, i) => ((p.m - 1 + i) % 12) + 1 === m);
-      if (vis) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    });
+    nodi.cal.toggleAttribute('data-uno', q === 1);
+    metti(nodi.cal, Array.from({ length: q }, (_, i) => meseHtml(I.mese + i, i, q, os)).join(''));
   }
 
   function disegnaGuida() {
-    let t;
-    if (S.da === null) t = I.durata ? `Tocca il giorno di arrivo: conto io ${I.durata === 3 ? 'le 3 notti' : I.durata === 7 ? 'la settimana' : 'le due settimane'}.` : 'Tocca il giorno di arrivo.';
-    else if (S.a === null) t = `Arrivi ${giornoLungo(S.da)}. Ora tocca il giorno di partenza.`;
-    else t = `${periodo(S.da, S.a, MESI)}, ${plurale(S.a - S.da, 'notte', 'notti')}.${I.avviso ? ' ' + I.avviso : ''}`;
-    if (nodi.guida.textContent !== t) nodi.guida.textContent = t;
-    nodi.leg.innerHTML = (I.filtro ? [[I.filtro === 'fronte' ? 'pienaf' : 'pienas', 'Libera'], ['niente', 'Occupata']] : [['due', 'Libere tutte e due'], ['fronte', 'Solo Fronte Mare'], ['sopra', 'Solo Sopra il Mare'], ['niente', 'Occupate']])
-      .map(([s, x]) => `<li>${seg(s)} ${x}</li>`).join('');
-    const a = guasto()
-      ? 'Non riesco a leggere il calendario in questo momento. Scegli pure le date: te le confermo io.'
-      : stato[D.slug.fronte] === 'esempio' ? 'Prototipo: i giorni occupati qui sono di esempio. Nel sito vero arrivano dal calendario delle case.' : '';
-    nodi.avv.hidden = !a;
-    nodi.avv.textContent = a;
+    const s = S.da === null ? t.guida0 : S.a === null ? t.guida1(giornoLungo(S.da, l)) : `${quando(l)}, ${t.notti(S.a - S.da)}.${I.avviso ? ' ' + I.avviso : ''}`;
+    if (nodi.guida.textContent !== s) nodi.guida.textContent = s;
+    if (nodi.azzera && !foglio) nodi.azzera.hidden = S.da === null;
+    if (nodi.nota) {
+      const suoi = opzioni().flatMap((o) => o.case).map((c) => stato[c]);
+      const guaio = suoi.every((x) => x === 'errore' || x === 'spenta') ? (suoi.includes('errore') ? t.errore : t.spenta) : '';
+      const prova = art ? (D.dati.vero ? t.istantanea(D.dati.letti[l]) : t.esempio) : '';
+      nodi.nota.innerHTML = guaio ? `<span class="avviso">${guaio}</span>` : `${t.nota(casa, persone())}${prova ? ` <span class="prova">${prova}</span>` : ''}`;
+    }
   }
 
-  /* pannello del totale ---------------------------------------------------- */
+  /* il conto ------------------------------------------------------------------ */
 
-  function ideeHtml() {
-    if (!pronto()) return '';
-    const quali = I.filtro ? [I.filtro] : CASE;
-    const o = parti(oggi);
-    const stagione = (m) => primoDelMese(o.m > m || (o.m === m && o.g > 20) ? o.a + 1 : o.a, m);
-    const inizio = D.prezzi.sopra[o.m] ? oggi + 1 : stagione(3);
-    const prove = [
-      ['Il primo weekend lungo libero', inizio, 3, 4],
-      ['Una settimana di giugno', Math.max(stagione(6), oggi + 1), 7, 5],
-      ['Una settimana di settembre', Math.max(stagione(9), oggi + 1), 7, 5],
-    ];
-    const h = prove.map(([titolo, da, notti, sett]) => {
-      const v = quali
-        .map((c) => ({ c, n: primaLibera(occDi(c), da, notti, sett, 30) }))
-        .filter((x) => x.n !== null)
-        .map((x) => ({ ...x, t: conto(D.prezzi[x.c], x.n, x.n + notti).totale }))
-        .filter((x) => x.t !== null)
-        .sort((x, y) => x.n - y.n || x.t - y.t)[0];
-      return v ? `<button type="button" class="idea" data-da="${v.n}" data-a="${v.n + notti}" data-casa="${v.c}"><b>${titolo}</b><span>${periodo(v.n, v.n + notti, MESI)}, ${D.brevi[v.c]}</span><strong>${euro(v.t)}</strong></button>` : '';
-    }).join('');
-    return h ? `<p class="etichetta" style="margin:6px 0 -12px">Non hai ancora le date? Prova una di queste.</p><div class="idee">${h}</div>` : '';
-  }
-
-  const meteoHtml = () => {
-    const meta = parti(Math.floor((S.da + S.a) / 2));
-    const m = D.mesi[meta.m - 1];
-    return `<div><p class="etichetta">In quei giorni</p><ul class="meteo"><li><b>${m.mare}°</b>il mare</li><li><b>${m.aria}°</b>la massima</li><li><b>${tramonto(S.da).ora}</b>il tramonto</li></ul></div><p class="meteo-nota">${D.consigli[meta.m]}</p>`;
+  const passo = (k, nome, min, max) => `<div class="passo"><span id="${n0}-${k}">${nome}</span><span class="passo-tasti" role="group" aria-labelledby="${n0}-${k}"><button type="button" data-meno="${k}" data-k="meno-${k}" aria-label="${t.meno}"${S[k] <= min ? ' disabled' : ''}>−</button><output>${S[k]}</output><button type="button" data-piu="${k}" data-k="piu-${k}" aria-label="${t.piu}"${persone() >= max ? ' disabled' : ''}>+</button></span></div>`;
+  const nelleGiornate = () => {
+    const m = parti(Math.floor((S.da + S.a) / 2)).m;
+    const [mare, aria] = D.stagione[m - 1];
+    return `<div class="conto-giorni"><p>${t.giorniQuelli(gradi(mare, l), gradi(aria, l), ora(tramonto(S.da), l))}</p><p>${t.virgolette(D.consigli[l][m - 1])}</p></div>`;
   };
+  const altreLibere = (tranne) => opzioniPer(persone()).filter((o) => o.id !== tranne && aperta(o, S.da, S.a))
+    .map((o) => { const k = contoDi(o); return `<li><a href="${o.id === 'due' ? D.link[l].prenota : D.link[l][o.id]}">${nomeDi(o, l)}</a> <span>${k.totale === null ? t.richiesta : euro(k.totale, l)}</span></li>`; }).join('');
 
-  function moduloHtml() {
-    const passo = (k, t, min, max) => `<div class="passo"><span id="${el.id}-${k}">${t}</span><div role="group" aria-labelledby="${el.id}-${k}"><button type="button" data-meno="${k}" data-k="meno-${k}" aria-label="Uno in meno"${S[k] <= min ? ' disabled' : ''}>−</button><output>${S[k]}</output><button type="button" data-piu="${k}" data-k="piu-${k}" aria-label="Uno in più"${persone() >= max ? ' disabled' : ''}>+</button></div></div>`;
-    return `<div class="ospiti">${passo('adulti', 'Adulti', 1, 8)}${passo('bambini', 'Bambini', 0, 8)}<label class="spunta"><input type="checkbox" data-animali data-k="animali"${S.animali ? ' checked' : ''}> Porto un animale</label></div>
-<label class="campo">Il tuo nome<input type="text" data-nome data-k="nome" autocomplete="given-name" value="${esc(S.nome)}"></label>
-<div><p class="etichetta">Il messaggio che mi arriva</p><p class="bolla" data-bolla>${esc(messaggio())}</p></div>
-<div class="pr-invio"><a class="btn btn-c" data-wa data-k="wa" href="${linkWa(messaggio())}" target="_blank" rel="noopener">${D.icone.wa} Manda la richiesta</a><p class="piccolo">Si apre WhatsApp con il messaggio pronto. Non paghi niente adesso: prima ti rispondo io, di solito in pochi minuti.</p>
-<div class="pr-altri"><a data-mail href="mailto:${D.email}?subject=${encodeURIComponent('Richiesta dal sito')}&body=${encodeURIComponent(messaggio())}">Per email</a><a href="tel:${D.tel}">${D.telScritto}</a><button type="button" data-copia data-k="copia">Copia il testo</button>${art ? '' : '<button type="button" data-condividi data-k="condividi">Manda le date a chi viene con te</button>'}</div></div>`;
+  function cambioHtml(tot) {
+    if (!cambi) return '';
+    const v = S.valuta && cambi.tassi[S.valuta];
+    const x = v ? new Intl.NumberFormat(l === 'it' ? 'it-IT' : 'en-US', { style: 'currency', currency: S.valuta, maximumFractionDigits: 0 }).format(tot * v) : '';
+    return `<div class="conto-cambio"><span>${x ? t.circa(x) : ''}</span><select data-valuta data-k="valuta" id="${n0}-valuta" aria-label="${t.valuta}">${Object.entries(t.valute).filter(([k]) => !k || cambi.tassi[k]).map(([k, nome]) => `<option value="${k}"${k === S.valuta ? ' selected' : ''}>${nome}</option>`).join('')}</select></div>`;
   }
 
-  function disegnaEsito() {
-    if (S.da === null || S.a === null) {
-      const testa = S.da === null
-        ? '<h3>La tua vacanza</h3><p>Tocca il giorno di arrivo e quello di partenza: qui compare il totale, casa per casa.</p>'
-        : `<div class="pr-date"><div><h3>Arrivi il ${parti(S.da).g} ${MESI[parti(S.da).m - 1]}</h3><p>Ora tocca il giorno di partenza. Il minimo è ${D.minNotti} notti.</p></div><button type="button" data-azzera data-k="azzera">Annulla</button></div>`;
-      metti(nodi.esito, testa + (S.da === null ? ideeHtml() : ''));
+  function contoHtml(o) {
+    const k = contoDi(o);
+    let voci = '';
+    if (k.case && k.totale !== null) voci = o.case.map((c, i) => `<div><dt>${casaDi[c].nome}, ${t.notti(k.notti)}</dt><dd>${euro(k.case[i].somma, l)}</dd></div>`).join('');
+    else if (k.totale !== null) {
+      const p = k.righe.map((r) => r.prezzo);
+      voci = k.righe.length > 4
+        ? `<div><dt>${t.notti(k.notti)}, ${euro(Math.min(...p), l)} – ${euro(Math.max(...p), l)}</dt><dd>${euro(k.somma, l)}</dd></div>`
+        : k.righe.map((r) => `<div><dt>${t.notti(r.notti)} × ${euro(r.prezzo, l)}</dt><dd>${euro(r.prezzo * r.notti, l)}</dd></div>`).join('');
+    }
+    if (k.sconto) voci += `<div><dt>${t.settimana}</dt><dd>−${euro(k.sconto, l)}</dd></div>`;
+    const acc = k.totale === null ? 0 : Math.round((k.totale * D.regole.acconto) / 100);
+    const resto = k.totale === null
+      ? `<p class="conto-dubbio">${t.richiesta}. ${t.dubbio}</p>`
+      : `<dl class="conto-voci">${voci}<div class="tot"><dt>${t.totale}</dt><dd>${euro(k.totale, l)}</dd></div></dl>${cambioHtml(k.totale)}<dl class="conto-voci conto-rate"><div><dt>${t.acconto}</dt><dd>${euro(acc, l)}</dd></div><div><dt>${t.saldo}</dt><dd>${euro(k.totale - acc, l)}</dd></div></dl>`;
+    const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
+    const invio = [
+      `<a class="btn${t.emailPrima ? '' : ' btn-2'}" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a>`,
+      `<a class="btn${t.emailPrima ? ' btn-2' : ''}" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${t.wa}</a>`,
+    ];
+    return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}
+<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, posti)}${passo('bambini', t.quantiBambini, 0, posti)}<label class="spunta"><input type="checkbox" id="${n0}-animali" data-animali data-k="animali"${S.animali ? ' checked' : ''}> ${t.animali}</label></div>
+<label class="campo">${t.nome}<input type="text" id="${n0}-nome" data-nome data-k="nome" autocomplete="name" value="${esc(S.nome)}"></label>
+<div class="conto-invio">${(t.emailPrima ? invio : invio.reverse()).join('')}</div><p class="piccolo">${t.niente}</p>
+<details class="conto-testo"${I.aperto ? ' open' : ''}><summary>${t.leggi}</summary><p data-testo-msg>${esc(messaggio(o, l))}</p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
+${nelleGiornate()}</div>`;
+  }
+
+  function messaggio(o) {
+    const x = parti(S.da), y = parti(S.a);
+    const k = contoDi(o);
+    const n = S.nome.trim();
+    const g = (z, anno) => giorno(z, l, D.mesi[l]) + (anno ? `${l === 'it' ? ' ' : ', '}${parti(z).a}` : '');
+    if (l === 'it') {
+      const dal = (z) => (/^(8|11) /.test(z) ? `dall’${z}` : `dal ${z}`), al = (z) => (/^(8|11) /.test(z) ? `all’${z}` : `al ${z}`);
+      const da = x.m === y.m && x.a === y.a ? String(x.g) + ' ' : g(S.da, x.a !== y.a) + ' ';
+      return `Ciao Federico! Vorrei prenotare ${nomeDi(o, l)} ${dal(da)}${al(g(S.a, true))} (${t.notti(S.a - S.da)}). ${S.adulti === 1 && !S.bambini ? 'Vengo da solo' : `Siamo ${t.adulti(S.adulti)}${S.bambini ? ` e ${t.bambini(S.bambini)}` : ''}`}${S.animali ? ', con un animale' : ''}. ${k.totale === null ? 'Mi dici il prezzo?' : `Il sito mostra un totale di ${euro(k.totale, l)}.`} È ancora ${o.case.length > 1 ? 'tutto libero' : 'libera'}?\n\nGrazie${n ? `,\n${n}` : '!'}`;
+    }
+    return `Hi Federico,\n\nI’d like to book ${nomeDi(o, l)} from ${g(S.da, x.a !== y.a)} to ${g(S.a, true)} (${t.notti(S.a - S.da)}), for ${t.adulti(S.adulti)}${S.bambini ? ` and ${t.bambini(S.bambini)}` : ''}${S.animali ? ', with a pet' : ''}. ${k.totale === null ? 'Could you tell me the price?' : `The website shows a total of ${euro(k.totale, l)}.`} ${o.case.length > 1 ? 'Are they both still free?' : 'Is it still free?'}\n\nThank you${n ? `,\n${n}` : '!'}`;
+  }
+  const mailto = (o) => `mailto:${D.email}?subject=${encodeURIComponent(t.oggetto(nomeDi(o, l), quando(l)))}&body=${encodeURIComponent(messaggio(o))}`;
+  const whatsapp = (o) => `https://wa.me/${D.wa}?text=${encodeURIComponent(messaggio(o))}`;
+
+  I.scelta = () => { const o = casa ? una(casa) : opzione(S.casa); return o && S.da !== null && S.a !== null && aperta(o, S.da, S.a) ? o : null; };
+  I.messaggio = () => messaggio(I.scelta());
+
+  function disegnaConto() {
+    if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p></div>`); return; }
+    if (!casa) {
+      const os = opzioni();
+      if (S.casa && (!os.some((o) => o.id === S.casa) || !aperta(opzione(S.casa), S.da, S.a))) S.casa = null;
+      if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? t.scegliCasa : ''}</p>${nelleGiornate()}</div>`); return; }
+    }
+    const o = I.scelta();
+    if (!o) {
+      const v = vicineDi(una(casa));
+      const altre = altreLibere(casa);
+      metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${v.length || altre ? '' : `<p>${t.nienteLibero}</p>`}</div>`);
       return;
     }
-    const notti = S.a - S.da;
-    const certo = pronto();
-    const libere = CASE.filter((c) => !certo || libera(occDi(c), S.da, S.a));
-    const possibili = [...libere, ...(libere.length === 2 ? ['due'] : [])];
-    const tanti = persone() > 4;
-    if (tanti && possibili.includes('due')) S.casa = 'due';
-    if (!possibili.includes(S.casa) || (S.casa === 'due' && !tanti && !S.dueVoluto)) S.casa = null;
-    if (!S.casa) S.casa = I.casa && libere.includes(I.casa) ? I.casa : libere.includes('sopra') ? 'sopra' : libere[0] || null;
-
-    const testa = `<div class="pr-date"><div><h3>${periodo(S.da, S.a, MESI)}</h3><p>da ${GIORNI[parti(S.da).s]} a ${GIORNI[parti(S.a).s]}, ${plurale(notti, 'notte', 'notti')}</p></div><button type="button" data-azzera data-k="azzera">Cambia</button></div>`;
-    const scelta = (c) => {
-      const k = contoDi(c);
-      const nome = c === 'due' ? 'Tutte e due' : D.brevi[c];
-      const sotto = c === 'due' ? '8 posti letto, stesso palazzo' : k.suRichiesta ? 'd’inverno il prezzo lo facciamo insieme' : righeConto(k);
-      return `<label class="opzione"><input type="radio" name="${el.id}-casa" value="${c}" data-k="casa-${c}"${S.casa === c ? ' checked' : ''}>${seg(c)}<b>${nome}</b><span>${sotto}</span><strong>${k.totale === null ? 'chiedi' : euro(k.totale)}</strong></label>`;
-    };
-    const occupata = (c) => {
-      const v = vicine(occDi(c), S.da, notti, oggi);
-      return `<div class="opzione no">${seg('niente')}<b>${D.brevi[c]}</b><span>occupata in questi giorni</span>${v.length ? `<div class="vicine">${v.map((n) => `<button type="button" class="testuale" data-da="${n}" data-a="${n + notti}" data-casa="${c}">${periodo(n, n + notti, MESI)}</button>`).join('')}</div>` : ''}</div>`;
-    };
-    const ordine = I.casa === 'sopra' ? ['sopra', 'fronte'] : CASE;
-    let h = testa + `<fieldset class="opzioni"><legend class="solo-voce">Scegli la casa</legend>${ordine.map((c) => (libere.includes(c) ? scelta(c) : occupata(c))).join('')}${possibili.includes('due') ? scelta('due') : ''}</fieldset>`;
-
-    if (!S.casa) {
-      // tutte e due occupate: date vicine qui sopra, case amiche qui sotto
-      const adatte = D.altre.filter((x) => x.posti >= persone());
-      adatte.forEach((x) => { if (!carichi[x.slug]) carica(x.slug).then(() => I.disegna()); });
-      const voci = adatte.map((x) => {
-        const st = stato[x.slug];
-        if (st === 'attesa') return '';
-        const ok = st === 'errore' || libera(occ[x.slug], S.da, S.a);
-        return ok ? `<a class="idea" style="text-decoration:none;color:inherit" href="${linkWa(messaggio(x.nome))}" target="_blank" rel="noopener"><b>${x.nome}</b><span>${x.posti} posti letto, ${st === 'errore' ? 'da verificare' : 'libera'}</span><strong>${D.icone.wa}</strong></a>` : '';
-      }).join('');
-      h += `<p>Queste date sono piene. Tocca uno dei periodi qui sopra${voci ? ', oppure chiedimi di una casa che conosco' : ' o scrivimi: a volte si libera qualcosa'}.</p>${voci ? `<div class="idee">${voci}</div>` : ''}<a class="btn btn-b" href="${linkWa(`Ciao Federico! Cerco una casa ${periodo(S.da, S.a, MESI)} (${plurale(notti, 'notte', 'notti')}), siamo in ${persone()}. Hai qualcosa?`)}" target="_blank" rel="noopener">${D.icone.wa} Chiedimi un consiglio</a>`;
-      metti(nodi.esito, h);
+    const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
+    if (persone() > posti) {
+      const voci = altreLibere(casa);
+      metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<ul class="altrove">${voci}</ul>` : `<p>${t.nienteLibero}</p>`}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div></div>`);
       return;
     }
-
-    if (tanti && S.casa !== 'due') h += `<p class="pr-avviso" style="margin:0">Ogni casa ha 4 posti letto. In ${persone()} vi servono tutte e due: in queste date è libera solo ${D.brevi[S.casa]}.</p>`;
-    const c = contoDi(S.casa);
-    if (c.totale !== null) {
-      const acc = Math.round((c.totale * D.acconto) / 100);
-      h += `<dl class="quote"><div><dt>Per confermare, il ${D.acconto}%</dt><dd>${euro(acc)}</dd></div><div><dt>Quando arrivi</dt><dd>${euro(c.totale - acc)}</dd></div><div><dt>Commissioni</dt><dd>nessuna</dd></div></dl>`;
-    }
-    h += meteoHtml() + moduloHtml();
-    metti(nodi.esito, h);
+    metti(nodi.conto, contoHtml(o));
   }
 
-  function aggiornaTesto() {
-    const t = messaggio();
-    const b = $('[data-bolla]', el);
-    if (!b) return;
-    b.textContent = t;
-    $('[data-wa]', el).href = linkWa(t);
-    $('[data-mail]', el).href = `mailto:${D.email}?subject=${encodeURIComponent('Richiesta dal sito')}&body=${encodeURIComponent(t)}`;
-  }
+  /* l'elenco delle case --------------------------------------------------------- */
 
-  I.disegna = () => {
-    el.classList.toggle('una-fronte', I.filtro === 'fronte');
-    el.classList.toggle('una-sopra', I.filtro === 'sopra');
-    $$('[data-f]', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === I.filtro));
-    $$('[data-n]', el).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.n === I.durata));
-    $$('.pr-anno button', el).forEach((b) => {
-      const p = D.prezzi[I.filtro || 'sopra'][b.dataset.m];
-      b.lastElementChild.textContent = p ? euro(p) : 'chiedi';
+  function disegnaLista() {
+    const os = opzioni();
+    const scelte = S.da !== null && S.a !== null;
+    const righe = os.map((o) => {
+      const c = casaDi[o.case[0]];
+      const ok = !scelte || aperta(o, S.da, S.a);
+      const k = scelte && ok ? contoDi(o) : null;
+      const nome = o.id === 'due' ? t.insieme : c.nome;
+      const sotto = o.id === 'due' ? t.insiemeSotto : `${t.dorme(c.posti)}, ${c.piano[l].toLowerCase()}`;
+      const presa = scelte && ok && S.casa === o.id;
+      let prezzo = '';
+      if (scelte && ok) prezzo = `<strong>${k.totale === null ? t.richiesta : euro(k.totale, l)}</strong>${k.totale === null ? '' : `<small>${t.media(euro(Math.round(k.totale / k.notti), l))}</small>`}<button type="button" class="btn${presa ? '' : ' btn-2'}" data-scegli="${o.id}" data-k="sc-${o.id}" aria-pressed="${presa}">${presa ? t.scelta : t.scegli}<span class="solo-voce"> ${esc(nome)}</span></button>`;
+      else if (!scelte && o.id !== 'due') { const v = cal[c.id] ? Object.values(minimiPerMese(cal[c.id])) : []; prezzo = `<span class="da">${v.length ? t.da(euro(Math.min(...v), l)) : t.richiesta}</span>`; }
+      const v = scelte && !ok ? vicineDi(o) : [];
+      const link = o.id === 'due' ? '' : `<a href="${D.link[l][o.id]}">${t.vedi}<span class="solo-voce"> ${c.nome}</span></a>`;
+      return { ok, tot: k && k.totale !== null ? k.totale : Infinity, html: `<li><div class="scelta${ok ? '' : ' via'}${presa ? ' presa' : ''}"><img src="${D.foto}/${c.foto}" width="800" height="534" alt="" loading="lazy" decoding="async"><div><b>${nome}</b><span class="sc-dati">${ok ? sotto : v.length ? t.prossime : t.nonLibera}</span><span class="sc-via">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-scegli="${o.id}" data-k="v${o.id}${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('') || link}</span></div><div class="sc-prezzo">${prezzo}</div></div></li>` };
     });
+    const libere = righe.filter((r) => r.ok);
+    const ordine = scelte ? [...libere, ...righe.filter((r) => !r.ok)] : righe;
+    const singole = os.filter((o) => o.id !== 'due' && aperta(o, S.da ?? oggi, S.a ?? oggi)).length;
+    metti(nodi.lista, `<h2>${!scelte ? (os.length < CASE.length ? t.listaPer(persone()) : t.lista0) : !singole && libere.length ? t.listaDue(quando(l)) : t.lista(t.numeri[singole], quando(l))}</h2><ul>${ordine.map((r) => r.html).join('')}</ul>${persone() > 2 ? `<p class="piccolo">${t.piccole(persone())}</p>` : ''}`);
+  }
+
+  I.visibile = () => (foglio ? el.open : el.offsetParent !== null);
+  I.disegna = () => {
+    if (!I.visibile()) return;
     disegnaMesi();
     disegnaGuida();
-    disegnaEsito();
+    if (nodi.lista) disegnaLista();
+    if (nodi.conto) disegnaConto();
   };
 
-  function dice(t) { nodi.voce.textContent = ''; setTimeout(() => { nodi.voce.textContent = t; }, 60); }
+  /* eventi -------------------------------------------------------------------- */
 
-  function scegli(n) {
+  I.scegli = (n) => {
+    const os = opzioni();
+    const partenza = S.da !== null && S.a === null && n > S.da && os.some((o) => aperta(o, S.da, Math.max(n, S.da + MIN)));
+    if (!partenza && !os.some((o) => aperta(o, n, n + MIN))) return;
     I.avviso = '';
     I.fuoco = n;
-    if (I.durata) { S.da = n; S.a = n + I.durata; }
-    else if (S.da === null || S.a !== null || n <= S.da) { S.da = n; S.a = null; }
-    else if (n - S.da < D.minNotti) { S.a = S.da + D.minNotti; I.avviso = `Il minimo è ${D.minNotti} notti, ho spostato la partenza.`; }
-    else S.a = n;
+    I.toccato = true;
+    if (partenza) { S.a = Math.max(n, S.da + MIN); if (S.a !== n) I.avviso = t.minimo; } else { S.da = n; S.a = null; }
     cambiato();
-    dice(nodi.guida.textContent);
-  }
+  };
 
-  /* eventi ----------------------------------------------------------------- */
-
-  nodi.mesi.addEventListener('click', (e) => {
+  nodi.cal.addEventListener('click', (e) => {
     const g = e.target.closest('[data-g]');
-    if (g) return scegli(+g.dataset.g);
+    if (g) { I.scegli(+g.dataset.g); return; }
     const f = e.target.closest('[data-passo]');
-    if (f) { sposta(+f.dataset.passo); I.fuoco = null; I.disegna(); dice($('h3', nodi.mesi).firstChild.textContent); }
+    if (f) { sposta(+f.dataset.passo); I.fuoco = null; disegnaMesi(); }
   });
 
-  nodi.mesi.addEventListener('keydown', (e) => {
+  nodi.cal.addEventListener('keydown', (e) => {
     const g = e.target.closest('[data-g]');
     if (!g) return;
     const n = +g.dataset.g;
     const p = parti(n);
-    const vai = { ArrowLeft: n - 1, ArrowRight: n + 1, ArrowUp: n - 7, ArrowDown: n + 7, Home: n - p.s, End: n + 6 - p.s }[e.key];
-    let meta = vai;
+    const col = daDomenica && l === 'en' ? (p.s + 1) % 7 : p.s;
+    let meta = { ArrowLeft: n - 1, ArrowRight: n + 1, ArrowUp: n - 7, ArrowDown: n + 7, Home: n - col, End: n + 6 - col }[e.key];
     if (e.key === 'PageDown' || e.key === 'PageUp') {
-      const t = p.a * 12 + p.m - 1 + (e.key === 'PageDown' ? 1 : -1);
-      const a = Math.floor(t / 12);
-      const m = (t % 12) + 1;
+      const x = indice(n) + (e.key === 'PageDown' ? 1 : -1);
+      const a = Math.floor(x / 12), m = (x % 12) + 1;
       meta = primoDelMese(a, m) + Math.min(p.g, giorniDelMese(a, m)) - 1;
     }
     if (meta === undefined) return;
     e.preventDefault();
-    meta = Math.max(meta, oggi);
+    meta = Math.min(Math.max(meta, oggi), oggi + 364);
     I.fuoco = meta;
-    if (!visibile(meta)) { const q = parti(meta); const avanti = meta > n; I.mese = { a: q.a, m: q.m }; if (avanti && quanti() === 2) sposta(-1); }
+    I.toccato = true;
+    if (!visibile(meta)) I.mese = meta > n ? indice(meta) - quanti() + 1 : indice(meta);
     disegnaMesi();
-    const b = $(`[data-g="${meta}"]`, nodi.mesi);
+    const b = $(`[data-g="${meta}"]`, nodi.cal);
     if (b) b.focus();
   });
 
-  // anteprima del soggiorno mentre si passa sopra i giorni
-  let ultimo = null;
-  nodi.mesi.addEventListener('pointerover', (e) => {
-    if (e.pointerType === 'touch') return;
+  // mentre si sceglie la partenza, le notti si colorano sotto il puntatore
+  nodi.cal.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch' || S.da === null || S.a !== null) return;
     const g = e.target.closest('[data-g]');
-    const n = g ? +g.dataset.g : null;
-    if (n === ultimo) return;
-    ultimo = n;
-    if (S.a !== null) return;
-    const da = I.durata ? n : S.da;
-    const a = I.durata ? n + I.durata : n;
-    $$('[data-g]', nodi.mesi).forEach((b) => { const d = +b.dataset.g; b.classList.toggle('dentro', n !== null && da !== null && d > da && d < a); });
+    const n = g && !g.hasAttribute('aria-disabled') ? +g.dataset.g : null;
+    $$('[data-g]', nodi.cal).forEach((b) => { const d = +b.dataset.g; b.classList.toggle('dentro', n !== null && d > S.da && d < n); });
   });
-  nodi.mesi.addEventListener('pointerleave', () => { ultimo = null; if (S.a === null) $$('.dentro', nodi.mesi).forEach((b) => b.classList.remove('dentro')); });
 
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b || !el.contains(b)) return;
-    if (b.dataset.f !== undefined) { I.filtro = b.dataset.f; I.disegna(); }
-    else if (b.dataset.n !== undefined) {
-      I.durata = +b.dataset.n;
-      I.avviso = '';
-      if (S.da !== null && I.durata) { S.a = S.da + I.durata; cambiato(); } else I.disegna();
-    }
-    else if (b.dataset.m) I.vaiMese(+b.dataset.m);
-    else if (b.dataset.azzera !== undefined) { S.da = S.a = null; I.avviso = ''; cambiato(); const f = $('[tabindex="0"]', nodi.mesi); if (f) f.focus({ preventScroll: true }); }
-    else if (b.dataset.da) {
-      S.da = +b.dataset.da; S.a = +b.dataset.a; S.casa = b.dataset.casa || null; I.avviso = '';
-      if (!visibile(S.da)) { const p = parti(S.da); I.mese = { a: p.a, m: p.m }; }
-      cambiato();
-      dice(nodi.guida.textContent);
-    }
-    else if (b.dataset.piu) { S[b.dataset.piu]++; cambiato(); }
-    else if (b.dataset.meno) { S[b.dataset.meno]--; cambiato(); }
-    else if (b.dataset.copia !== undefined) {
-      const fatto = (t) => { b.textContent = t; dice(t); setTimeout(() => { b.textContent = 'Copia il testo'; }, 2600); };
-      const p = navigator.clipboard ? navigator.clipboard.writeText(messaggio()) : Promise.reject();
-      p.then(() => fatto('Copiato'), () => fatto('Copia non riuscita: seleziona il testo qui sopra'));
-    }
-    else if (b.dataset.condividi !== undefined) {
-      const u = new URL(D.link.prenota, location.href);
-      u.search = new URLSearchParams({ arrivo: aIso(S.da), partenza: aIso(S.a), casa: S.casa });
-      const t = `Alghero, ${periodo(S.da, S.a, MESI)}: che ne dici?`;
-      if (navigator.share) navigator.share({ title: 'Alghero Fronte Mare', text: t, url: u.href }).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(`${t} ${u.href}`).then(() => { b.textContent = 'Link copiato'; });
-    }
-  });
-  el.addEventListener('change', (e) => {
-    if (e.target.type === 'radio') { S.casa = e.target.value; S.dueVoluto = S.casa === 'due'; cambiato(); }
-    if (e.target.matches('[data-animali]')) { S.animali = e.target.checked; salva(); aggiornaTesto(); }
-  });
-  el.addEventListener('input', (e) => { if (e.target.matches('[data-nome]')) { S.nome = e.target.value.slice(0, 60); salva(); aggiornaTesto(); } });
-
-  let largo = quanti();
-  new ResizeObserver(() => { const q = quanti(); if (nodi.mesi.clientWidth && q !== largo) { largo = q; I.disegna(); } }).observe(nodi.mesi);
+  let largo = 0;
+  new ResizeObserver(() => { const q = nodi.cal.clientWidth ? quanti() : 0; if (q && q !== largo) { largo = q; I.disegna(); } }).observe(nodi.cal);
   istanze.push(I);
+  return I;
 }
 
-function cambiato() {
-  salva();
-  istanze.forEach((i) => i.disegna());
-  barra();
-  if (D.barraVia) D.barraVia();
+const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
+function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); }
+function cambiato() { salva(); ridisegna(); }
+
+/* ---------------------------------------------------- fascia della prima pagina */
+
+function fascia() {
+  $$('[data-fascia]').forEach((f) => {
+    const l = linguaDi(f);
+    for (const k of ['da', 'a']) $(`[data-testo="${k}"]`, f).textContent = S[k] === null ? T[l].aggiungi : giorno(S[k], l, D.mesi[l]);
+  });
+  // con le date già scelte si va dritti all'elenco delle case libere
+  const q = S.da !== null && S.a !== null ? `?arrivo=${aIso(S.da)}&partenza=${aIso(S.a)}&ospiti=${persone()}` : '';
+  $$('[data-vedi], [data-vai]').forEach((x) => { const p = D.link[linguaDi(x)].prenota; x.href = !q ? p : art ? `${p}-case` : `${p}${q}#case`; });
+  $$('[data-n="ospiti"]').forEach((x) => { x.textContent = persone(); });
+  $$('[data-meno="ospiti"]').forEach((b) => { b.disabled = persone() <= 1; });
+  $$('[data-piu="ospiti"]').forEach((b) => { b.disabled = persone() >= 8; });
 }
 
-const blocchi = $$('[data-prenota]');
-if (blocchi.length) {
-  Promise.all(CASE.map((c) => carica(D.slug[c]))).then(() => { istanze.forEach((i) => i.disegna()); barra(); });
-  blocchi.forEach(attiva);
-  istanze.forEach((i) => i.disegna());
-}
-
-/* mesi cliccabili sparsi nelle pagine (testata, tabella) */
-const RICORDA_MESE = 'afm-mese';
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[data-mese]');
-  if (!a) return;
-  istanze.forEach((i) => i.vaiMese(+a.dataset.mese));
-  try { sessionStorage.setItem(RICORDA_MESE, a.dataset.mese); } catch { /* niente */ }
-});
-try {
-  const m = +sessionStorage.getItem(RICORDA_MESE);
-  if (m && S.da === null) istanze.forEach((i) => i.vaiMese(m));
-  sessionStorage.removeItem(RICORDA_MESE);
-} catch { /* niente */ }
-
-/* ------------------------------------------------- barra in basso (telefono) */
+/* --------------------------------------------------------- barra in basso (telefono) */
 
 function barra() {
-  const cta = $('[data-barra-cta]');
-  if (!cta) return;
-  const qui = istanze.find((i) => i.el.offsetParent !== null);
-  const scelte = S.da !== null && S.a !== null && S.casa;
-  const c = scelte ? contoDi(S.casa) : null;
-  cta.firstElementChild.textContent = scelte ? `${periodo(S.da, S.a, MESI)}${c.totale === null ? '' : `, ${euro(c.totale)}`}` : 'Vedi date e prezzi';
-  cta.onclick = qui ? (e) => {
-    e.preventDefault();
-    (scelte ? qui.nodi.esito : qui.el.closest('section') || qui.el).scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
-  } : null;
-}
-barra();
-
-// la barra resta nascosta quando sullo schermo c'è già un pulsante per prenotare, o il calendario stesso
-(() => {
-  const b = $('[data-barra]');
-  if (!b || !('IntersectionObserver' in window)) return;
-  const visti = new Set();
-  const aggiorna = () => {
-    const scelte = S.da !== null && S.a !== null;
-    b.classList.toggle('via', [...visti].some((x) => !x.matches('.pr-cal') || !scelte));
-  };
-  const segui = (sel, opz) => {
-    const oss = new IntersectionObserver((v) => { v.forEach((x) => (x.isIntersecting ? visti.add(x.target) : visti.delete(x.target))); aggiorna(); }, opz);
-    $$(sel).forEach((x) => oss.observe(x));
-  };
-  segui('.eroe .btn-c, .casa-eroe .btn-c, .chi-testa .btn-c, .finale, .piede, .pr-cal', { threshold: 0.02 });
-  segui('.pr-esito', { rootMargin: '0px 0px -45% 0px' }); // il totale conta come visto quando occupa la parte alta dello schermo
-  D.barraVia = aggiorna;
-})();
-
-/* ------------------------------------------------------------------- domande */
-
-$$('[data-domande]').forEach((box) => {
-  const form = $('[data-cerca]', box);
-  const campo = $('input', form);
-  const esiti = $('[data-esiti]', box);
-  const ferme = $('[data-ferme]', box);
-  const mostra = () => {
-    const q = campo.value.trim();
-    if (q.length < 3) { esiti.hidden = true; ferme.hidden = false; return; }
-    const r = cerca(q, D.domande, 4);
-    const link = linkWa(`Ciao Federico! Una domanda sulla casa: ${q}`);
-    esiti.innerHTML = r.length
-      ? r.map((x) => `<div class="risposta"><h3>${x.d}</h3><p>${x.r}</p></div>`).join('') + `<p style="margin-top:12px">Non è quello che cercavi? <a href="${esc(link)}" target="_blank" rel="noopener">Manda la domanda a me</a>.</p>`
-      : `<div class="niente"><p><strong>Questa risposta non l’ho ancora scritta.</strong><br>Mandami la domanda così com’è: ti rispondo io.</p><p class="bolla">${esc(q)}</p><a class="btn btn-v" href="${esc(link)}" target="_blank" rel="noopener">${D.icone.wa} Chiedi a Federico</a></div>`;
-    esiti.hidden = false;
-    ferme.hidden = true;
-  };
-  let t;
-  campo.addEventListener('input', () => { clearTimeout(t); t = setTimeout(mostra, 140); });
-  form.addEventListener('submit', (e) => { e.preventDefault(); mostra(); });
-  $$('[data-prova] button', box).forEach((b) => b.addEventListener('click', () => { campo.value = b.textContent; mostra(); campo.focus({ preventScroll: true }); }));
-  if (!art) { const q = new URLSearchParams(location.search).get('q'); if (q) { campo.value = q.slice(0, 200); mostra(); } }
-});
-
-/* --------------------------------------------------------------------- mappa */
-
-$$('[data-mappa]').forEach((box) => {
-  const mappa = $('.mappa', box);
-  const nota = $('[data-nota]', box);
-  const casa = nota.innerHTML;
-  box.addEventListener('click', (e) => {
-    const v = e.target.closest('[data-vista]');
-    if (v) {
-      mappa.classList.toggle('lontano', v.dataset.vista === 'lontano');
-      $$('[data-vista]', box).forEach((b) => b.setAttribute('aria-pressed', b === v));
-      return;
+  $$('[data-barra]').forEach((b) => {
+    if (!b.parentElement.offsetParent && !b.parentElement.offsetHeight) return;
+    const l = linguaDi(b);
+    const t = T[l];
+    const qui = istanze.find((i) => !i.foglio && i.l === l && i.visibile());
+    const o = qui && qui.scelta();
+    const via = $('[data-barra-via]', b);
+    const c = qui && qui.casa;
+    let testo;
+    if (S.da !== null && S.a !== null) { const k = o && contoDi(o); testo = `<b>${quando(l)}</b>${k && k.totale !== null ? `<br>${euro(k.totale, l)}` : ''}`; } else {
+      const v = CASE.filter((x) => !c || x.id === c).flatMap((x) => (cal[x.id] ? Object.values(minimiPerMese(cal[x.id])) : []));
+      testo = t.barra0(v.length ? euro(Math.min(...v), l) : '');
     }
-    const s = e.target.closest('[data-luogo]');
-    if (!s) return;
-    $$('[data-luogo]', box).forEach((b) => b.setAttribute('aria-pressed', b.dataset.luogo === s.dataset.luogo));
-    if (s.dataset.luogo === 'casa') { nota.innerHTML = casa; return; }
-    const l = D.luoghi[+s.dataset.luogo];
-    nota.innerHTML = `<h3>${l.nome}</h3><p class="dove">${[l.dove, l.km && `${l.km} da casa`].filter(Boolean).join(', ')}</p><p>${l.testo}</p><p class="giu"><a href="https://maps.google.com/?q=${encodeURIComponent(l.q).replace(/%20/g, '+')}" target="_blank" rel="noopener">Apri in Maps</a>${l.link ? `<a href="${l.link[1]}" target="_blank" rel="noopener">${l.link[0]}</a>` : ''}</p>`;
+    $('[data-barra-testo]', b).innerHTML = testo;
+    via.textContent = S.da === null || S.a === null ? t.barraVia0 : o ? t.barraVia2 : c ? t.vaiCasa : t.barraVia1;
+    via.onclick = qui ? (e) => {
+      e.preventDefault();
+      const meta = S.da === null || S.a === null ? $('.pr-guida', qui.el) : o || c ? qui.nodi.conto : qui.nodi.lista;
+      meta.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+    } : null;
   });
-});
+}
+// la barra non serve quando sullo schermo c'è già il modo di prenotare
+const visti = new Set();
+const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
+  voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
+  $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0; });
+}, { threshold: 0.02 });
+if (oss) $$('.eroe, .fascia, .casa-testa, .testa-pagina, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
 
-/* ---------------------------------------------------------------- foto grandi */
+/* ------------------------------------------------------------------- testata */
 
-let visore;
-function apriVisore(galleria, nome) {
-  const voci = $$(`a[data-galleria="${galleria}"]`);
-  const elenco = voci.map((a) => ({ src: a.getAttribute('href'), alt: $('img', a).alt, srcset: $('img', a).getAttribute('srcset') }));
-  if (!elenco.length) return;
-  let i = Math.max(0, elenco.findIndex((x) => x.src.includes(`/${nome}.webp`)));
-  if (!visore) {
-    visore = document.createElement('dialog');
-    visore.className = 'visore';
-    visore.setAttribute('aria-label', 'Foto della casa');
-    document.body.append(visore);
-  }
-  visore.innerHTML = `<div class="visore-in"><div class="visore-testa"><span data-conta></span><button type="button" data-chiudi aria-label="Chiudi">${D.icone.chiudi}</button></div><div class="visore-nastro" tabindex="0">${elenco.map((x) => `<figure><img src="${x.src}" srcset="${x.srcset}" sizes="100vw" alt="${esc(x.alt)}" width="1600" height="1067" loading="lazy"></figure>`).join('')}</div><p class="visore-piede" data-dida aria-live="polite"></p><button type="button" class="visore-fr p" aria-label="Foto precedente">${D.icone.prec}</button><button type="button" class="visore-fr s" aria-label="Foto successiva">${D.icone.succ}</button></div>`;
-  const nastro = $('.visore-nastro', visore);
-  const segna = () => { $('[data-conta]', visore).textContent = `${i + 1} di ${elenco.length}`; $('[data-dida]', visore).textContent = elenco[i].alt; };
-  const vai = (k, liscio = true) => { i = (k + elenco.length) % elenco.length; nastro.scrollTo({ left: i * nastro.clientWidth, behavior: liscio && !calmo ? 'smooth' : 'auto' }); segna(); };
-  visore.showModal();
+function testate() {
+  $$('[data-testa]').forEach((t) => {
+    const e = $$('.eroe', t.parentElement).find((x) => x.offsetParent !== null);
+    t.classList.toggle('scorsa', !e || e.getBoundingClientRect().bottom < t.offsetHeight + e.offsetHeight * 0.3);
+  });
+}
+addEventListener('scroll', testate, { passive: true });
+function menu(t, aperto) {
+  const b = $('[data-menu]', t);
+  if (t.classList.toggle('menu-aperto', aperto) !== (b.getAttribute('aria-expanded') === 'true')) [b.textContent, b.dataset.altro] = [b.dataset.altro, b.textContent];
+  b.setAttribute('aria-expanded', aperto);
+  document.documentElement.classList.toggle('fermo', aperto);
+}
+
+/* --------------------------------------------------------------------- foto */
+
+function apriFoto(b) {
+  const l = linguaDi(b);
+  const lente = $$('[data-lente]').find((x) => linguaDi(x) === l);
+  const tutte = $$('.apri-foto', b.closest('.stanze'));
+  const nastro = $('[data-nastro]', lente);
+  let i = tutte.indexOf(b);
+  nastro.innerHTML = tutte.map((x) => `<figure><img src="${x.dataset.foto}" alt="${esc(x.dataset.testo)}" width="1600" height="1067" loading="lazy"></figure>`).join('');
+  const scrivi = () => { $('[data-lente-testo]', lente).textContent = `${tutte[i].dataset.testo}. ${T[l].fotoDi(i + 1, tutte.length)}`; };
+  const vai = (k, liscio) => { i = (k + tutte.length) % tutte.length; nastro.scrollTo({ left: i * nastro.clientWidth, behavior: liscio && !calmo() ? 'smooth' : 'auto' }); scrivi(); };
+  lente.vai = (k) => vai(i + k, true);
+  lente.showModal();
   vai(i, false);
   let t;
-  nastro.onscroll = () => { clearTimeout(t); t = setTimeout(() => { const k = Math.round(nastro.scrollLeft / nastro.clientWidth); if (k !== i && elenco[k]) { i = k; segna(); } }, 90); };
-  visore.onclick = (e) => {
-    if (e.target.closest('[data-chiudi]')) visore.close();
-    else if (e.target.closest('.visore-fr.p')) vai(i - 1);
-    else if (e.target.closest('.visore-fr.s')) vai(i + 1);
-  };
-  visore.onkeydown = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); vai(i + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); vai(i - 1); } };
+  nastro.onscroll = () => { clearTimeout(t); t = setTimeout(() => { const k = Math.round(nastro.scrollLeft / nastro.clientWidth); if (k !== i && tutte[k]) { i = k; scrivi(); } }, 90); };
+  lente.onclose = () => { nastro.innerHTML = ''; tutte[i].focus({ preventScroll: true }); };
 }
-document.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-  const a = e.target.closest('a[data-galleria]');
-  const b = e.target.closest('[data-apri]');
-  if (a) { e.preventDefault(); apriVisore(a.dataset.galleria, a.getAttribute('href').split('/').pop().replace('.webp', '')); }
-  else if (b) { e.preventDefault(); apriVisore(b.dataset.apri, b.dataset.foto || ''); }
+document.addEventListener('keydown', (e) => {
+  const l = $('[data-lente][open]');
+  if (l && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); l.vai(e.key === 'ArrowRight' ? 1 : -1); }
+  if (e.key === 'Escape') $$('.menu-aperto').forEach((t) => { menu(t, false); $('[data-menu]', t).focus(); });
 });
 
-/* --------------------------------------------------------------------- scena */
+/* ------------------------------------------------------- un solo ascolto per tutto */
 
-(() => {
-  const s = $('[data-scena]');
-  if (!s) return;
-  const { ora, azimut } = tramonto(oggi);
-  const sole = $('#sole', s);
-  const x = 1180 + (azimut - 264) * 4.76; // stessa scala con cui è disegnato l'orizzonte
-  sole.setAttribute('transform', `translate(${x.toFixed(1)} 252)`);
-  const t = $('#sole-testo', s);
-  t.textContent = `oggi tramonta alle ${ora}`;
-  if (x > 1300) { t.setAttribute('text-anchor', 'end'); t.setAttribute('x', String(1424 - x)); }
-  const centra = () => { if (s.scrollWidth > s.clientWidth + 10) s.scrollLeft = s.scrollWidth * 0.215; };
-  D.centraScena = centra;
-  centra();
-})();
+const RICORDA = 'afm-mese';
+document.addEventListener('click', (e) => {
+  const x = e.target.closest('button, a');
+  if (e.target.matches('dialog.foglio')) { e.target.close(); return; }
+  if (!x) return;
+  const d = x.dataset;
+  if (d.menu !== undefined) { const t = x.closest('[data-testa]'); menu(t, !t.classList.contains('menu-aperto')); return; }
+  if (x.closest('.menu')) menu(x.closest('[data-testa]'), false);
+  if (d.apri !== undefined) {
+    const f = $$('[data-foglio]').find((y) => linguaDi(y) === linguaDi(x));
+    f.showModal();
+    const I = istanzaDi(f);
+    I.toccato = false;
+    I.avviso = '';
+    I.disegna();
+    return;
+  }
+  if (d.chiudi !== undefined) { x.closest('dialog').close(); return; }
+  if (d.vedi !== undefined) { x.closest('dialog').close(); return; }
+  if (x.matches('.apri-foto')) { apriFoto(x); return; }
+  if (d.lentePasso) { x.closest('dialog').vai(+d.lentePasso); return; }
+  if (d.per) { S.adulti = +d.per; S.bambini = 0; cambiato(); return; } // «siete in otto?»: il calendario si apre già per otto
+  if (d.mese) {
+    if (art) meseVoluto = +d.mese;
+    else try { sessionStorage.setItem(RICORDA, d.mese); } catch { /* niente */ }
+    return;
+  }
+  if (d.piu || d.meno) {
+    const k = d.piu || d.meno;
+    const q = d.piu ? 1 : -1;
+    if (k === 'ospiti') { if (q < 0 && S.adulti === 1) S.bambini--; else S.adulti += q; } else S[k] += q;
+    S.adulti = Math.max(1, S.adulti);
+    S.bambini = Math.max(0, S.bambini);
+    cambiato();
+    return;
+  }
+  const I = istanzaDi(x);
+  if (!I) return;
+  if (d.azzera !== undefined) { S.da = S.a = null; I.avviso = ''; cambiato(); const f = $('[tabindex="0"]', I.nodi.cal); if (f) f.focus({ preventScroll: true }); return; }
+  if (d.sposta) { const n = S.a - S.da; S.da = +d.sposta; S.a = S.da + n; I.avviso = ''; I.vaiDate(); }
+  if (d.scegli) {
+    S.casa = d.scegli;
+    cambiato();
+    if (matchMedia('(max-width: 1079px)').matches) I.nodi.conto.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
+  if (d.sposta) { cambiato(); return; }
+  if (d.copia !== undefined) {
+    const fatto = (s) => { x.textContent = s; setTimeout(() => { x.textContent = T[I.l].copia; }, 2600); };
+    (navigator.clipboard ? navigator.clipboard.writeText(I.messaggio()) : Promise.reject()).then(() => fatto(T[I.l].copiato), () => fatto(T[I.l].noCopia));
+  }
+});
+document.addEventListener('toggle', (e) => { if (e.target.matches('.conto-testo')) istanzaDi(e.target).aperto = e.target.open; }, true);
+document.addEventListener('change', (e) => {
+  const x = e.target;
+  if (x.matches('[data-animali]')) S.animali = x.checked;
+  else if (x.matches('[data-valuta]')) S.valuta = x.value;
+  else return;
+  cambiato();
+});
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('[data-nome]')) return;
+  S.nome = e.target.value.slice(0, 60);
+  salva();
+  const I = istanzaDi(e.target);
+  const m = I.messaggio();
+  $('[data-testo-msg]', I.el).textContent = m;
+  $('[data-wa]', I.el).href = `https://wa.me/${D.wa}?text=${encodeURIComponent(m)}`;
+  const mail = $('[data-mail]', I.el);
+  mail.href = mail.href.replace(/&body=.*/, `&body=${encodeURIComponent(m)}`);
+});
 
-/* ------------------------------------------------------------ menu e tendine */
+/* ----------------------------------------------------------------- si comincia */
 
-document.addEventListener('click', (e) => $$('.testata details[open]').forEach((d) => { if (!d.contains(e.target) || e.target.closest('a')) d.open = false; }));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.testata details[open]').forEach((d) => { d.open = false; $('summary', d).focus(); }); });
-
-/* ------------------------------------- pagine dentro un solo file (anteprima) */
+let cambi = D.cambi || null;
+let meseVoluto = null;
+$$('[data-foglio], [data-pr]').forEach(attiva);
 
 if (art) {
+  // tutte le pagine stanno in un file solo: si mostra quella scritta nell'indirizzo (#en-guida)
   const pagine = $$('[data-pagina]');
   const rotta = () => {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h === 'contenuto') { $('#contenuto').focus(); return; }
     const punto = h && document.getElementById(h);
+    if (punto && punto.matches('main')) { punto.focus(); return; }
     const pag = (punto && punto.closest('[data-pagina]')) || pagine[0];
+    const l = linguaDi(pag);
+    const k = pag.dataset.pagina;
+    $$('dialog[open]').forEach((d) => d.close());
+    $$('[data-l]').forEach((x) => { x.hidden = x.dataset.l !== l; });
     pagine.forEach((p) => { p.hidden = p !== pag; });
+    document.documentElement.lang = l;
     document.title = pag.dataset.titolo;
-    $$('[data-nav]').forEach((a) => { if (a.dataset.nav === pag.dataset.pagina) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    istanze.forEach((i) => i.disegna());
-    barra();
-    if (punto && punto !== pag) punto.scrollIntoView({ behavior: 'auto' });
-    else { scrollTo({ top: 0, behavior: 'auto' }); if (D.centraScena) D.centraScena(); }
+    const t = $(`[data-l="${l}"] [data-testa]`);
+    t.classList.toggle('testa-casa', k === 'home');
+    menu(t, false);
+    $$('[data-voce]', t).forEach((a) => { if (a.dataset.voce === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('[data-lingua]', t).href = `#${l === 'en' ? 'it' : 'en'}-${k}`;
+    $('[data-cta]', t).href = casaDi[k] ? `#${l}-${k}-date` : `#${l}-prenota`;
+    visti.clear();
+    ridisegna();
+    if (meseVoluto && k === 'prenota' && S.da === null) istanze.filter((i) => i.visibile() && !i.casa).forEach((i) => i.vaiMese(meseVoluto));
+    meseVoluto = null;
+    if (punto && punto !== pag) punto.scrollIntoView({ behavior: 'instant' });
+    else scrollTo({ top: 0, behavior: 'instant' });
+    testate();
   };
+  caricaTutte();
   addEventListener('hashchange', rotta);
   rotta();
+  // quando la pagina si aggiorna da sola, quello che si era scelto resta
+  const caldo = window.claude && window.claude.hot;
+  if (caldo && caldo.snapshot) caldo.snapshot(fermo);
+  if (caldo && caldo.ready) caldo.ready((v) => { riprendi(v); ridisegna(); });
+} else {
+  ridisegna();
+  testate();
+  if (location.hash === '#case') { const e = document.getElementById('case'); if (e) e.scrollIntoView({ behavior: 'instant' }); }
+  const subito = $('[data-pr]');
+  const parte = () => { caricaTutte(); if (!cambi) fetch(D.apiCambio).then((r) => (r.ok ? r.json() : null)).then((c) => { cambi = c && c.tassi ? c : null; ridisegna(); }).catch(() => {}); };
+  if (subito) parte();
+  else if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
+  else setTimeout(parte, 600);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && letti && Date.now() - letti > 6e5) caricaTutte(); });
+  try {
+    const m = +sessionStorage.getItem(RICORDA);
+    if (m && S.da === null) istanze.filter((i) => !i.foglio && !i.casa).forEach((i) => i.vaiMese(m));
+    sessionStorage.removeItem(RICORDA);
+  } catch { /* niente */ }
 }
 
 })();

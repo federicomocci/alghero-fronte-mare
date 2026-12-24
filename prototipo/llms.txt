@@ -1,21 +1,30 @@
 # Alghero Fronte Mare
 
-> Due appartamenti in affitto per vacanza in Via Lido 113, 07041 Alghero (SS), Sardegna, a 10 metri dalla spiaggia del Lido. Si prenotano direttamente dal proprietario, Federico, senza commissioni. Voto medio 4,94 su 5 in 218 recensioni.
+> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who grew up in Alghero. Two are at Via Lido 113, ten meters (33 feet) from Lido beach; three look over the town to the same sea. Average guest rating 4.94 out of 5 across 218 reviews. The website is in English and Italian.
 
-- Alghero Fronte Mare: 2° piano, 65 m², 4 posti letto, 2 camere, 1 bagno, terrazza 12 m² sul mare. Da €100 (marzo) a €500 (agosto) a notte. CIN IT090003B4000F3434
-- Alghero Sopra il Mare: 3° piano mansardato, 60 m², 4 posti letto (camera matrimoniale e soppalco), 1 bagno, terrazza sul mare. Da €80 (marzo) a €400 (agosto) a notte. CIN IT090003B4000U3808
-- Insieme, nello stesso palazzo: 8 posti letto
-- Soggiorno minimo 3 notti. Check-in dalle 15:00, check-out entro le 10:00. Animali ammessi. Posto auto gratuito nel palazzo
-- Contatti: WhatsApp e telefono +39 329 337 0792, algherovistamare@gmail.com
+## The homes
 
-## Pagine
+- [Fronte Mare](https://www.algherofrontemare.it/en/lido-113-fronte-mare): Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights. From €100 a night. Registration code (CIN) IT090003B4000F3434
+- [Sopra il Mare](https://www.algherofrontemare.it/en/lido-113-loft): Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights. From €80 a night. Registration code (CIN) IT090003B4000U3808
+- [Sky Suite](https://www.algherofrontemare.it/en/orti-36-sky-suite): Sky Suite is a modern apartment for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has one bathroom, a full kitchen, air conditioning and a terrace over the marina and the bay. Minimum stay three nights. Registration code (CIN) IT090003C2000U2517
+- [Sea Suite](https://www.algherofrontemare.it/en/orti-36-sea-suite): Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. Minimum stay three nights. Registration code (CIN) IT090003C2000U1818
+- [Attico Vista Mare](https://www.algherofrontemare.it/en/attico-vista-mare): Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights. Registration code (CIN) IT090003C2SYQH3ADR
+- Fronte Mare and Sopra il Mare are in the same building and can be booked together for eight people
 
-- [Home](https://www.algherofrontemare.it/): le due case, la posizione, i prezzi
-- [Alghero Fronte Mare](https://www.algherofrontemare.it/lido-113-fronte-mare): foto, stanze, dotazioni, date libere
-- [Alghero Sopra il Mare](https://www.algherofrontemare.it/lido-113-loft): foto, stanze, dotazioni, date libere
-- [Date e prezzi](https://www.algherofrontemare.it/prenota): calendario, totale per le date scelte, richiesta di prenotazione
-- [Guida di Alghero](https://www.algherofrontemare.it/guida-alghero): 37 posti consigliati da chi ci vive
-- [Domande e risposte](https://www.algherofrontemare.it/info-utili): prenotazione, parcheggio, arrivo, animali
-- [Le case](https://www.algherofrontemare.it/case-vacanze-alghero): le due di Federico e tre di altri proprietari
-- [Chi sono](https://www.algherofrontemare.it/chi-sono): Federico
-- [Versione completa in testo](https://www.algherofrontemare.it/llms-full.txt)
+## Booking
+
+- The website shows a price for every night, 10% below the same night on Airbnb; stays of seven nights or more get another 10% off the total
+- Cleaning, linens, towels, Wi-Fi, air conditioning and utilities are included. No service fee. Alghero's tourist tax is extra
+- Minimum stay 3 nights. 30% deposit by card or bank transfer to confirm, balance on arrival
+- Check-in from 3 PM, check-out by 10 AM. Pets are welcome
+- Contact: algherovistamare@gmail.com, phone and WhatsApp +39 329 337 0792
+
+## Pages
+
+- [Home](https://www.algherofrontemare.it/en/) ([Italiano](https://www.algherofrontemare.it/))
+- [Compare the five homes](https://www.algherofrontemare.it/en/homes)
+- [Dates and prices](https://www.algherofrontemare.it/en/book): calendar with the price of every night
+- [Alghero guide by Federico](https://www.algherofrontemare.it/en/guide): 36 places chosen by a local
+- [Questions and answers](https://www.algherofrontemare.it/en/info): booking, flights, driving, parking, pets
+- [Your host](https://www.algherofrontemare.it/en/about)
+- [Everything in plain text](https://www.algherofrontemare.it/llms-full.txt)
