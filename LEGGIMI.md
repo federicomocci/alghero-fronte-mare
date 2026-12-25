@@ -110,8 +110,9 @@ Quando Federico conferma una richiesta, nel messaggio per l'ospite c'è il link 
 | Torna dopo aver pagato, ma Stripe in quel momento non risponde | «Controlliamo il pagamento»: di non pagare di nuovo e di riprovare fra un minuto |
 | Stripe non accetta la chiave | Che la carta adesso non va, e come chiedere i dati per il bonifico |
 | L'app o Stripe non rispondono | Che può riprovare o scrivere |
+| Il link è tagliato, o è spento: nell'app è cambiato il link dei prezzi della casa, o dalla nota è stata tolta la riga della caparra | «Il link non funziona»: di riaprirlo dal messaggio, o di scrivere |
 
-- **Di pagine di pagamento ce n'è una sola aperta per volta**, e dura al massimo un'ora e mezza: se cambia il prezzo o la lingua quella di prima si chiude, così nessuno paga due volte. Si chiude anche quando l'ospite riapre il link e intanto la caparra è arrivata con un bonifico, o la prenotazione è stata annullata.
+- **Di pagine di pagamento ce n'è una sola aperta per volta**, e dura al massimo un'ora e mezza: se ne serve un'altra quella di prima si chiude, così nessuno paga due volte. Si chiude anche quando l'ospite riapre il link e intanto sono cambiati il prezzo o le date, la caparra è arrivata con un bonifico, o la prenotazione è stata annullata.
 - **Se la prenotazione passa a un'altra casa**, il link già mandato vale ancora e la pagina parla della casa nuova.
 - **Se chi paga chiude il telefono prima di tornare sul sito**, l'app lo sa lo stesso: ci pensa `/api/stato`, che GitHub apre ogni tre ore durante il giorno e che dice all'app quelle degli ultimi tre giorni che ancora non sa.
 - **Il codice della prenotazione sta dopo il `#`** del link, che il browser tiene per sé: non arriva ai server né alle statistiche. Chi ha il link vede casa, date e importi, mai il nome; l'email compare già scritta solo sulla pagina di Stripe.
@@ -139,8 +140,9 @@ Le chiavi di prova (`rk_test_`, `sk_test_`) valgono solo nelle anteprime. Con un
 | NON ACCETTA PIÙ LA CHIAVE, NON È DEL TIPO GIUSTO, È QUELLA DI PROVA | Creane una nuova, come sopra |
 | NON APRE LA PAGINA DI PAGAMENTO | Entra su Stripe: di solito l'account ha qualcosa da completare |
 | L'APP NON HA LA PAGINA DELLE CAPARRE | È in linea una versione dell'app che non la conosce, per esempio perché se n'è rimessa una di prima: va rimessa quella nuova. Intanto le caparre si prendono con un bonifico |
+| L'APP NON RISPONDE SULLE CAPARRE | L'app c'è, ma da un giorno la parte delle caparre dà errore: guarda i registri dell'app su Vercel. Intanto le caparre si prendono con un bonifico |
 | si paga, ma Stripe non accetta la pagina completa | Si può pagare lo stesso, ma senza la regola per chi disdice: fra parentesi c'è che cosa non piace a Stripe, da correggere nella funzione `apri` di `api/_caparra.mjs` |
-| DA GUARDARE, con un codice | Una caparra pagata due volte, o che nell'app non risulta più: cercala su Stripe e, se serve, rimborsala. Per ogni caso GitHub apre una segnalazione a parte, una volta sola: chiudila quando hai sistemato |
+| DA GUARDARE, con un codice | Una caparra pagata due volte, che nell'app non risulta più, o che dopo un giorno l'app non è ancora riuscita a segnare: la riga dice che cosa fare. Per ogni caso GitHub apre una segnalazione a parte, una volta sola: chiudila quando hai sistemato |
 
 La versione di Stripe è fissata in `api/_caparra.mjs`: quello che Stripe cambia nelle versioni nuove qui non arriva da solo.
 
@@ -206,7 +208,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
+Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file. Dove c'è [Playwright](https://playwright.dev) aprono anche la pagina della caparra in un browser vero, dal link della conferma al pagamento; altrove quella prova si salta.
 
 ## Da tenere aggiornato
 

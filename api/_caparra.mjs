@@ -134,13 +134,33 @@ export async function app(casa, id, { env = process.env, chiama = fetch, corpo }
   }
 }
 
+/** Per quanto indietro /api/stato guarda i pagamenti: se all'app una caparra non si è detta entro allora, lo ha già segnalato */
+const RETE = 3 * GIORNO;
+
+/** Il giorno del pagamento. Stripe qui dice solo quando si è aperta la pagina; chi è appena tornato (`tornato`) però ha pagato adesso */
+export const giornoDi = (sessione, tornato = Infinity) => oggiARoma(tornato < sessione.expires_at * 1000 ? tornato : sessione.created * 1000);
+
+/** Un codice per ogni pagamento, che non dice niente a chi non ha Stripe davanti */
+const codiceDi = (sessione) => createHash('sha256').update(sessione.id).digest('hex').slice(0, 8);
+
 /**
- * Dice all'app che la caparra è arrivata. Si può ripetere: l'app avvisa Federico una volta sola.
+ * Dice all'app che la caparra è arrivata, una volta sola. Se poi nell'app non risulta più l'ha tolta Federico, per esempio dopo un
+ * rimborso: ridirglielo riscriverebbe la riga e lo avviserebbe da capo. `letta` è la prenotazione, se l'app l'ha appena detta.
  * 'segnata'; 'riprova' se l'app adesso non risponde: ci ripensa /api/stato; 'persa' se l'app dice che quella prenotazione non c'è.
  */
-export async function segna(casa, id, sessione, opzioni) {
-  const r = await app(casa, id, { ...opzioni, corpo: { importo: sessione.amount_total / 100, il: oggiARoma(sessione.created * 1000) } });
-  if (r.dati?.segnata === true) return 'segnata';
+export async function segna(casa, id, sessione, { env, chiama, letta, il, memoria = deposito, adesso = Date.now() }) {
+  const nota = `detta-${codiceDi(sessione)}`;
+  if (adesso - sessione.created * 1000 > RETE || await memoria.leggi(nota)) {
+    const adessoDice = letta ?? await app(casa, id, { env, chiama });
+    if (adessoDice.dati?.pagata) return 'segnata';
+    if (!adessoDice.dati) return adessoDice.codice === 404 ? 'persa' : 'riprova';
+    // è tornata «da pagare»: può averla riscritta una scheda aperta da prima. I soldi però ci sono, e allora si ridice
+  }
+  const r = await app(casa, id, { env, chiama, corpo: { importo: sessione.amount_total / 100, il: il ?? giornoDi(sessione) } });
+  if (r.dati?.segnata === true) {
+    await memoria.scrivi(nota, { si: true }, RETE + GIORNO);
+    return 'segnata';
+  }
   const persa = r.codice === 404;
   console.error(`[caparra] ${CASE[casa].nome}: pagata su Stripe, ma ${persa ? 'nell\'app la prenotazione non c\'è' : `l'app non l'ha ancora segnata (${r.perche ?? r.codice})`}`);
   return persa ? 'persa' : 'riprova';
@@ -204,8 +224,10 @@ export function parole({ nome, arrivo, partenza, totale, caparra }, lingua, ades
 export const chiudi = (sessioni, { chiave, chiama = fetch }) => Promise.all(sessioni.filter((x) => x.status === 'open')
   .map((x) => stripe('POST', `checkout/sessions/${x.id}/expire`, { chiave, chiama })));
 
-/** Quello che deve essere uguale perché una pagina di pagamento già aperta vada ancora bene */
-const contrassegni = (id, p, lingua) => ({ casa: p.nome, prenotazione: id, arrivo: p.arrivo, partenza: p.partenza, totale: String(p.totale), lingua });
+const centesimiDi = (p) => Math.round(p.caparra * 100);
+const contrassegni = (id, p) => ({ casa: p.nome, prenotazione: id, arrivo: p.arrivo, partenza: p.partenza, totale: String(p.totale) });
+/** Una pagina di pagamento già aperta dice ancora la casa, le date e la cifra di adesso? */
+export const aggiornata = (x, id, p) => x.amount_total === centesimiDi(p) && Object.entries(contrassegni(id, p)).every(([k, v]) => x.metadata?.[k] === v);
 
 /**
  * Apre la pagina di Stripe per questa prenotazione, o ritrova quella già aperta: { ok: true, id, indirizzo } oppure { ok: false, codice, perche }.
@@ -214,11 +236,9 @@ const contrassegni = (id, p, lingua) => ({ casa: p.nome, prenotazione: id, arriv
  * `casa` e `id` sono quelli del link; `p.nome` è la casa in cui la prenotazione è adesso.
  */
 export async function apri(casa, id, p, lingua, sessioni, { env = process.env, chiama = fetch, chiave, adesso = Date.now() }) {
-  const centesimi = Math.round(p.caparra * 100);
-  const segni = contrassegni(id, p, lingua);
   const aperte = sessioni.filter((x) => x.status === 'open');
-  const buona = aperte.find((x) => x.url && x.amount_total === centesimi && x.expires_at * 1000 - adesso > 10 * 60 * 1000
-    && (x.customer_email ?? null) === (p.email ?? null) && Object.entries(segni).every(([k, v]) => x.metadata?.[k] === v));
+  const buona = aperte.find((x) => x.url && aggiornata(x, id, p) && x.metadata.lingua === lingua && (x.customer_email ?? null) === (p.email || null)
+    && x.expires_at * 1000 - adesso > 10 * 60 * 1000);
   // se una non si chiude può essere stata pagata in questo istante: non se ne apre un'altra, chi riprova trova come stanno le cose
   const rimasta = (await chiudi(aperte.filter((x) => x !== buona), { chiave, chiama })).find((x) => !x.ok);
   if (rimasta) return rimasta;
@@ -230,11 +250,11 @@ export async function apri(casa, id, p, lingua, sessioni, { env = process.env, c
     'payment_method_types[0]': 'card', // con la carta arrivano da soli anche Apple Pay e Google Pay
     'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': 'eur',
-    'line_items[0][price_data][unit_amount]': String(centesimi),
+    'line_items[0][price_data][unit_amount]': String(centesimiDi(p)),
     'line_items[0][price_data][product_data][name]': testi.cosa,
     'line_items[0][price_data][product_data][description]': testi.dettagli,
     client_reference_id: `${casa}-${id}`,
-    ...Object.fromEntries(Object.entries(segni).map(([k, v]) => [`metadata[${k}]`, v])),
+    ...Object.fromEntries(Object.entries({ ...contrassegni(id, p), lingua }).map(([k, v]) => [`metadata[${k}]`, v])),
     locale: lingua,
     // da un'ora a un'ora e mezza: Stripe vuole almeno mezz'ora, e se intanto la prenotazione cambia questa pagina non lo sa. Sempre
     // allo scoccare della mezz'ora, così due clic ravvicinati chiedono la stessa identica cosa
@@ -302,46 +322,43 @@ async function provaAprire({ env, chiama, chiave, adesso, memoria }) {
  * l'app non rispondeva: qui le si dicono quelle che ancora non sa.
  * { esito, perche? }: 'manca', 'sbagliata' e 'prova' come in chiaveDi; 'rifiutata' o 'permessi' se Stripe non accetta la chiave;
  * 'chiusa' se non apre la pagina di pagamento; 'riprova' se adesso non risponde; 'assente' se la versione dell'app in linea non ha la
- * pagina delle caparre; 'indietro' se l'app non risponde; 'semplice' se si paga, ma con la pagina essenziale; 'ok'.
+ * pagina delle caparre; 'indietro' se l'app non risponde, 'guasta' se non risponde da un giorno; 'semplice' se si paga, ma con la pagina
+ * essenziale; 'ok'.
  * `casi` sono i pagamenti che deve guardare una persona, ognuno con un codice che non dice niente a chi non ha Stripe davanti: 'persa' se
- * nell'app non risulta più, 'doppia' se la stessa caparra è stata pagata due volte.
+ * nell'app non risulta più, 'muta' se dopo un giorno l'app non è ancora riuscita a segnarla, 'doppia' se la stessa caparra è stata pagata
+ * due volte.
  */
 export async function ripassa({ env = process.env, chiama = fetch, adesso = Date.now(), memoria = deposito } = {}) {
   const { esito, chiave } = chiaveDi(env);
   if (esito !== 'ok') return { esito };
-  const dal = Math.floor((adesso - 3 * GIORNO) / 1000);
+  const dal = Math.floor((adesso - RETE) / 1000);
   const [lette, aperta, sonda] = await Promise.all([
     stripe('GET', `checkout/sessions?limit=100&status=complete&created%5Bgte%5D=${dal}`, { chiave, chiama }),
     provaAprire({ env, chiama, chiave, adesso, memoria }),
-    app('fronte', NESSUNA, { env, chiama }),
+    app(Object.keys(CASE).find((c) => linkDi(c, env)) ?? 'fronte', NESSUNA, { env, chiama }),
   ]);
+  // la pagina delle caparre c'è e risponde, se dice che quella prenotazione non esiste. Lo si ricorda per un giorno
+  const risponde = sonda.codice === 404;
+  if (risponde) await memoria.scrivi('caparra-app', { si: true });
   const rifiuto = (r) => ({ esito: r.codice === 401 ? 'rifiutata' : 'permessi', perche: r.perche });
   if (chiaveRifiutata(lette)) return rifiuto(lette);
   if (!lette.ok) return { esito: 'riprova', perche: lette.perche };
   const sue = lette.dati.data.filter((x) => pagata(x) && RIFERIMENTO.test(x.client_reference_id ?? ''));
-  const codici = sue.map((x) => createHash('sha256').update(x.id).digest('hex').slice(0, 8));
-  const segnate = await Promise.all(sue.map(async (x, i) => {
+  const segnate = await Promise.all(sue.map((x) => {
     const [, casa, id] = RIFERIMENTO.exec(x.client_reference_id);
-    const nota = `detta-${codici[i]}`;
-    if (await memoria.leggi(nota)) {
-      // l'app l'ha già segnata: ridirglielo riscriverebbe una riga che Federico può aver tolto apposta, e lo avviserebbe da capo
-      const r = await app(casa, id, { env, chiama });
-      if (r.dati?.pagata) return 'segnata';
-      if (!r.dati) return r.codice === 404 ? 'persa' : 'riprova';
-      // è tornata «da pagare»: può averla riscritta una scheda aperta da prima. I soldi però ci sono, e allora si ridice
-    }
-    const come = await segna(casa, id, x, { env, chiama });
-    if (come === 'segnata') await memoria.scrivi(nota, { si: true }, 4 * GIORNO);
-    return come;
+    return segna(casa, id, x, { env, chiama, memoria, adesso });
   }));
   const casi = sue.flatMap((x, i) => {
-    const che = segnate[i] === 'persa' ? 'persa' : sue.findIndex((y) => y.client_reference_id === x.client_reference_id) < i ? 'doppia' : null;
-    return che ? [{ che, casa: RIFERIMENTO.exec(x.client_reference_id)[1], codice: codici[i], il: oggiARoma(x.created * 1000) }] : [];
+    const che = segnate[i] === 'persa' ? 'persa'
+      : segnate[i] === 'riprova' && adesso - x.created * 1000 > GIORNO ? 'muta'
+        : sue.findIndex((y) => y.client_reference_id === x.client_reference_id) < i ? 'doppia' : null;
+    return che ? [{ che, casa: RIFERIMENTO.exec(x.client_reference_id)[1], codice: codiceDi(x), il: giornoDi(x) }] : [];
   });
   const dice = (x) => ({ ...x, ...(casi.length > 0 && { casi }) });
   if (chiaveRifiutata(aperta)) return dice(rifiuto(aperta));
   if (!aperta.ok) return dice({ esito: aperta.codice >= 400 && aperta.codice < 500 && aperta.codice !== 429 ? 'chiusa' : 'riprova', perche: aperta.perche });
   if (sonda.assente) return dice({ esito: 'assente' });
-  if (segnate.includes('riprova')) return dice({ esito: 'indietro' });
+  if (!risponde && !await memoria.leggi('caparra-app')) return dice({ esito: 'guasta', perche: sonda.perche });
+  if (!risponde || segnate.includes('riprova')) return dice({ esito: 'indietro' });
   return dice(aperta.semplice ? { esito: 'semplice', perche: aperta.semplice } : { esito: 'ok' });
 }

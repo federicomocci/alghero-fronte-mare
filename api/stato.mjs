@@ -43,6 +43,7 @@ const caparre = {
   riprova: ({ perche }) => `Stripe adesso non risponde (${perche}).`,
   indietro: () => 'l\'app adesso non risponde: le caparre appena pagate si segnano al prossimo controllo.',
   assente: () => 'L\'APP NON HA LA PAGINA DELLE CAPARRE: nella versione in linea manca. Chi apre il link non può pagare, e quelle già pagate non si segnano. Quando la pagina torna, il controllo recupera quelle degli ultimi tre giorni.',
+  guasta: ({ perche }) => `L'APP NON RISPONDE SULLE CAPARRE (${perche}), e nelle ultime 24 ore non l'ha mai fatto. Chi apre il link non può pagare, e quelle già pagate non si segnano.`,
   semplice: ({ perche }) => `si paga, ma Stripe non accetta la pagina completa (${perche}) e apre quella essenziale, senza la regola per chi disdice.`,
   chiusa: ({ perche }) => `STRIPE NON APRE LA PAGINA DI PAGAMENTO (${perche}). Entra su Stripe e guarda se l'account ha qualcosa da completare.`,
   prova: () => `LA CHIAVE DI STRIPE È QUELLA DI PROVA: serve quella dell'account vero, che comincia per rk_live_. ${NUOVA}`,
@@ -56,9 +57,11 @@ const caparre = {
 /** Un pagamento che deve guardare una persona. Il controllo di GitHub ne fa una segnalazione a parte, riconoscendo il codice */
 const caso = ({ che, codice, il }) => {
   const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(il));
-  return `DA GUARDARE (caso ${codice}): ${che === 'persa'
-    ? `la caparra pagata con la carta il ${giorno} nell'app non risulta: o la prenotazione è stata tolta, o dalla sua nota è stata tolta la riga della caparra. Cercala su Stripe e, se serve, rimborsala.`
-    : `la stessa caparra è stata pagata due volte, il ${giorno} o poco dopo. Cercale su Stripe e rimborsane una.`}\n`;
+  return `DA GUARDARE (caso ${codice}): ${{
+    persa: `la caparra pagata con la carta il ${giorno} nell'app non risulta: o la prenotazione è stata tolta, o dalla sua nota è stata tolta la riga della caparra. Cercala su Stripe e, se serve, rimborsala.`,
+    muta: `la caparra pagata con la carta il ${giorno} l'app non riesce a segnarla. Cercala su Stripe e segnala a mano nella scheda della prenotazione, con «Segna come ricevuta».`,
+    doppia: `la stessa caparra è stata pagata due volte, il ${giorno} o poco dopo. Cercale su Stripe e rimborsane una.`,
+  }[che]}\n`;
 };
 /** Quando la caparra è solo spenta, o il guasto passa da solo, non serve nessuno */
 const TRANQUILLE = ['ok', 'manca', 'riprova', 'indietro', 'semplice'];
@@ -77,8 +80,8 @@ export default async function handler(req, res) {
     }
     return { id, c, r };
   })]);
-  // se il link di una casa non vale più, l'app risponde «non c'è» per tutte le sue prenotazioni: lo dice già la riga della casa
-  const casi = (caparra.casi ?? []).filter((x) => x.che !== 'persa' || esiti.find((e) => e.id === x.casa).r.esito !== 'link');
+  // se non va il link di tutta la casa, le sue caparre non si trovano o non si segnano: lo dice già la riga della casa
+  const casi = (caparra.casi ?? []).filter((x) => x.che === 'doppia' || ['ok', 'riprova'].includes(esiti.find((e) => e.id === x.casa).r.esito));
   const serve = spento || !TRANQUILLE.includes(caparra.esito) || esiti.some(({ r }) => r.esito !== 'ok' && r.esito !== 'riprova');
   const quando = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(new Date());
   const testo = `Prezzi e notti libere, controllo del ${quando}\n\n${esiti.map(({ c, r }) => `${c.nome}: ${righe[r.esito](r, c)}`).join('\n')}\nModulo delle richieste: ${spento ? 'L\'APP NON LO RICEVE. Nella versione in linea manca la pagina che prende le richieste del sito. Intanto a chi lo usa vengono proposti WhatsApp e l\'email.' : 'tutto bene.'}\nCaparra con la carta: ${caparre[caparra.esito](caparra)}\n${casi.map(caso).join('')}`;

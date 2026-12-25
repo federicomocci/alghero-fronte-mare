@@ -7,8 +7,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import http from 'node:http';
-import { CASE } from '../../api/_prezzi.mjs';
+import { createRequire } from 'node:module';
+import { CASE, deposito } from '../../api/_prezzi.mjs';
 import { NOMI, PAGINA, REGOLA, caparraPer, chiaveDi, oggiARoma, parole, ripassa } from '../../api/_caparra.mjs';
 import handler, { guarda, leggiDomanda } from '../../api/caparra.mjs';
 import stato from '../../api/stato.mjs';
@@ -32,7 +34,7 @@ const vere = (m) => m.sessioni.filter((x) => !/-0{8}-/.test(x.client_reference_i
 
 /** Uno Stripe e un'app finti. `guasti.stripe` e `guasti.app` sono funzioni che, per una certa richiesta, danno una risposta sbagliata */
 function mondo(guasti = {}) {
-  const [prenotazioni, sessioni, avvisi, chieste, gia] = [new Map(), [], [], [], new Map()];
+  const [prenotazioni, sessioni, avvisi, chieste, gia, memoria, qui] = [new Map(), [], [], [], new Map(), ricordi(), randomUUID()];
   const prenota = (cambia = {}) => {
     const p = { id: randomUUID(), casa: 'fronte', stato: 'confermata', arrivo: fra(60), partenza: fra(67), totale: 2746, pagata: null, email: 'anna@example.com', ...cambia };
     p.caparra = 'caparra' in cambia ? cambia.caparra : Math.round(p.totale * 0.3);
@@ -58,7 +60,7 @@ function mondo(guasti = {}) {
     const ripeti = o.headers['idempotency-key'];
     if (gia.has(ripeti)) return json(gia.get(ripeti));
     const x = {
-      id: `cs_live_${createHash('md5').update(String(sessioni.length)).digest('hex')}`, status: 'open', payment_status: 'unpaid', amount_total: Number(campi['line_items[0][price_data][unit_amount]']),
+      id: `cs_live_${createHash('md5').update(`${qui} ${sessioni.length}`).digest('hex')}`, status: 'open', payment_status: 'unpaid', amount_total: Number(campi['line_items[0][price_data][unit_amount]']),
       client_reference_id: campi.client_reference_id, customer_email: campi.customer_email ?? null, metadata: Object.fromEntries(Object.entries(campi).filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v])),
       created: Math.floor(Date.now() / 1000), expires_at: Number(campi.expires_at), url: `https://checkout.stripe.com/c/pay/${sessioni.length + 1}`, campi,
     };
@@ -87,9 +89,9 @@ function mondo(guasti = {}) {
     return u.startsWith('https://api.stripe.com/v1/') ? diStripe(u, o) : dellApp(u, o);
   };
   /** Come va avanti chi arriva sulla pagina, o preme «Paga» */
-  const va = (p, altro = {}, opzioni = {}) => guarda({ casa: p.casa, id: p.id, lingua: 'it', paga: false, s: null, ...altro }, { env: ENV, chiama, ...opzioni });
+  const va = (p, altro = {}, opzioni = {}) => guarda({ casa: p.casa, id: p.id, lingua: 'it', paga: false, s: null, ...altro }, { env: ENV, chiama, memoria, ...opzioni });
   const paga = (x) => Object.assign(x, { status: 'complete', payment_status: 'paid', url: null });
-  return { prenota, sessioni, avvisi, chieste, chiama, va, paga, prenotazioni };
+  return { prenota, sessioni, avvisi, chieste, chiama, va, paga, prenotazioni, memoria };
 }
 /** Zittisce i registri e li restituisce, per controllare che cosa ci finisce */
 async function registri(f) {
@@ -191,6 +193,11 @@ test('due aperte nello stesso istante, o l’email corretta: alla volta dopo ne 
   Object.assign(m.prenotazioni.get(p.id), { email: 'anna.giusta@example.com' });
   await m.va(p, { paga: true });
   assert.deepEqual(m.sessioni.filter((x) => x.status === 'open').map((x) => x.customer_email), ['anna.giusta@example.com']);
+
+  // se nell'app l'email viene svuotata, la pagina senza email si ritrova come le altre
+  Object.assign(m.prenotazioni.get(p.id), { email: '' });
+  const { indirizzo } = await m.va(p, { paga: true });
+  assert.equal((await m.va(p, { paga: true })).indirizzo, indirizzo);
 });
 
 test('una pagina aperta si ritrova anche se dopo ne sono state aperte altre venti', async () => {
@@ -198,8 +205,32 @@ test('una pagina aperta si ritrova anche se dopo ne sono state aperte altre vent
   const p = m.prenota();
   const { indirizzo } = await m.va(p, { paga: true });
   for (let i = 0; i < 20; i++) m.sessioni.push({ ...m.sessioni[0], id: `cs_live_altra${i}`, client_reference_id: `sky-${randomUUID()}` });
+  const prima = m.chieste.length;
   assert.equal((await m.va(p, { paga: true })).indirizzo, indirizzo);
-  assert.equal(m.sessioni.length, 21);
+  assert.ok(m.chieste.slice(prima).every(([metodo]) => metodo === 'GET'), 'l’ha ritrovata nell’elenco, non l’ha chiesta di nuovo');
+});
+
+test('cambiati totale, date o caparra, chi riapre il link non trova più aperta la pagina di prima', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  await m.va(p);
+  assert.equal(m.sessioni[0].status, 'open', 'la cifra è ancora quella: chi sta pagando non si disturba');
+  Object.assign(m.prenotazioni.get(p.id), { totale: 2000, caparra: 600 });
+  // se Stripe in quel momento non risponde si legge lo stesso quanto pagare
+  guasti.stripe = () => json({ error: { type: 'api_error' } }, 500);
+  await registri(async () => assert.partialDeepStrictEqual(await m.va(p), { esito: 'da_pagare', caparra: 600 }));
+  guasti.stripe = null;
+  assert.partialDeepStrictEqual(await m.va(p), { esito: 'da_pagare', caparra: 600 });
+  assert.deepEqual(m.sessioni.map((x) => [x.status, x.amount_total]), [['expired', 82400]]);
+
+  for (const cambiato of [{ arrivo: fra(20), partenza: fra(27) }, { caparra: 400 }]) {
+    await m.va(p, { paga: true });
+    Object.assign(m.prenotazioni.get(p.id), cambiato);
+    assert.partialDeepStrictEqual(await m.va(p), { esito: 'da_pagare', ...cambiato });
+    assert.equal(m.sessioni.at(-1).status, 'expired', Object.keys(cambiato)[0]);
+  }
 });
 
 test('se quella di prima non si chiude non se ne apre un’altra: può essere stata pagata in quell’istante', async () => {
@@ -237,6 +268,9 @@ test('se dopo il pagamento l’app è ferma, chi ha pagato lo legge lo stesso e 
   const m = mondo(guasti);
   const p = m.prenota();
   await m.va(p, { paga: true });
+  const memoria = ricordi();
+  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
+  assert.deepEqual(await controlla(), { esito: 'ok' });
   m.paga(m.sessioni[0]);
   // una vendita che con le case non c'entra, sullo stesso account
   m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_altro', client_reference_id: 'maglietta-12' }, { ...m.sessioni[0], id: 'cs_live_niente', client_reference_id: null });
@@ -244,8 +278,6 @@ test('se dopo il pagamento l’app è ferma, chi ha pagato lo legge lo stesso e 
   const [r, righe] = await registri(() => m.va(p, { s: m.sessioni[0].id }));
   assert.deepEqual(r, { esito: 'pagata', carta: true, nome: 'Fronte Mare', arrivo: p.arrivo, partenza: p.partenza, totale: 2746, caparra: 824, pagata: oggiARoma() });
   assert.match(righe.join('\n'), /pagata su Stripe, ma l'app non l'ha ancora segnata/);
-  const memoria = ricordi();
-  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
   assert.equal((await controlla()).esito, 'indietro');
   assert.equal(m.avvisi.length, 0);
 
@@ -286,8 +318,19 @@ test('il controllo guarda tre giorni indietro, e il giorno del pagamento è quel
   assert.deepEqual(m.avvisi.map((x) => x.il).sort(), ['2027-06-29', '2027-07-01'], 'quella di tre giorni e un’ora fa no; quella di mezzanotte e mezza è del giorno dopo');
 });
 
-test('una caparra si dice all’app una volta sola: se Federico toglie la riga non torna da sola, ma lo si segnala', async () => {
+test('il controllo dice all’app anche dodici caparre pagate negli stessi giorni', async () => {
   const m = mondo();
+  for (let i = 0; i < 12; i++) {
+    await m.va(m.prenota(), { paga: true });
+    m.paga(m.sessioni.at(-1));
+  }
+  await ripassa({ env: ENV, chiama: m.chiama, memoria: ricordi() });
+  assert.equal(m.avvisi.length, 12);
+});
+
+test('una caparra si dice all’app una volta sola: se Federico toglie la riga non torna da sola, ma lo si segnala', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
   const p = m.prenota();
   await m.va(p, { paga: true });
   m.paga(m.sessioni[0]);
@@ -295,10 +338,71 @@ test('una caparra si dice all’app una volta sola: se Federico toglie la riga n
   const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
   await controlla();
   assert.equal(m.avvisi.length, 1);
+  guasti.app = () => json({}, 503);
+  assert.deepEqual(await controlla(), { esito: 'indietro' }, 'l’app è solo ferma: nessuna caparra è sparita');
+  guasti.app = null;
   Object.assign(m.prenotazioni.get(p.id), { senzaRiga: true, carta: false, pagata: null });
   assert.deepEqual([await controlla(), await controlla()].map((r) => r.casi.map((x) => x.che)), [['persa'], ['persa']]);
   assert.equal(m.avvisi.length, 1, 'nessun altro avviso, e la riga non è tornata');
   assert.equal(m.prenotazioni.get(p.id).pagata, null);
+});
+
+test('pagata da più di un giorno e l’app non riesce a segnarla: lo si dice, prima che il controllo smetta di guardarla', async () => {
+  const guasti = { app: (metodo) => (metodo === 'POST' ? json({}, 503) : null) };
+  const m = mondo(guasti);
+  await m.va(m.prenota(), { paga: true });
+  m.paga(m.sessioni[0]);
+  const dopo = async (ore) => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria: m.memoria, adesso: Date.now() + ore * 36e5 })))[0];
+  assert.deepEqual(await dopo(23), { esito: 'indietro' });
+  const { esito, casi } = await dopo(25);
+  assert.deepEqual([esito, casi.map((c) => [c.che, c.casa])], ['indietro', [['muta', 'fronte']]]);
+  guasti.app = null;
+  assert.deepEqual(await dopo(26), { esito: 'ok' });
+  assert.equal(m.avvisi.length, 1);
+});
+
+test('se da un giorno l’app non risponde sulle caparre ci vuole una persona, anche se nessuno ha pagato', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  // il link di Fronte Mare può mancare: per chiederlo all'app va bene quello di un'altra casa
+  const env = { ...ENV, [CASE.fronte.variabile]: '' };
+  const controlla = async () => (await registri(() => ripassa({ env, chiama: m.chiama, memoria: m.memoria })))[0];
+  assert.deepEqual(await controlla(), { esito: 'ok' });
+  guasti.app = (metodo, u) => (u.includes('/richiesta/') ? json({}, 503) : null);
+  assert.deepEqual(await controlla(), { esito: 'indietro' }, 'può passare da solo');
+  await m.memoria.scrivi('caparra-app', null); // la memoria dura un giorno
+  assert.deepEqual(await controlla(), { esito: 'guasta', perche: '503' });
+});
+
+test('aperta prima di mezzanotte e pagata dopo: il giorno è quello in cui si è pagato', async () => {
+  const m = mondo();
+  const p = m.prenota({ arrivo: '2027-06-10', partenza: '2027-06-17' });
+  const aperta = Date.parse('2027-01-10T22:40:00Z'); // a Roma sono le 23:40
+  await m.va(p, { paga: true }, { adesso: aperta });
+  const [x] = m.sessioni;
+  m.paga(x).created = aperta / 1000;
+  const r = await m.va(p, { s: x.id }, { adesso: aperta + 40 * 6e4 });
+  assert.deepEqual([r.pagata, m.avvisi[0].il], ['2027-01-11', '2027-01-11']);
+
+  // chi non torna subito: Stripe sa dire solo quando si è aperta la pagina
+  const altra = m.prenota();
+  await m.va(altra, { paga: true }, { adesso: aperta });
+  m.paga(m.sessioni[1]).created = aperta / 1000;
+  assert.equal((await m.va(altra, { s: m.sessioni[1].id }, { adesso: aperta + 9 * 36e5 })).pagata, '2027-01-10');
+});
+
+test('tolta dalla nota dopo un rimborso, non torna quando l’ospite riapre il link: né subito né dopo giorni', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  const [x] = m.sessioni;
+  m.paga(x);
+  assert.equal((await m.va(p, { s: x.id })).esito, 'pagata');
+  Object.assign(m.prenotazioni.get(p.id), { senzaRiga: true, carta: false, pagata: null });
+  const dopoGiorni = { adesso: Date.now() + 5 * 864e5, memoria: ricordi() }; // e la memoria non se ne ricorda più
+  for (const opzioni of [{}, dopoGiorni]) for (const altro of [{}, { s: x.id }]) assert.equal((await m.va(p, altro, opzioni)).esito, 'persa');
+  const { casi } = await ripassa({ env: ENV, chiama: m.chiama, memoria: m.memoria });
+  assert.deepEqual([casi.map((c) => c.che), m.avvisi.length], [['persa'], 1]);
 });
 
 test('una volta al giorno si prova ad aprire una pagina vera, e la si chiude subito', async () => {
@@ -606,8 +710,10 @@ test('/api/caparra: codici, troppe volte, e niente di segreto nelle risposte e n
 test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando serve una persona', async () => {
   const no = (codice, message) => () => json({ error: { type: 'invalid_request_error', message } }, codice);
   const scrive = (metodo) => (metodo === 'POST' ? no(403, `The key '${VERA}' does not have the 'rak_checkout_session_write' permission`)() : null);
-  for (const [chiave, stripe, codice, testo] of [
+  const senzaPagina = (metodo, u) => (/\/richiesta\/./.test(u) ? new Response('<!doctype html>', { status: 404 }) : null);
+  for (const [chiave, stripe, codice, testo, app] of [
     [VERA, null, 200, /Caparra con la carta: tutto bene\.\n$/],
+    [VERA, null, 500, /L'APP NON HA LA PAGINA DELLE CAPARRE/, senzaPagina],
     ['', null, 200, /Caparra con la carta: non attiva\./],
     [VERA, no(500), 200, /Stripe adesso non risponde \(500/],
     ['sbagliata', null, 500, /NON È DEL TIPO GIUSTO/],
@@ -618,7 +724,7 @@ test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando se
     [VERA, (metodo) => (metodo === 'POST' ? no(400)() : null), 500, /NON APRE LA PAGINA DI PAGAMENTO \(400 invalid_request_error\)/],
     [VERA, (metodo, u, campi) => (campi.locale && campi['custom_text[submit][message]'] ? no(400)() : null), 200, /si paga, ma Stripe non accetta la pagina completa \(400 invalid_request_error\)/],
   ].map(([k, ...x], i) => [k === VERA ? `${VERA}${i}` : k, ...x])) { // ogni volta una chiave mai vista: di quelle buone il sito si ricorda
-    const m = mondo({ stripe });
+    const m = mondo({ stripe, app });
     const [, righe] = await inLinea(m, { ...LINK, CHIAVE_STRIPE: chiave }, async (vai) => {
       const r = await vai('/api/stato');
       const x = await r.text();
@@ -642,6 +748,24 @@ test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando se
     assert.equal(r.status, 200);
     assert.match(x, /Caparra con la carta: tutto bene\.\nDA GUARDARE \(caso [0-9a-f]{8}\): la caparra pagata con la carta il \d+ [a-z]+ nell'app non risulta: .* Cercala su Stripe e, se serve, rimborsala\.\n$/);
     for (const y of [p.id, 'cs_live', '824', 'anna@']) assert.ok(!x.includes(y), y);
+  });
+
+  // l'app c'è, ma da due giorni non riesce a segnarla
+  const altro = mondo({ app: (metodo) => (metodo === 'POST' ? json({}, 503) : null) });
+  await altro.va(altro.prenota(), { paga: true });
+  altro.paga(altro.sessioni[0]).created -= 2 * 86400;
+  await inLinea(altro, { ...LINK, CHIAVE_STRIPE: `${VERA}muta` }, async (vai) => {
+    const r = await vai('/api/stato');
+    assert.match(await r.text(), /\nDA GUARDARE \(caso [0-9a-f]{8}\): la caparra pagata con la carta il \d+ [a-z]+ l'app non riesce a segnarla\. .* con «Segna come ricevuta»\.\n$/);
+    assert.equal(r.status, 200);
+  });
+
+  // nessuno ha pagato, ma da un giorno chi apre il link non può farlo
+  await deposito.togli('caparra-app');
+  await inLinea(mondo({ app: (metodo, u) => (u.includes('/richiesta/') ? json({}, 503) : null) }), { ...LINK, CHIAVE_STRIPE: `${VERA}guasta` }, async (vai) => {
+    const r = await vai('/api/stato');
+    assert.match(await r.text(), /Alghero Fronte Mare: tutto bene.*Caparra con la carta: L'APP NON RISPONDE SULLE CAPARRE \(503\)/s);
+    assert.equal(r.status, 500);
   });
 
   // se il link di quella casa è stato cambiato non è sparita la prenotazione: a dirlo è la riga della casa
@@ -670,4 +794,50 @@ test('/api/stato: chi la apre di continuo non toglie il posto agli ospiti', asyn
     assert.equal(m.chieste.length, chieste);
     assert.equal((await vai('/api/stato', { headers: { 'x-real-ip': '198.51.100.78' } })).status, 200, 'gli altri sì');
   });
+});
+
+/** Il browser c'è solo dove è installato Playwright, che non è fra le dipendenze del sito: altrove questa prova si salta */
+const playwright = (() => { try { return createRequire(import.meta.url)('playwright'); } catch { return null; } })();
+
+test('nel browser: dal link della conferma si va a pagare su Stripe, e chi torna legge che la caparra è arrivata', { skip: !playwright && 'manca Playwright' }, async () => {
+  const m = mondo();
+  const p = m.prenota({ casa: 'sopra' });
+  const domande = [];
+  const server = http.createServer(async (req, res) => {
+    const via = new URL(req.url, 'http://qui').pathname;
+    if (via === '/api/caparra') {
+      let corpo = '';
+      for await (const pezzo of req) corpo += pezzo;
+      domande.push(leggiDomanda(JSON.parse(corpo)));
+      return res.end(JSON.stringify(await guarda(domande.at(-1), { env: ENV, chiama: m.chiama })));
+    }
+    const nome = via === PAGINA.it ? `${via}.html` : via;
+    try {
+      const file = await readFile(new URL(`../..${nome}`, import.meta.url));
+      return res.setHeader('content-type', { html: 'text/html', js: 'text/javascript', css: 'text/css' }[nome.split('.').pop()] ?? 'application/octet-stream').end(file);
+    } catch { return res.writeHead(404).end(); }
+  });
+  await new Promise((r) => { server.listen(0, '127.0.0.1', r); });
+  const browser = await playwright.chromium.launch();
+  try {
+    const scheda = await (await browser.newContext({ locale: 'it-IT' })).newPage();
+    scheda.setDefaultTimeout(10_000);
+    await scheda.route(/^https:/, (r) => r.fulfill({ contentType: 'text/html', body: 'Stripe finto' }));
+    const qui = `http://127.0.0.1:${server.address().port}`;
+    const legge = async (stato) => (await scheda.waitForSelector(`[data-quando="${stato}"]:not([hidden]) h1`)).innerText();
+    await scheda.goto(`${qui}${PAGINA.it}#sopra-${p.id}`);
+    assert.match(await legge('da_pagare'), /La caparra per\s+Sopra il Mare/);
+    await scheda.click('[data-paga]');
+    await scheda.waitForURL('https://checkout.stripe.com/**');
+
+    const [pagina] = m.sessioni;
+    m.paga(pagina);
+    const { pathname, search, hash } = new URL(pagina.campi.success_url.replace('{CHECKOUT_SESSION_ID}', pagina.id));
+    await scheda.goto(`${qui}${pathname}${search}${hash}`);
+    assert.match(await legge('pagata'), /Ci vediamo\s+ad Alghero/);
+    assert.deepEqual(m.avvisi.map((x) => [x.casa, x.importo]), [['sopra', 824]]);
+    const sua = { casa: 'sopra', id: p.id, lingua: 'it' };
+    assert.deepEqual(domande, [{ ...sua, paga: false, s: null }, { ...sua, paga: true, s: null }, { ...sua, paga: false, s: pagina.id }]);
+    assert.equal(scheda.url(), `${qui}${PAGINA.it}#sopra-${p.id}`, 'il codice di Stripe non resta nell’indirizzo');
+  } finally { await browser.close(); server.close(); }
 });

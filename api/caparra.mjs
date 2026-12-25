@@ -19,7 +19,7 @@
  */
 import { CASE, casaChiamata, linkDi, rispondi } from './_prezzi.mjs';
 import { corpoDi, eJson, freno, improntaDi, ipDi } from './_comune.mjs';
-import { NOMI, PAGINA, RIFERIMENTO, app, apri, chiaveDi, chiaveRifiutata, chiudi, oggiARoma, pagata, segna, stripe } from './_caparra.mjs';
+import { NOMI, PAGINA, RIFERIMENTO, aggiornata, app, apri, chiaveDi, chiaveRifiutata, chiudi, giornoDi, oggiARoma, pagata, segna, stripe } from './_caparra.mjs';
 
 export const config = { maxDuration: 60 };
 
@@ -47,7 +47,7 @@ async function pagine(rif, s, opzioni) {
   return sua && !sua.ok && sua.codice !== 400 && sua.codice !== 404 && !dati.some(pagata) ? sua : { ok: true, dati };
 }
 
-export async function guarda({ casa, id, lingua, paga, s }, { env = process.env, chiama = fetch, adesso = Date.now() } = {}) {
+export async function guarda({ casa, id, lingua, paga, s }, { env = process.env, chiama = fetch, adesso = Date.now(), memoria } = {}) {
   const { chiave } = chiaveDi(env);
   const guai = (r) => console.error(`[caparra] ${CASE[casa].nome}: Stripe, ${r.perche}${chiaveRifiutata(r) ? '. Vedi /api/stato' : ''}`);
   const [letta, trovate] = await Promise.all([app(casa, id, { env, chiama }), chiave ? pagine(`${casa}-${id}`, s, { chiave, chiama }) : null]);
@@ -57,7 +57,8 @@ export async function guarda({ casa, id, lingua, paga, s }, { env = process.env,
   const p = letta.dati;
   const incassata = trovate?.ok ? trovate.dati.find(pagata) : null;
   // chi torna da Stripe lo fa sapere all'app anche se la caparra era già segnata, per esempio dopo un bonifico: sono altri soldi
-  const detta = incassata && (s || !p?.pagata) ? await segna(casa, id, incassata, { env, chiama }) : null;
+  const il = incassata && giornoDi(incassata, s ? adesso : undefined);
+  const detta = incassata && (s || !p?.pagata) ? await segna(casa, id, incassata, { env, chiama, letta, il, memoria, adesso }) : null;
 
   const fatti = p ? {
     casa: casaChiamata(p.appartamento) ?? '', nome: NOMI[casaChiamata(p.appartamento)] ?? p.appartamento,
@@ -66,7 +67,7 @@ export async function guarda({ casa, id, lingua, paga, s }, { env = process.env,
   if (incassata) {
     // se l'app adesso non risponde, quello che serve è scritto anche nel pagamento
     const { casa: nome, arrivo, partenza, totale } = incassata.metadata ?? {};
-    Object.assign(fatti, { ...(!p && { nome, arrivo, partenza, totale: Number(totale) }), caparra: incassata.amount_total / 100, pagata: p?.pagata ?? oggiARoma(incassata.created * 1000) });
+    Object.assign(fatti, { ...(!p && { nome, arrivo, partenza, totale: Number(totale) }), caparra: incassata.amount_total / 100, pagata: p?.pagata ?? il });
   }
 
   const oggi = oggiARoma(adesso);
@@ -86,11 +87,16 @@ export async function guarda({ casa, id, lingua, paga, s }, { env = process.env,
     if (trovate?.ok && esito !== 'errore') await chiudi(trovate.dati, { chiave, chiama });
     return { esito, ...(esito === 'pagata' && incassata && { carta: true }), ...fatti };
   }
-  if (!paga) return { esito, ...fatti };
+  const adessoE = { ...p, nome: fatti.nome };
+  if (!paga) {
+    // se intanto Federico ha cambiato date o totale, una pagina di Stripe rimasta aperta chiederebbe ancora quelli di prima
+    if (trovate.ok) await chiudi(trovate.dati.filter((x) => !aggiornata(x, id, adessoE)), { chiave, chiama });
+    return { esito, ...fatti };
+  }
 
   // senza sapere se ha già pagato non si apre un'altra pagina: si riprova
   if (!trovate.ok) return { esito: 'errore' };
-  const r = await apri(casa, id, { ...p, nome: fatti.nome }, lingua, trovate.dati, { env, chiama, chiave, adesso });
+  const r = await apri(casa, id, adessoE, lingua, trovate.dati, { env, chiama, chiave, adesso });
   if (r.ok) return { esito: 'paga', indirizzo: r.indirizzo };
   guai(r);
   return chiaveRifiutata(r) ? { esito: 'spento', ...fatti } : { esito: 'errore' };
