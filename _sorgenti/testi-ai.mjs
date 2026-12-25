@@ -26,7 +26,7 @@ ${case_.map(riga).join('\n')}
 ## Booking
 
 - The calendar shows the price of each night, ${R.sconto}% below the same night on Airbnb; stays of seven nights or more get another ${R.settimana}% off the total. Where a price isn’t set yet, as in most of the winter, it says “price on request”
-- Cleaning, bed linen, bath towels, beach towels, beach gear, Wi-Fi, air conditioning and utilities are included in every home. No service fee
+- Cleaning, bed linen, bath towels, beach towels, a beach umbrella, Wi-Fi, air conditioning and utilities are included in every home. No service fee
 - Not included: Alghero's tourist tax, €${R.imposta.euro} per person per night for the first ${R.imposta.notti} nights (${R.imposta.anno} rate), children under 12 exempt
 - Minimum stay ${R.minNotti} nights. ${R.acconto}% deposit by card or bank transfer to confirm, balance on arrival
 - Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome

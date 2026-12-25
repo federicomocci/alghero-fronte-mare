@@ -1,0 +1,59 @@
+# Quando le pagine in linea cambiano, dice a Bing e agli altri motori che usano IndexNow quali rileggere.
+# Google non usa IndexNow: per lui c'è la sitemap, da inviare in Search Console (vedi LEGGIMI.md).
+# La chiave non è un segreto: IndexNow chiede di tenerla in un file pubblico del sito.
+# Se l'avviso non parte il sito funziona lo stesso: resta scritto nella scheda Actions, senza email.
+name: Avviso ai motori di ricerca
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency: avviso-motori
+
+jobs:
+  avviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PRIMA: ${{ github.event.before }}
+      DOPO: ${{ github.sha }}
+      SITO: www.algherofrontemare.it
+      CHIAVE: e39795136ea7c36a1e2bdf2065c4e94f
+    steps:
+      - name: Elenca le pagine cambiate, aggiunte o tolte
+        run: |
+          git clone --quiet --bare --filter=blob:none "https://github.com/$GH_REPO.git" copia
+          git -C copia diff --name-only --no-renames "$PRIMA" "$DOPO" -- '*.html' \
+            | sed -E '/^404\.html$/d; s/(^|\/)index\.html$/\1/; s/\.html$//' \
+            | sed "s#^#https://$SITO/#" > pagine.txt
+          cat pagine.txt
+      - name: Aspetta che la versione nuova sia in linea
+        run: |
+          for prova in $(seq 40); do
+            id=$(gh api "repos/$GH_REPO/deployments?sha=$DOPO&environment=Production&per_page=1" --jq '.[0].id // empty')
+            stato=
+            [ -z "$id" ] || stato=$(gh api "repos/$GH_REPO/deployments/$id/statuses?per_page=1" --jq '.[0].state // empty')
+            [ "$stato" != success ] || exit 0
+            sleep 15
+          done
+          echo '::warning::Dopo dieci minuti la pubblicazione non risulta finita: avviso lo stesso.'
+      - name: Avvisa
+        run: |
+          [ -s pagine.txt ] || { echo 'Nessuna pagina cambiata.'; exit 0; }
+          visto=$(curl -sS --max-time 30 "https://$SITO/$CHIAVE.txt") || visto=
+          [ "$visto" = "$CHIAVE" ] || { echo '::warning::Il file con la chiave non si legge in linea: nessun avviso.'; exit 0; }
+          jq -Rn --arg sito "$SITO" --arg chiave "$CHIAVE" \
+            '{host: $sito, key: $chiave, keyLocation: "https://\($sito)/\($chiave).txt", urlList: [inputs]}' pagine.txt > avviso.json
+          codice=$(curl -sS --max-time 45 -o risposta.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @avviso.json https://api.indexnow.org/indexnow) || codice=000
+          case "$codice" in
+            200 | 202) echo "Avvisati: $(wc -l < pagine.txt) indirizzi, risposta $codice." ;;
+            *) echo "::warning::Avviso non riuscito (risposta $codice)."; head -c 500 risposta.txt 2>/dev/null || true ;;
+          esac

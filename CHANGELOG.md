@@ -6,10 +6,15 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 25 Dicembre 2026
 
+### In linea
+- Il sito nuovo prende il posto di quello di prima. Le 92 pagine di prima ci sono ancora: 74 allo stesso indirizzo, 18 rimandano alla pagina più vicina
+- Quando le pagine cambiano, Bing e gli altri motori che usano IndexNow vengono avvisati da soli
+- Le regole dei prezzi valgono per tutte e cinque le case: 10% in meno di Airbnb, un altro 10% da sette notti, pulizia compresa, minimo tre notti, acconto del 30%
+
 ### Check-in, spiaggia e garage
 - Il check-in lo sceglie l'ospite: Federico alla porta, oppure da soli con un codice. Prima il sito diceva «sempre di persona, niente codici»
-- Teli mare e attrezzatura da spiaggia compresi in tutte e cinque le case (prima solo a Via Lido)
-- Garage a Sky Suite, su richiesta a Sea Suite
+- Teli mare e ombrellone compresi in tutte e cinque le case (prima solo a Via Lido)
+- Garage compreso a Sky Suite, su richiesta a Sea Suite
 
 ### WhatsApp
 - Un pulsante sempre a portata di mano, su ogni pagina e in ogni lingua, apre la conversazione con un messaggio già cominciato: la casa che si sta guardando e, se ci sono, date e ospiti

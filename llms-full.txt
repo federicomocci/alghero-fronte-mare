@@ -14,7 +14,7 @@
 ## Booking
 
 - The calendar shows the price of each night, 10% below the same night on Airbnb; stays of seven nights or more get another 10% off the total. Where a price isn’t set yet, as in most of the winter, it says “price on request”
-- Cleaning, bed linen, bath towels, beach towels, beach gear, Wi-Fi, air conditioning and utilities are included in every home. No service fee
+- Cleaning, bed linen, bath towels, beach towels, a beach umbrella, Wi-Fi, air conditioning and utilities are included in every home. No service fee
 - Not included: Alghero's tourist tax, €2 per person per night for the first 7 nights (2026 rate), children under 12 exempt
 - Minimum stay 3 nights. 30% deposit by card or bank transfer to confirm, balance on arrival
 - Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome
@@ -62,7 +62,7 @@ Lowest price per night by month, as of 2026-12-25. The live price of each night 
 | November | 68°F (20°C) | 68°F (20°C) | €194 | €167 | on request | on request | on request |
 | December | 63°F (17°C) | 61°F (16°C) | on request | on request | on request | on request | on request |
 
-Included in every home: final cleaning, bed linen and bath towels, beach towels and beach gear, air conditioning, fast wi-fi, washing machine, fully equipped kitchen. At Via Lido 113 also: private parking space in the building. At Sky Suite also: garage for your car.
+Included in every home: final cleaning, bed linen and bath towels, beach towels and a beach umbrella, air conditioning, fast wi-fi, washing machine, fully equipped kitchen. At Via Lido 113 also: private parking space in the building. At Sky Suite also: garage for your car.
 
 ## Each home in detail
 
@@ -180,7 +180,7 @@ Checked on 2026-12-24; confirm with the airline.
 
 **How do I pay?** A 30% deposit by card or bank transfer, the balance when you arrive. Prices are in euros. If you see an amount in your own currency, it’s an estimate at the European Central Bank’s daily rate.
 
-**What does the price include?** In every home: final cleaning, bed linen, bath towels, beach towels, beach gear, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.
+**What does the price include?** In every home: final cleaning, bed linen, bath towels, beach towels, a beach umbrella, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.
 
 **Is there anything to pay on top?** Only the tourist tax of the town of Alghero. In 2026 it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.
 
@@ -204,7 +204,7 @@ Checked on 2026-12-24; confirm with the airline.
 
 **Is there Wi-Fi?** Yes, fast and included.
 
-**Do I need to bring towels or linen?** No. Bed linen, bath towels, beach towels and beach gear are waiting for you in every home.
+**Do I need to bring towels or linen?** No. Bed linen, bath towels, beach towels and a beach umbrella are waiting for you in every home.
 
 **Can I smoke?** On the terrace, not indoors.
 

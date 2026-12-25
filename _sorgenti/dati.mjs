@@ -386,14 +386,12 @@ export const compreso = {
   tutte: [
     ['Final cleaning', 'Pulizia finale'],
     ['Bed linen and bath towels', 'Lenzuola e asciugamani'],
-    ['Beach towels and beach gear', 'Teli mare e attrezzatura da spiaggia'],
+    ['Beach towels and a beach umbrella', 'Teli mare e ombrellone'],
     ['Air conditioning', 'Aria condizionata'],
     ['Fast Wi-Fi', 'Wi-Fi veloce'],
     ['Washing machine', 'Lavatrice'],
     ['Fully equipped kitchen', 'Cucina attrezzata'],
   ],
-  /** In Via Lido 113 si sa che cosa c'è per la spiaggia, e lì si scrive per nome */
-  spiaggiaLido: ['Beach towels, umbrella and chairs', 'Teli mare, ombrellone e sedie'],
   /** Solo dove la macchina ha un posto suo */
   auto: {
     posto: ['Private parking space in the building', 'Posto auto privato nel palazzo'],
@@ -554,7 +552,7 @@ export const domande = [
     voci: [
       { id: 'come', d: ['How do I book?', 'Come si prenota?'], r: ['Choose your dates and send me the request on WhatsApp: the message is already written for you, and that’s where I answer fastest, usually within minutes. Email works too. I confirm the home and the price. A {acconto}% deposit and it’s yours.', 'Scegli le date e mandami la richiesta su WhatsApp: il messaggio è già scritto, ed è lì che rispondo prima, di solito in pochi minuti. Va bene anche l’email. Ti confermo casa e prezzo, e con il {acconto}% di acconto è tua.'] },
       { id: 'pagare', d: ['How do I pay?', 'Come si paga?'], r: ['A {acconto}% deposit by card or bank transfer, the balance when you arrive. Prices are in euros. If you see an amount in your own currency, it’s an estimate at the European Central Bank’s daily rate.', 'Un acconto del {acconto}% con carta o bonifico, il saldo quando arrivi.', 'Translate the English version, with the sentence on currencies'] },
-      { id: 'compreso', d: ['What does the price include?', 'Che cosa è compreso nel prezzo?'], r: ['In every home: final cleaning, bed linen, bath towels, beach towels, beach gear, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.', 'In tutte le case: pulizia finale, lenzuola, asciugamani, teli mare, attrezzatura da spiaggia, aria condizionata e Wi-Fi. In Via Lido 113 anche il posto auto privato, alla Sky Suite il garage.'] },
+      { id: 'compreso', d: ['What does the price include?', 'Che cosa è compreso nel prezzo?'], r: ['In every home: final cleaning, bed linen, bath towels, beach towels, a beach umbrella, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.', 'In tutte le case: pulizia finale, lenzuola, asciugamani, teli mare, ombrellone, aria condizionata e Wi-Fi. In Via Lido 113 anche il posto auto privato, alla Sky Suite il garage.'] },
       { id: 'extra', d: ['Is there anything to pay on top?', 'Ci sono costi in più?'], r: ['Only the tourist tax of the town of Alghero. In {anno} it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.', 'Solo l’imposta di soggiorno del Comune di Alghero. Nel {anno} è di 2 € a persona a notte, per le prime sette notti, e sotto i 12 anni non si paga. L’importo per le tue date te lo confermo con la prenotazione.'] },
       { id: 'airbnb', d: ['Why is it less than on Airbnb?', 'Perché costa meno che su Airbnb?'], r: ['Because there’s no platform in between. Every night on this site is {sconto}% below the same night on Airbnb, and you deal with me from the first message.', 'Perché non c’è una piattaforma in mezzo. Ogni notte su questo sito costa il {sconto}% in meno della stessa notte su Airbnb, e parli con me dal primo messaggio.'] },
       { id: 'sicuro', d: ['Is it safe to book directly?', 'È sicuro prenotare direttamente?'], r: ['Yes. Every home is registered with the Italian Ministry of Tourism under its own code, the CIN, which you’ll find on its page, and you receive a receipt. The same homes are on Airbnb with their reviews: read them there, then write to me.', 'Sì. Ogni casa è registrata al Ministero del Turismo con il suo codice, il CIN, che trovi nella sua pagina, e ricevi regolare ricevuta. Le stesse case sono su Airbnb con le recensioni: leggile lì, poi scrivimi.'] },
@@ -570,7 +568,7 @@ export const domande = [
       { id: 'animali', d: ['Can I bring my dog?', 'Posso portare il cane?'], r: ['Yes, pets are welcome in all five homes. Tell me when you book.', 'Sì, gli animali sono benvenuti in tutte e cinque le case. Dimmelo quando prenoti.'] },
       { id: 'clima', d: ['Is there air conditioning?', 'C’è l’aria condizionata?'], r: ['Yes, in every room of every home.', 'Sì, in tutte le stanze di tutte le case.'] },
       { id: 'wifi', d: ['Is there Wi-Fi?', 'C’è il Wi-Fi?'], r: ['Yes, fast and included.', 'Sì, veloce e compreso.'] },
-      { id: 'portare', d: ['Do I need to bring towels or linen?', 'Devo portare lenzuola o asciugamani?'], r: ['No. Bed linen, bath towels, beach towels and beach gear are waiting for you in every home.', 'No. Lenzuola, asciugamani, teli mare e attrezzatura da spiaggia li trovi in ogni casa.'] },
+      { id: 'portare', d: ['Do I need to bring towels or linen?', 'Devo portare lenzuola o asciugamani?'], r: ['No. Bed linen, bath towels, beach towels and a beach umbrella are waiting for you in every home.', 'No. Lenzuola, asciugamani, teli mare e ombrellone li trovi in ogni casa.'] },
       { id: 'fumo', d: ['Can I smoke?', 'Si può fumare?'], r: ['On the terrace, not indoors.', 'In terrazza, non dentro casa.'] },
       { id: 'prese', d: ['Will my chargers work?', 'Serve un adattatore per le prese?'], solo: ['en'], r: ['Italy runs on 230 volts with European plugs, types C, F and L. Phone and laptop chargers only need a plug adapter.', ''] },
     ],
@@ -773,7 +771,7 @@ export const famiglie = {
   insieme: ['Two families? Take Fronte Mare and Sopra il Mare, one above the other in the same building: they sleep eight.', 'Siete due famiglie? Prendete Fronte Mare e Sopra il Mare, una sopra l’altra nello stesso palazzo: otto posti letto.'],
   valigia: [
     ['Bed linen and bath towels, in every home', 'Lenzuola e asciugamani, in tutte le case'],
-    ['Beach towels and beach gear, in every home', 'Teli mare e attrezzatura da spiaggia, in tutte le case'],
+    ['Beach towels and a beach umbrella, in every home', 'Teli mare e ombrellone, in tutte le case'],
     ['Half of the clothes: there’s a washing machine', 'Metà dei vestiti: c’è la lavatrice'],
     ['Baby food for the whole week: the kitchen is complete, and there’s a supermarket 200 meters (650 feet) from Via Lido 113', 'Le pappe per tutta la settimana: la cucina è completa e c’è un supermercato a 200 metri da Via Lido 113'],
     ['The stroller, the car seat or the travel crib: you can rent them in Alghero. Tell Federico before you leave', 'Passeggino, seggiolino e lettino da viaggio: ad Alghero si noleggiano. Dillo a Federico prima di partire'],

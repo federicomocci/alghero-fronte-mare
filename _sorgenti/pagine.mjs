@@ -140,8 +140,7 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 
   const elencoCompreso = (c) => {
     const auto = compreso.auto[c.parcheggio];
-    const tutte = compreso.tutte.map((x) => (c.lido && x[0].startsWith('Beach towels') ? compreso.spiaggiaLido : x));
-    const v = [...(auto ? [auto] : []), ...tutte, ...(c.lido ? compreso.dotazioni.lido : [])];
+    const v = [...(auto ? [auto] : []), ...compreso.tutte, ...(c.lido ? compreso.dotazioni.lido : [])];
     const meta = Math.ceil(v.length / 2);
     return [v.slice(0, meta), v.slice(meta)].map((x) => `<ul class="righe">${x.map((y) => `<li><span>${t(y)}</span></li>`).join('')}</ul>`).join('');
   };

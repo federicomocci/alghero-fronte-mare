@@ -59,17 +59,24 @@ test('ogni pagina apre WhatsApp con un tocco, con il messaggio già cominciato n
   assert.equal(new Set([...saluti.values()].map((s) => [...s][0])).size, LINGUE.length, 'due lingue salutano allo stesso modo');
 });
 
-test('teli mare e attrezzatura da spiaggia in tutte le case, garage a Sky, su richiesta a Sea', () => {
+test('teli mare e ombrellone in tutte le case, garage a Sky, su richiesta a Sea', () => {
   for (const c of case_) {
     const h = leggi(fileDi(c.id, 'it'));
     const compreso = (h.match(/<section[^>]*class="[^"]*compreso[\s\S]*?<\/section>/) || [''])[0];
-    assert.match(compreso, /Teli mare/, c.id);
+    assert.match(compreso, /Teli mare e ombrellone</, c.id);
+    assert.doesNotMatch(compreso, /[Ss]edie|[Aa]ttrezzatura da spiaggia/, c.id);
     assert.ok(parcheggi[c.parcheggio], c.id);
     assert.equal(/[Gg]arage/.test(compreso), c.parcheggio === 'garage', `${c.id}: garage fra le cose comprese`);
   }
   assert.deepEqual(case_.filter((c) => c.parcheggio === 'garage').map((c) => c.id), ['sky']);
   assert.deepEqual(case_.filter((c) => c.parcheggio === 'richiesta').map((c) => c.id), ['sea']);
   for (const { file } of pagine.filter((p) => p.l === 'it')) assert.doesNotMatch(leggi(file), /[Nn]iente (codici|cassett)|sempre di persona/, file);
+});
+
+test('la chiave per Bing è la stessa nel file pubblico e nell’avviso', () => {
+  const chiave = (leggi('.github/workflows/avviso-motori.yml').match(/CHIAVE: ([0-9a-f]{32})\n/) || [])[1];
+  assert.ok(chiave);
+  assert.equal(leggi(`${chiave}.txt`), chiave);
 });
 
 test('l’indirizzo di ogni foto cambia quando cambia la foto', () => {

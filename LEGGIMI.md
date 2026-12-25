@@ -2,17 +2,27 @@
 
 Venti pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
 
-## Prima di metterlo in linea
+## In linea
 
-1. Su Vercel, metti i cinque link dell'app nelle variabili d'ambiente (tabella qui sotto) e ripubblica l'anteprima. Fatto il 25 dicembre 2026.
-2. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
-3. Prova una richiesta dal telefono: date, casa, totale, messaggio.
-4. Guarda l'elenco «Ancora da decidere» in fondo a questa pagina.
-5. Unisci questo ramo a `main`: Vercel lo mette in linea da solo.
-6. In Google Search Console invia di nuovo `sitemap.xml` e, dopo un paio di settimane, guarda la pagina «Indicizzazione».
-7. Fai lo stesso su Bing Webmaster Tools, che può importare il sito da Search Console: il motore di Bing serve anche ad alcuni assistenti AI.
+Il sito è in linea dal 25 dicembre 2026. Quello che arriva su `main` Vercel lo pubblica da solo; gli altri rami hanno un'anteprima, che si apre con l'accesso a Vercel.
+
+Prima di unire una modifica a `main`:
+
+1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
+2. Se hai toccato il calendario o la richiesta, provane una dal telefono: date, casa, totale, messaggio.
 
 Per tornare indietro: su Vercel, Deployments, scegli la pubblicazione di prima e premi «Promote to Production».
+
+## Google, Bing e gli assistenti AI
+
+`sitemap.xml` elenca le cento pagine con le loro traduzioni e si aggiorna da sola. Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
+
+Google non usa IndexNow. Per lui, una volta sola e a mano:
+
+1. In [Google Search Console](https://search.google.com/search-console) aggiungi la proprietà «Prefisso URL» `https://www.algherofrontemare.it/` e scegli la verifica con il tag HTML. La riga che ti dà va nell'intestazione delle pagine, in `_sorgenti/genera.mjs`.
+2. Invia `sitemap.xml` e, dopo un paio di settimane, guarda il rapporto sull'indicizzazione delle pagine.
+3. Su [Bing Webmaster Tools](https://www.bing.com/webmasters) importa il sito da Search Console.
+4. Su Vercel, Settings → Domains, rendi permanente (308) il rimando da `algherofrontemare.it` a `www.algherofrontemare.it`: oggi è temporaneo (307).
 
 ## I prezzi
 
@@ -114,7 +124,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, e che nessun link segreto sia finito in un file.
+Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
 
 ## Da tenere aggiornato
 
@@ -129,11 +139,10 @@ Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senz
 
 ## Ancora da decidere
 
-- I testi in prima persona, i consigli mese per mese e il programma di tre giorni: li rilegge chi ospita.
-- Garage: a Sky Suite è scritto come compreso nel prezzo, a Sea Suite «su richiesta», senza dire quanto costa.
-- Attrezzatura da spiaggia: a Via Lido il sito dice ombrellone e sedie, nelle altre tre case solo «attrezzatura da spiaggia».
+- La guida (spiagge, esperienze, dove mangiare, consigli mese per mese, programma di tre giorni): chi ospita la sta rifacendo nell'app. Quando è pronta si riallinea; fino ad allora resta com'è.
+- Gli altri testi in prima persona: li rilegge chi ospita.
 - Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
-- Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico, e se pulizia compresa, minimo di tre notti e sconto settimanale valgono anche lì.
+- Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
 - Condizioni di cancellazione scritte, cauzione, ascensore, culla, riscaldamento, orario del silenzio.
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
 - Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
