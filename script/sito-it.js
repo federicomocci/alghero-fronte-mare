@@ -143,6 +143,9 @@ errori: { nome: 'Scrivi il tuo nome.', email: 'Controlla l’email: deve essere 
 inviata: 'Richiesta inviata', rispondeA: (m) => (m ? `Federico ti risponde a <b>${m}</b>.` : 'Federico ti risponde per email.'), nonAncora: 'Per ora niente è prenotato e non c’è niente da pagare: prima Federico conferma.', fretta: 'Hai fretta, o vuoi cambiare qualcosa?',
 cambiata: 'La richiesta non è partita: mentre sceglievi è cambiato qualcosa. Ecco la situazione di adesso.',
 fallita: 'La richiesta non è partita. Mandala su WhatsApp o per email: il messaggio è già scritto.',
+incerta: 'Non è sicuro che la richiesta sia arrivata. Riprova: se c’è già, a Federico non arriva due volte. Oppure mandala su WhatsApp o per email, il messaggio è già scritto.',
+meta: (si, no) => `La richiesta per ${si} è arrivata, quella per ${no} forse no. Riprova: a Federico non arriva niente due volte. Oppure scrivi su WhatsApp o per email.`,
+presa: (si, no) => `La richiesta per ${si} è arrivata a Federico, ma intanto ${no} è stata presa da altri. Scrivi su WhatsApp che cosa preferisci.`,
 moduloProva: 'Anteprima: da qui non parte niente. Sul sito la richiesta arriva sul telefono di Federico.',
 leggi: 'Leggi o copia il messaggio', copia: 'Copia il messaggio', copiato: 'Copiato', noCopia: 'Seleziona il testo qui sopra per copiarlo',
 oppure: 'Oppure scrivi a',
@@ -458,13 +461,13 @@ ${nelleGiornate()}</div>`;
 }
 const viaWa = (k) => `<a class="btn" data-wa data-k="${k}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.wa}</a>`;
 const viaMail = (k) => `<a class="btn btn-2" data-mail data-k="${k}">${t.email}</a>`;
-const conModulo = (o) => S.da > oggi && S.a - S.da <= 90 && S.adulti >= o.case.length && !o.case.some((c) => stato[c] === 'errore' || stato[c] === 'spenta');
+const conModulo = (o) => S.da > oggi && S.a - S.da <= 30 && S.adulti >= o.case.length && !o.case.some((c) => stato[c] === 'errore' || stato[c] === 'spenta');
 const campo = (k, nome, dentro) => `<label class="campo">${nome}${dentro.replace(' ', ` id="${n0}-${k}" name="${k}" data-campo="${k}" data-k="${k}" `)}</label>${t.errori[k] ? `<p class="campo-errore" id="${n0}-${k}-e" hidden>${t.errori[k]}</p>` : ''}`;
 const moduloHtml = () => `<form class="conto-modulo" data-modulo novalidate aria-labelledby="${n0}-oppure"><h4 id="${n0}-oppure">${t.oppureQui}</h4>
 ${campo('nome', t.nome, '<input type="text" autocomplete="name" maxlength="60" required>')}
 ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength="255" required>')}
 <details class="conto-altro" data-apre="altro"><summary data-k="altro">${t.altro}</summary>${campo('telefono', t.telefono, '<input type="tel" autocomplete="tel" maxlength="40">')}${campo('testo', t.testo, '<textarea rows="3" maxlength="800"></textarea>')}</details>
-<div class="conto-esito" data-esito="fallita" tabindex="-1" hidden><p>${t.fallita}</p><div class="conto-invio">${viaWa('wa2')}${viaMail('mail2')}</div></div><p class="conto-esito" data-esito="prova" tabindex="-1" hidden>${t.moduloProva}</p>
+${nonVa() ? `<div class="conto-esito" data-esito="${nonVa()}" tabindex="-1" hidden><p>${nonVa() === 'meta' ? t.meta(...dueNomi()) : t[nonVa()]}</p><div class="conto-invio">${viaWa('wa2')}${viaMail('mail2')}</div></div>` : ''}<p class="conto-esito" data-esito="prova" tabindex="-1" hidden>${t.moduloProva}</p>
 <button class="btn btn-2" data-invia data-k="invia">${t.invia}</button><span class="solo-voce" role="status" data-invio></span>
 <p class="piccolo">${t.risponde} <a href="${D.link[l].privacy}">${t.privacy}</a></p></form>
 `;
@@ -474,6 +477,8 @@ return { nome: S.nome.trim().length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.te
 };
 const adesso = () => [casa || S.casa, S.da, S.a, S.adulti, S.bambini].join();
 const dice = (tipo) => Boolean(I.esito && I.esito.tipo === tipo && I.esito.per === adesso());
+const nonVa = () => ['fallita', 'incerta', 'meta'].find(dice);
+const dueNomi = () => [I.esito.arrivata, DUE.case.find((c) => c !== I.esito.arrivata)].map((c) => nomeDi(una(c), l));
 function riempi() {
 const c = nodi.conto;
 const o = I.scelta();
@@ -495,14 +500,14 @@ if (no[k]) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-descri
 $$('[data-esito]', c).forEach((x) => { x.hidden = !dice(x.dataset.esito); });
 const b = $('[data-invia]', c);
 if (!b) return;
-b.textContent = I.invio ? t.invio : dice('fallita') ? t.riprova : t.invia;
+b.textContent = I.invio ? t.invio : nonVa() ? t.riprova : t.invia;
 if (I.invio) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
 $('[data-invio]', c).textContent = I.invio ? t.invio : '';
 }
 I.riempi = riempi;
 let scritto = '';
 function mettiConto(html) {
-const tutto = (dice('cambiata') ? `<p class="avviso" data-esito="cambiata" tabindex="-1">${t.cambiata}</p>` : '') + html;
+const tutto = (dice('cambiata') ? `<p class="avviso" data-esito="cambiata" tabindex="-1">${I.esito.arrivata ? t.presa(...dueNomi()) : t.cambiata}</p>` : '') + html;
 if (tutto === scritto) { riempi(); return; }
 scritto = tutto;
 const aperti = $$('[data-apre][open]', nodi.conto).map((x) => x.dataset.apre);
@@ -533,11 +538,13 @@ riempi();
 let r = null;
 try {
 r = await (await fetch(D.apiRichiesta, {
-method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(60000) } : {}),
+method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(90000) } : {}),
 body: JSON.stringify({ casa: o.id, arrivo: chiesta.da, partenza: chiesta.a, adulti: S.adulti, bambini: S.bambini, animali: S.animali, lingua: l, totale: tot, nome: S.nome, ...M }),
 })).json();
-} catch { /* rete giù, o una risposta che non è la nostra: non è partita */ }
+} catch { /* rete giù, o una risposta che non è la nostra: può essere arrivata lo stesso */ }
 I.invio = false;
+const arrivata = r && DUE.case.includes(r.arrivata) ? r.arrivata : null;
+if (arrivata) S.chieste.push({ ...chiesta, casa: arrivata, il: Date.now() });
 if (adesso() !== per) { S.da = daIso(chiesta.da); S.a = daIso(chiesta.a); if (!casa) S.casa = o.id; }
 if (r && r.esito === 'ricevuta') {
 S.chieste.push({ ...chiesta, il: Date.now() });
@@ -550,13 +557,13 @@ segna('modulo', o, tot);
 } else if (r && r.esito === 'cambiata' && Array.isArray(r.prezzi)) {
 r.prezzi.forEach((p) => { cal[p.casa] = { primo: daIso(p.primo), notti: p.notti }; stato[p.casa] = 'ok'; });
 if (!casa && !aperta(o, S.da, S.a)) S.casa = null;
-I.esito = { tipo: 'cambiata', per: adesso() };
+I.esito = { tipo: 'cambiata', per: adesso(), arrivata };
 cambiato();
 mostra('[data-esito="cambiata"]', true);
 } else {
-I.esito = { tipo: 'fallita', per: adesso() };
+I.esito = { tipo: arrivata ? 'meta' : r && r.esito === 'fallita' ? 'fallita' : 'incerta', per: adesso(), arrivata };
 cambiato();
-mostra('[data-esito="fallita"]');
+mostra(`[data-esito="${I.esito.tipo}"]`);
 }
 };
 const cifre = (n) => aIso(n).split('-').reverse().join('/');

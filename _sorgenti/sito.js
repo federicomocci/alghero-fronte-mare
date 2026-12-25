@@ -347,14 +347,14 @@ ${nelleGiornate()}</div>`;
 
   /* il modulo ----------------------------------------------------------------- */
 
-  /** L'app prende le richieste da domani, fino a 90 notti, con almeno un adulto per casa. Negli altri casi, o se la casa non si legge, si scrive un'email */
-  const conModulo = (o) => S.da > oggi && S.a - S.da <= 90 && S.adulti >= o.case.length && !o.case.some((c) => stato[c] === 'errore' || stato[c] === 'spenta');
+  /** L'app prende le richieste da domani, fino a 30 notti, con almeno un adulto per casa. Negli altri casi, o se la casa non si legge, si scrive un'email */
+  const conModulo = (o) => S.da > oggi && S.a - S.da <= 30 && S.adulti >= o.case.length && !o.case.some((c) => stato[c] === 'errore' || stato[c] === 'spenta');
   const campo = (k, nome, dentro) => `<label class="campo">${nome}${dentro.replace(' ', ` id="${n0}-${k}" name="${k}" data-campo="${k}" data-k="${k}" `)}</label>${t.errori[k] ? `<p class="campo-errore" id="${n0}-${k}-e" hidden>${t.errori[k]}</p>` : ''}`;
   const moduloHtml = () => `<form class="conto-modulo" data-modulo novalidate aria-labelledby="${n0}-oppure"><h4 id="${n0}-oppure">${t.oppureQui}</h4>
 ${campo('nome', t.nome, '<input type="text" autocomplete="name" maxlength="60" required>')}
 ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength="255" required>')}
 <details class="conto-altro" data-apre="altro"><summary data-k="altro">${t.altro}</summary>${campo('telefono', t.telefono, '<input type="tel" autocomplete="tel" maxlength="40">')}${campo('testo', t.testo, '<textarea rows="3" maxlength="800"></textarea>')}</details>
-<div class="conto-esito" data-esito="fallita" tabindex="-1" hidden><p>${t.fallita}</p><div class="conto-invio">${viaWa('wa2')}${viaMail('mail2')}</div></div><p class="conto-esito" data-esito="prova" tabindex="-1" hidden>${t.moduloProva}</p>
+${nonVa() ? `<div class="conto-esito" data-esito="${nonVa()}" tabindex="-1" hidden><p>${nonVa() === 'meta' ? t.meta(...dueNomi()) : t[nonVa()]}</p><div class="conto-invio">${viaWa('wa2')}${viaMail('mail2')}</div></div>` : ''}<p class="conto-esito" data-esito="prova" tabindex="-1" hidden>${t.moduloProva}</p>
 <button class="btn btn-2" data-invia data-k="invia">${t.invia}</button><span class="solo-voce" role="status" data-invio></span>
 <p class="piccolo">${t.risponde} <a href="${D.link[l].privacy}">${t.privacy}</a></p></form>
 `;
@@ -365,6 +365,10 @@ ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength
   };
   const adesso = () => [casa || S.casa, S.da, S.a, S.adulti, S.bambini].join();
   const dice = (tipo) => Boolean(I.esito && I.esito.tipo === tipo && I.esito.per === adesso());
+  /** Non è arrivata, non si sa, o delle due case ne è arrivata una: si può riprovare, e accanto ci sono WhatsApp e l'email */
+  const nonVa = () => ['fallita', 'incerta', 'meta'].find(dice);
+  /** Delle due case chieste insieme, prima quella arrivata a Federico e poi l'altra */
+  const dueNomi = () => [I.esito.arrivata, DUE.case.find((c) => c !== I.esito.arrivata)].map((c) => nomeDi(una(c), l));
 
   /** Mette nel conto quello che non dipende da date e prezzi: così mentre si scrive il modulo non si ridisegna */
   function riempi() {
@@ -388,14 +392,14 @@ ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength
     $$('[data-esito]', c).forEach((x) => { x.hidden = !dice(x.dataset.esito); });
     const b = $('[data-invia]', c);
     if (!b) return;
-    b.textContent = I.invio ? t.invio : dice('fallita') ? t.riprova : t.invia;
+    b.textContent = I.invio ? t.invio : nonVa() ? t.riprova : t.invia;
     if (I.invio) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     $('[data-invio]', c).textContent = I.invio ? t.invio : '';
   }
   I.riempi = riempi;
   let scritto = '';
   function mettiConto(html) {
-    const tutto = (dice('cambiata') ? `<p class="avviso" data-esito="cambiata" tabindex="-1">${t.cambiata}</p>` : '') + html;
+    const tutto = (dice('cambiata') ? `<p class="avviso" data-esito="cambiata" tabindex="-1">${I.esito.arrivata ? t.presa(...dueNomi()) : t.cambiata}</p>` : '') + html;
     if (tutto === scritto) { riempi(); return; }
     scritto = tutto;
     // i riquadri che si erano aperti restano aperti
@@ -430,11 +434,13 @@ ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength
     let r = null;
     try {
       r = await (await fetch(D.apiRichiesta, {
-        method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(60000) } : {}),
+        method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(90000) } : {}),
         body: JSON.stringify({ casa: o.id, arrivo: chiesta.da, partenza: chiesta.a, adulti: S.adulti, bambini: S.bambini, animali: S.animali, lingua: l, totale: tot, nome: S.nome, ...M }),
       })).json();
-    } catch { /* rete giù, o una risposta che non è la nostra: non è partita */ }
+    } catch { /* rete giù, o una risposta che non è la nostra: può essere arrivata lo stesso */ }
     I.invio = false;
+    const arrivata = r && DUE.case.includes(r.arrivata) ? r.arrivata : null;
+    if (arrivata) S.chieste.push({ ...chiesta, casa: arrivata, il: Date.now() });
     // intanto si può aver toccato il calendario: si torna alla richiesta mandata, per dire com'è andata
     if (adesso() !== per) { S.da = daIso(chiesta.da); S.a = daIso(chiesta.a); if (!casa) S.casa = o.id; }
     if (r && r.esito === 'ricevuta') {
@@ -449,13 +455,13 @@ ${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength
     } else if (r && r.esito === 'cambiata' && Array.isArray(r.prezzi)) {
       r.prezzi.forEach((p) => { cal[p.casa] = { primo: daIso(p.primo), notti: p.notti }; stato[p.casa] = 'ok'; });
       if (!casa && !aperta(o, S.da, S.a)) S.casa = null;
-      I.esito = { tipo: 'cambiata', per: adesso() };
+      I.esito = { tipo: 'cambiata', per: adesso(), arrivata };
       cambiato();
       mostra('[data-esito="cambiata"]', true);
     } else {
-      I.esito = { tipo: 'fallita', per: adesso() };
+      I.esito = { tipo: arrivata ? 'meta' : r && r.esito === 'fallita' ? 'fallita' : 'incerta', per: adesso(), arrivata };
       cambiato();
-      mostra('[data-esito="fallita"]');
+      mostra(`[data-esito="${I.esito.tipo}"]`);
     }
   };
 

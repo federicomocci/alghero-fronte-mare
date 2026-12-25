@@ -105,8 +105,11 @@ test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {
     assert.deepEqual(Object.keys(T[l].errori), ['nome', 'email', 'telefono'], l);
     assert.match(T[l].rispondeA('anna@example.com'), /Federico[\s\S]*<b>anna@example\.com<\/b>/, l);
     assert.match(T[l].rispondeA(''), /Federico/, l);
-    for (const k of ['fallita', 'moduloProva', 'cambiata', 'inviata', 'nonAncora']) assert.ok(T[l][k].length > 8, `${l}: ${k}`);
-    assert.match(T[l].fallita, /WhatsApp/, `${l}: se non parte deve dire dove scrivere`);
+    for (const k of ['fallita', 'incerta', 'moduloProva', 'cambiata', 'inviata', 'nonAncora']) assert.ok(T[l][k].length > 8, `${l}: ${k}`);
+    const [meta, presa] = [T[l].meta('Uno', 'Due'), T[l].presa('Uno', 'Due')];
+    for (const x of [T[l].fallita, T[l].incerta, meta, presa]) assert.match(x, /WhatsApp/, `${l}: se non parte deve dire dove scrivere`);
+    // prima la casa arrivata a Federico, poi l'altra: scambiate direbbero il contrario
+    for (const x of [meta, presa]) assert.match(x, /Uno.*Due/, l);
   }
 });
 

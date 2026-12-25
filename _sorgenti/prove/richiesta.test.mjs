@@ -8,10 +8,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { CASE, REGOLE, conto as contoServer } from '../../api/_prezzi.mjs';
-import handler, { dividi, leggiModulo, linea, passa } from '../../api/richiesta.mjs';
+import { readFileSync } from 'node:fs';
+import handler, { LIMITI, dividi, leggiModulo, linea, passa } from '../../api/richiesta.mjs';
 import { aIso, conto, daIso, oggiAdAlghero } from '../calcoli.mjs';
 import { case_, regolePrezzo } from '../dati.mjs';
 
+const leggiFile = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 const OGGI = oggiAdAlghero();
 const fra = (n) => aIso(OGGI + n);
 const finto = (c) => `https://app.invalid/notti/${Buffer.from(c).toString('hex').padStart(40, '0')}`;
@@ -127,7 +129,7 @@ for (const [che, prezzi] of [['il prezzo è un altro', { fronte: { [fra(31)]: 12
   });
 }
 
-for (const [dice, codice] of [['le notti sono di un altro', 409], ['troppe richieste', 429], ['un guasto', 503]]) {
+for (const [dice, codice] of [['le notti sono di un altro', 409], ['troppe richieste', 429]]) {
   test(`una notte risulta presa, e l’app risponde «${dice}»: la pagina riceve le notti di adesso`, async () => {
     const a = app({ prezzi: { fronte: { [fra(33)]: 'occupata' } }, risponde: () => [codice, { error: dice }] });
     const [r] = await prova({}, a);
@@ -147,6 +149,11 @@ test('la risposta di prima si è persa: chi riprova legge «ricevuta», non che 
   assert.deepEqual(due.arrivate.map((x) => [x.casa, x.totale]), [['fronte', null], ['sopra', 360]]);
 });
 
+test('una notte risulta presa e l’app non risponde: può averla presa questa stessa richiesta, quindi non si dice «occupata»', async () => {
+  const [r] = await prova({}, app({ prezzi: { fronte: { [fra(33)]: 'occupata' } }, risponde: () => [503, { error: 'Riprova.' }] }));
+  assert.deepEqual(r, { esito: 'incerta' });
+});
+
 test('della coppia una casa è stata presa da un altro: l’altra non parte da sola', async () => {
   const a = app({ prezzi: { sopra: { [fra(31)]: 'occupata' } }, risponde: () => [409, { error: 'x' }] });
   const [r] = await prova({ casa: 'due', adulti: 4, bambini: 0, totale: 720 }, a);
@@ -162,23 +169,70 @@ test('prese da un altro nello stesso istante: lo dice l’app, e si rileggono le
 
 for (const [che, risponde] of [
   ['404, un’app che non sa ricevere', () => [404, '<html>']], ['405', () => [405, '']], ['400', () => [400, { error: 'Massimo 2 ospiti per questo appartamento' }]],
-  ['429', () => [429, { error: 'Troppe richieste.' }]], ['503', () => [503, { error: 'Riprova.' }]], ['200 ma non è la sua risposta', () => [200, '<html>']],
-  ['rete giù', () => { throw new TypeError('fetch failed https://app.invalid/segreto'); }], ['troppo lenta', () => { throw new DOMException('tempo scaduto', 'TimeoutError'); }],
+  ['429', () => [429, { error: 'Troppe richieste.' }]],
 ]) {
-  test(`${che}: è «fallita», e nei registri non finiscono né il link né chi scrive`, async () => {
-    const [r, righe] = await prova({}, app({ risponde }));
+  test(`${che}: di sicuro non è arrivata, e non si insiste`, async () => {
+    const a = app({ risponde });
+    const [r, righe] = await prova({}, a);
     assert.deepEqual(r, { esito: 'fallita' });
+    assert.equal(a.arrivate.length, 1);
     assert.equal(righe.length, 1);
-    assert.match(righe[0], /^\[richiesta\] Alghero Fronte Mare: non è partita \(/);
+    assert.match(righe[0], /^\[richiesta\] Alghero Fronte Mare: non è partita \(4/);
     assert.doesNotMatch(righe[0], /app\.invalid|Anna|example\.com|555|Late/);
   });
 }
 
-test('se della coppia parte solo la prima, chi scrive lo sa e passa da WhatsApp', async () => {
+const GUASTI = [
+  ['503', () => [503, { error: 'Riprova.' }]], ['504, tagliata mentre salvava', () => [504, '<html>']], ['200 ma non è la sua risposta', () => [200, '<html>']],
+  ['rete giù', () => { throw new TypeError('fetch failed https://app.invalid/segreto'); }], ['troppo lenta', () => { throw new DOMException('tempo scaduto', 'TimeoutError'); }],
+];
+for (const [che, risponde] of GUASTI) {
+  test(`${che}: può averla salvata, quindi si rimanda da sola; se non va resta «incerta»`, async () => {
+    const a = app({ risponde });
+    const [r, righe] = await prova({}, a);
+    assert.deepEqual(r, { esito: 'incerta' });
+    assert.equal(a.arrivate.length, 2);
+    assert.deepEqual(a.arrivate[0], a.arrivate[1], 'identica: è così che l’app la riconosce');
+    assert.match(righe.join('\n'), /^\[richiesta\] Alghero Fronte Mare: non si sa se è arrivata \(.+\), si riprova\n\[richiesta\] Alghero Fronte Mare: non si sa se è arrivata \([^)]+\)$/);
+    assert.doesNotMatch(righe.join('\n'), /app\.invalid|Anna|example\.com|555|Late/);
+
+    const poi = app({ risponde: (casa, volta) => (volta === 1 ? risponde() : [200, { ricevuta: true }]) });
+    assert.deepEqual((await prova({}, poi))[0], { esito: 'ricevuta' });
+  });
+}
+
+test('finito il tempo non si riprova: la pagina deve ricevere una risposta prima di stancarsi', async () => {
+  const vera = Date.now;
+  try {
+    const a = app({ risponde: () => { const t = vera() + 77_000; Date.now = () => t; return [503, '']; } });
+    const [r] = await prova({}, a);
+    assert.deepEqual(r, { esito: 'incerta' });
+    assert.equal(a.arrivate.length, 1);
+  } finally { Date.now = vera; }
+  const pagina = Number(leggiFile('_sorgenti/sito.js').match(/method: 'POST'.*AbortSignal\.timeout\((\d+)\)/)[1]);
+  const server = Number(leggiFile('api/richiesta.mjs').match(/const ENTRO = (\d+) \* 1000;/)[1]) * 1000;
+  assert.ok(pagina >= server + 10_000, `la pagina aspetta ${pagina}, il server ${server}`);
+});
+
+test('della coppia arriva solo la prima: chi scrive lo sa, e riprovando non ne arriva una terza', async () => {
+  for (const no of [() => [503, ''], () => [429, { error: 'Troppe richieste.' }]]) {
+    const [r] = await prova({ casa: 'due', adulti: 5, bambini: 0, totale: 720 }, app({ risponde: (casa) => (casa === 'fronte' ? [200, { ricevuta: true }] : no()) }));
+    assert.deepEqual(r, { esito: 'meta', arrivata: 'fronte' });
+  }
+});
+
+test('della coppia arriva la prima, e la seconda la prende un altro nello stesso istante: lo si dice, con le notti di adesso', async () => {
   const a = app({ risponde: (casa) => (casa === 'fronte' ? [200, { ricevuta: true }] : [409, { error: 'x' }]) });
   const [r] = await prova({ casa: 'due', adulti: 5, bambini: 0, totale: 720 }, a);
-  assert.deepEqual(r, { esito: 'fallita' });
+  assert.deepEqual([r.esito, r.arrivata, r.prezzi.map((p) => p.casa)], ['cambiata', 'fronte', ['fronte', 'sopra']]);
   assert.equal(a.arrivate.length, 2);
+});
+
+test('della coppia non si sa della prima: la seconda non parte, e si riprova con tutte e due', async () => {
+  const a = app({ risponde: () => [503, ''] });
+  const [r] = await prova({ casa: 'due', adulti: 5, bambini: 0, totale: 720 }, a);
+  assert.deepEqual(r, { esito: 'incerta' });
+  assert.deepEqual(a.arrivate.map((x) => x.casa), ['fronte', 'fronte']);
 });
 
 test('l’app non risponde nemmeno per i prezzi, o i link mancano: «fallita»', async () => {
@@ -208,11 +262,13 @@ test('il modulo si controlla prima di chiamare l’app', () => {
   assert.ok(leggiModulo(modulo()));
   assert.ok(leggiModulo(modulo({ telefono: undefined, testo: undefined, totale: null, bambini: 0 })));
   for (const [k, ...v] of [
-    ['casa', 'castello', 'toString', undefined, null], ['arrivo', fra(0), fra(-1), '2027-02-30', 'domani', 20270610, undefined], ['partenza', fra(32), fra(30), fra(121), '9999-12-31', undefined],
+    ['casa', 'castello', 'toString', undefined, null], ['arrivo', fra(0), fra(-1), '2027-02-30', 'domani', 20270610, undefined], ['partenza', fra(32), fra(30), fra(61), '9999-12-31', undefined],
     ['adulti', 0, 9, 1.5, '2', undefined], ['bambini', -1, 9, '1', null], ['animali', 'no', undefined], ['lingua', 'pt', undefined], ['totale', '360', 12.5, NaN, undefined],
     ['nome', '', ' A ', 'x'.repeat(101), 5, undefined], ['email', '', 'anna', 'anna@example', 'a b@example.com', `${'x'.repeat(250)}@example.com`, undefined], ['telefono', 5], ['testo', 'x'.repeat(801), {}],
   ]) for (const x of v) assert.equal(leggiModulo(modulo({ [k]: x })), null, `${k}: ${String(x).slice(0, 30)}`);
   for (const x of [null, 'ciao', 5, []]) assert.equal(leggiModulo(x), null);
+  assert.ok(leggiModulo(modulo({ partenza: fra(60) })), 'trenta notti si possono chiedere');
+  assert.ok(leggiFile('_sorgenti/sito.js').includes(`S.a - S.da <= ${LIMITI.notti} &&`), 'il modulo compare solo dove il server lo accetta');
 });
 
 test('il telefono arriva in cifre, e uno che non lo è si lascia fuori', () => {

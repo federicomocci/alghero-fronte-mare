@@ -76,12 +76,17 @@ Il browser parla solo con il server del sito (`api/richiesta.mjs`), che usa lo s
 | --- | --- |
 | Tutto bene, anche al secondo tentativo dopo una risposta persa | «Richiesta inviata», con l'indirizzo a cui arriverà la risposta |
 | Nel frattempo è cambiato il prezzo, o una notte è stata presa | La situazione di adesso. Non è partito niente |
-| L'app non risponde, o ne sono arrivate troppe | «Non è partita», con WhatsApp ed email già scritti: niente si perde |
+| L'app non la vuole, per esempio perché ne sono arrivate troppe | «Non è partita», con WhatsApp ed email già scritti: niente si perde |
+| L'app non risponde, e il server l'ha già rimandata una volta | «Non è sicuro che sia arrivata», con «Riprova», WhatsApp ed email |
+| Di due case chieste insieme ne è arrivata una | Quale è arrivata e quale no, con «Riprova», WhatsApp ed email |
+
+Riprovare non fa danni: l'app riconosce la stessa richiesta (casa, date, email) e non la salva due volte. Se è cambiato qualcosa, per esempio il telefono, corregge quella che aspetta e avvisa di nuovo.
 
 Finché Federico non risponde, le notti chieste sul sito risultano occupate, su Airbnb e Booking no.
 
 - **Fronte Mare e Sopra il Mare insieme** diventano due richieste, una per casa, e in tutte e due c'è scritto che vanno insieme.
-- **Il modulo non compare**, e resta il pulsante dell'email, per chi arriva oggi, per più di 90 notti, per due case con un adulto solo e quando la casa non si legge dall'app.
+- **Il modulo non compare**, e resta il pulsante dell'email, per chi arriva oggi, per più di 30 notti (è anche il limite dell'app), per due case con un adulto solo e quando la casa non si legge dall'app.
+- **In una casa le richieste senza risposta occupano al massimo 60 notti**: lo decide l'app. Oltre, il modulo dice che la richiesta non è partita e propone WhatsApp, così nessuno può chiudere il calendario di un anno intero.
 - **Quanti posti letto** ha ogni casa è scritto due volte, in `CASE` in `api/_prezzi.mjs` e in `_sorgenti/dati.mjs`: una prova controlla che siano uguali. Anche nell'app il massimo di ospiti deve essere almeno quello, altrimenti le richieste più numerose non passano.
 - **Nei registri di Vercel** le righe `[richiesta]` dicono perché una non è partita, senza nomi, email o link.
 - **Le funzioni girano a Stoccolma** (`regions` in `vercel.json`), dove stanno l'app e i suoi dati. È scritto anche nella pagina sulla privacy.

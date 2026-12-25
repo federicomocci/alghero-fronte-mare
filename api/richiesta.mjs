@@ -7,7 +7,11 @@
  * Risponde { esito }:
  *  - 'ricevuta'   è salvata nell'app;
  *  - 'cambiata'   le notti sono state prese o il prezzo è un altro: in `prezzi` ci sono quelli di adesso;
- *  - 'fallita'    non è partita. La pagina propone WhatsApp e l'email, con il messaggio già scritto: una richiesta non si perde.
+ *  - 'fallita'    di sicuro non è arrivata;
+ *  - 'incerta'    l'app non ha risposto, o si è rotta mentre la salvava: può esserci già;
+ *  - 'meta'       delle due case chieste insieme è arrivata solo `arrivata`. C'è anche con 'cambiata', se l'altra l'hanno presa.
+ * Quando non è andata bene la pagina propone WhatsApp e l'email, con il messaggio già scritto: una richiesta non si perde. E si può
+ * sempre riprovare, perché l'app riconosce la stessa richiesta e non la salva due volte.
  *
  * Nei registri non finiscono né il link né i dati di chi scrive.
  */
@@ -18,11 +22,16 @@ import { CASE, GIORNO, REGOLE, chiedi, conto, deposito, linkDi, rispondi } from 
 /** Due letture dei calendari e fino a due salvataggi: con l'app lenta ci vuole più di un minuto */
 export const config = { maxDuration: 120 };
 
+/** L'app ci mette al massimo mezzo minuto */
 const ATTESA = 28 * 1000;
+/** La pagina aspetta un minuto e mezzo (`sito.js`): qui si finisce prima, per poterle dire com'è andata */
+const ENTRO = 80 * 1000;
+/** Con meno tempo di così non si riprova: quasi sempre l'app risponde prima */
+const PER_RIPROVARE = 6 * 1000;
 /** Le due case sulla spiaggia si chiedono anche insieme: all'app arrivano due richieste, una per casa */
 const INSIEME = { due: ['fronte', 'sopra'] };
 /** I limiti dell'app. Il messaggio ne ha uno più basso, perché davanti può andarci una riga nostra */
-const LIMITI = { notti: 90, nome: 100, email: 255, telefono: 20, testo: 800 };
+export const LIMITI = { notti: 30, nome: 100, email: 255, telefono: 20, testo: 800 };
 
 const oggi = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
 const data = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
@@ -74,25 +83,33 @@ const freno = {
   },
 };
 
-/** Passa all'app una richiesta per una casa. Dà 'ricevuta', 'cambiata' o 'fallita' */
-async function manda(casa, corpo, { env, chiama }) {
-  let perche;
-  try {
-    const r = await chiama(`${linkDi(casa, env)}/richiesta`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(ATTESA) });
-    const j = await r.json().catch(() => null);
-    if (r.ok && j?.ricevuta === true) return 'ricevuta';
-    // le frasi dell'app sono fisse: non ripetono quello che ha scritto chi chiede
-    perche = `${r.status} ${typeof j?.error === 'string' ? j.error.slice(0, 120) : ''}`.trim();
-    if (r.status === 409) { console.warn(`[richiesta] ${CASE[casa].nome}: ${perche}`); return 'cambiata'; }
-  } catch (e) {
-    // il messaggio dell'errore può contenere il link: se ne tiene solo il tipo
-    perche = e?.name === 'TimeoutError' ? 'non ha risposto in tempo' : 'non si raggiunge';
+/** Passa all'app una richiesta per una casa. Dà 'ricevuta', 'cambiata', 'fallita' se l'app non l'ha voluta, 'incerta' se non si sa */
+async function manda(casa, corpo, { env, chiama, entro }) {
+  const { nome } = CASE[casa];
+  for (let volta = 1; ; volta++) {
+    let perche;
+    try {
+      const signal = AbortSignal.timeout(Math.max(1, Math.min(ATTESA, entro - Date.now())));
+      const r = await chiama(`${linkDi(casa, env)}/richiesta`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(corpo), signal });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j?.ricevuta === true) return 'ricevuta';
+      // le frasi dell'app sono fisse: non ripetono quello che ha scritto chi chiede
+      perche = `${r.status} ${typeof j?.error === 'string' ? j.error.slice(0, 120) : ''}`.trim();
+      if (r.status === 409) { console.warn(`[richiesta] ${nome}: ${perche}`); return 'cambiata'; }
+      if (r.status >= 400 && r.status < 500) { console.error(`[richiesta] ${nome}: non è partita (${perche})`); return 'fallita'; }
+    } catch (e) {
+      // il messaggio dell'errore può contenere il link: se ne tiene solo il tipo
+      perche = e?.name === 'TimeoutError' ? 'non ha risposto in tempo' : 'non si raggiunge';
+    }
+    // Può averla salvata lo stesso: si rimanda, e se c'è già risponde che l'ha ricevuta
+    const ancora = volta === 1 && entro - Date.now() > PER_RIPROVARE;
+    console.error(`[richiesta] ${nome}: non si sa se è arrivata (${perche})${ancora ? ', si riprova' : ''}`);
+    if (!ancora) return 'incerta';
   }
-  console.error(`[richiesta] ${CASE[casa].nome}: non è partita (${perche})`);
-  return 'fallita';
 }
 
 export async function passa(r, { env = process.env, chiama = fetch, memoria = deposito, troppi = freno.troppi, ip = '' } = {}) {
+  const entro = Date.now() + ENTRO;
   const ids = INSIEME[r.casa] ?? [r.casa];
   // una chiave sola per tutte le case, così l'app riconosce la stessa persona anche se ne chiede cinque
   const chiave = linkDi('fronte', env) ?? linkDi(ids[0], env);
@@ -120,20 +137,22 @@ export async function passa(r, { env = process.env, chiama = fetch, memoria = de
 
   // Prima le case che risultano occupate: può averle occupate questa stessa richiesta, mandata un attimo fa, se la risposta si è
   // persa. Lo sa l'app: se è così la dà per ricevuta senza salvarla di nuovo, altrimenti le notti sono di qualcun altro.
-  let arrivate = 0;
+  let arrivata = null;
   for (const i of [...ids.keys()].sort((x, y) => conti[x].libere - conti[y].libere)) {
     const casa = ids[i];
     const esito = await manda(casa, {
       data_checkin: r.arrivo, data_checkout: r.partenza, num_adulti: gruppi[i][0], num_bambini: gruppi[i][1],
       ospite_nome: r.nome, ospite_email: r.email, ospite_telefono: r.telefono, note: [insieme, r.testo].filter(Boolean).join('\n\n'),
       totale: conti[i].totale, lingua: r.lingua, animale: r.animali, impronta,
-    }, { env, chiama });
-    if (esito === 'ricevuta') { arrivate++; await memoria.scrivi(casa, occupa(prezzi[i], r)); continue; }
-    if (!conti[i].libere) return { esito: 'cambiata', prezzi };
-    // una casa è già arrivata a Federico, con scritto che le chiede insieme: per l'altra chi scrive passa da WhatsApp
-    if (arrivate || esito === 'fallita') return { esito: 'fallita' };
-    const adesso = await leggi();
-    return adesso ? { esito, prezzi: adesso } : { esito: 'fallita' };
+    }, { env, chiama, entro });
+    if (esito === 'ricevuta') { arrivata = casa; await memoria.scrivi(casa, occupa(prezzi[i], r)); continue; }
+    if (esito === 'cambiata' || (esito === 'fallita' && !conti[i].libere)) {
+      const adesso = conti[i].libere ? await leggi() : prezzi;
+      if (adesso) return { esito: 'cambiata', prezzi: adesso, ...(arrivata && { arrivata }) };
+    }
+    // con una casa già arrivata a Federico non si può dire né che è partita né che non è partita
+    if (arrivata) return { esito: 'meta', arrivata };
+    return { esito: esito === 'incerta' ? esito : 'fallita' };
   }
   return { esito: 'ricevuta' };
 }
@@ -153,7 +172,7 @@ async function corpoDi(req) {
   return JSON.parse(s);
 }
 
-const CODICI = { ricevuta: 200, cambiata: 409, fallita: 502 };
+const CODICI = { ricevuta: 200, cambiata: 409, fallita: 502, meta: 502, incerta: 504 };
 
 export default async function handler(req, res) {
   const dai = (codice, corpo, altre) => rispondi(req, res, codice, corpo, { 'cache-control': 'no-store', ...altre });
