@@ -1,6 +1,7 @@
 # Ogni mattina chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app.
-# Se un link è stato cambiato o disattivato apre una segnalazione in questo progetto (scheda Issues):
-# GitHub manda un'email a chi lo segue. Quando è tutto a posto la chiude da solo.
+# Se un link è stato cambiato o disattivato apre una segnalazione in questo progetto (scheda Issues)
+# e la assegna al proprietario, così GitHub gli scrive anche se non segue il progetto.
+# Quando è tutto a posto la chiude da solo.
 # Nella segnalazione non compaiono i link. Parte solo dal ramo principale.
 name: Controllo dei prezzi
 
@@ -45,7 +46,8 @@ jobs:
               echo
               echo 'Intanto, per la casa che non si legge, il sito scrive «prezzo su richiesta» e le richieste arrivano lo stesso. Che cosa fare è scritto in LEGGIMI.md, alla voce «I prezzi».'
             } > avviso.md
-            gh issue create --title "$TITOLO" --body-file avviso.md
+            gh issue create --title "$TITOLO" --body-file avviso.md --assignee "$GITHUB_REPOSITORY_OWNER" ||
+              gh issue create --title "$TITOLO" --body-file avviso.md
           fi
       - name: Resta attivo anche se il progetto non cambia per mesi
         run: gh api -X PUT "repos/$GH_REPO/actions/workflows/controllo-prezzi.yml/enable"

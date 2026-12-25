@@ -48,7 +48,7 @@ Questo repository è pubblico: i link non vanno mai scritti in un file del proge
 
 Apri `/api/stato`: dice casa per casa se il link risponde, senza mostrarlo.
 
-Ogni mattina lo fa da solo anche GitHub (`.github/workflows/controllo-prezzi.yml`): se c'è qualcosa da sistemare apre una segnalazione nella scheda Issues, e GitHub manda un'email a chi segue il progetto (pulsante «Watch» in alto). Quando è tutto a posto la chiude. Funziona da quando il ramo è unito a `main`. Per provarlo subito: scheda Actions, «Controllo dei prezzi», «Run workflow».
+Ogni mattina lo fa da solo anche GitHub (`.github/workflows/controllo-prezzi.yml`): se c'è qualcosa da sistemare apre una segnalazione nella scheda Issues e la assegna al proprietario del progetto, così GitHub gli manda un'email. Chi altro vuole riceverla preme «Watch» in alto. Quando è tutto a posto la chiude. È attivo dal 25 dicembre 2026. Per provarlo subito: scheda Actions, «Controllo dei prezzi», «Run workflow».
 
 | Che cosa succede | Che cosa fa il sito |
 | --- | --- |
