@@ -44,7 +44,7 @@
 
 ## Seasons and prices
 
-Lowest price per night by month, as of 2026-12-24. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet.
+Lowest price per night by month, as of 2026-12-25. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet.
 
 | Month | Sea | Average high | Fronte Mare | Sopra il Mare | Sky Suite | Sea Suite | Attico Vista Mare |
 | --- | --- | --- | --- | --- | --- | --- | --- |
