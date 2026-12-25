@@ -1,0 +1,85 @@
+/**
+ * Quello che il sito promette è uguale dappertutto: i gradi scritti nelle risposte sono quelli del grafico,
+ * WhatsApp è su ogni pagina, le dotazioni di ogni casa sono quelle dette dal padrone di casa,
+ * una foto rifatta arriva subito anche a chi aveva già visitato il sito.
+ *
+ *   node --test "_sorgenti/prove/*.test.mjs"
+ */
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { case_, domande, famiglie, mesi, parcheggi, sito } from '../dati.mjs';
+import { LINGUE, PAGINE, fileDi } from '../lingue.mjs';
+
+const QUI = path.dirname(fileURLToPath(import.meta.url));
+const RADICE = path.resolve(QUI, '../..');
+const leggi = (f) => fs.readFileSync(path.join(RADICE, f), 'utf8');
+const pagine = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => ({ k, l, file: fileDi(k, l) })));
+const numeri = (s) => (s.match(/\d+/g) || []).map(Number);
+const traduzioni = ['de', 'fr', 'es'].map((l) => JSON.parse(fs.readFileSync(path.join(QUI, `../lingue/${l}.json`), 'utf8')));
+
+test('i gradi scritti nelle risposte sono quelli del grafico', () => {
+  const F = (c) => Math.round(c * 1.8 + 32);
+  const estremi = (cosa, da, a) => { const v = mesi.filter((m) => m.n >= da && m.n <= a).map((m) => m[cosa]); return [Math.min(...v), Math.max(...v)]; };
+  const due = (cosa, ...n) => { const v = n.map((x) => mesi[x - 1][cosa]); return [Math.min(...v), Math.max(...v)]; };
+  const voce = (id) => domande.flatMap((g) => g.voci).find((x) => x.id === id).r;
+  const bambini = famiglie.domande.find((x) => /sea warm/.test(x.d[0])).r;
+  const attesi = [
+    [voce('mese'), [due('mare', 6, 9)]],
+    [voce('bagno'), [estremi('mare', 6, 10), [mesi[4].mare]]],
+    [voce('caldo'), [due('aria', 7, 8), due('aria', 6, 9)]],
+    [bambini, [estremi('mare', 6, 9)]],
+  ];
+  for (const [[en, it], gruppi] of attesi) {
+    const gradi = gruppi.flat();
+    const inglesi = [...en.matchAll(/(\d+)(?: (?:to|and) (\d+))?°F \((\d+)(?: to (\d+))?°C\)/g)].map((m) => m.slice(1).filter(Boolean).map(Number));
+    assert.deepEqual(inglesi, gruppi.map((g) => [...g.map(F), ...g]), en);
+    for (const x of [it, ...traduzioni.map((d) => d[en])]) assert.deepEqual(numeri(x), gradi, x);
+  }
+});
+
+test('ogni pagina apre WhatsApp con un tocco, con il messaggio già cominciato nella sua lingua', () => {
+  const saluti = new Map();
+  for (const { l, file } of pagine) {
+    const h = leggi(file);
+    const b = [...h.matchAll(/<a class="wa[^>]*data-wa-veloce[^>]*>/g)].map((m) => m[0]);
+    assert.equal(b.length, 1, `${file}: ${b.length} pulsanti`);
+    const via = b[0].match(/href="([^"]+)"/)[1].replace(/&amp;/g, '&');
+    assert.ok(via.startsWith(`https://wa.me/${sito.wa}?text=`), `${file}: ${via}`);
+    assert.match(b[0], /aria-label="[^"]*WhatsApp[^"]*"/, file);
+    const ciao = decodeURIComponent(via.split('?text=')[1]);
+    assert.match(ciao, /Federico/, file);
+    saluti.set(l, new Set([...(saluti.get(l) || []), ciao.split(/[!,]/)[0]]));
+  }
+  assert.equal((leggi('404.html').match(/href="https:\/\/wa\.me\//g) || []).length, LINGUE.length, 'la pagina non trovata');
+  for (const [l, s] of saluti) assert.equal(s.size, 1, `${l}: ${[...s].join(' / ')}`);
+  assert.equal(new Set([...saluti.values()].map((s) => [...s][0])).size, LINGUE.length, 'due lingue salutano allo stesso modo');
+});
+
+test('teli mare e attrezzatura da spiaggia in tutte le case, garage a Sky, su richiesta a Sea', () => {
+  for (const c of case_) {
+    const h = leggi(fileDi(c.id, 'it'));
+    const compreso = (h.match(/<section[^>]*class="[^"]*compreso[\s\S]*?<\/section>/) || [''])[0];
+    assert.match(compreso, /Teli mare/, c.id);
+    assert.ok(parcheggi[c.parcheggio], c.id);
+    assert.equal(/[Gg]arage/.test(compreso), c.parcheggio === 'garage', `${c.id}: garage fra le cose comprese`);
+  }
+  assert.deepEqual(case_.filter((c) => c.parcheggio === 'garage').map((c) => c.id), ['sky']);
+  assert.deepEqual(case_.filter((c) => c.parcheggio === 'richiesta').map((c) => c.id), ['sea']);
+  for (const { file } of pagine.filter((p) => p.l === 'it')) assert.doesNotMatch(leggi(file), /[Nn]iente (codici|cassett)|sempre di persona/, file);
+});
+
+test('l’indirizzo di ogni foto cambia quando cambia la foto', () => {
+  const vera = new Map();
+  const impronta = (f) => { if (!vera.has(f)) vera.set(f, crypto.createHash('sha256').update(fs.readFileSync(path.join(RADICE, 'foto', f))).digest('hex').slice(0, 6)); return vera.get(f); };
+  const guai = new Set();
+  let viste = 0;
+  for (const file of [...pagine.map((p) => p.file), ...LINGUE.map((l) => `script/sito-${l}.js`), 'sitemap.xml']) {
+    for (const m of leggi(file).matchAll(/\/foto\/([\w/-]+\.webp)(?:\?v=([0-9a-f]+))?/g)) { viste++; if (m[2] !== impronta(m[1])) guai.add(`${file}: ${m[0]}`); }
+  }
+  assert.ok(viste > 1000, `solo ${viste} foto trovate`);
+  assert.deepEqual([...guai].slice(0, 10), [], 'rilancia node _sorgenti/genera.mjs');
+});

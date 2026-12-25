@@ -4,6 +4,33 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ---
 
+## 25 Dicembre 2026
+
+### Check-in, spiaggia e garage
+- Il check-in lo sceglie l'ospite: Federico alla porta, oppure da soli con un codice. Prima il sito diceva «sempre di persona, niente codici»
+- Teli mare e attrezzatura da spiaggia compresi in tutte e cinque le case (prima solo a Via Lido)
+- Garage a Sky Suite, su richiesta a Sea Suite
+
+### WhatsApp
+- Un pulsante sempre a portata di mano, su ogni pagina e in ogni lingua, apre la conversazione con un messaggio già cominciato: la casa che si sta guardando e, se ci sono, date e ospiti
+- Non copre mai date, calendario e totale: lì si fa da parte
+- Nella richiesta WhatsApp viene prima dell'email in tutte le lingue
+
+### Copertine
+- Fronte Mare ha una copertina nuova: la terrazza apparecchiata, con il mare turchese
+- Tutte le foto hanno la luce di una giornata limpida, così le cinque copertine stanno bene insieme. Cambiano solo luce e colore: niente è stato aggiunto o tolto
+- L'indirizzo di una foto cambia quando cambia la foto, così nessuno resta con quella vecchia
+
+### Mare e aria, mese per mese
+- Gradi rifatti con le misure degli ultimi anni: il mare d'estate era indicato fino a due gradi sotto (luglio da 23 a 25, agosto da 24 a 26, settembre da 23 a 25), la massima di giugno passa da 28 a 30
+- Sotto al grafico è scritto da dove vengono, e che vicino a riva l'acqua è spesso più calda
+
+### Accessibilità
+- Nel calendario il nome letto ad alta voce contiene il giorno che si vede, in tutte le lingue
+- Il pulsante WhatsApp sta in una zona della pagina che i lettori di schermo riconoscono
+
+---
+
 ## 24 Dicembre 2026
 
 ### Sito rifatto da capo

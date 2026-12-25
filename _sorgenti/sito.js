@@ -229,7 +229,8 @@ function attiva(el) {
       const dice = passato ? t.passato : pieno ? t.occupata : corta ? t.corta : min ? t.aNotte(euro(min, l)) : min === null ? t.chiedi : '';
       const suo = n === S.da ? t.tuoArrivo : n === S.a ? t.tuaPartenza : dentro ? t.dentro : '';
       const chiuso = passato || (!arrivo && !partenza);
-      celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[lungo(n, l), dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span aria-hidden="true">${!passato && min && !corta ? euro(min, l) : ''}</span></button></td>`;
+      const data = lungo(n, l);      // «1º marzo» e «1er mars» si leggono così, ma chi comanda a voce dice «1»
+      celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[/ 1(º|er)/.test(` ${data}`) && 1, data, dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span${!passato && min && !corta ? ` data-p="${euro(min, l)}"` : ''}></span></button></td>`;
       if ((vuoti + g) % 7 === 0 && g < giorni) celle += '</tr><tr>';
     }
     const id = `${n0}-m${i}`;
@@ -312,14 +313,10 @@ function attiva(el) {
       ? `<p class="conto-dubbio">${t.richiesta}. ${t.dubbio}</p>`
       : `<dl class="conto-voci">${voci}<div class="tot"><dt>${t.totale}</dt><dd>${euro(k.totale, l)}</dd></div></dl>${cambioHtml(k.totale)}<dl class="conto-voci conto-rate"><div><dt>${t.acconto}</dt><dd>${euro(acc, l)}</dd></div><div><dt>${t.saldo}</dt><dd>${euro(k.totale - acc, l)}</dd></div></dl><p class="piccolo conto-imposta">${t.imposta(euro(imposta(S.adulti, S.a - S.da, D.regole.imposta), l), D.regole.imposta.anno)}</p>`;
     const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
-    const invio = [
-      `<a class="btn${t.emailPrima ? '' : ' btn-2'}" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a>`,
-      `<a class="btn${t.emailPrima ? ' btn-2' : ''}" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${t.wa}</a>`,
-    ];
     return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}
 <div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, posti)}${passo('bambini', t.quantiBambini, 0, posti)}<label class="spunta"><input type="checkbox" id="${n0}-animali" data-animali data-k="animali"${S.animali ? ' checked' : ''}> ${t.animali}</label></div>
 <label class="campo">${t.nome}<input type="text" id="${n0}-nome" data-nome data-k="nome" autocomplete="name" value="${esc(S.nome)}"></label>
-<div class="conto-invio">${(t.emailPrima ? invio : invio.reverse()).join('')}</div><p class="piccolo">${t.niente}</p>
+<div class="conto-invio"><a class="btn" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.wa}</a><a class="btn btn-2" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a></div><p class="piccolo">${t.niente}</p>
 <details class="conto-testo"${I.aperto ? ' open' : ''}><summary>${t.leggi}</summary><p data-testo-msg>${esc(messaggio(o, l))}</p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
 ${nelleGiornate()}</div>`;
   }
@@ -343,24 +340,27 @@ ${nelleGiornate()}</div>`;
   I.scelta = () => { const o = casa ? una(casa) : opzione(S.casa); return o && S.da !== null && S.a !== null && aperta(o, S.da, S.a) ? o : null; };
   I.messaggio = () => messaggio(I.scelta());
 
+  /** Finché non c'è una richiesta da mandare, almeno a chi chiedere */
+  const chiedi = (testo) => `<div class="conto-chiedi">${testo ? `<p>${testo}</p>` : ''}<a class="btn btn-2" data-saluto data-k="chiedi" href="${viaSaluto(l)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.scrivi}</a></div>`;
+
   function disegnaConto() {
-    if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p></div>`); return; }
+    if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p>${chiedi(t.dubbi)}</div>`); return; }
     if (!casa) {
       const os = opzioni();
       if (S.casa && (!os.some((o) => o.id === S.casa) || !aperta(opzione(S.casa), S.da, S.a))) S.casa = null;
-      if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? t.scegliCasa : ''}</p>${nelleGiornate()}</div>`); return; }
+      if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? `${t.scegliCasa}</p>` : `</p>${chiedi(t.nienteLibero)}`}${nelleGiornate()}</div>`); return; }
     }
     const o = I.scelta();
     if (!o) {
       const v = vicineDi(una(casa));
       const altre = altreLibere(casa);
-      metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${v.length || altre ? '' : `<p>${t.nienteLibero}</p>`}</div>`);
+      metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${chiedi(v.length || altre ? '' : t.nienteLibero)}</div>`);
       return;
     }
     const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
     if (persone() > posti) {
       const voci = altreLibere(casa);
-      metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : `<p>${t.nienteLibero}</p>`}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div></div>`);
+      metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : ''}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div>${chiedi(voci ? '' : t.nienteLibero)}</div>`);
       return;
     }
     metti(nodi.conto, contoHtml(o));
@@ -383,7 +383,7 @@ ${nelleGiornate()}</div>`;
       else if (!scelte && o.id !== 'due') { const v = cal[c.id] ? Object.values(minimiPerMese(cal[c.id])) : []; prezzo = `<span class="da">${v.length ? t.da(euro(Math.min(...v), l)) : t.richiesta}</span>`; }
       const v = scelte && !ok ? vicineDi(o) : [];
       const link = o.id === 'due' ? '' : `<a href="${D.link[l][o.id]}">${t.vedi}<span class="solo-voce"> ${c.nome}</span></a>`;
-      return { ok, tot: k && k.totale !== null ? k.totale : Infinity, html: `<li><div class="scelta${ok ? '' : ' via'}${presa ? ' presa' : ''}"><img src="${D.foto}/${c.foto}" width="800" height="534" alt="" loading="lazy" decoding="async"><div><b>${nome}</b><span class="sc-dati">${ok ? sotto : v.length ? t.prossime : t.nonLibera}</span><span class="sc-via">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-scegli="${o.id}" data-k="v${o.id}${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('') || link}</span></div><div class="sc-prezzo">${prezzo}</div></div></li>` };
+      return { ok, tot: k && k.totale !== null ? k.totale : Infinity, html: `<li><div class="scelta${ok ? '' : ' via'}${presa ? ' presa' : ''}"><img src="${c.foto}" width="800" height="534" alt="" loading="lazy" decoding="async"><div><b>${nome}</b><span class="sc-dati">${ok ? sotto : v.length ? t.prossime : t.nonLibera}</span><span class="sc-via">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-scegli="${o.id}" data-k="v${o.id}${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('') || link}</span></div><div class="sc-prezzo">${prezzo}</div></div></li>` };
     });
     const libere = righe.filter((r) => r.ok);
     const ordine = scelte ? [...libere, ...righe.filter((r) => !r.ok)] : righe;
@@ -458,7 +458,7 @@ ${nelleGiornate()}</div>`;
 }
 
 const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
-function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); }
+function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); saluti(); mostraWa(); }
 function cambiato() { salva(); ridisegna(); }
 
 /* ---------------------------------------------------- fascia della prima pagina */
@@ -504,12 +504,43 @@ function barra() {
 // la barra non serve quando sullo schermo c'è già il modo di prenotare, o mentre c'è la domanda sulle statistiche
 const visti = new Set();
 const domanda = $('[data-domanda]');
-function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); }
+function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); mostraWa(); }
 const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
   voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
   mostraBarra();
 }, { threshold: 0.02 });
 if (oss) $$('.eroe, .fascia, .casa-testa, .testa-pagina, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
+
+/* ------------------------------------------------- WhatsApp, sempre a portata di mano */
+
+/** Il messaggio già cominciato dice da dove si scrive: la casa della pagina, e le date se ci sono */
+function viaSaluto(l) {
+  const b = $$('[data-wa-veloce]').find((x) => linguaDi(x) === l);
+  const qui = istanze.find((i) => i.casa && i.l === l && i.visibile());
+  const o = qui ? null : opzione(S.casa);
+  let testo = qui ? b.dataset.ciaoCasa.replace('{casa}', casaDi[qui.casa].nome) : b.dataset.ciao;
+  if (S.da !== null && S.a !== null) testo += `${[o && nomeDi(o, l), quando(l), T[l].adulti(S.adulti), S.bambini && T[l].bambini(S.bambini)].filter(Boolean).join(', ')}. `;
+  return `https://wa.me/${D.wa}?text=${encodeURIComponent(testo)}`;
+}
+function saluti() {
+  $$('[data-wa-veloce]').forEach((b) => {
+    const via = viaSaluto(linguaDi(b));
+    $$('[data-saluto]', b.closest('[data-l]')).forEach((a) => { a.href = via; });
+  });
+}
+/** Si fa da parte se sullo schermo c'è già un altro pulsante WhatsApp, o se finirebbe sopra le date, i giorni del calendario o il conto */
+function mostraWa() {
+  const b = $$('[data-wa-veloce]').find((x) => x.offsetWidth);
+  if (!b) return;
+  const q = b.getBoundingClientRect();
+  const uno = (quali, come) => $$(quali).some((x) => { const z = x.getBoundingClientRect(); return z.width && !x.closest('dialog') && come(z); });
+  b.classList.toggle('via', uno('.fascia-wa, .pr a[href^="https://wa.me/"], .chiudi .btn[data-saluto], .piede a[data-saluto]', (z) => z.top > 40 && z.bottom < innerHeight)
+    || uno('.fascia, .cal, .pr-dx', (z) => z.right > q.left && z.left < q.right && z.bottom > q.top && z.top < q.bottom));
+}
+let inFila = false;
+const riguardaWa = () => { if (!inFila) { inFila = true; requestAnimationFrame(() => { inFila = false; mostraWa(); }); } };
+addEventListener('scroll', riguardaWa, { passive: true });
+addEventListener('resize', riguardaWa);
 
 /* ------------------------------------------------------------------- testata */
 
@@ -571,8 +602,12 @@ function chiediStatistiche(mostra) {
   if (!domanda) return;
   domanda.hidden = !mostra;
   document.documentElement.classList.toggle('con-domanda', mostra);
+  altezzaDomanda();
   mostraBarra();
 }
+/** Al telefono la domanda occupa il fondo dello schermo: il pulsante WhatsApp le sta sopra */
+function altezzaDomanda() { if (domanda && !domanda.hidden) document.documentElement.style.setProperty('--domanda', `${domanda.offsetHeight}px`); }
+addEventListener('resize', altezzaDomanda);
 function rispondi(r) {
   try { localStorage.setItem(CONSENSO, r); } catch { /* niente */ }
   chiediStatistiche(false);

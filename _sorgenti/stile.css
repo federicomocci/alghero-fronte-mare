@@ -54,9 +54,10 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .btn:hover { background: #fff; color: var(--ink); }
 .btn-2 { background: #fff; color: var(--ink); }
 .btn-2:hover { background: var(--ink); color: #fff; }
+.btn svg { flex: none; width: 21px; height: 21px; margin-right: 11px; }
 .testuale { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .testuale:hover { text-decoration-thickness: 2px; }
-.azioni { margin-top: 34px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 
 /* ------------------------------------------------------------ testata: il nome sta sulla linea dell'orizzonte */
 
@@ -107,7 +108,7 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .eroe-nome { position: absolute; inset: 0; width: 100%; height: 100%; }
 .solo-stretto { display: none; }
 
-.fascia { display: grid; grid-template-columns: 1fr 1fr 1.1fr minmax(240px, .9fr); border-bottom: 1px solid var(--filo); padding-left: calc(var(--m) - 24px); }
+.fascia { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.1fr minmax(210px, .9fr) 132px; border-bottom: 1px solid var(--filo); padding-left: calc(var(--m) - 24px); }
 .fascia > * { min-height: 100px; }
 .fascia button[data-apri], .fascia .passo { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; padding: 10px 24px; border-right: 1px solid var(--filo); }
 .fascia button[data-apri]:hover { background: var(--velo); }
@@ -116,6 +117,9 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .fascia .passo { flex-direction: column; border-right: 0; gap: 0; }
 .fascia .passo-tasti output { font-size: 25px; }
 .fascia .btn { font-size: 20px; }
+.fascia-wa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 17px; line-height: 1.2; text-decoration: none; }
+.fascia-wa svg { width: 32px; height: 32px; }
+.fascia-wa:hover { background: var(--velo); }
 
 .passo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .passo small { display: block; }
@@ -345,6 +349,7 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 @media (hover: hover) { .g:hover:not(:disabled, [aria-disabled]) { box-shadow: inset 0 0 0 1px var(--ink); } }
 .g:focus-visible { outline-offset: -3px; }
 .g:disabled { cursor: default; }
+.g span::after { content: attr(data-p); }              /* il prezzo si vede qui; a voce lo dice il nome del pulsante, dopo il giorno */
 .g.passato b { color: #b9c0c4; }
 .g.pieno b { color: var(--spento); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
 .g.no-qui { cursor: default; }
@@ -381,6 +386,7 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .campo input:focus { outline: 0; box-shadow: inset 0 -1px 0 var(--ink); }
 .conto-invio { display: grid; gap: 10px; margin-top: 24px; }
 .conto-invio + .piccolo { margin-top: 14px; }
+.conto-chiedi { display: grid; gap: 14px; margin-top: 24px; }
 .conto-testo { margin-top: 16px; }
 .conto-testo summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 18px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .conto-testo p { font-size: 18px; line-height: 1.45; }
@@ -518,6 +524,12 @@ code { font: inherit; }
 .barra b { font-weight: 480; }
 .barra .btn { min-height: 48px; padding: 2px 24px; }
 
+/* WhatsApp, sempre a portata di mano: sta sopra la barra del telefono e sotto menu, domande e fogli */
+.wa { position: fixed; right: var(--m); bottom: 24px; z-index: 24; display: inline-flex; align-items: center; gap: 11px; height: 54px; padding: 0 24px 0 20px; border-radius: 27px; background: var(--ink); color: #fff; box-shadow: 0 0 0 1.5px #fff, 0 6px 22px rgb(19 37 47 / .28); font-size: 19px; line-height: 1; font-weight: 480; text-decoration: none; transition: opacity .2s, visibility .2s; }
+.wa:hover { background: #fff; color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink), 0 6px 22px rgb(19 37 47 / .28); }
+.wa svg { width: 25px; height: 25px; }
+.wa.via { opacity: 0; visibility: hidden; }
+
 /* la domanda sulle statistiche: compare solo quando si comincia a scorrere */
 .consenso { position: fixed; left: var(--m); bottom: 24px; z-index: 26; width: min(470px, calc(100vw - 2 * var(--m))); background: #fff; border: 1px solid var(--ink); padding: 20px 22px 22px; font-size: 18px; line-height: 1.42; }
 .consenso div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
@@ -648,7 +660,9 @@ html.fermo { overflow: hidden; }
   .fascia .passo > span:first-child { font-size: 19px; color: var(--ink); }
   .fascia .passo-tasti { margin-right: -14px; }
   .fascia .passo-tasti output { font-size: 22px; }
-  .fascia .btn { grid-column: 1 / -1; min-height: 60px; }
+  .fascia .btn { grid-column: 1 / -1; min-height: 60px; margin-right: 78px; }
+  .fascia-wa { position: absolute; right: 0; bottom: 0; width: 78px; height: 60px; min-height: 0; }
+  .fascia-wa span { display: none; }
   .fatti { grid-template-columns: 1fr; row-gap: 26px; }
   .fatti li { display: grid; grid-template-columns: 8.2em 1fr; gap: 14px; align-items: baseline; padding-top: 14px; }
   .fatti b { font-size: 31px; }
@@ -670,6 +684,11 @@ html.fermo { overflow: hidden; }
   .piede { --pw: calc(100vw - 2 * var(--m)); }
   .piede-mare { padding-top: 70px; padding-bottom: 120px; }
   .barra:not([hidden]) { display: flex; }
+  .wa { right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
+  .wa span { display: none; }
+  .wa svg { width: 30px; height: 30px; }
+  .barra:not([hidden]) ~ .wa-dove .wa { bottom: calc(85px + env(safe-area-inset-bottom)); }
+  .con-domanda .wa { bottom: calc(var(--domanda, 210px) + 16px); }
   .foglio { width: 100vw; height: 100vh; height: 100dvh; margin: 0; padding: 14px var(--m) 18px; }
   .foglio[open] { display: flex; flex-direction: column; }
   .foglio .cal { flex: 1; overflow: hidden auto; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); align-content: start; }
@@ -699,4 +718,4 @@ html.fermo { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-@media print { .testa, .barra, .fascia, .pr, .consenso, .proposta { display: none; } }
+@media print { .testa, .barra, .wa, .fascia, .pr, .consenso, .proposta { display: none; } }

@@ -33,6 +33,13 @@ const leggi = (f) => fs.readFileSync(path.join(QUI, f), 'utf8');
 const scrivi = (f, testo) => { const a = path.join(FUORI, f); fs.mkdirSync(path.dirname(a), { recursive: true }); fs.writeFileSync(a, testo); };
 const base = JSON.parse(leggi('prezzi-base.json'));
 
+/** L'impronta di un file sta nel suo indirizzo: se cambia il file cambia l'indirizzo, e nessun browser resta con quello di prima */
+const impronta = (x, n) => crypto.createHash('sha256').update(x).digest('hex').slice(0, n);
+const impronte = new Map();
+const diFoto = (f) => { if (!impronte.has(f)) impronte.set(f, impronta(fs.readFileSync(path.join(RADICE, 'foto', `${f}.webp`)), 6)); return impronte.get(f); };
+const FOTO_SCRITTA = /(\/?foto\/)([\w-]+(?:\/[\w-]+)?)\.webp/g;
+const conImpronta = (s) => s.replace(FOTO_SCRITTA, (_, dove, f) => (art ? `${dove}${f}.${diFoto(f)}.webp` : `${dove}${f}.webp?v=${diFoto(f)}`));
+
 const S = Object.fromEntries(LINGUE.map((l) => [l, crea(modo, l, base)]));
 const V = Object.fromEntries(LINGUE.map((l) => [l, voce(l)]));
 const consigli = Object.fromEntries(LINGUE.map((l) => [l, consigliMese.map((x) => V[l].t(x))]));
@@ -42,18 +49,18 @@ const piani = Object.fromEntries(case_.map((c) => [c.id, Object.fromEntries(LING
 
 const nonTrovata = (l) => {
   const { _ } = V[l];
-  const { vai } = S[l];
+  const { vai, wa } = S[l];
   return {
     titolo: _('This page isn’t here', 'Questa pagina non c’è'),
     corpo: `<h1>${_('This page isn’t here', 'Questa pagina non c’è')}</h1><p class="guida-testo">${_('It may have a new address, or the link has a typo. These work:', 'Forse ha cambiato indirizzo, o nel link c’è un errore. Questi funzionano:')}</p><ul class="temi-riga">${[
       ['home', _('Home page', 'Pagina iniziale')], ['case', _('The homes', 'Le case')], ['prenota', _('Dates and prices', 'Date e prezzi')], ['guida', _('Alghero guide', 'Guida di Alghero')], ['info', _('Questions', 'Domande')],
-    ].map(([k, n]) => `<li><a href="${vai(k)}">${n}</a></li>`).join('')}</ul>`,
+    ].map(([k, n]) => `<li><a href="${vai(k)}">${n}</a></li>`).join('')}<li>${wa('WhatsApp')}</li></ul>`,
   };
 };
 const perse = art ? null : Object.fromEntries(LINGUE.map((l) => [l, nonTrovata(l)]));
 
 // testate e dati per Google si scrivono più avanti, insieme alle pagine: si chiamano già qui, così i loro testi entrano nel conto
-for (const l of LINGUE) for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); datiStrutturati(k, p, l, base); }
+for (const l of LINGUE) for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].waVeloce(k); datiStrutturati(k, p, l, base); }
 
 /* -------------------------------------------------------------- le traduzioni ci sono? */
 
@@ -94,13 +101,12 @@ const datiPer = (ls) => ({
   modo,
   wa: sito.wa, tel: sito.tel, telScritto: sito.telScritto, email: sito.email,
   regole: regolePrezzo,
-  case: case_.map((c) => ({ id: c.id, nome: c.nome, posti: c.posti, piano: solo(ls, (l) => piani[c.id][l]), foto: `${c.cartella}/${c.apertura}-800.webp` })),
+  case: case_.map((c) => ({ id: c.id, nome: c.nome, posti: c.posti, piano: solo(ls, (l) => piani[c.id][l]), foto: `${S.en.FOTO}/${c.cartella}/${c.apertura}-800.webp` })),
   mesi: solo(ls, (l) => MESI[l]),
   stagione: mesi.map((m) => [m.mare, m.aria]),
   consigli: solo(ls, (l) => consigli[l]),
   link: solo(ls, (l) => ({ prenota: S[l].vai('prenota'), ...Object.fromEntries(case_.map((c) => [c.id, S[l].vai(c.id)])) })),
-  foto: S.en.FOTO,
-  icone: { prec: icone.prec, succ: icone.succ },
+  icone: { prec: icone.prec, succ: icone.succ, whatsapp: icone.whatsapp },
   ...(art
     // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026
     ? { guida: [...temi, gite, famiglie].map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
@@ -149,6 +155,7 @@ ${S[l].testata('home')}
 <main id="${l}-contenuto" tabindex="-1">${Object.entries(S[l].pagine).map(([k, p]) => `<div id="${l}-${k}" data-pagina="${k}" data-titolo="${esc(p.titolo)}"${k === 'home' ? '' : ' hidden'}>${p.corpo}</div>`).join('\n')}</main>
 ${S[l].piedePagina}
 ${S[l].barra}
+${S[l].waVeloce('home')}
 ${S[l].foglio}
 </div>`).join('\n');
   const html = `<!DOCTYPE html>
@@ -156,16 +163,15 @@ ${S[l].foglio}
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
 <style>${caratteri(b64)}${stile}</style></head>
 <body>${corpo}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
-  scrivi('index.html', pulisci(html));
+  scrivi('index.html', conImpronta(pulisci(html)));
   // solo le foto usate
   fs.rmSync(path.join(FUORI, 'foto'), { recursive: true, force: true });
-  const usate = new Set([...html.matchAll(/foto\/([a-z0-9-]+(?:\/[a-z0-9-]+)?\.webp)/g)].map((m) => m[1]));
-  case_.forEach((c) => usate.add(`${c.cartella}/${c.apertura}-800.webp`));
+  const usate = new Set([...html.matchAll(FOTO_SCRITTA)].map((m) => m[2]));
   let peso = 0;
   for (const f of usate) {
-    const a = path.join(FUORI, 'foto', f);
+    const a = path.join(FUORI, conImpronta(`foto/${f}.webp`));
     fs.mkdirSync(path.dirname(a), { recursive: true });
-    fs.copyFileSync(path.join(RADICE, 'foto', f), a);
+    fs.copyFileSync(path.join(RADICE, 'foto', `${f}.webp`), a);
     peso += fs.statSync(a).size;
   }
   console.log(`file unico: ${(html.length / 1024).toFixed(0)} KB, ${usate.size} foto (${(peso / 1048576).toFixed(1)} MB), prezzi ${arg('--lettura') ? 'veri' : 'di esempio'}`);
@@ -176,13 +182,12 @@ function sitoIntero() {
   fs.mkdirSync(path.join(FUORI, 'caratteri'), { recursive: true });
   fs.copyFileSync(path.join(QUI, 'caratteri/ysabeau.woff2'), path.join(FUORI, 'caratteri/ysabeau.woff2'));
 
-  // ogni script ha nel nome dell'indirizzo la sua impronta: se cambia una virgola, il browser riscarica
   const script = {};
   let pesoScript = 0;
   for (const l of LINGUE) {
-    const js = scriptPer([l]);
+    const js = conImpronta(scriptPer([l]));
     scrivi(`script/sito-${l}.js`, js);
-    script[l] = `/script/sito-${l}.js?v=${crypto.createHash('sha256').update(js).digest('hex').slice(0, 10)}`;
+    script[l] = `/script/sito-${l}.js?v=${impronta(js, 10)}`;
     pesoScript = Math.max(pesoScript, js.length);
   }
 
@@ -223,13 +228,14 @@ ${S[l].testata(k)}
 <main id="contenuto" tabindex="-1">${p.corpo}</main>
 ${S[l].piedePagina}
 ${S[l].barra}
+${S[l].waVeloce(k)}
 ${S[l].consenso}
 ${S[l].foglio}
 <script src="${script[l]}" defer></script>
 </body>
 </html>
 `;
-      scrivi(fileDi(k, l), pulisci(html));
+      scrivi(fileDi(k, l), conImpronta(pulisci(html)));
       scritte.add(fileDi(k, l));
     }
   }
@@ -264,7 +270,7 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
   // mappa del sito, con le cinque lingue di ogni pagina e le foto delle case
   const fotoDi = (k) => (casa[k] ? [[casa[k].cartella, casa[k].apertura], ...casa[k].spazi.flatMap((s) => s.foto).map(([n]) => [casa[k].cartella, n])] : []);
   const voci = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => `<url><loc>${U(k, l)}</loc><lastmod>${sito.aggiornato}</lastmod>${LINGUE.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${U(k, x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${U(k, 'en')}"/>${fotoDi(k).map(([c, n]) => `<image:image><image:loc>${sito.url}/foto/${c}/${n}-1600.webp</image:loc></image:image>`).join('')}</url>`));
-  scrivi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${voci.join('\n')}\n</urlset>\n`);
+  scrivi('sitemap.xml', conImpronta(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${voci.join('\n')}\n</urlset>\n`));
 
   const ai = testiAi(base);
   scrivi('llms.txt', ai.breve);

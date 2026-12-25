@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"fr":"Deuxième étage"},"foto":"fronte-mare/terrazza-mare-2-800.webp"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"fr":"Troisième étage"},"foto":"loft/terrazza-vista-mare-800.webp"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"fr":"Quatrième étage"},"foto":"sky-suite/hero-terrazza-800.webp"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"fr":"Troisième étage"},"foto":"sea-suite/terrazza-vista-mare-800.webp"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"fr":"Sixième étage"},"foto":"attico/terrazza-lettini-800.webp"}],"mesi":{"fr":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]},"stagione":[[14,14],[13,15],[14,17],[15,20],[18,25],[22,28],[23,32],[24,32],[23,28],[21,24],[19,19],[16,15]],"consigli":{"fr":["Alghero au plus calme : des remparts vides, une table où vous voulez.","La vraie basse saison. La plus belle lumière pour marcher à Punta Giglio.","Les premiers déjeuners dehors. La mer est encore froide, et les prix sont parmi les plus bas de l’année.","Le mois des sentiers : Punta Giglio et Capo Caccia sans la chaleur.","Des journées de plage, presque sans personne. Le bain, c’est pour les courageux.","Avec septembre, mon mois préféré : une eau chaude, moins de monde, des prix plus bas qu’en août.","Le Bombarde, allez-y avant 9 h ou en fin d’après-midi.","Tout est plein et tout est vivant. Pour avoir de l’espace, montez jusqu’à Porto Ferro.","Avec juin, mon mois préféré : la mer est aussi chaude qu’en juillet et la foule est repartie.","On peut encore se baigner, et les plages sont de nouveau aux gens d’ici.","Des dîners dans la vieille ville sans réserver des jours à l’avance, de longues promenades au bord de la mer.","Les remparts, un verre de vin et le soleil qui se couche à 17 h."]},"link":{"fr":{"prenota":"/fr/reserver","fronte":"/fr/lido-113-fronte-mare","sopra":"/fr/lido-113-loft","sky":"/fr/orti-36-sky-suite","sea":"/fr/orti-36-sea-suite","attico":"/fr/attico-vista-mare"}},"foto":"/foto","icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","ga":"G-SWY4HV4168"};
+const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"fr":"Deuxième étage"},"foto":"/foto/fronte-mare/hero-terrazza-800.webp?v=708446"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"fr":"Troisième étage"},"foto":"/foto/loft/terrazza-vista-mare-800.webp?v=9d17af"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"fr":"Quatrième étage"},"foto":"/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"fr":"Troisième étage"},"foto":"/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"fr":"Sixième étage"},"foto":"/foto/attico/terrazza-lettini-800.webp?v=62fb7c"}],"mesi":{"fr":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]},"stagione":[[15,15],[14,16],[15,18],[16,20],[19,24],[23,30],[25,33],[26,32],[25,29],[23,25],[20,20],[17,16]],"consigli":{"fr":["Alghero au plus calme : des remparts vides, une table où vous voulez.","La vraie basse saison. La plus belle lumière pour marcher à Punta Giglio.","Les premiers déjeuners dehors. La mer est encore froide, et les prix sont parmi les plus bas de l’année.","Le mois des sentiers : Punta Giglio et Capo Caccia sans la chaleur.","Des journées de plage, presque sans personne. Le bain, c’est pour les courageux.","Avec septembre, mon mois préféré : une eau chaude, moins de monde, des prix plus bas qu’en août.","Le Bombarde, allez-y avant 9 h ou en fin d’après-midi.","Tout est plein et tout est vivant. Pour avoir de l’espace, montez jusqu’à Porto Ferro.","Avec juin, mon mois préféré : la mer est aussi chaude qu’en juillet et la foule est repartie.","On peut encore se baigner, et les plages sont de nouveau aux gens d’ici.","Des dîners dans la vieille ville sans réserver des jours à l’avance, de longues promenades au bord de la mer.","Les remparts, un verre de vin et le soleil qui se couche à 17 h."]},"link":{"fr":{"prenota":"/fr/reserver","fronte":"/fr/lido-113-fronte-mare","sopra":"/fr/lido-113-loft","sky":"/fr/orti-36-sky-suite","sea":"/fr/orti-36-sea-suite","attico":"/fr/attico-vista-mare"}},"icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","ga":"G-SWY4HV4168"};
 const GG = 86400000;
 const daIso = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / GG;
 const aIso = (n) => new Date(n * GG).toISOString().slice(0, 10);
@@ -121,6 +121,7 @@ esempio: 'Aperçu\u00a0: les prix et les nuits libres sont inventés, pour montr
 istantanea: (q) => `Aperçu\u00a0: vrais prix et nuits libres, lus le ${q}. Sur le site, ils se mettent à jour tout seuls.`,
 soggiorno: 'Votre séjour',
 vuoto: 'Choisissez le jour d’arrivée et le jour de départ. Le total complet s’affiche ici.',
+dubbi: 'Vous hésitez sur les dates\u00a0? Demandez à Federico.', scrivi: 'Écrire sur WhatsApp',
 scegliCasa: 'Choisissez maintenant un appartement.',
 settimana: `${D.regole.settimana}\u00a0% de moins dès sept nuits`,
 totale: 'Total', dubbio: 'Federico vous indiquera le prix de ces nuits.',
@@ -131,8 +132,8 @@ imposta: (x, anno) => `À ajouter\u00a0: la taxe de séjour d’Alghero, ${x} po
 giorniQuelli: (m, a, t) => `<b>À ces dates</b>, la mer est à ${m}, il fait jusqu’à ${a} et le soleil se couche à ${t}.`,
 quantiAdulti: 'Adultes', quantiBambini: 'Enfants', animali: 'Nous venons avec un animal', nome: 'Votre nom',
 meno: 'Un de moins', piu: 'Un de plus',
-email: 'L’envoyer par e-mail', wa: 'Envoyer la demande sur WhatsApp', emailPrima: false,
-niente: 'Rien à payer maintenant. Federico répond lui-même, en général en quelques minutes.',
+wa: 'Envoyer la demande sur WhatsApp', email: 'L’envoyer par e-mail',
+niente: 'Rien à payer maintenant. Sur WhatsApp, Federico répond en général en quelques minutes.',
 leggi: 'Lire ou copier le message', copia: 'Copier le message', copiato: 'Copié', noCopia: 'Sélectionnez le texte ci-dessus pour le copier',
 oppure: 'Ou écrivez à',
 occupataTitolo: (c, p) => `${c} n’est pas libre sur toute la période (${p})`, vicine: 'Les dates libres les plus proches\u00a0:', altrove: 'Libres à vos dates\u00a0:', nienteLibero: 'Federico peut quand même vous trouver quelque chose. Écrivez-lui avec vos dates.',
@@ -344,7 +345,8 @@ const cls = ['g', passato && 'passato', !passato && pieno && 'pieno', corta && '
 const dice = passato ? t.passato : pieno ? t.occupata : corta ? t.corta : min ? t.aNotte(euro(min, l)) : min === null ? t.chiedi : '';
 const suo = n === S.da ? t.tuoArrivo : n === S.a ? t.tuaPartenza : dentro ? t.dentro : '';
 const chiuso = passato || (!arrivo && !partenza);
-celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[lungo(n, l), dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span aria-hidden="true">${!passato && min && !corta ? euro(min, l) : ''}</span></button></td>`;
+const data = lungo(n, l);      // «1º marzo» e «1er mars» si leggono così, ma chi comanda a voce dice «1»
+celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[/ 1(º|er)/.test(` ${data}`) && 1, data, dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span${!passato && min && !corta ? ` data-p="${euro(min, l)}"` : ''}></span></button></td>`;
 if ((vuoti + g) % 7 === 0 && g < giorni) celle += '</tr><tr>';
 }
 const id = `${n0}-m${i}`;
@@ -418,14 +420,10 @@ const resto = k.totale === null
 ? `<p class="conto-dubbio">${t.richiesta}. ${t.dubbio}</p>`
 : `<dl class="conto-voci">${voci}<div class="tot"><dt>${t.totale}</dt><dd>${euro(k.totale, l)}</dd></div></dl>${cambioHtml(k.totale)}<dl class="conto-voci conto-rate"><div><dt>${t.acconto}</dt><dd>${euro(acc, l)}</dd></div><div><dt>${t.saldo}</dt><dd>${euro(k.totale - acc, l)}</dd></div></dl><p class="piccolo conto-imposta">${t.imposta(euro(imposta(S.adulti, S.a - S.da, D.regole.imposta), l), D.regole.imposta.anno)}</p>`;
 const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
-const invio = [
-`<a class="btn${t.emailPrima ? '' : ' btn-2'}" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a>`,
-`<a class="btn${t.emailPrima ? ' btn-2' : ''}" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${t.wa}</a>`,
-];
 return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}
 <div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, posti)}${passo('bambini', t.quantiBambini, 0, posti)}<label class="spunta"><input type="checkbox" id="${n0}-animali" data-animali data-k="animali"${S.animali ? ' checked' : ''}> ${t.animali}</label></div>
 <label class="campo">${t.nome}<input type="text" id="${n0}-nome" data-nome data-k="nome" autocomplete="name" value="${esc(S.nome)}"></label>
-<div class="conto-invio">${(t.emailPrima ? invio : invio.reverse()).join('')}</div><p class="piccolo">${t.niente}</p>
+<div class="conto-invio"><a class="btn" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.wa}</a><a class="btn btn-2" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a></div><p class="piccolo">${t.niente}</p>
 <details class="conto-testo"${I.aperto ? ' open' : ''}><summary>${t.leggi}</summary><p data-testo-msg>${esc(messaggio(o, l))}</p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
 ${nelleGiornate()}</div>`;
 }
@@ -445,24 +443,25 @@ const mailto = (o) => `mailto:${D.email}?subject=${encodeURIComponent(`${nomeDi(
 const whatsapp = (o) => `https://wa.me/${D.wa}?text=${encodeURIComponent(messaggio(o))}`;
 I.scelta = () => { const o = casa ? una(casa) : opzione(S.casa); return o && S.da !== null && S.a !== null && aperta(o, S.da, S.a) ? o : null; };
 I.messaggio = () => messaggio(I.scelta());
+const chiedi = (testo) => `<div class="conto-chiedi">${testo ? `<p>${testo}</p>` : ''}<a class="btn btn-2" data-saluto data-k="chiedi" href="${viaSaluto(l)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.scrivi}</a></div>`;
 function disegnaConto() {
-if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p></div>`); return; }
+if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p>${chiedi(t.dubbi)}</div>`); return; }
 if (!casa) {
 const os = opzioni();
 if (S.casa && (!os.some((o) => o.id === S.casa) || !aperta(opzione(S.casa), S.da, S.a))) S.casa = null;
-if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? t.scegliCasa : ''}</p>${nelleGiornate()}</div>`); return; }
+if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? `${t.scegliCasa}</p>` : `</p>${chiedi(t.nienteLibero)}`}${nelleGiornate()}</div>`); return; }
 }
 const o = I.scelta();
 if (!o) {
 const v = vicineDi(una(casa));
 const altre = altreLibere(casa);
-metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${v.length || altre ? '' : `<p>${t.nienteLibero}</p>`}</div>`);
+metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${chiedi(v.length || altre ? '' : t.nienteLibero)}</div>`);
 return;
 }
 const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
 if (persone() > posti) {
 const voci = altreLibere(casa);
-metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : `<p>${t.nienteLibero}</p>`}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div></div>`);
+metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : ''}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div>${chiedi(voci ? '' : t.nienteLibero)}</div>`);
 return;
 }
 metti(nodi.conto, contoHtml(o));
@@ -482,7 +481,7 @@ if (scelte && ok) prezzo = `<strong>${k.totale === null ? t.richiesta : euro(k.t
 else if (!scelte && o.id !== 'due') { const v = cal[c.id] ? Object.values(minimiPerMese(cal[c.id])) : []; prezzo = `<span class="da">${v.length ? t.da(euro(Math.min(...v), l)) : t.richiesta}</span>`; }
 const v = scelte && !ok ? vicineDi(o) : [];
 const link = o.id === 'due' ? '' : `<a href="${D.link[l][o.id]}">${t.vedi}<span class="solo-voce"> ${c.nome}</span></a>`;
-return { ok, tot: k && k.totale !== null ? k.totale : Infinity, html: `<li><div class="scelta${ok ? '' : ' via'}${presa ? ' presa' : ''}"><img src="${D.foto}/${c.foto}" width="800" height="534" alt="" loading="lazy" decoding="async"><div><b>${nome}</b><span class="sc-dati">${ok ? sotto : v.length ? t.prossime : t.nonLibera}</span><span class="sc-via">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-scegli="${o.id}" data-k="v${o.id}${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('') || link}</span></div><div class="sc-prezzo">${prezzo}</div></div></li>` };
+return { ok, tot: k && k.totale !== null ? k.totale : Infinity, html: `<li><div class="scelta${ok ? '' : ' via'}${presa ? ' presa' : ''}"><img src="${c.foto}" width="800" height="534" alt="" loading="lazy" decoding="async"><div><b>${nome}</b><span class="sc-dati">${ok ? sotto : v.length ? t.prossime : t.nonLibera}</span><span class="sc-via">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-scegli="${o.id}" data-k="v${o.id}${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('') || link}</span></div><div class="sc-prezzo">${prezzo}</div></div></li>` };
 });
 const libere = righe.filter((r) => r.ok);
 const ordine = scelte ? [...libere, ...righe.filter((r) => !r.ok)] : righe;
@@ -547,7 +546,7 @@ istanze.push(I);
 return I;
 }
 const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
-function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); }
+function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); saluti(); mostraWa(); }
 function cambiato() { salva(); ridisegna(); }
 function fascia() {
 $$('[data-fascia]').forEach((f) => {
@@ -585,12 +584,38 @@ meta.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
 }
 const visti = new Set();
 const domanda = $('[data-domanda]');
-function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); }
+function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); mostraWa(); }
 const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
 voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
 mostraBarra();
 }, { threshold: 0.02 });
 if (oss) $$('.eroe, .fascia, .casa-testa, .testa-pagina, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
+function viaSaluto(l) {
+const b = $$('[data-wa-veloce]').find((x) => linguaDi(x) === l);
+const qui = istanze.find((i) => i.casa && i.l === l && i.visibile());
+const o = qui ? null : opzione(S.casa);
+let testo = qui ? b.dataset.ciaoCasa.replace('{casa}', casaDi[qui.casa].nome) : b.dataset.ciao;
+if (S.da !== null && S.a !== null) testo += `${[o && nomeDi(o, l), quando(l), T[l].adulti(S.adulti), S.bambini && T[l].bambini(S.bambini)].filter(Boolean).join(', ')}. `;
+return `https://wa.me/${D.wa}?text=${encodeURIComponent(testo)}`;
+}
+function saluti() {
+$$('[data-wa-veloce]').forEach((b) => {
+const via = viaSaluto(linguaDi(b));
+$$('[data-saluto]', b.closest('[data-l]')).forEach((a) => { a.href = via; });
+});
+}
+function mostraWa() {
+const b = $$('[data-wa-veloce]').find((x) => x.offsetWidth);
+if (!b) return;
+const q = b.getBoundingClientRect();
+const uno = (quali, come) => $$(quali).some((x) => { const z = x.getBoundingClientRect(); return z.width && !x.closest('dialog') && come(z); });
+b.classList.toggle('via', uno('.fascia-wa, .pr a[href^="https://wa.me/"], .chiudi .btn[data-saluto], .piede a[data-saluto]', (z) => z.top > 40 && z.bottom < innerHeight)
+|| uno('.fascia, .cal, .pr-dx', (z) => z.right > q.left && z.left < q.right && z.bottom > q.top && z.top < q.bottom));
+}
+let inFila = false;
+const riguardaWa = () => { if (!inFila) { inFila = true; requestAnimationFrame(() => { inFila = false; mostraWa(); }); } };
+addEventListener('scroll', riguardaWa, { passive: true });
+addEventListener('resize', riguardaWa);
 function testate() {
 $$('[data-testa]').forEach((t) => {
 const e = $$('.eroe', t.parentElement).find((x) => x.offsetParent !== null);
@@ -642,8 +667,11 @@ function chiediStatistiche(mostra) {
 if (!domanda) return;
 domanda.hidden = !mostra;
 document.documentElement.classList.toggle('con-domanda', mostra);
+altezzaDomanda();
 mostraBarra();
 }
+function altezzaDomanda() { if (domanda && !domanda.hidden) document.documentElement.style.setProperty('--domanda', `${domanda.offsetHeight}px`); }
+addEventListener('resize', altezzaDomanda);
 function rispondi(r) {
 try { localStorage.setItem(CONSENSO, r); } catch { /* niente */ }
 chiediStatistiche(false);

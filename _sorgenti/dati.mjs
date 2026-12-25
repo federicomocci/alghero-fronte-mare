@@ -25,7 +25,7 @@ export const sito = {
   titolare: 'Federico Mocci',
   piva: '02821390909',
   ga: 'G-SWY4HV4168', // Google Analytics: parte solo se chi visita dice di sì
-  aggiornato: '2026-12-24',
+  aggiornato: '2026-12-25',
 };
 
 /* Le regole di prezzo che la pagina racconta. Lo sconto su Airbnb lo toglie il server: se cambia qui, va cambiato anche SCONTO in api/_prezzi.mjs (le prove controllano). */
@@ -47,13 +47,13 @@ export const case_ = [
     slug: 'lido-113-fronte-mare',
     cartella: 'fronte-mare',
     nome: 'Fronte Mare',
-    lido: true,
+    lido: true, parcheggio: 'posto',
     posti: 4, camere: 2, bagni: 1, piano: 2, mq: 65, terrazza: 12,
     via: 'Via Lido 113',
     cin: 'IT090003B4000F3434',
     voto: 4.99, recensioni: 108,
     letti: [['Double', 1], ['Bunk bed', 1]],
-    apertura: 'terrazza-mare-2',
+    apertura: 'hero-terrazza',
     og: 'fronte-mare',
     sotto: ['Two floors up, straight over the sand.', 'Due piani sopra la sabbia.'],
     piani: ['Two floors up', 'Secondo piano'],
@@ -79,7 +79,7 @@ export const case_ = [
           'Tenda da sole, tavolo e quattro sedie. Davanti hai la spiaggia, gli scogli, l’isolotto con il faro rosso e, in fondo, Capo Caccia.',
         ],
         foto: [
-          ['hero-terrazza', ['The Fronte Mare terrace set for lunch, with Lido beach and Capo Caccia on the horizon', 'La terrazza di Fronte Mare apparecchiata, con la spiaggia del Lido e Capo Caccia all’orizzonte']],
+          ['terrazza-mare-2', ['Coffee on the Fronte Mare terrace, with Lido beach and Capo Caccia on the horizon', 'Il caffè sulla terrazza di Fronte Mare, con la spiaggia del Lido e Capo Caccia all’orizzonte']],
           ['terrazza-mare-1', ['The sea and the lighthouse islet seen from the living room', 'Il mare e l’isolotto con il faro visti dal soggiorno']],
         ],
       },
@@ -121,7 +121,7 @@ export const case_ = [
     slug: 'lido-113-loft',
     cartella: 'loft',
     nome: 'Sopra il Mare',
-    lido: true,
+    lido: true, parcheggio: 'posto',
     posti: 4, camere: 1, bagni: 1, piano: 3, mq: 60,
     via: 'Via Lido 113',
     cin: 'IT090003B4000U3808',
@@ -197,6 +197,7 @@ export const case_ = [
     slug: 'orti-36-sky-suite',
     cartella: 'sky-suite',
     nome: 'Sky Suite',
+    parcheggio: 'garage',
     posti: 2, bagni: 1, piano: 4,
     via: 'Via degli Orti 36',
     lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
@@ -207,15 +208,15 @@ export const case_ = [
     sotto: ['Four floors up, above the marina.', 'Quattro piani sopra il porto turistico.'],
     piani: ['Four floors up', 'Quarto piano'],
     sintesi: [
-      'Sky Suite is a modern studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace over the marina and the bay. Minimum stay three nights.',
-      'Sky Suite è un monolocale moderno per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza sul porto turistico e sul golfo. Soggiorno minimo tre notti.',
+      'Sky Suite is a modern studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights.',
+      'Sky Suite è un monolocale moderno per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti.',
     ],
     intro: [
       'The kitchen opens straight onto the terrace. From the table you follow the masts in the marina, then the bay, then the cliffs on the other side.',
       'La cucina si apre direttamente sulla terrazza. Dal tavolo segui gli alberi delle barche nel porto, poi il golfo, poi le falesie dall’altra parte.',
     ],
-    scegli: ['there are two of you and you’d like the beach and the old town on foot.', 'siete in due e volete la spiaggia e il centro storico a piedi.'],
-    sappi: ['bed and living room share the same space. Parking is on the street, free, nearby.', 'letto e soggiorno sono nello stesso ambiente. Si parcheggia in strada, gratis, nelle vie intorno.'],
+    scegli: ['there are two of you, and you’d like to leave the car in the garage and walk to the beach and the old town.', 'siete in due e volete lasciare la macchina in garage e andare a piedi in spiaggia e in centro.'],
+    sappi: ['bed and living room share the same space.', 'letto e soggiorno sono nello stesso ambiente.'],
     tabella: {
       terrazza: ['Over the marina and the bay', 'Sul porto turistico e sul golfo'],
       letti: ['One double, folds into the wall', 'Un matrimoniale a scomparsa'],
@@ -254,6 +255,7 @@ export const case_ = [
     slug: 'orti-36-sea-suite',
     cartella: 'sea-suite',
     nome: 'Sea Suite',
+    parcheggio: 'richiesta',
     posti: 2, bagni: 1, piano: 3,
     via: 'Via degli Orti 36',
     lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
@@ -264,15 +266,15 @@ export const case_ = [
     sotto: ['Three floors up, the sea between the palms.', 'Tre piani su, il mare tra le palme.'],
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
-      'Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. Minimum stay three nights.',
-      'Sea Suite è un monolocale per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza con il mare tra le palme. Soggiorno minimo tre notti.',
+      'Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. A garage is available on request. Minimum stay three nights.',
+      'Sea Suite è un monolocale per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza con il mare tra le palme. Il garage c’è su richiesta. Soggiorno minimo tre notti.',
     ],
     intro: [
       'White walls, pale wood, linen curtains. By day it’s a living room with a wooden table outside; in the evening the bed comes down from the wall.',
       'Pareti bianche, legno chiaro, tende di lino. Di giorno è un soggiorno con un tavolo di legno all’aperto; la sera il letto scende dalla parete.',
     ],
     scegli: ['there are two of you and you like things light and simple.', 'siete in due e vi piacciono le cose chiare e semplici.'],
-    sappi: ['bed and living room share the same space. Parking is on the street, free, nearby.', 'letto e soggiorno sono nello stesso ambiente. Si parcheggia in strada, gratis, nelle vie intorno.'],
+    sappi: ['bed and living room share the same space. The garage is on request: otherwise you park on the street nearby, for free.', 'letto e soggiorno sono nello stesso ambiente. Il garage c’è su richiesta: altrimenti si parcheggia in strada, gratis, nelle vie intorno.'],
     tabella: {
       terrazza: ['The sea between the palms', 'Il mare tra le palme'],
       letti: ['One double, folds into the wall', 'Un matrimoniale a scomparsa'],
@@ -312,6 +314,7 @@ export const case_ = [
     slug: 'attico-vista-mare',
     cartella: 'attico',
     nome: 'Attico Vista Mare',
+    parcheggio: 'strada',
     posti: 6, camere: 3, bagni: 2, piano: 6, terrazza: 100,
     via: 'Via Kennedy 76',
     lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
@@ -383,15 +386,19 @@ export const compreso = {
   tutte: [
     ['Final cleaning', 'Pulizia finale'],
     ['Bed linen and bath towels', 'Lenzuola e asciugamani'],
+    ['Beach towels and beach gear', 'Teli mare e attrezzatura da spiaggia'],
     ['Air conditioning', 'Aria condizionata'],
     ['Fast Wi-Fi', 'Wi-Fi veloce'],
     ['Washing machine', 'Lavatrice'],
     ['Fully equipped kitchen', 'Cucina attrezzata'],
   ],
-  lido: [
-    ['Private parking space in the building', 'Posto auto privato nel palazzo'],
-    ['Beach towels, umbrella and chairs', 'Teli mare, ombrellone e sedie'],
-  ],
+  /** In Via Lido 113 si sa che cosa c'è per la spiaggia, e lì si scrive per nome */
+  spiaggiaLido: ['Beach towels, umbrella and chairs', 'Teli mare, ombrellone e sedie'],
+  /** Solo dove la macchina ha un posto suo */
+  auto: {
+    posto: ['Private parking space in the building', 'Posto auto privato nel palazzo'],
+    garage: ['Garage for your car', 'Garage per la macchina'],
+  },
   dotazioni: {
     lido: [
       ['Awning on the terrace', 'Tenda da sole in terrazza'],
@@ -404,23 +411,37 @@ export const compreso = {
   },
 };
 
+/** La stessa cosa in poche parole, per la tabella che confronta le case */
+export const parcheggi = {
+  posto: ['Your own space', 'Posto tuo'],
+  garage: ['Garage', 'Garage'],
+  richiesta: ['Garage on request, or free on the street', 'Garage su richiesta, o gratis in strada'],
+  strada: ['Free, on the street', 'Gratis, in strada'],
+};
+
 /* ------------------------------------------------------------- stagione */
 
-/* Mare: medie mensili (seatemperature.org, weather-atlas.com).
-   Aria: massime medie stazione Alghero Fertilia 1981-2010. */
+/* Gradi misurati, medie di cinque anni recenti (scaricati il 25 dicembre 2026).
+   Mare: satellite, NOAA OISST 2.1, media di tutti i giorni 2022-2026 nel punto davanti ad Alghero (40,375 N 8,125 E).
+     15,0 14,5 14,8 15,9 18,6 22,8 25,5 26,2 24,9 22,9 20,3 17,1. Vicino a riva, nei pomeriggi d'estate, l'acqua è ancora più calda.
+     noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com
+   Aria: massime giornaliere alla stazione dell'aeroporto (NOAA GSOD, 16520), 2021-agosto 2025.
+     14,7 16,2 17,6 20,0 24,3 30,4 32,8 32,1 28,9 25,2 19,8 16,4. Un giorno su dieci, a luglio, supera i 37.
+     noaa-gsod-pds.s3.amazonaws.com
+   I numeri scritti nelle risposte (domande e famiglie) vanno d'accordo con questi: lo controlla una prova. */
 export const mesi = [
-  { n: 1, mare: 14, aria: 14 },
-  { n: 2, mare: 13, aria: 15 },
-  { n: 3, mare: 14, aria: 17 },
-  { n: 4, mare: 15, aria: 20 },
-  { n: 5, mare: 18, aria: 25 },
-  { n: 6, mare: 22, aria: 28 },
-  { n: 7, mare: 23, aria: 32 },
-  { n: 8, mare: 24, aria: 32 },
-  { n: 9, mare: 23, aria: 28 },
-  { n: 10, mare: 21, aria: 24 },
-  { n: 11, mare: 19, aria: 19 },
-  { n: 12, mare: 16, aria: 15 },
+  { n: 1, mare: 15, aria: 15 },
+  { n: 2, mare: 14, aria: 16 },
+  { n: 3, mare: 15, aria: 18 },
+  { n: 4, mare: 16, aria: 20 },
+  { n: 5, mare: 19, aria: 24 },
+  { n: 6, mare: 23, aria: 30 },
+  { n: 7, mare: 25, aria: 33 },
+  { n: 8, mare: 26, aria: 32 },
+  { n: 9, mare: 25, aria: 29 },
+  { n: 10, mare: 23, aria: 25 },
+  { n: 11, mare: 20, aria: 20 },
+  { n: 12, mare: 17, aria: 16 },
 ];
 
 /* Il consiglio di Federico per ogni mese: compare quando si scelgono le date */
@@ -531,9 +552,9 @@ export const domande = [
   {
     id: 'prenotare', gruppo: ['Booking and paying', 'Prenotare e pagare'],
     voci: [
-      { id: 'come', d: ['How do I book?', 'Come si prenota?'], r: ['Choose your dates and send me the request. It reaches me as an email or a WhatsApp message, already written for you. I confirm the home and the price, usually within minutes. A {acconto}% deposit and it’s yours.', 'Scegli le date e mandami la richiesta. Mi arriva come email o messaggio WhatsApp, già scritto. Ti confermo casa e prezzo, di solito in pochi minuti. Con il {acconto}% di acconto è tua.'] },
+      { id: 'come', d: ['How do I book?', 'Come si prenota?'], r: ['Choose your dates and send me the request on WhatsApp: the message is already written for you, and that’s where I answer fastest, usually within minutes. Email works too. I confirm the home and the price. A {acconto}% deposit and it’s yours.', 'Scegli le date e mandami la richiesta su WhatsApp: il messaggio è già scritto, ed è lì che rispondo prima, di solito in pochi minuti. Va bene anche l’email. Ti confermo casa e prezzo, e con il {acconto}% di acconto è tua.'] },
       { id: 'pagare', d: ['How do I pay?', 'Come si paga?'], r: ['A {acconto}% deposit by card or bank transfer, the balance when you arrive. Prices are in euros. If you see an amount in your own currency, it’s an estimate at the European Central Bank’s daily rate.', 'Un acconto del {acconto}% con carta o bonifico, il saldo quando arrivi.', 'Translate the English version, with the sentence on currencies'] },
-      { id: 'compreso', d: ['What does the price include?', 'Che cosa è compreso nel prezzo?'], r: ['Final cleaning, bed linen, bath towels, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, beach towels, an umbrella and beach chairs.', 'Pulizia finale, lenzuola, asciugamani, aria condizionata e Wi-Fi. In Via Lido 113 anche il posto auto privato, i teli mare, l’ombrellone e le sedie da spiaggia.'] },
+      { id: 'compreso', d: ['What does the price include?', 'Che cosa è compreso nel prezzo?'], r: ['In every home: final cleaning, bed linen, bath towels, beach towels, beach gear, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.', 'In tutte le case: pulizia finale, lenzuola, asciugamani, teli mare, attrezzatura da spiaggia, aria condizionata e Wi-Fi. In Via Lido 113 anche il posto auto privato, alla Sky Suite il garage.'] },
       { id: 'extra', d: ['Is there anything to pay on top?', 'Ci sono costi in più?'], r: ['Only the tourist tax of the town of Alghero. In {anno} it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.', 'Solo l’imposta di soggiorno del Comune di Alghero. Nel {anno} è di 2 € a persona a notte, per le prime sette notti, e sotto i 12 anni non si paga. L’importo per le tue date te lo confermo con la prenotazione.'] },
       { id: 'airbnb', d: ['Why is it less than on Airbnb?', 'Perché costa meno che su Airbnb?'], r: ['Because there’s no platform in between. Every night on this site is {sconto}% below the same night on Airbnb, and you deal with me from the first message.', 'Perché non c’è una piattaforma in mezzo. Ogni notte su questo sito costa il {sconto}% in meno della stessa notte su Airbnb, e parli con me dal primo messaggio.'] },
       { id: 'sicuro', d: ['Is it safe to book directly?', 'È sicuro prenotare direttamente?'], r: ['Yes. Every home is registered with the Italian Ministry of Tourism under its own code, the CIN, which you’ll find on its page, and you receive a receipt. The same homes are on Airbnb with their reviews: read them there, then write to me.', 'Sì. Ogni casa è registrata al Ministero del Turismo con il suo codice, il CIN, che trovi nella sua pagina, e ricevi regolare ricevuta. Le stesse case sono su Airbnb con le recensioni: leggile lì, poi scrivimi.'] },
@@ -549,7 +570,7 @@ export const domande = [
       { id: 'animali', d: ['Can I bring my dog?', 'Posso portare il cane?'], r: ['Yes, pets are welcome in all five homes. Tell me when you book.', 'Sì, gli animali sono benvenuti in tutte e cinque le case. Dimmelo quando prenoti.'] },
       { id: 'clima', d: ['Is there air conditioning?', 'C’è l’aria condizionata?'], r: ['Yes, in every room of every home.', 'Sì, in tutte le stanze di tutte le case.'] },
       { id: 'wifi', d: ['Is there Wi-Fi?', 'C’è il Wi-Fi?'], r: ['Yes, fast and included.', 'Sì, veloce e compreso.'] },
-      { id: 'portare', d: ['Do I need to bring towels or linen?', 'Devo portare lenzuola o asciugamani?'], r: ['No, you’ll find both in the home. At Via Lido 113 also beach towels, an umbrella and chairs.', 'No, trovi tutto in casa. In Via Lido 113 anche i teli mare, l’ombrellone e le sedie.'] },
+      { id: 'portare', d: ['Do I need to bring towels or linen?', 'Devo portare lenzuola o asciugamani?'], r: ['No. Bed linen, bath towels, beach towels and beach gear are waiting for you in every home.', 'No. Lenzuola, asciugamani, teli mare e attrezzatura da spiaggia li trovi in ogni casa.'] },
       { id: 'fumo', d: ['Can I smoke?', 'Si può fumare?'], r: ['On the terrace, not indoors.', 'In terrazza, non dentro casa.'] },
       { id: 'prese', d: ['Will my chargers work?', 'Serve un adattatore per le prese?'], solo: ['en'], r: ['Italy runs on 230 volts with European plugs, types C, F and L. Phone and laptop chargers only need a plug adapter.', ''] },
     ],
@@ -558,7 +579,7 @@ export const domande = [
     id: 'posizione', gruppo: ['Location and getting here', 'Dove siamo e come si arriva'],
     voci: [
       { id: 'spiaggia', d: ['How far is the beach?', 'Quanto dista la spiaggia?'], r: ['From Fronte Mare and Sopra il Mare, ten meters (33 feet): you cross Via Lido at the crosswalk and you’re on the sand. From the Sky and Sea Suites it’s about five minutes on foot.', 'Da Fronte Mare e Sopra il Mare dieci metri: attraversi Via Lido sulle strisce e sei sulla sabbia. Dalle Suite Sky e Sea circa cinque minuti a piedi.'] },
-      { id: 'parcheggio', d: ['Is there parking?', 'C’è il parcheggio?'], r: ['At Via Lido 113 you have your own space in the building’s private lot, free of charge. For the other homes, parking is free on the streets nearby.', 'In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. Per le altre case si parcheggia gratis nelle vie intorno.'] },
+      { id: 'parcheggio', d: ['Is there parking?', 'C’è il parcheggio?'], r: ['At Via Lido 113 you have your own space in the building’s private lot, free of charge. Sky Suite has a garage, and at Sea Suite there’s one on request: tell me when you book. Otherwise you park for free on the streets nearby, and the same goes for Attico Vista Mare.', 'In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare.'] },
       { id: 'auto', d: ['Do I need a car?', 'Serve la macchina?'], r: ['Not for the beach, groceries, restaurants or the old town: you walk. For Le Bombarde, Capo Caccia or Stintino a car is the easiest way.', 'Per la spiaggia, la spesa, i ristoranti e il centro storico no: si va a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo.'] },
       { id: 'aeroporto', d: ['How do I get there from the airport?', 'Come si arriva dall’aeroporto?'], r: ['Alghero airport (AHO) is 12 km (7.5 miles) away, 15 minutes by taxi or rental car. From Olbia (OLB), where the New York flights land, it’s about two hours by car across the island.', 'L’aeroporto di Alghero (AHO) è a 12 km, 15 minuti in taxi o in auto. Da Olbia (OLB) sono circa due ore di macchina.', 'For German, French and Spanish translate the Italian version (no New York flights)'] },
       { id: 'centro', d: ['How far is the old town?', 'Quanto dista il centro storico?'], r: ['Two kilometers (1.2 miles) from Via Lido 113: 25 minutes on foot, all of it along the sea.', 'Due chilometri da Via Lido 113: 25 minuti a piedi, tutti sul lungomare.'] },
@@ -570,7 +591,7 @@ export const domande = [
     id: 'arrivo', gruppo: ['Arriving and leaving', 'Arrivo e partenza'],
     voci: [
       { id: 'checkin', d: ['What time can I arrive?', 'A che ora posso arrivare?'], r: ['From 3 PM. If you’re early, leave your bags and go to the beach.', 'Dalle 15:00. Se arrivi prima, lascia i bagagli e vai in spiaggia.'] },
-      { id: 'chiavi', d: ['Who gives me the keys?', 'Chi mi dà le chiavi?'], r: ['I do, in person. I show you the home and leave you my notes on Alghero.', 'Io, di persona. Ti mostro la casa e ti lascio i miei consigli su Alghero.'] },
+      { id: 'chiavi', d: ['How does check-in work?', 'Come funziona il check-in?'], r: ['You choose. If you’d like to be welcomed, I meet you at the door, show you the home and leave you my notes on Alghero. If you’d rather go straight in, I send you a code and you let yourself in. Tell me which one when you book.', 'Scegli tu. Se ti fa piacere, ti aspetto alla porta, ti mostro la casa e ti lascio i miei consigli su Alghero. Se preferisci entrare per conto tuo, ti mando un codice. Dimmi che cosa scegli quando prenoti.'] },
       { id: 'documenti', d: ['Which documents do you need?', 'Quali documenti servono?'], r: ['A passport or identity card for each guest. Italian law asks every host to register the people who stay.', 'Un documento per ogni ospite. La legge chiede a chi ospita di registrare le persone che dormono in casa.'] },
       { id: 'checkout', d: ['What time do I leave?', 'A che ora devo lasciare la casa?'], r: ['By 10 AM. If no one is arriving that day we can move it: just ask.', 'Entro le 10:00. Se quel giorno non arriva nessuno possiamo spostare l’orario: chiedimelo.'] },
       { id: 'regole', d: ['Are there house rules?', 'Ci sono regole?'], r: ['The homes are in residential buildings: quiet at night, no parties, no smoking indoors.', 'Le case sono in palazzi dove vivono altre persone: silenzio la notte, niente feste, niente fumo in casa.'] },
@@ -579,8 +600,9 @@ export const domande = [
   {
     id: 'quando', gruppo: ['When to come', 'Quando venire'],
     voci: [
-      { id: 'mese', d: ['What is the best month to visit Alghero?', 'Qual è il mese migliore per una vacanza ad Alghero?'], r: ['June and September. The sea is at 72 to 73°F (22 to 23°C), the beaches are calmer and prices are below August. May and October are lovely if you don’t need to swim every day.', 'Giugno e settembre: il mare è tra 22 e 23 gradi, le spiagge sono più tranquille e i prezzi più bassi di agosto. Maggio e ottobre sono ottimi se non ti interessa fare il bagno ogni giorno.'] },
-      { id: 'bagno', d: ['When is the sea warm enough to swim?', 'Quando si può fare il bagno?'], r: ['From June to October the average sea temperature is between 70 and 75°F (21 to 24°C). In May it’s around 64°F (18°C).', 'Da giugno a ottobre la temperatura media del mare sta tra 21 e 24 gradi. A maggio è intorno ai 18.'] },
+      { id: 'mese', d: ['What is the best month to visit Alghero?', 'Qual è il mese migliore per una vacanza ad Alghero?'], r: ['June and September. The sea is at 73 to 77°F (23 to 25°C), the beaches are calmer and prices are below August. May and October are lovely if you don’t need to swim every day.', 'Giugno e settembre: il mare è tra 23 e 25 gradi, le spiagge sono più tranquille e i prezzi più bassi di agosto. Maggio e ottobre sono ottimi se non ti interessa fare il bagno ogni giorno.'] },
+      { id: 'bagno', d: ['When is the sea warm enough to swim?', 'Quando si può fare il bagno?'], r: ['From June to October the average sea temperature is between 73 and 79°F (23 to 26°C). In May it’s around 66°F (19°C).', 'Da giugno a ottobre la temperatura media del mare sta tra 23 e 26 gradi. A maggio è intorno ai 19.'] },
+      { id: 'caldo', d: ['How hot does it get in summer?', 'Quanto fa caldo d’estate?'], r: ['In July and August the average high is 90 to 91°F (32 to 33°C), with some hotter days. Every room has air conditioning. In June and September it’s 84 to 86°F (29 to 30°C).', 'A luglio e agosto la massima media è di 32-33 gradi, con qualche giorno più caldo. In ogni stanza c’è l’aria condizionata. A giugno e settembre si sta sui 29-30.'] },
       { id: 'visto', d: ['Do Americans need a visa for Italy?', 'Serve un visto?'], solo: ['en'], r: ['No, not for stays of up to 90 days in any 180-day period. ETIAS, the online travel authorization planned by the European Union, isn’t in operation yet (checked December 24, 2026).', ''] },
     ],
   },
@@ -593,7 +615,7 @@ export const temi = [
   {
     id: 'spiagge', nome: ['Beaches', 'Spiagge'],
     foto: ['alghero', 'lido', ['Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto']],
-    intro: ['The first one is across the street. For the others, take the car and a towel.', 'La prima è sotto casa. Per le altre servono la macchina e un telo.'],
+    intro: ['The first one is across the street. For the others take the car: the beach towels are already in the home.', 'La prima è sotto casa. Per le altre prendi la macchina: i teli mare sono già in casa.'],
     titolo: ['Alghero’s beaches, nearest first', 'Le spiagge di Alghero, dalla più vicina'],
     apre: ['They’re in order of distance from Via Lido 113, each with the thing I’d tell a friend. My favorite is the wildest one, and it isn’t the most famous.', 'Sono in ordine di distanza da Via Lido 113, ognuna con quello che direi a un amico. La mia preferita è la più selvaggia, e non è la più famosa.'],
     scelte: [
@@ -751,7 +773,7 @@ export const famiglie = {
   insieme: ['Two families? Take Fronte Mare and Sopra il Mare, one above the other in the same building: they sleep eight.', 'Siete due famiglie? Prendete Fronte Mare e Sopra il Mare, una sopra l’altra nello stesso palazzo: otto posti letto.'],
   valigia: [
     ['Bed linen and bath towels, in every home', 'Lenzuola e asciugamani, in tutte le case'],
-    ['Beach towels, an umbrella and beach chairs, at Via Lido 113', 'Teli mare, ombrellone e sedie da spiaggia, in Via Lido 113'],
+    ['Beach towels and beach gear, in every home', 'Teli mare e attrezzatura da spiaggia, in tutte le case'],
     ['Half of the clothes: there’s a washing machine', 'Metà dei vestiti: c’è la lavatrice'],
     ['Baby food for the whole week: the kitchen is complete, and there’s a supermarket 200 meters (650 feet) from Via Lido 113', 'Le pappe per tutta la settimana: la cucina è completa e c’è un supermercato a 200 metri da Via Lido 113'],
     ['The stroller, the car seat or the travel crib: you can rent them in Alghero. Tell Federico before you leave', 'Passeggino, seggiolino e lettino da viaggio: ad Alghero si noleggiano. Dillo a Federico prima di partire'],
@@ -769,7 +791,7 @@ export const famiglie = {
   domande: [
     { d: ['Do children pay the tourist tax?', 'I bambini pagano l’imposta di soggiorno?'], r: ['Not under 12. Everyone else pays €2 per night, for the first seven nights ({anno} rate).', 'Sotto i 12 anni no. Gli altri pagano 2 € a notte, per le prime sette notti (tariffa {anno}).'] },
     { d: ['Do we need a car seat?', 'Serve il seggiolino in macchina?'], r: ['Yes. In Italy it’s compulsory for children shorter than 150 cm (4 ft 11 in). Ask the rental company for one when you book the car.', 'Sì, è obbligatorio per chi è più basso di 150 cm. Chiedilo al noleggio quando prenoti la macchina.'] },
-    { d: ['When is the sea warm enough for children?', 'Quando il mare è abbastanza caldo per i bambini?'], r: ['From June to September. The average is between 72 and 75°F (22 to 24°C).', 'Da giugno a settembre. In media sta tra 22 e 24 gradi.'] },
+    { d: ['When is the sea warm enough for children?', 'Quando il mare è abbastanza caldo per i bambini?'], r: ['From June to September. The average is between 73 and 79°F (23 to 26°C).', 'Da giugno a settembre. In media sta tra 23 e 26 gradi.'] },
     { d: ['Do the homes have a crib or a high chair?', 'In casa ci sono un lettino o un seggiolone?'], r: ['Write to me before you book, with the children’s ages. I’ll tell you what’s already there and what we need to rent.', 'Scrivimi prima di prenotare, con l’età dei bambini. Ti dico che cosa c’è già e che cosa conviene noleggiare.'] },
   ],
 };

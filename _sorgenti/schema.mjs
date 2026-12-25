@@ -51,7 +51,7 @@ export function datiStrutturati(k, p, l, base) {
       occupancy: { '@type': 'QuantitativeValue', value: c.posti },
       ...(c.camere ? { numberOfBedrooms: c.camere } : {}), numberOfBathroomsTotal: c.bagni,
       ...(c.letti ? { bed: c.letti.map(([typeOfBed, numberOfBeds]) => ({ '@type': 'BedDetails', typeOfBed, numberOfBeds })) } : {}),
-      amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
+      amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ['kitchen', true], ['petsAllowed', true], ['selfCheckinCheckout', true], ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
         .map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value })),
     },
   });

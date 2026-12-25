@@ -4,10 +4,10 @@ Venti pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`
 
 ## Prima di metterlo in linea
 
-1. Su Vercel, metti i cinque link dell'app nelle variabili d'ambiente (tabella qui sotto) e ripubblica l'anteprima.
+1. Su Vercel, metti i cinque link dell'app nelle variabili d'ambiente (tabella qui sotto) e ripubblica l'anteprima. Fatto il 25 dicembre 2026.
 2. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
 3. Prova una richiesta dal telefono: date, casa, totale, messaggio.
-4. Rispondi alle domande in fondo a questa pagina.
+4. Guarda l'elenco «Ancora da decidere» in fondo a questa pagina.
 5. Unisci questo ramo a `main`: Vercel lo mette in linea da solo.
 6. In Google Search Console invia di nuovo `sitemap.xml` e, dopo un paio di settimane, guarda la pagina «Indicizzazione».
 7. Fai lo stesso su Bing Webmaster Tools, che può importare il sito da Search Console: il motore di Bing serve anche ad alcuni assistenti AI.
@@ -80,6 +80,30 @@ Serve solo Node 18 o più recente, senza installare niente.
 
 Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace', 'La terrazza']`. Le altre tre lingue si agganciano alla frase inglese. Se la cambi, il programma si ferma e dice quale traduzione manca: aggiungila nei tre file di `_sorgenti/lingue/`, con la frase inglese nuova come chiave.
 
+### Le foto
+
+Gli originali stanno in `images/`, quelle del sito in `foto/`. `_sorgenti/foto.py` dà a tutte la luce di una giornata limpida: cambia solo luce e colore, non aggiunge e non toglie niente. Dopo averlo rilanciato servono anche questi due, nell'ordine:
+
+```bash
+node _sorgenti/icone.mjs
+```
+
+```bash
+node _sorgenti/genera.mjs
+```
+
+L'indirizzo di ogni foto finisce con un'impronta (`?v=…`) che cambia insieme alla foto: chi aveva già visitato il sito vede subito quella nuova.
+
+La copertina di ogni casa è `apertura` in `_sorgenti/dati.mjs`.
+
+### I gradi del mare e dell'aria
+
+Stanno in `mesi`, in `_sorgenti/dati.mjs`, con le fonti: il mare dal satellite davanti ad Alghero (2022-2026), l'aria dalle massime dell'aeroporto (2021-2025). Se li cambi, una prova dice quali risposte vanno riscritte.
+
+### WhatsApp
+
+Il pulsante che resta sullo schermo apre la conversazione con un messaggio già cominciato: la casa della pagina e, se sono state scelte, date e ospiti. Si nasconde quando coprirebbe le date, il calendario o il totale, e quando nella pagina c'è già un altro pulsante WhatsApp in vista. Il numero è `sito.wa` in `_sorgenti/dati.mjs`.
+
 ### Le prove
 
 ```bash
@@ -90,7 +114,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, e che nessun link segreto sia finito in un file.
+Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, e che nessun link segreto sia finito in un file.
 
 ## Da tenere aggiornato
 
@@ -100,14 +124,18 @@ Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senz
 | imposta di soggiorno | quando esce la tariffa del nuovo anno | `regolePrezzo.imposta` |
 | prenotazione della Pelosa | in primavera | `_sorgenti/pagine-guida.mjs` |
 | voto e numero di recensioni | ogni tanto | `_sorgenti/dati.mjs` |
+| gradi del mare e dell'aria | ogni due o tre anni | `mesi` in `_sorgenti/dati.mjs` |
 | data dell'ultima revisione | dopo ogni modifica importante | `sito.aggiornato` in `_sorgenti/dati.mjs` |
 
-## Da chiedere a Federico
+## Ancora da decidere
 
-- Rileggere i testi in prima persona, i consigli mese per mese e il programma di tre giorni.
-- Sky Suite, Sea Suite e Attico: con quale ruolo le propone, e se pulizia compresa, minimo di tre notti e sconto settimanale valgono anche lì.
+- I testi in prima persona, i consigli mese per mese e il programma di tre giorni: li rilegge chi ospita.
+- Garage: a Sky Suite è scritto come compreso nel prezzo, a Sea Suite «su richiesta», senza dire quanto costa.
+- Attrezzatura da spiaggia: a Via Lido il sito dice ombrellone e sedie, nelle altre tre case solo «attrezzatura da spiaggia».
+- Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
+- Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico, e se pulizia compresa, minimo di tre notti e sconto settimanale valgono anche lì.
 - Condizioni di cancellazione scritte, cauzione, ascensore, culla, riscaldamento, orario del silenzio.
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
 - Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
-- Foto originali più grandi di 1600 pixel, un suo ritratto, qualche foto dei posti della guida.
+- Foto originali più grandi di 1600 pixel, un ritratto di Federico, qualche foto dei posti della guida.
