@@ -11,7 +11,7 @@ Prima di unire una modifica a `main`:
 1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
 2. Se hai toccato il calendario o la richiesta, provane una dal telefono: date, casa, totale, messaggio.
 
-Per tornare indietro: su Vercel, Deployments, scegli la pubblicazione di prima e premi «Promote to Production».
+Per tornare indietro: su Vercel, nella pagina del progetto, «Instant Rollback» riporta alla pubblicazione subito prima; con il piano gratuito non si va oltre. Il sito vecchio è il commit `69d1e1f`: per rimetterlo si riportano i suoi file su `main`.
 
 ## Google, Bing e gli assistenti AI
 
