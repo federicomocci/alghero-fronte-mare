@@ -17,10 +17,10 @@ Per tornare indietro: su Vercel, Deployments, scegli la pubblicazione di prima e
 
 `sitemap.xml` elenca le cento pagine con le loro traduzioni e si aggiorna da sola. Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
 
-Google non usa IndexNow. Per lui, una volta sola e a mano:
+Google non usa IndexNow: per lui c'è [Google Search Console](https://search.google.com/search-console). Nel DNS di `algherofrontemare.it` c'è già un codice di verifica di Google (il record TXT `google-site-verification`, visto il 25 dicembre 2026): non va tolto, e quasi sempre vuol dire che qualcuno ha già aggiunto il dominio a Search Console. Una volta sola e a mano:
 
-1. In [Google Search Console](https://search.google.com/search-console) aggiungi la proprietà «Prefisso URL» `https://www.algherofrontemare.it/` e scegli la verifica con il tag HTML. La riga che ti dà va nell'intestazione delle pagine, in `_sorgenti/genera.mjs`.
-2. Invia `sitemap.xml` e, dopo un paio di settimane, guarda il rapporto sull'indicizzazione delle pagine.
+1. Apri la proprietà `algherofrontemare.it` con l'account Google usato allora. Se nessun account la vede, aggiungi la proprietà «Prefisso URL» `https://www.algherofrontemare.it/` e scegli la verifica con il tag HTML: la riga che ti dà va nell'intestazione delle pagine, in `_sorgenti/genera.mjs`.
+2. In «Sitemap» invia `https://www.algherofrontemare.it/sitemap.xml` e, dopo un paio di settimane, guarda il rapporto «Pagine».
 3. Su [Bing Webmaster Tools](https://www.bing.com/webmasters) importa il sito da Search Console.
 4. Su Vercel, Settings → Domains, rendi permanente (308) il rimando da `algherofrontemare.it` a `www.algherofrontemare.it`: oggi è temporaneo (307).
 
