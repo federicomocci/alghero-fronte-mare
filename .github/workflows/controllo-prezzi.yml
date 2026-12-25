@@ -3,7 +3,7 @@
 # succede quando chi paga chiude la pagina prima di tornare sul sito.
 # Se qualcosa non va, per esempio un link cambiato o disattivato, apre una segnalazione in questo progetto (scheda Issues)
 # e la assegna al proprietario, così GitHub gli scrive anche se non segue il progetto.
-# Quando è tutto a posto la chiude da solo.
+# Quando è tutto a posto la chiude da solo. Una caparra da guardare a mano ha invece la sua, che chiude chi l'ha sistemata.
 # Nella segnalazione non compaiono i link. Parte solo dal ramo principale.
 name: Controllo dei prezzi
 
@@ -31,11 +31,23 @@ jobs:
       - name: Chiede al sito, tre volte prima di preoccuparsi
         run: |
           for prova in 1 2 3; do
-            codice=$(curl -sS --max-time 45 -o risposta.txt -w '%{http_code}' "$STATO") || codice=000
+            codice=$(curl -sS --max-time 60 -o risposta.txt -w '%{http_code}' "$STATO") || codice=000
             [ "$codice" = 200 ] && break
             [ "$prova" = 3 ] || sleep 240
           done
           echo "CODICE=$codice" >> "$GITHUB_ENV"
+      - name: Segnala le caparre da guardare a mano, una volta sola
+        continue-on-error: true # il sito le ripete per tre giorni: se adesso non riesce, riesce la volta dopo
+        run: |
+          casi=$(grep -oE '^DA GUARDARE \(caso [0-9a-f]{8}\): .*' risposta.txt) || exit 0
+          segnalate=$(gh issue list --state all --limit 300 --json title --jq '.[].title')
+          while IFS= read -r riga; do
+            titolo="Una caparra da guardare su Stripe ($(grep -oE 'caso [0-9a-f]{8}' <<< "$riga"))"
+            if grep -qxF "$titolo" <<< "$segnalate"; then continue; fi
+            printf '> %s\n\nQuesta segnalazione da sola non si chiude: chiudila tu, quando hai sistemato.\n' "$riga" > caso.md
+            gh issue create --title "$titolo" --body-file caso.md --assignee "$GITHUB_REPOSITORY_OWNER" < /dev/null ||
+              gh issue create --title "$titolo" --body-file caso.md < /dev/null
+          done <<< "$casi"
       - name: Avvisa, oppure chiude l'avviso
         run: |
           aperta=$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.TITOLO))[0].number // empty')

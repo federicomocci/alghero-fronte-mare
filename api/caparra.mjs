@@ -5,18 +5,21 @@
  * indietro chi ha appena pagato. Il codice è lungo e casuale: chi non ha il link non può indovinarlo. Chi ce l'ha vede casa, date e
  * importi, mai il nome. L'email compare solo sulla pagina di Stripe, già scritta.
  *
- * Risponde { esito, arrivo?, partenza?, totale?, caparra?, pagata? }:
+ * Risponde { esito, casa?, nome?, arrivo?, partenza?, totale?, caparra?, pagata? }. La casa è quella in cui la prenotazione è adesso, anche
+ * se il link è nato per un'altra:
  *  - 'da_pagare'  Federico ha confermato: si può pagare;
  *  - 'paga'       si va su Stripe, a `indirizzo`;
  *  - 'pagata'     è arrivata. `carta` se da qui, altrimenti l'ha segnata Federico dopo un bonifico;
+ *  - 'verifica'   chi torna da Stripe ha pagato, ma adesso non si riesce a vederlo: non gli si chiede di pagare di nuovo;
+ *  - 'persa'      ha pagato, ma l'app non trova la prenotazione. Che sia annullata non è detto: può essere cambiato il link della casa;
  *  - 'attesa'     Federico non ha ancora confermato, o il prezzo è da concordare;
- *  - 'annullata', 'passata' (il giorno di arrivo), 'niente' (il link non corrisponde a nessuna prenotazione);
+ *  - 'annullata', 'passata' (il giorno di arrivo, o di partenza se ha pagato), 'niente' (il link non corrisponde a nessuna prenotazione);
  *  - 'spento'     con la carta non si può: manca la chiave di Stripe, o Stripe non la accetta. Lo dice anche /api/stato;
  *  - 'errore'     adesso non si riesce, si può riprovare.
  */
-import { CASE, linkDi, rispondi } from './_prezzi.mjs';
+import { CASE, casaChiamata, linkDi, rispondi } from './_prezzi.mjs';
 import { corpoDi, eJson, freno, improntaDi, ipDi } from './_comune.mjs';
-import { PAGINA, RIFERIMENTO, app, apri, chiaveDi, chiaveRifiutata, oggiARoma, pagata, segna, stripe } from './_caparra.mjs';
+import { NOMI, PAGINA, RIFERIMENTO, app, apri, chiaveDi, chiaveRifiutata, chiudi, oggiARoma, pagata, segna, stripe } from './_caparra.mjs';
 
 export const config = { maxDuration: 60 };
 
@@ -31,14 +34,17 @@ export function leggiDomanda(c) {
   return { casa, id, lingua, paga: paga === true, s: typeof s === 'string' && /^cs_\w{10,200}$/.test(s) ? s : null };
 }
 
-/** Le pagine di pagamento aperte finora per questa prenotazione. Chi torna da Stripe ha in mano la sua: basta quella */
-async function pagine(rif, s, { chiave, chiama }) {
-  if (s) {
-    const r = await stripe('GET', `checkout/sessions/${s}`, { chiave, chiama });
-    if (r.ok && r.dati.client_reference_id === rif && pagata(r.dati)) return { ok: true, dati: [r.dati] };
-  }
-  const r = await stripe('GET', 'checkout/sessions?limit=100', { chiave, chiama });
-  return r.ok ? { ok: true, dati: r.dati.data.filter((x) => x.client_reference_id === rif) } : r;
+/** Le pagine di pagamento aperte finora per questa prenotazione, prima di tutte quella che ha in mano chi torna da Stripe */
+async function pagine(rif, s, opzioni) {
+  const [elenco, sua] = await Promise.all([
+    stripe('GET', 'checkout/sessions?limit=100', opzioni),
+    s ? stripe('GET', `checkout/sessions/${s}`, opzioni) : null,
+  ]);
+  const dati = elenco.ok ? elenco.dati.data.filter((x) => x.client_reference_id === rif) : [];
+  if (sua?.ok && sua.dati.client_reference_id === rif && pagata(sua.dati)) return { ok: true, dati: [sua.dati, ...dati.filter((x) => x.id !== sua.dati.id)] };
+  if (!elenco.ok) return elenco;
+  // un codice inventato si ignora; se invece è Stripe che non risponde, la sua può essere pagata e non essere più nell'elenco
+  return sua && !sua.ok && sua.codice !== 400 && sua.codice !== 404 && !dati.some(pagata) ? sua : { ok: true, dati };
 }
 
 export async function guarda({ casa, id, lingua, paga, s }, { env = process.env, chiama = fetch, adesso = Date.now() } = {}) {
@@ -49,28 +55,42 @@ export async function guarda({ casa, id, lingua, paga, s }, { env = process.env,
   if (!letta.dati && letta.codice !== 404) console.error(`[caparra] ${CASE[casa].nome}: l'app non dice a che punto è (${letta.perche})`);
 
   const p = letta.dati;
-  const fatti = p && { arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, caparra: p.caparra, pagata: p.pagata };
   const incassata = trovate?.ok ? trovate.dati.find(pagata) : null;
-  if (incassata && !p?.pagata) await segna(casa, id, incassata, { env, chiama });
-  if (p?.stato === 'annullata') return { esito: 'annullata', ...fatti };
+  // chi torna da Stripe lo fa sapere all'app anche se la caparra era già segnata, per esempio dopo un bonifico: sono altri soldi
+  const detta = incassata && (s || !p?.pagata) ? await segna(casa, id, incassata, { env, chiama }) : null;
+
+  const fatti = p ? {
+    casa: casaChiamata(p.appartamento) ?? '', nome: NOMI[casaChiamata(p.appartamento)] ?? p.appartamento,
+    arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, caparra: p.caparra, pagata: p.pagata,
+  } : {};
   if (incassata) {
     // se l'app adesso non risponde, quello che serve è scritto anche nel pagamento
-    const m = incassata.metadata ?? {};
-    return {
-      esito: 'pagata', carta: true, ...(fatti ?? { arrivo: m.arrivo, partenza: m.partenza, totale: Number(m.totale) }),
-      caparra: incassata.amount_total / 100, pagata: p?.pagata ?? oggiARoma(incassata.created * 1000),
-    };
+    const { casa: nome, arrivo, partenza, totale } = incassata.metadata ?? {};
+    Object.assign(fatti, { ...(!p && { nome, arrivo, partenza, totale: Number(totale) }), caparra: incassata.amount_total / 100, pagata: p?.pagata ?? oggiARoma(incassata.created * 1000) });
   }
-  if (!p) return { esito: letta.codice === 404 ? 'niente' : 'errore' };
-  if (p.pagata) return { esito: 'pagata', ...fatti };
-  if (p.stato !== 'confermata' || !p.caparra) return { esito: 'attesa', ...fatti };
-  if (p.arrivo < oggiARoma(adesso)) return { esito: 'passata', ...fatti };
-  if (!chiave || (!trovate.ok && chiaveRifiutata(trovate))) return { esito: 'spento', ...fatti };
-  if (!paga) return { esito: 'da_pagare', ...fatti };
+
+  const oggi = oggiARoma(adesso);
+  const come = () => {
+    if (p?.stato === 'annullata') return 'annullata';
+    if (detta === 'persa') return 'persa';
+    if (incassata || p?.pagata) return fatti.partenza < oggi ? 'passata' : 'pagata';
+    if (s && !trovate?.ok) return 'verifica';
+    if (!p) return letta.codice === 404 ? 'niente' : 'errore';
+    if (p.stato !== 'confermata' || !p.caparra) return 'attesa';
+    if (p.arrivo < oggi) return 'passata';
+    return !chiave || (!trovate.ok && chiaveRifiutata(trovate)) ? 'spento' : 'da_pagare';
+  };
+  const esito = come();
+  if (esito !== 'da_pagare') {
+    // una pagina di Stripe rimasta aperta farebbe pagare lo stesso
+    if (trovate?.ok && esito !== 'errore') await chiudi(trovate.dati, { chiave, chiama });
+    return { esito, ...(esito === 'pagata' && incassata && { carta: true }), ...fatti };
+  }
+  if (!paga) return { esito, ...fatti };
 
   // senza sapere se ha già pagato non si apre un'altra pagina: si riprova
   if (!trovate.ok) return { esito: 'errore' };
-  const r = await apri(casa, id, p, lingua, trovate.dati, { env, chiama, chiave, adesso });
+  const r = await apri(casa, id, { ...p, nome: fatti.nome }, lingua, trovate.dati, { env, chiama, chiave, adesso });
   if (r.ok) return { esito: 'paga', indirizzo: r.indirizzo };
   guai(r);
   return chiaveRifiutata(r) ? { esito: 'spento', ...fatti } : { esito: 'errore' };

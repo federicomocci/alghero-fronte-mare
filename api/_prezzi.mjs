@@ -31,6 +31,8 @@ const FRESCA = 5 * 60 * 1000;
 const ATTESA = 25 * 1000;
 
 const semplice = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+/** La casa che nell'app si chiama così, se è una delle cinque */
+export const casaChiamata = (nome) => Object.keys(CASE).find((c) => semplice(CASE[c].nome) === semplice(nome));
 
 const giornoDopo = (data) => {
   const [a, m, g] = data.split('-').map(Number);
@@ -106,7 +108,7 @@ export async function chiedi(casa, { env = process.env, chiama = fetch, adesso =
 /** L'ultima risposta buona, nella memoria che le funzioni di Vercel hanno in comune */
 export const deposito = {
   async leggi(casa) { try { return (await getCache({ namespace: 'prezzi' }).get(casa)) ?? null; } catch { return null; } },
-  async scrivi(casa, risposta) { try { await getCache({ namespace: 'prezzi' }).set(casa, risposta, { ttl: GIORNO / 1000 }); } catch { /* si va avanti senza */ } },
+  async scrivi(casa, risposta, durata = GIORNO) { try { await getCache({ namespace: 'prezzi' }).set(casa, risposta, { ttl: durata / 1000 }); } catch { /* si va avanti senza */ } },
   async togli(casa) { try { await getCache({ namespace: 'prezzi' }).delete(casa); } catch { /* scade da sola */ } },
 };
 

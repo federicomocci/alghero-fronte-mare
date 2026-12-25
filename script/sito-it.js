@@ -872,6 +872,12 @@ const scrivi = (k, testo) => $$(`[data-v="${k}"]`, cap).forEach((x) => { x.textC
 const novita = $('[data-novita]', cap);
 const pulsante = $('[data-paga]', cap);
 const nonVa = $('[data-nonva]', cap);
+let inFoto;
+function mettiFoto(quale) {
+if (quale === inFoto) return;
+inFoto = quale;
+$('[data-qui-foto]', cap).replaceChildren(...$$(`[data-foto-di="${quale}"]`, cap).map((x) => x.content.cloneNode(true)));
+}
 function occupato(si) {
 if (si) pulsante.setAttribute('aria-disabled', 'true'); else pulsante.removeAttribute('aria-disabled');
 [...pulsante.children].forEach((x, i) => { x.hidden = Boolean(i) !== si; });
@@ -896,7 +902,8 @@ scrivi('saldo', soldi(Math.max(0, Math.round((r.totale - r.caparra) * 100) / 100
 scrivi('percento', Math.round((r.caparra / r.totale) * 100));
 }
 if (r.pagata) scrivi('pagata', giorno(daIso(r.pagata), l, D.mesi[l]));
-const nome = casaDi[casa] ? casaDi[casa].nome : '';
+const nome = r.nome || (casaDi[casa] ? casaDi[casa].nome : '');
+if ('casa' in r) mettiFoto(r.casa);
 scrivi('casa', nome);
 const stati = [r.esito, r.carta ? 'con_carta' : ''];
 $$('[data-quando]', cap).forEach((x) => { x.hidden = !x.dataset.quando.split(' ').some((s) => stati.includes(s)); });
@@ -935,7 +942,7 @@ if (r.esito === 'paga' && /^https:\/\/[\w.-]+\.stripe\.com\//.test(r.indirizzo))
 if (r.esito === 'errore' || r.esito === 'paga') { occupato(false); nonVa.hidden = false; return; }
 mostra(r); // intanto è cambiato qualcosa: per esempio ha già pagato chi viene con lui
 }
-$('[data-qui-foto]', cap).replaceChildren($(`[data-foto-di="${casaDi[casa] ? casa : 'fronte'}"]`, cap).content.cloneNode(true));
+mettiFoto(casaDi[casa] ? casa : 'fronte');
 if (codice) $$('[data-testa] [data-lingua]').forEach((a) => { a.href = a.getAttribute('href').split('#')[0] + codice; });
 $('.salta').onclick = (e) => { e.preventDefault(); $('main').focus(); };
 cap.onclick = (e) => {

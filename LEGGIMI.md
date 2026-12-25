@@ -106,35 +106,41 @@ Quando Federico conferma una richiesta, nel messaggio per l'ospite c'è il link 
 | Ha confermato | Date, totale, caparra, saldo, e il pulsante per pagare |
 | La caparra è arrivata, con la carta o segnata a mano nell'app dopo un bonifico | «Ci vediamo ad Alghero» |
 | La prenotazione è annullata, o il giorno di arrivo è passato | Che da lì non si paga |
+| Ha pagato, ma l'app non trova la prenotazione | «La caparra è arrivata», e di scrivere a Federico |
+| Torna dopo aver pagato, ma Stripe in quel momento non risponde | «Controlliamo il pagamento»: di non pagare di nuovo e di riprovare fra un minuto |
 | Stripe non accetta la chiave | Che la carta adesso non va, e come chiedere i dati per il bonifico |
 | L'app o Stripe non rispondono | Che può riprovare o scrivere |
 
-- **Di pagine di pagamento ce n'è una sola aperta per volta**: se cambia il prezzo o la lingua quella di prima si chiude, così nessuno paga due volte.
-- **Se chi paga chiude il telefono prima di tornare sul sito**, l'app lo sa lo stesso: ci pensa `/api/stato`, che GitHub apre ogni tre ore durante il giorno e che ridice all'app le caparre pagate negli ultimi tre giorni.
+- **Di pagine di pagamento ce n'è una sola aperta per volta**, e dura al massimo un'ora e mezza: se cambia il prezzo o la lingua quella di prima si chiude, così nessuno paga due volte. Si chiude anche quando l'ospite riapre il link e intanto la caparra è arrivata con un bonifico, o la prenotazione è stata annullata.
+- **Se la prenotazione passa a un'altra casa**, il link già mandato vale ancora e la pagina parla della casa nuova.
+- **Se chi paga chiude il telefono prima di tornare sul sito**, l'app lo sa lo stesso: ci pensa `/api/stato`, che GitHub apre ogni tre ore durante il giorno e che dice all'app quelle degli ultimi tre giorni che ancora non sa.
 - **Il codice della prenotazione sta dopo il `#`** del link, che il browser tiene per sé: non arriva ai server né alle statistiche. Chi ha il link vede casa, date e importi, mai il nome; l'email compare già scritta solo sulla pagina di Stripe.
 - **La pagina non si trova su Google** e non è nella mappa del sito: si apre solo dal messaggio.
-- **I rimborsi si fanno da Stripe**, a mano. Annullare la prenotazione nell'app non restituisce i soldi.
+- **I rimborsi si fanno da Stripe**, a mano. Annullare la prenotazione nell'app non restituisce i soldi. E un rimborso il sito non lo vede: se la prenotazione resta confermata, l'ospite continua a leggere che la caparra è arrivata e da lì non può pagarla di nuovo. In quel caso si usa il bonifico.
 - **Le parole contano**: «caparra», «arrhes», «señal», non «acconto» o «acompte». Anche su Stripe.
 - **Nei registri di Vercel** le righe `[caparra]` dicono che cosa non è andato, senza chiave, codici, nomi o email.
 
 ### La chiave di Stripe
 
-Serve una chiave con restrizioni, che può solo aprire e leggere le pagine di pagamento: anche se finisse in mani sbagliate non potrebbe rimborsare né spostare soldi.
+Serve una chiave con limitazioni, che può solo aprire e leggere le pagine di pagamento: anche se finisse in mani sbagliate non potrebbe rimborsare né spostare soldi.
 
 1. Entra nell'account Stripe vero, non nella Sandbox, e apri [la pagina già compilata](https://dashboard.stripe.com/apikeys/create?name=Sito%20Alghero%20Fronte%20Mare&permissions%5B%5D=rak_checkout_session_write): l'unico permesso è «Checkout Sessions: Scrittura». La chiave comincia per `rk_live_` e si vede una volta sola.
 2. Su Vercel mettila nella variabile `CHIAVE_STRIPE`, di tipo Secret, per Production e Preview, e ripubblica il sito.
-3. Apri `/api/stato`: deve dire «Caparra con la carta: tutto bene».
+3. Apri `/api/stato`: deve dire «Caparra con la carta: tutto bene». Per saperlo apre davvero una pagina di pagamento, per una prenotazione che non esiste, e la chiude subito. Lo rifà una volta al giorno: nessuno la vede e non si muovono soldi.
 
-Finché la chiave non c'è, il sito non promette niente: le richieste arrivano all'app senza la caparra, e nel messaggio di conferma il link non compare. Per spegnere tutto si toglie la chiave e si ripubblica: chi ha già il link legge come fare il bonifico.
+Finché la chiave non c'è, le richieste arrivano all'app senza la caparra e nel messaggio di conferma il link non compare. Per spegnere tutto si toglie la chiave e si ripubblica: chi ha già il link legge come fare il bonifico. Chi in quel momento è già sulla pagina di Stripe può ancora pagare per un'ora e mezza, e senza chiave il sito non lo viene a sapere: dopo un paio d'ore guarda i pagamenti su Stripe. Le domande e risposte del sito, però, continuano a parlare della carta: se si spegne per sempre vanno cambiate anche quelle (`pagare` e `sicuro` in `_sorgenti/dati.mjs`).
 
 Le chiavi di prova (`rk_test_`, `sk_test_`) valgono solo nelle anteprime. Con una chiave di prova in Preview si può pagare con le [carte finte di Stripe](https://docs.stripe.com/testing) e vedere tutto il giro, notifica compresa. Con le carte vere non si fanno prove: Stripe non lo permette.
 
 | `/api/stato` dice | Che cosa fare |
 | --- | --- |
 | non attiva | Manca `CHIAVE_STRIPE`: va bene così, se la carta non si vuole |
-| MANCA UN PERMESSO | Su Stripe, nella chiave, «Checkout Sessions» deve essere su «Scrittura» |
+| MANCA UN PERMESSO | Su Stripe apri la chiave e dalle il permesso che c'è scritto lì |
 | NON ACCETTA PIÙ LA CHIAVE, NON È DEL TIPO GIUSTO, È QUELLA DI PROVA | Creane una nuova, come sopra |
-| UNA CAPARRA PAGATA NON È NELL'APP | La prenotazione è stata cancellata dall'app, o dalle sue note è sparita la riga della caparra: guarda chi ha pagato su Stripe |
+| NON APRE LA PAGINA DI PAGAMENTO | Entra su Stripe: di solito l'account ha qualcosa da completare |
+| L'APP NON HA LA PAGINA DELLE CAPARRE | È in linea una versione dell'app che non la conosce, per esempio perché se n'è rimessa una di prima: va rimessa quella nuova. Intanto le caparre si prendono con un bonifico |
+| si paga, ma Stripe non accetta la pagina completa | Si può pagare lo stesso, ma senza la regola per chi disdice: fra parentesi c'è che cosa non piace a Stripe, da correggere nella funzione `apri` di `api/_caparra.mjs` |
+| DA GUARDARE, con un codice | Una caparra pagata due volte, o che nell'app non risulta più: cercala su Stripe e, se serve, rimborsala. Per ogni caso GitHub apre una segnalazione a parte, una volta sola: chiudila quando hai sistemato |
 
 La versione di Stripe è fissata in `api/_caparra.mjs`: quello che Stripe cambia nelle versioni nuove qui non arriva da solo.
 

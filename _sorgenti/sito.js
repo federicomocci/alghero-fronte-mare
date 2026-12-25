@@ -831,6 +831,12 @@ function caparra() {
   const pulsante = $('[data-paga]', cap);
   const nonVa = $('[data-nonva]', cap);
 
+  let inFoto;
+  function mettiFoto(quale) {
+    if (quale === inFoto) return;
+    inFoto = quale;
+    $('[data-qui-foto]', cap).replaceChildren(...$$(`[data-foto-di="${quale}"]`, cap).map((x) => x.content.cloneNode(true)));
+  }
   function occupato(si) {
     if (si) pulsante.setAttribute('aria-disabled', 'true'); else pulsante.removeAttribute('aria-disabled');
     [...pulsante.children].forEach((x, i) => { x.hidden = Boolean(i) !== si; });
@@ -855,7 +861,9 @@ function caparra() {
       scrivi('percento', Math.round((r.caparra / r.totale) * 100));
     }
     if (r.pagata) scrivi('pagata', giorno(daIso(r.pagata), l, D.mesi[l]));
-    const nome = casaDi[casa] ? casaDi[casa].nome : '';
+    // Federico può averla spostata in un'altra casa: contano il nome e la foto di quella
+    const nome = r.nome || (casaDi[casa] ? casaDi[casa].nome : '');
+    if ('casa' in r) mettiFoto(r.casa);
     scrivi('casa', nome);
     const stati = [r.esito, r.carta ? 'con_carta' : ''];
     $$('[data-quando]', cap).forEach((x) => { x.hidden = !x.dataset.quando.split(' ').some((s) => stati.includes(s)); });
@@ -898,7 +906,7 @@ function caparra() {
     mostra(r); // intanto è cambiato qualcosa: per esempio ha già pagato chi viene con lui
   }
 
-  $('[data-qui-foto]', cap).replaceChildren($(`[data-foto-di="${casaDi[casa] ? casa : 'fronte'}"]`, cap).content.cloneNode(true));
+  mettiFoto(casaDi[casa] ? casa : 'fronte');
   // chi cambia lingua resta sulla sua prenotazione, e «Vai al contenuto» non cancella il codice dall'indirizzo
   if (codice) $$('[data-testa] [data-lingua]').forEach((a) => { a.href = a.getAttribute('href').split('#')[0] + codice; });
   $('.salta').onclick = (e) => { e.preventDefault(); $('main').focus(); };

@@ -134,7 +134,7 @@ test('la pagina della caparra si apre solo dal suo link: i motori non la trovano
     for (const x of ['rel="canonical"', 'rel="alternate"', 'application/ld+json', '/_vercel/insights', 'data-pr=']) assert.ok(!h.includes(x), `${file}: ${x}`);
     // «Un momento…» si vede finché il server non risponde: ogni altra situazione è già scritta, ma nascosta
     const stati = [...h.matchAll(/<div data-quando="(\w+)"( hidden)?><h1>/g)].map((m) => [m[1], Boolean(m[2])]);
-    assert.deepEqual(stati, [['carico', false], ...['da_pagare', 'spento', 'pagata', 'attesa', 'annullata', 'passata', 'niente', 'errore'].map((x) => [x, true])], file);
+    assert.deepEqual(stati, [['carico', false], ...['da_pagare', 'spento', 'pagata', 'verifica', 'persa', 'attesa', 'annullata', 'passata', 'niente', 'errore'].map((x) => [x, true])], file);
     for (const [f, testo] of altrove) assert.ok(!testo.includes(`"${via}"`) && !testo.includes(sito.url + via), `${f} porta a ${via}`);
   }
 });

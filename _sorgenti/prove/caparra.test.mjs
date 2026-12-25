@@ -24,7 +24,11 @@ const VERA = ['rk', 'live', 'Finta'.repeat(5)].join('_');
 const DI_PROVA = ['rk', 'test', 'Finta'.repeat(5)].join('_');
 const LINK = Object.fromEntries(Object.entries(CASE).map(([id, c]) => [c.variabile, finto(id)]));
 const ENV = { ...LINK, CHIAVE_STRIPE: VERA };
-const json = (corpo, status = 200) => new Response(JSON.stringify(corpo), { status });
+const json = (corpo, status = 200, headers = {}) => new Response(JSON.stringify(corpo), { status, headers });
+/** Al posto della memoria di Vercel, una per ogni prova */
+const ricordi = () => { const m = new Map(); return { leggi: async (k) => m.get(k) ?? null, scrivi: async (k, v) => { m.set(k, v); } }; };
+/** Le pagine aperte per gli ospiti, senza quella che il controllo apre e chiude da sé */
+const vere = (m) => m.sessioni.filter((x) => !/-0{8}-/.test(x.client_reference_id));
 
 /** Uno Stripe e un'app finti. `guasti.stripe` e `guasti.app` sono funzioni che, per una certa richiesta, danno una risposta sbagliata */
 function mondo(guasti = {}) {
@@ -41,7 +45,7 @@ function mondo(guasti = {}) {
     if (guasto) return guasto;
     const { pathname, searchParams: q } = new URL(u);
     const [id, azione] = pathname.split('/').slice(4);
-    if (o.method === 'GET' && !id) return json({ data: [...sessioni].reverse().filter((x) => !q.get('status') || x.status === q.get('status')).filter((x) => x.created >= Number(q.get('created[gte]') ?? 0)) });
+    if (o.method === 'GET' && !id) return json({ data: [...sessioni].reverse().filter((x) => !q.get('status') || x.status === q.get('status')).filter((x) => x.created >= Number(q.get('created[gte]') ?? 0)).slice(0, Number(q.get('limit') ?? 10)) });
     if (id) {
       const x = sessioni.find((y) => y.id === id);
       if (!x) return json({ error: { type: 'invalid_request_error', code: 'resource_missing' } }, 404);
@@ -55,7 +59,7 @@ function mondo(guasti = {}) {
     if (gia.has(ripeti)) return json(gia.get(ripeti));
     const x = {
       id: `cs_live_${createHash('md5').update(String(sessioni.length)).digest('hex')}`, status: 'open', payment_status: 'unpaid', amount_total: Number(campi['line_items[0][price_data][unit_amount]']),
-      client_reference_id: campi.client_reference_id, metadata: Object.fromEntries(Object.entries(campi).filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v])),
+      client_reference_id: campi.client_reference_id, customer_email: campi.customer_email ?? null, metadata: Object.fromEntries(Object.entries(campi).filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v])),
       created: Math.floor(Date.now() / 1000), expires_at: Number(campi.expires_at), url: `https://checkout.stripe.com/c/pay/${sessioni.length + 1}`, campi,
     };
     sessioni.push(x);
@@ -68,14 +72,14 @@ function mondo(guasti = {}) {
     const [, link, id] = /^(.*)\/richiesta\/(.*)$/.exec(u) ?? [];
     if (!link) return u.endsWith('/richiesta') ? json({}, 405) : json({ versione: 1, appartamento: CASE[Object.keys(CASE).find((c) => finto(c) === u)].nome, aggiornato_il: new Date().toISOString(), valuta: 'EUR', notti: Array.from({ length: 400 }, (_, i) => ({ data: fra(i), stato: 'libera', prezzo: 100 })) });
     const p = prenotazioni.get(id);
-    if (!p || finto(p.casa) !== link) return json({ error: 'Prenotazione non trovata.' }, 404);
+    if (!p || (p.senzaRiga && o.method !== 'POST')) return json({ error: 'Prenotazione non trovata.' }, 404);
     if (o.method === 'POST') {
       const c = JSON.parse(o.body);
-      if (!p.pagata) { Object.assign(p, { pagata: c.il, caparra: c.importo }); avvisi.push({ casa: p.casa, ...c }); }
+      if (!p.carta) { Object.assign(p, { pagata: c.il, caparra: c.importo, carta: true }); avvisi.push({ casa: p.casa, ...c }); }
       return json({ segnata: true });
     }
     const { arrivo, partenza, totale, caparra, pagata, email } = p;
-    return json({ stato: p.stato, arrivo, partenza, totale, caparra, pagata, email });
+    return json({ appartamento: p.appartamento ?? CASE[p.casa].nome, stato: p.stato, arrivo, partenza, totale, caparra, pagata, email });
   };
   const chiama = async (u, o = {}) => {
     u = String(u);
@@ -128,7 +132,7 @@ test('si paga il 30%, in euro, su una pagina di Stripe che dice tutto nella ling
   assert.deepEqual(Object.fromEntries(['mode', 'payment_method_types[0]', 'line_items[0][quantity]', 'line_items[0][price_data][currency]', 'line_items[0][price_data][unit_amount]', 'locale', 'customer_email', 'payment_intent_data[receipt_email]', 'client_reference_id', 'success_url', 'cancel_url', 'expires_at'].map((k) => [k, c[k]])), {
     mode: 'payment', 'payment_method_types[0]': 'card', 'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': '93000',
     locale: 'en', customer_email: 'anna@example.com', 'payment_intent_data[receipt_email]': 'anna@example.com', client_reference_id: `attico-${p.id}`,
-    success_url: `${torna}?s={CHECKOUT_SESSION_ID}#attico-${p.id}`, cancel_url: `${torna}#attico-${p.id}`, expires_at: String(Date.parse('2027-03-10T17:00:00Z') / 1000),
+    success_url: `${torna}?s={CHECKOUT_SESSION_ID}#attico-${p.id}`, cancel_url: `${torna}#attico-${p.id}`, expires_at: String(Date.parse('2027-03-10T16:00:00Z') / 1000),
   });
   assert.equal(c['line_items[0][price_data][product_data][name]'], 'Deposit for Attico Vista Mare, Alghero');
   assert.match(c['line_items[0][price_data][product_data][description]'], /^August 1\s–\s8, 2027, 7 nights\. The balance, €2,171\.50, is due when you arrive\.$/);
@@ -139,7 +143,7 @@ test('si paga il 30%, in euro, su una pagina di Stripe che dice tutto nella ling
 test('le parole su Stripe: quelle giuste per una caparra, con l’ultimo giorno per disdire', () => {
   const parola = { en: 'deposit', it: 'caparra', de: 'Anzahlung', fr: 'arrhes', es: 'señal' };
   const adesso = Date.parse('2027-03-10T14:40:00Z');
-  const di = (l, arrivo, altro = {}) => parole('sea', { arrivo, partenza: aIso(daIso(arrivo) + 3), totale: 600, caparra: 180, ...altro }, l, adesso);
+  const di = (l, arrivo, altro = {}) => parole({ nome: 'Sea Suite', arrivo, partenza: aIso(daIso(arrivo) + 3), totale: 600, caparra: 180, ...altro }, l, adesso);
   for (const l of LINGUE) {
     const x = di(l, '2027-06-10');
     assert.ok(x.cosa.toLowerCase().includes(parola[l].toLowerCase()) && x.cosa.includes('Sea Suite'), x.cosa);
@@ -151,7 +155,9 @@ test('le parole su Stripe: quelle giuste per una caparra, con l’ultimo giorno 
     assert.doesNotMatch(di(l, '2027-04-08').regola, /2027/, l);
     assert.doesNotMatch(di(l, '2027-06-10', { caparra: 600 }).dettagli, /\b0\b/, `${l}: se non resta niente non si parla del saldo`);
     assert.doesNotMatch(JSON.stringify(x), /accont|acompte|anticipo/i, l);
+    assert.doesNotMatch(di(l, '2027-06-28').dettagli, /\b0\d\b/, `${l}: a cavallo di due mesi`);
   }
+  assert.match(di('it', '2027-06-28').dettagli, /^28 giugno\s–\s1 luglio 2027, 3 notti\. Il saldo, 420\s€, si paga all’arrivo\.$/);
 });
 
 test('di pagine di pagamento ce n’è una sola per volta, anche con due clic insieme', async () => {
@@ -174,6 +180,28 @@ test('di pagine di pagamento ce n’è una sola per volta, anche con due clic in
   assert.equal((await m.va(p, { paga: true, lingua: 'de' })).indirizzo, 'https://checkout.stripe.com/c/pay/4');
 });
 
+test('due aperte nello stesso istante, o l’email corretta: alla volta dopo ne resta una sola, quella giusta', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_gemella0000', url: 'https://checkout.stripe.com/c/pay/gemella' });
+  assert.equal((await m.va(p, { paga: true })).esito, 'paga');
+  assert.equal(m.sessioni.filter((x) => x.status === 'open').length, 1);
+
+  Object.assign(m.prenotazioni.get(p.id), { email: 'anna.giusta@example.com' });
+  await m.va(p, { paga: true });
+  assert.deepEqual(m.sessioni.filter((x) => x.status === 'open').map((x) => x.customer_email), ['anna.giusta@example.com']);
+});
+
+test('una pagina aperta si ritrova anche se dopo ne sono state aperte altre venti', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  const { indirizzo } = await m.va(p, { paga: true });
+  for (let i = 0; i < 20; i++) m.sessioni.push({ ...m.sessioni[0], id: `cs_live_altra${i}`, client_reference_id: `sky-${randomUUID()}` });
+  assert.equal((await m.va(p, { paga: true })).indirizzo, indirizzo);
+  assert.equal(m.sessioni.length, 21);
+});
+
 test('se quella di prima non si chiude non se ne apre un’altra: può essere stata pagata in quell’istante', async () => {
   const guasti = {};
   const m = mondo(guasti);
@@ -193,7 +221,7 @@ test('chi ha pagato lo legge subito, e l’app lo sa una volta sola', async () =
   const [x] = m.sessioni;
   m.paga(x);
   const primo = await m.va(p, { s: x.id });
-  assert.deepEqual(primo, { esito: 'pagata', carta: true, arrivo: p.arrivo, partenza: p.partenza, totale: 990, caparra: 297, pagata: oggiARoma() });
+  assert.deepEqual(primo, { esito: 'pagata', carta: true, casa: 'sky', nome: 'Sky Suite', arrivo: p.arrivo, partenza: p.partenza, totale: 990, caparra: 297, pagata: oggiARoma() });
   assert.deepEqual(m.avvisi, [{ casa: 'sky', importo: 297, il: oggiARoma() }]);
   for (const altro of [{}, { s: x.id }, { paga: true }]) assert.equal((await m.va(p, altro)).esito, 'pagata');
   assert.deepEqual([m.avvisi.length, m.sessioni.length], [1, 1]);
@@ -214,18 +242,111 @@ test('se dopo il pagamento l’app è ferma, chi ha pagato lo legge lo stesso e 
   m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_altro', client_reference_id: 'maglietta-12' }, { ...m.sessioni[0], id: 'cs_live_niente', client_reference_id: null });
   guasti.app = () => json({}, 503);
   const [r, righe] = await registri(() => m.va(p, { s: m.sessioni[0].id }));
-  assert.deepEqual(r, { esito: 'pagata', carta: true, arrivo: p.arrivo, partenza: p.partenza, totale: 2746, caparra: 824, pagata: oggiARoma() });
+  assert.deepEqual(r, { esito: 'pagata', carta: true, nome: 'Fronte Mare', arrivo: p.arrivo, partenza: p.partenza, totale: 2746, caparra: 824, pagata: oggiARoma() });
   assert.match(righe.join('\n'), /pagata su Stripe, ma l'app non l'ha ancora segnata/);
-  assert.equal((await registri(() => ripassa({ env: ENV, chiama: m.chiama })))[0].esito, 'indietro');
+  const memoria = ricordi();
+  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
+  assert.equal((await controlla()).esito, 'indietro');
   assert.equal(m.avvisi.length, 0);
 
   guasti.app = null;
-  assert.deepEqual([await ripassa({ env: ENV, chiama: m.chiama }), await ripassa({ env: ENV, chiama: m.chiama })], [{ esito: 'ok' }, { esito: 'ok' }]);
+  assert.deepEqual([await controlla(), await controlla()], [{ esito: 'ok' }, { esito: 'ok' }]);
   assert.deepEqual(m.avvisi, [{ casa: 'fronte', importo: 824, il: oggiARoma() }]);
+
+  // la chiave non apre più pagine nuove, ma quelle già pagate l'app le deve sapere lo stesso
+  Object.assign(m.prenotazioni.get(p.id), { pagata: null, carta: false });
+  guasti.stripe = (metodo) => (metodo === 'POST' ? json({ error: { type: 'invalid_request_error' } }, 403) : null);
+  assert.equal((await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria: ricordi() })))[0].esito, 'permessi');
+  assert.equal(m.avvisi.length, 2);
+  guasti.stripe = null;
+
+  // la stessa caparra pagata due volte: i soldi in più vanno resi
+  m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_bis' });
+  const due = await controlla();
+  assert.deepEqual(due, { esito: 'ok', casi: [{ che: 'doppia', casa: 'fronte', codice: due.casi[0].codice, il: oggiARoma() }] });
+  assert.match(due.casi[0].codice, /^[0-9a-f]{8}$/);
+  assert.deepEqual(await controlla(), due, 'il codice resta lo stesso: la segnalazione è una');
+  assert.equal(m.avvisi.length, 2);
+  m.sessioni.pop();
 
   // nell'app non c'è più: ci vuole una persona
   m.prenotazioni.delete(p.id);
-  assert.equal((await registri(() => ripassa({ env: ENV, chiama: m.chiama })))[0].esito, 'persa');
+  assert.deepEqual((await controlla()).casi.map((x) => x.che), ['persa']);
+});
+
+test('il controllo guarda tre giorni indietro, e il giorno del pagamento è quello italiano', async () => {
+  const m = mondo();
+  const adesso = Date.parse('2027-07-02T10:00:00Z');
+  for (const quando of ['2027-06-29T09:00:00Z', '2027-06-29T11:00:00Z', '2027-06-30T22:30:00Z']) {
+    const p = m.prenota({ arrivo: '2027-08-01', partenza: '2027-08-08' });
+    await m.va(p, { paga: true }, { adesso });
+    m.paga(Object.assign(m.sessioni.at(-1), { created: Date.parse(quando) / 1000 }));
+  }
+  await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria: ricordi(), adesso }));
+  assert.deepEqual(m.avvisi.map((x) => x.il).sort(), ['2027-06-29', '2027-07-01'], 'quella di tre giorni e un’ora fa no; quella di mezzanotte e mezza è del giorno dopo');
+});
+
+test('una caparra si dice all’app una volta sola: se Federico toglie la riga non torna da sola, ma lo si segnala', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.paga(m.sessioni[0]);
+  const memoria = ricordi();
+  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
+  await controlla();
+  assert.equal(m.avvisi.length, 1);
+  Object.assign(m.prenotazioni.get(p.id), { senzaRiga: true, carta: false, pagata: null });
+  assert.deepEqual([await controlla(), await controlla()].map((r) => r.casi.map((x) => x.che)), [['persa'], ['persa']]);
+  assert.equal(m.avvisi.length, 1, 'nessun altro avviso, e la riga non è tornata');
+  assert.equal(m.prenotazioni.get(p.id).pagata, null);
+});
+
+test('una volta al giorno si prova ad aprire una pagina vera, e la si chiude subito', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  const memoria = ricordi();
+  const controlla = async (altro) => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria, ...altro })))[0];
+  assert.deepEqual([await controlla(), await controlla()], [{ esito: 'ok' }, { esito: 'ok' }]);
+  assert.deepEqual(m.sessioni.map((x) => [x.status, x.amount_total, x.client_reference_id]), [['expired', 30000, 'fronte-00000000-0000-0000-0000-000000000000']]);
+  assert.equal((await controlla({ env: { ...ENV, CHIAVE_STRIPE: `${VERA}2` } })).esito, 'ok');
+  assert.equal(m.sessioni.length, 1, 'nella stessa ora Stripe ridà quella di prima');
+  assert.equal(m.chieste.filter(([k, u]) => k === 'POST' && u.endsWith('/sessions')).length, 2, 'con una chiave nuova si riprova');
+
+  // finché non si apre si riprova ogni volta, e si dice perché
+  const altra = { env: { ...ENV, CHIAVE_STRIPE: `${VERA}3` } };
+  guasti.stripe = (metodo) => (metodo === 'POST' ? json({ error: { type: 'invalid_request_error', code: 'account_invalid', message: 'Your account cannot currently make live charges.' } }, 400) : null);
+  assert.deepEqual([await controlla(altra), await controlla(altra)], Array(2).fill({ esito: 'chiusa', perche: '400 invalid_request_error account_invalid' }));
+  guasti.stripe = (metodo) => (metodo === 'POST' ? json({ error: { type: 'invalid_request_error', message: `The key ${VERA} needs 'rak_product_write'` } }, 403) : null);
+  assert.deepEqual(await controlla(altra), { esito: 'permessi', perche: '403 invalid_request_error rak_product_write' });
+  guasti.stripe = (metodo) => (metodo === 'POST' ? json({}, 503) : null);
+  assert.equal((await controlla(altra)).esito, 'riprova');
+  guasti.stripe = (metodo, u, campi) => (campi['branding_settings[font_family]'] ? json({ error: { type: 'invalid_request_error', param: 'branding_settings[font_family]' } }, 400) : null);
+  assert.deepEqual([await controlla(altra), await controlla(altra)], Array(2).fill({ esito: 'semplice', perche: '400 invalid_request_error branding_settings[font_family]' }));
+  assert.equal(vere(m).length, 0);
+});
+
+test('se Stripe ripete un errore di prima, chi riprova arriva lo stesso a pagare', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  const p = m.prenota();
+  const errori = new Map();
+  let guasto = true;
+  // come fa Stripe: per un giorno la stessa domanda ha la stessa risposta, anche se era un errore
+  guasti.stripe = (metodo, u, campi) => {
+    if (metodo !== 'POST' || !u.endsWith('/sessions')) return null;
+    const k = m.chieste.at(-1)[2].headers['idempotency-key'];
+    if (errori.has(k)) return json({ error: { type: 'api_error' } }, errori.get(k), { 'idempotent-replayed': 'true' });
+    if (!guasto) return null;
+    errori.set(k, guasto === true ? 500 : guasto);
+    return json({ error: { type: 'api_error' } }, errori.get(k));
+  };
+  for (const codice of [500, 403]) {
+    guasto = codice;
+    assert.equal((await registri(() => m.va(p, { paga: true })))[0].esito, codice === 403 ? 'spento' : 'errore');
+  }
+  guasto = false;
+  assert.equal((await registri(() => m.va(p, { paga: true })))[0].esito, 'paga');
+  assert.equal(m.sessioni.length, 1);
 });
 
 test('ogni situazione ha la sua pagina, e si paga solo quando ha senso', async () => {
@@ -247,7 +368,6 @@ test('ogni situazione ha la sua pagina, e si paga solo quando ha senso', async (
 
   const p = m.prenota();
   assert.equal(await esito({ ...p, id: randomUUID() }), 'niente');
-  assert.equal(await esito({ ...p, casa: 'sea' }), 'niente', 'il codice vale solo per la sua casa');
   assert.equal(await esito(p, { paga: true }, { env: LINK }), 'spento');
   for (const codice of [401, 403]) {
     guasti.stripe = () => json({ error: { type: 'x', message: `no ${VERA}` } }, codice);
@@ -270,6 +390,132 @@ test('chi ha pagato e poi vede annullare la prenotazione non legge «ci vediamo 
   m.prenotazioni.get(p.id).stato = 'annullata';
   assert.equal((await m.va(p, { s: m.sessioni[0].id })).esito, 'annullata');
   assert.equal(m.avvisi.length, 1, 'ma l’app deve sapere che i soldi sono arrivati');
+});
+
+test('finito il soggiorno la casa non aspetta più nessuno', async () => {
+  const m = mondo();
+  const p = m.prenota({ arrivo: fra(-7), partenza: fra(0), pagata: fra(-60) });
+  assert.equal((await m.va(p)).esito, 'pagata', 'il giorno della partenza sì');
+  Object.assign(m.prenotazioni.get(p.id), { partenza: fra(-1) });
+  assert.equal((await m.va(p)).esito, 'passata');
+});
+
+test('spostata in un’altra casa, il link già mandato vale ancora e parla di quella giusta', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  const link = { ...p, casa: 'fronte' };
+  Object.assign(m.prenotazioni.get(p.id), { casa: 'sopra' });
+  assert.deepEqual([(await m.va(link)).casa, (await m.va(link)).nome], ['sopra', 'Sopra il Mare']);
+  assert.equal((await m.va(link, { paga: true })).esito, 'paga');
+  assert.deepEqual(m.sessioni.map((x) => [x.status, x.campi['line_items[0][price_data][product_data][name]'], x.client_reference_id]), [
+    ['expired', 'Caparra per Fronte Mare, Alghero', `fronte-${p.id}`], ['open', 'Caparra per Sopra il Mare, Alghero', `fronte-${p.id}`]]);
+  m.paga(m.sessioni[1]);
+  assert.equal((await m.va(link, { s: m.sessioni[1].id })).nome, 'Sopra il Mare');
+  assert.equal(m.avvisi[0].casa, 'sopra');
+  // una casa di Federico che sul sito non c'è: il nome è quello dell'app, la foto nessuna
+  Object.assign(m.prenotazioni.get(p.id), { appartamento: 'Trilocale Centro' });
+  assert.deepEqual([(await m.va(link)).casa, (await m.va(link)).nome], ['', 'Trilocale Centro']);
+});
+
+test('chi torna dopo aver pagato non legge mai di pagare ancora', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  const [x] = m.sessioni;
+  m.paga(x);
+  for (const codice of [500, 403]) {
+    guasti.stripe = () => json({}, codice);
+    assert.equal((await registri(() => m.va(p, { s: x.id })))[0].esito, 'verifica', codice);
+  }
+  // una risposta su due: se l'elenco la dà per pagata basta quello, se non ne sa niente non gli si chiede di pagare
+  const stripeGiu = guasti.stripe;
+  guasti.stripe = (metodo, u) => (u.endsWith(x.id) ? json({}, 503) : null);
+  assert.equal((await registri(() => m.va(p, { s: x.id })))[0].esito, 'pagata');
+  Object.assign(m.prenotazioni.get(p.id), { pagata: null, carta: false });
+  const tutte = m.sessioni.splice(0);
+  assert.equal((await registri(() => m.va(p, { s: x.id })))[0].esito, 'verifica');
+  m.sessioni.push(...tutte);
+  guasti.stripe = stripeGiu;
+  // o se intanto la chiave è stata tolta
+  assert.equal((await registri(() => m.va(p, { s: x.id }, { env: LINK })))[0].esito, 'verifica');
+  guasti.app = () => json({}, 503);
+  assert.equal((await registri(() => m.va(p, { s: x.id })))[0].esito, 'verifica');
+  Object.assign(guasti, { stripe: null, app: null });
+  assert.equal((await m.va(p, { s: x.id })).esito, 'pagata');
+
+  // la prenotazione intanto è stata tolta dall'app: non c'è nessuna casa che aspetta
+  m.prenotazioni.delete(p.id);
+  const [r] = await registri(() => m.va(p, { s: x.id }));
+  assert.deepEqual([r.esito, r.nome, r.arrivo, r.caparra], ['persa', 'Fronte Mare', p.arrivo, 824]);
+});
+
+test('due pagine aperte nello stesso istante: tornando dopo averne pagata una, l’altra si chiude', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_gemella0000', url: 'https://checkout.stripe.com/c/pay/gemella' });
+  m.paga(m.sessioni[0]);
+  assert.equal((await m.va(p, { s: m.sessioni[0].id })).esito, 'pagata');
+  assert.deepEqual(m.sessioni.map((x) => x.status), ['complete', 'expired']);
+});
+
+test('se nell’app manca proprio la pagina delle caparre, nessuna prenotazione è sparita', async () => {
+  const guasti = {};
+  const m = mondo(guasti);
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.paga(m.sessioni[0]);
+  // quello che risponde Next quando una pagina non c'è
+  guasti.app = () => new Response('<!DOCTYPE html><title>404: This page could not be found.</title>', { status: 404, headers: { 'content-type': 'text/html' } });
+  const [r, righe] = await registri(() => m.va(p, { s: m.sessioni[0].id }));
+  assert.deepEqual([r.esito, r.nome, r.caparra], ['pagata', 'Fronte Mare', 824], 'chi ha pagato lo legge');
+  assert.match(righe.join('\n'), /l'app non l'ha ancora segnata \(manca la pagina delle caparre\)/);
+  assert.equal((await registri(() => m.va(m.prenota())))[0].esito, 'errore', 'chi deve pagare può riprovare');
+  const memoria = ricordi();
+  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
+  assert.deepEqual(await controlla(), { esito: 'assente' }, 'nessun caso da rimborsare');
+  assert.equal(m.avvisi.length, 0);
+  guasti.app = null;
+  assert.deepEqual(await controlla(), { esito: 'ok' });
+  assert.equal(m.avvisi.length, 1, 'quando la pagina torna si recupera');
+});
+
+test('una caparra già detta che torna «da pagare» si ridice: i soldi ci sono', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.paga(m.sessioni[0]);
+  const memoria = ricordi();
+  const controlla = async () => (await registri(() => ripassa({ env: ENV, chiama: m.chiama, memoria })))[0];
+  await controlla();
+  // una scheda dell'app aperta da prima, salvata dopo: il link è tornato al posto della caparra pagata
+  Object.assign(m.prenotazioni.get(p.id), { pagata: null, carta: false });
+  assert.deepEqual([await controlla(), await controlla()], [{ esito: 'ok' }, { esito: 'ok' }]);
+  assert.equal(m.avvisi.length, 2);
+  assert.equal((await m.va(p)).esito, 'pagata');
+});
+
+test('pagata con un bonifico, annullata o tolta: la pagina di Stripe rimasta aperta si chiude', async () => {
+  for (const [cambia, atteso] of [[{ pagata: fra(0) }, 'pagata'], [{ stato: 'annullata' }, 'annullata'], [{ stato: 'in_attesa' }, 'attesa'], [null, 'niente']]) {
+    const m = mondo();
+    const p = m.prenota();
+    await m.va(p, { paga: true });
+    if (cambia) Object.assign(m.prenotazioni.get(p.id), cambia); else m.prenotazioni.delete(p.id);
+    assert.equal((await m.va(p)).esito, atteso);
+    assert.equal(m.sessioni[0].status, 'expired', atteso);
+  }
+});
+
+test('se il bonifico era già segnato e poi arriva anche la carta, l’app lo sa subito', async () => {
+  const m = mondo();
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.prenotazioni.get(p.id).pagata = fra(-1);
+  m.paga(m.sessioni[0]);
+  assert.equal((await m.va(p, { s: m.sessioni[0].id })).esito, 'pagata');
+  assert.deepEqual(m.avvisi, [{ casa: 'fronte', importo: 824, il: oggiARoma() }]);
 });
 
 test('un guasto passeggero si riprova una volta, un’email scritta male non ferma il pagamento', async () => {
@@ -368,7 +614,10 @@ test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando se
     [DI_PROVA, null, 500, /È QUELLA DI PROVA/],
     [VERA, no(401, `Invalid API Key provided: ${VERA}`), 500, /NON ACCETTA PIÙ LA CHIAVE/],
     [VERA, scrive, 500, /MANCA UN PERMESSO \(403 invalid_request_error rak_checkout_session_write\)/],
-  ]) {
+    [VERA, (metodo) => (metodo === 'POST' ? no(403, `Having the 'rak_product_write' permission would allow this request to continue`)() : null), 500, /rak_product_write\)\. Su Stripe apri la chiave e dai «Scrittura» a «Products»\./],
+    [VERA, (metodo) => (metodo === 'POST' ? no(400)() : null), 500, /NON APRE LA PAGINA DI PAGAMENTO \(400 invalid_request_error\)/],
+    [VERA, (metodo, u, campi) => (campi.locale && campi['custom_text[submit][message]'] ? no(400)() : null), 200, /si paga, ma Stripe non accetta la pagina completa \(400 invalid_request_error\)/],
+  ].map(([k, ...x], i) => [k === VERA ? `${VERA}${i}` : k, ...x])) { // ogni volta una chiave mai vista: di quelle buone il sito si ricorda
     const m = mondo({ stripe });
     const [, righe] = await inLinea(m, { ...LINK, CHIAVE_STRIPE: chiave }, async (vai) => {
       const r = await vai('/api/stato');
@@ -379,4 +628,46 @@ test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando se
     });
     assert.ok(!righe.join().includes(VERA));
   }
+
+  // un pagamento da guardare a mano: lo dice, con un codice e nient'altro, e il resto del sito resta «tutto bene»
+  const guasti = {};
+  const m = mondo(guasti);
+  const p = m.prenota();
+  await m.va(p, { paga: true });
+  m.paga(m.sessioni[0]);
+  m.prenotazioni.delete(p.id);
+  await inLinea(m, { ...LINK, CHIAVE_STRIPE: `${VERA}caso` }, async (vai) => {
+    const r = await vai('/api/stato');
+    const x = await r.text();
+    assert.equal(r.status, 200);
+    assert.match(x, /Caparra con la carta: tutto bene\.\nDA GUARDARE \(caso [0-9a-f]{8}\): la caparra pagata con la carta il \d+ [a-z]+ nell'app non risulta: .* Cercala su Stripe e, se serve, rimborsala\.\n$/);
+    for (const y of [p.id, 'cs_live', '824', 'anna@']) assert.ok(!x.includes(y), y);
+  });
+
+  // se il link di quella casa è stato cambiato non è sparita la prenotazione: a dirlo è la riga della casa
+  guasti.app = (metodo, u) => (u.startsWith(LINK[CASE.fronte.variabile]) ? json({ error: 'Non trovato.' }, 404) : null);
+  await inLinea(m, { ...LINK, CHIAVE_STRIPE: `${VERA}cambiato` }, async (vai) => {
+    const r = await vai('/api/stato');
+    const x = await r.text();
+    assert.equal(r.status, 500);
+    assert.match(x, /Alghero Fronte Mare: IL LINK NON VALE PIÙ/);
+    assert.ok(!x.includes('DA GUARDARE'), x);
+    // con qualcosa in coda all'indirizzo la memoria di Vercel non vale: si torna a quello giusto, senza disturbare l'app
+    const chieste = m.chieste.length;
+    const altra = await vai('/api/stato?x=1', { redirect: 'manual' });
+    assert.deepEqual([altra.status, altra.headers.get('location'), m.chieste.length], [308, '/api/stato', chieste]);
+  });
+});
+
+test('/api/stato: chi la apre di continuo non toglie il posto agli ospiti', async () => {
+  const m = mondo();
+  await inLinea(m, { ...LINK, CHIAVE_STRIPE: '' }, async (vai) => {
+    let r;
+    for (let i = 0; i < 40 && r?.status !== 429; i++) r = await vai('/api/stato', { headers: { 'x-real-ip': '198.51.100.77' } });
+    assert.equal(r.status, 429);
+    const chieste = m.chieste.length;
+    await vai('/api/stato', { headers: { 'x-real-ip': '198.51.100.77' } });
+    assert.equal(m.chieste.length, chieste);
+    assert.equal((await vai('/api/stato', { headers: { 'x-real-ip': '198.51.100.78' } })).status, 200, 'gli altri sì');
+  });
 });
