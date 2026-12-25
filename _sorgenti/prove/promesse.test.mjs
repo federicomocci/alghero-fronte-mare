@@ -96,6 +96,32 @@ test('tre notti è il minimo, e chi ne vuole meno trova a chi scrivere, in ogni 
   }
 });
 
+test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {
+  const T = {};
+  for (const l of LINGUE) new Function('T', 'D', leggi(`_sorgenti/parole/${l}.js`))(T, { regole: regolePrezzo });
+  const chiavi = Object.keys(T.en).sort();
+  for (const l of LINGUE) {
+    assert.deepEqual(Object.keys(T[l]).sort(), chiavi, l);
+    assert.deepEqual(Object.keys(T[l].errori), ['nome', 'email', 'telefono'], l);
+    assert.match(T[l].rispondeA('anna@example.com'), /Federico[\s\S]*<b>anna@example\.com<\/b>/, l);
+    assert.match(T[l].rispondeA(''), /Federico/, l);
+    for (const k of ['fallita', 'moduloProva', 'cambiata', 'inviata', 'nonAncora']) assert.ok(T[l][k].length > 8, `${l}: ${k}`);
+    assert.match(T[l].fallita, /WhatsApp/, `${l}: se non parte deve dire dove scrivere`);
+  }
+});
+
+test('la privacy racconta il modulo com’è', () => {
+  for (const { file } of pagine.filter((p) => p.k === 'privacy')) {
+    const h = leggi(file);
+    for (const x of ['ToDo Host', 'Supabase', 'Resend', 'Apple', 'Google']) assert.ok(h.includes(x), `${file}: manca ${x}`);
+  }
+  const vercel = JSON.parse(leggi('vercel.json'));
+  assert.deepEqual(vercel.regions, ['arn1'], 'la pagina dice che il server è a Stoccolma');
+  const s = leggi('_sorgenti/sito.js');
+  assert.match(s, /const M = \{ email: '', telefono: '', testo: '' \};/);
+  assert.match(s, /const fermo = \(\) => \(\{ \.\.\.S,/, 'nella memoria del browser va S, dove email, telefono e messaggio non ci sono');
+});
+
 test('la chiave per Bing è la stessa nel file pubblico e nell’avviso', () => {
   const chiave = (leggi('.github/workflows/avviso-motori.yml').match(/CHIAVE: ([0-9a-f]{32})\n/) || [])[1];
   assert.ok(chiave);

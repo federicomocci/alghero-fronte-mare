@@ -105,12 +105,12 @@ const datiPer = (ls) => ({
   mesi: solo(ls, (l) => MESI[l]),
   stagione: mesi.map((m) => [m.mare, m.aria]),
   consigli: solo(ls, (l) => consigli[l]),
-  link: solo(ls, (l) => ({ prenota: S[l].vai('prenota'), ...Object.fromEntries(case_.map((c) => [c.id, S[l].vai(c.id)])) })),
+  link: solo(ls, (l) => ({ prenota: S[l].vai('prenota'), privacy: S[l].vai('privacy'), ...Object.fromEntries(case_.map((c) => [c.id, S[l].vai(c.id)])) })),
   icone: { prec: icone.prec, succ: icone.succ, whatsapp: icone.whatsapp },
   ...(art
     // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026
     ? { guida: [...temi, gite, famiglie].map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
-    : { api: '/api/prezzi', apiCambio: '/api/cambio', ga: sito.ga }),
+    : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', ga: sito.ga }),
 });
 
 /** Via i commenti e i rientri: nel sorgente servono, a chi visita il sito no */

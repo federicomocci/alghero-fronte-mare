@@ -8,8 +8,8 @@ Il sito è in linea dal 25 dicembre 2026. Quello che arriva su `main` Vercel lo 
 
 Prima di unire una modifica a `main`:
 
-1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case.
-2. Se hai toccato il calendario o la richiesta, provane una dal telefono: date, casa, totale, messaggio.
+1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case e per il modulo delle richieste.
+2. Se hai toccato il calendario o la richiesta, provane una dal telefono: date, casa, totale, messaggio. Anche dall'anteprima il modulo scrive nell'app vera: dopo la prova rifiuta la richiesta, così le notti tornano libere.
 
 Per tornare indietro: su Vercel, nella pagina del progetto, «Instant Rollback» riporta alla pubblicazione subito prima; con il piano gratuito non si va oltre. Il sito vecchio è il commit `69d1e1f`: per rimetterlo si riportano i suoi file su `main`.
 
@@ -26,7 +26,7 @@ Google non usa IndexNow: per lui c'è [Google Search Console](https://search.goo
 
 ## I prezzi
 
-Ogni casa ha un link segreto dell'app, che dà le notti libere e il prezzo pieno di Airbnb. Lo legge solo il server del sito: il link non compare nelle pagine, nelle risposte né nei registri.
+Ogni casa ha un link segreto dell'app, che dà le notti libere e il prezzo pieno di Airbnb, e che riceve le richieste del modulo. Lo usa solo il server del sito: il link non compare nelle pagine, nelle risposte né nei registri.
 
 **Lo sconto del 10% si toglie qui, e solo qui.** L'app deve continuare a dare il prezzo pieno, altrimenti lo sconto si conta due volte. Per cambiarlo: `SCONTO` in `api/_prezzi.mjs` e `regolePrezzo.sconto` in `_sorgenti/dati.mjs` (una prova controlla che siano uguali). Lo sconto da sette notti in su, il minimo di notti e l'acconto sono in `regolePrezzo`.
 
@@ -66,6 +66,27 @@ In tutti i casi le date si possono scegliere e la richiesta parte lo stesso.
 
 Quelli che leggono Google e gli assistenti AI stanno in `_sorgenti/prezzi-base.json`. La pagina li corregge da sola quando si apre, ma ogni tanto conviene rifarli, per esempio a inizio stagione: le istruzioni sono all'inizio di `_sorgenti/leggi-prezzi.mjs`.
 
+## Il modulo delle richieste
+
+Scelte date e casa, il primo pulsante è WhatsApp. Sotto c'è il modulo: nome, email e, se servono, telefono e messaggio. Chi lo invia non prenota e non paga: la richiesta arriva nell'app, che manda una notifica sul telefono di Federico. Si conferma o si rifiuta da lì.
+
+Il browser parla solo con il server del sito (`api/richiesta.mjs`), che usa lo stesso link segreto dei prezzi con `/richiesta` in fondo. Prima di passarla rilegge prezzi e notti e rifà il conto:
+
+| Che cosa succede | Che cosa vede chi scrive |
+| --- | --- |
+| Tutto bene, anche al secondo tentativo dopo una risposta persa | «Richiesta inviata», con l'indirizzo a cui arriverà la risposta |
+| Nel frattempo è cambiato il prezzo, o una notte è stata presa | La situazione di adesso. Non è partito niente |
+| L'app non risponde, o ne sono arrivate troppe | «Non è partita», con WhatsApp ed email già scritti: niente si perde |
+
+Finché Federico non risponde, le notti chieste sul sito risultano occupate, su Airbnb e Booking no.
+
+- **Fronte Mare e Sopra il Mare insieme** diventano due richieste, una per casa, e in tutte e due c'è scritto che vanno insieme.
+- **Il modulo non compare**, e resta il pulsante dell'email, per chi arriva oggi, per più di 90 notti, per due case con un adulto solo e quando la casa non si legge dall'app.
+- **Quanti posti letto** ha ogni casa è scritto due volte, in `CASE` in `api/_prezzi.mjs` e in `_sorgenti/dati.mjs`: una prova controlla che siano uguali. Anche nell'app il massimo di ospiti deve essere almeno quello, altrimenti le richieste più numerose non passano.
+- **Nei registri di Vercel** le righe `[richiesta]` dicono perché una non è partita, senza nomi, email o link.
+- **Le funzioni girano a Stoccolma** (`regions` in `vercel.json`), dove stanno l'app e i suoi dati. È scritto anche nella pagina sulla privacy.
+- **Se si cambia l'app**, la pagina che riceve le richieste deve restarci. Se sparisce, `/api/stato` lo dice e il mattino dopo arriva l'avviso di GitHub.
+
 ## Come si cambia il sito
 
 I file `.html`, `script/`, `sitemap.xml`, `llms.txt` e `llms-full.txt` li scrive un programma: non modificarli a mano. Si cambia un sorgente e poi:
@@ -84,7 +105,8 @@ Serve solo Node 18 o più recente, senza installare niente.
 | parole del calendario e messaggio per Federico | `_sorgenti/parole/` |
 | indirizzi delle pagine | `_sorgenti/lingue.mjs` e, per i rimandi dai vecchi, `vercel.json` |
 | aspetto | `_sorgenti/stile.css` |
-| calendario e richiesta | `_sorgenti/sito.js`, `_sorgenti/calcoli.mjs` |
+| calendario e modulo | `_sorgenti/sito.js`, `_sorgenti/calcoli.mjs` |
+| quello che il server fa con una richiesta | `api/richiesta.mjs` |
 | dati per Google e per gli assistenti AI | `_sorgenti/schema.mjs`, `_sorgenti/testi-ai.mjs` |
 | logo, foto, icone | `_sorgenti/logo/logo.py`, `_sorgenti/foto.py`, `_sorgenti/icone.mjs` |
 
@@ -126,7 +148,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
+Controllano il server dei prezzi e quello delle richieste con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
 
 ## Da tenere aggiornato
 

@@ -146,6 +146,13 @@ test('/api/stato: dice in chiaro che cosa fare, senza mostrare i link', async ()
   await conServer(stato, (u) => di(200, risposta(Object.values(CASE).find((c) => env[c.variabile] === u).nome))(), async (vai) => assert.equal((await vai('/api/stato')).status, 200));
 });
 
+test('/api/stato: se l\'app non sa ricevere le richieste del modulo lo dice, un guasto passeggero invece no', async () => {
+  const con = (codice) => (u) => (u.endsWith('/richiesta') ? di(codice, '') : di(200, risposta(Object.values(CASE).find((c) => env[c.variabile] === u).nome)))();
+  for (const [codice, esito, testo] of [[405, 200, /Modulo delle richieste: tutto bene\./], [503, 200, /tutto bene\.\n$/], [404, 500, /Modulo delle richieste: L'APP NON LO RICEVE/]]) {
+    await conServer(stato, con(codice), async (vai) => { const r = await vai('/api/stato'); assert.equal(r.status, esito, codice); assert.match(await r.text(), testo); });
+  }
+});
+
 test('/api/stato: un guasto passeggero, con una lettura buona di oggi, non fa scattare l\'avviso', async () => {
   const buona = (u) => di(200, risposta(Object.values(CASE).find((c) => env[c.variabile] === u).nome))();
   await conServer(prezzi, buona, async (vai) => { for (const id of Object.keys(CASE)) await vai(`/api/prezzi?casa=${id}`); });

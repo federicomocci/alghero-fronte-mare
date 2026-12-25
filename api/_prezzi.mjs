@@ -12,17 +12,19 @@
  */
 import { getCache } from '@vercel/functions';
 
-/** Per ogni casa: la variabile con il link e il nome che ha nell'app, per accorgersi di due link scambiati */
+/** Per ogni casa: la variabile con il link, il nome che ha nell'app, per accorgersi di due link scambiati, e i posti letto */
 export const CASE = {
-  fronte: { nome: 'Alghero Fronte Mare', variabile: 'PREZZI_FRONTE_MARE' },
-  sopra: { nome: 'Alghero Sopra il Mare', variabile: 'PREZZI_SOPRA_IL_MARE' },
-  sky: { nome: 'Orti 36 SKY Suite', variabile: 'PREZZI_SKY_SUITE' },
-  sea: { nome: 'Orti 36 SEA Suite', variabile: 'PREZZI_SEA_SUITE' },
-  attico: { nome: 'Attico Vista Mare', variabile: 'PREZZI_ATTICO' },
+  fronte: { nome: 'Alghero Fronte Mare', variabile: 'PREZZI_FRONTE_MARE', posti: 4 },
+  sopra: { nome: 'Alghero Sopra il Mare', variabile: 'PREZZI_SOPRA_IL_MARE', posti: 4 },
+  sky: { nome: 'Orti 36 SKY Suite', variabile: 'PREZZI_SKY_SUITE', posti: 2 },
+  sea: { nome: 'Orti 36 SEA Suite', variabile: 'PREZZI_SEA_SUITE', posti: 2 },
+  attico: { nome: 'Attico Vista Mare', variabile: 'PREZZI_ATTICO', posti: 6 },
 };
 
 /** L'app tiene il prezzo di Airbnb. Qui si prenota senza commissioni: il 10% in meno. */
 export const SCONTO = 0.1;
+/** Le altre regole del conto. Sono quelle di regolePrezzo in _sorgenti/dati.mjs, che qui non arriva: una prova controlla che siano uguali */
+export const REGOLE = { minNotti: 3, settimana: 10 };
 
 export const GIORNO = 24 * 60 * 60 * 1000;
 const FRESCA = 5 * 60 * 1000;
@@ -50,6 +52,23 @@ function nottiPerIlSito(elenco) {
   });
 }
 
+/** Il link segreto di una casa, se nella variabile ce n'è uno */
+export function linkDi(casa, env = process.env) {
+  const link = (env[CASE[casa].variabile] || '').trim();
+  return /^https:\/\/\S+\/[0-9a-f]{40}$/.test(link) ? link : null;
+}
+
+/** Il conto di un soggiorno, uguale a quello che fa la pagina: le notti sono tutte libere? E il totale, null se una non ha un prezzo */
+export function conto({ primo, notti }, arrivo, partenza) {
+  const da = (Date.parse(arrivo) - Date.parse(primo)) / GIORNO;
+  const n = (Date.parse(partenza) - Date.parse(arrivo)) / GIORNO;
+  const sue = da < 0 ? [] : notti.slice(da, da + n);
+  const libere = sue.length === n && !sue.includes(0);
+  if (!libere || sue.includes(null)) return { libere, totale: null };
+  const somma = sue.reduce((x, y) => x + y, 0);
+  return { libere, totale: somma - (n >= 7 ? Math.round((somma * REGOLE.settimana) / 100) : 0) };
+}
+
 /**
  * Chiede le notti all'app, adesso. Non lancia mai errori: dà
  *  - { esito: 'ok', risposta }
@@ -57,9 +76,9 @@ function nottiPerIlSito(elenco) {
  *  - { esito: 'link' | 'scambiato' | 'versione' | 'manca', trovato? }   serve una persona
  */
 export async function chiedi(casa, { env = process.env, chiama = fetch, adesso = Date.now } = {}) {
-  const { nome, variabile } = CASE[casa];
-  const link = (env[variabile] || '').trim();
-  if (!/^https:\/\/\S+\/[0-9a-f]{40}$/.test(link)) return { esito: 'manca' };
+  const { nome } = CASE[casa];
+  const link = linkDi(casa, env);
+  if (!link) return { esito: 'manca' };
 
   let r, dati;
   try {

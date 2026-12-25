@@ -1,5 +1,5 @@
-# Ogni mattina chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app.
-# Se un link è stato cambiato o disattivato apre una segnalazione in questo progetto (scheda Issues)
+# Ogni mattina chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app, e se l'app riceve le richieste del modulo.
+# Se qualcosa non va, per esempio un link cambiato o disattivato, apre una segnalazione in questo progetto (scheda Issues)
 # e la assegna al proprietario, così GitHub gli scrive anche se non segue il progetto.
 # Quando è tutto a posto la chiude da solo.
 # Nella segnalazione non compaiono i link. Parte solo dal ramo principale.
@@ -44,7 +44,7 @@ jobs:
             {
               if [ "$CODICE" = 500 ] && ! grep -qi '<html' risposta.txt; then sed 's/^/> /' risposta.txt; else echo "La pagina $STATO non ha risposto come doveva (codice $CODICE)."; fi
               echo
-              echo 'Intanto, per la casa che non si legge, il sito scrive «prezzo su richiesta» e le richieste arrivano lo stesso. Che cosa fare è scritto in LEGGIMI.md, alla voce «I prezzi».'
+              echo 'Intanto il sito resta aperto: per una casa che non si legge scrive «prezzo su richiesta», e se il modulo non arriva all’app propone WhatsApp ed email. Che cosa fare è scritto in LEGGIMI.md, alle voci «I prezzi» e «Il modulo delle richieste».'
             } > avviso.md
             gh issue create --title "$TITOLO" --body-file avviso.md --assignee "$GITHUB_REPOSITORY_OWNER" ||
               gh issue create --title "$TITOLO" --body-file avviso.md

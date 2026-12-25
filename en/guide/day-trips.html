@@ -36,7 +36,7 @@ font: 420 20px/1.52 Ysabeau,'Ysabeau ripiego',sans-serif;
 font-variant-numeric: lining-nums proportional-nums;font-synthesis: none;
 -webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overflow-wrap: break-word;
 }
-h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin: 0;padding: 0}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin: 0;padding: 0}
 ul,ol{list-style: none}
 img,svg{display: block}
 img{max-width: 100%;height: auto;background: var(--velo)}
@@ -355,13 +355,24 @@ transition: background-color .18s,color .18s;
 .spunta input:checked{background: var(--ink)}
 .spunta input:checked::after{content: '';width: 11px;height: 6px;border: solid #fff;border-width: 0 0 2px 2px;transform: translateY(-2px) rotate(-45deg)}
 .campo{display: block;margin-top: 14px;font-size: 17px;color: var(--ink2)}
-.campo input{display: block;width: 100%;min-height: 50px;border: 0;border-bottom: 1px solid var(--ink);padding: 6px 0;font-size: 21px;color: var(--ink);background: none}
-.campo input:focus{outline: 0;box-shadow: inset 0 -1px 0 var(--ink)}
+.campo :is(input,textarea){display: block;width: 100%;min-height: 50px;border: 0;border-bottom: 1px solid var(--ink);padding: 6px 0;font-size: 21px;color: var(--ink);background: none}
+.campo textarea{padding-block: 10px;line-height: 1.4;resize: vertical}
+.campo :is(input,textarea):focus{outline: 0;box-shadow: inset 0 -1px 0 var(--ink)}
+.campo-errore{margin-top: 7px;font-size: 17px;line-height: 1.4;font-weight: 520}
 .conto-invio{display: grid;gap: 10px;margin-top: 24px}
+.conto-invio .btn{padding-inline: 12px}
 .conto-invio + .piccolo{margin-top: 14px}
 .conto-chiedi{display: grid;gap: 14px;margin-top: 24px}
+.conto-modulo{margin-top: 28px;padding-top: 20px;border-top: 1px solid var(--filo)}
+.conto-modulo h4{font-size: 23px;line-height: 1.3;font-weight: 420}
+.conto-modulo > .btn{width: 100%;margin: 22px 0 14px}
+.btn[aria-disabled]{cursor: progress}
+.conto-altro{margin-top: 10px}
+.conto-altro .campo{margin-top: 6px}
+.conto-esito{margin-top: 22px;padding-top: 14px;border-top: 1px solid var(--ink)}
+.conto-esito .conto-invio{margin-top: 14px}
 .conto-testo{margin-top: 16px}
-.conto-testo summary{cursor: pointer;min-height: 44px;display: flex;align-items: center;font-size: 18px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
+:is(.conto-testo,.conto-altro) summary{cursor: pointer;min-height: 44px;display: flex;align-items: center;font-size: 18px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
 .conto-testo p{font-size: 18px;line-height: 1.45}
 .conto-testo [data-testo-msg]{border-left: 1px solid var(--ink);padding: 2px 0 2px 16px;white-space: pre-line}
 .avviso{border-top: 1px solid var(--ink);border-bottom: 1px solid var(--ink);padding: 14px 0;margin-bottom: 22px;font-size: 18px;line-height: 1.45}
@@ -703,6 +714,6 @@ html{scroll-behavior: smooth}
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Clear dates</button><a class="btn" href="/en/book" data-vedi>See the free homes</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Photos"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Close</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-en.js?v=cfaa3456cf" defer></script>
+<script src="/script/sito-en.js?v=36c96ad28d" defer></script>
 </body>
 </html>

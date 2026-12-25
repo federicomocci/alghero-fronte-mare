@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "regions": ["arn1"],
   "redirects": [
     {
       "source": "/foto-casa-del-professore/:path*",

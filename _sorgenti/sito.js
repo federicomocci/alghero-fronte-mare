@@ -37,7 +37,9 @@ const valutaDiCasa = () => {
   return VALUTE_LINGUA[l] || VALUTE_ZONA[ZONA.replace('Europe/', '')] || '';
 };
 
-const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, animali: false, nome: '', valuta: valutaDiCasa() };
+const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, animali: false, nome: '', valuta: valutaDiCasa(), chieste: [] };
+/** Quello che si scrive nel modulo resta solo finché la pagina è aperta: nella memoria del browser non ci va */
+const M = { email: '', telefono: '', testo: '' };
 const persone = () => S.adulti + S.bambini;
 const CHIAVE = 'afm-soggiorno';
 const fermo = () => ({ ...S, da: S.da === null ? null : aIso(S.da), a: S.a === null ? null : aIso(S.a) });
@@ -54,6 +56,7 @@ function riprendi(v) {
   if (typeof v.animali === 'boolean') S.animali = v.animali;
   if (typeof v.nome === 'string') S.nome = v.nome.slice(0, 60);
   if (v.valuta === '' || Object.values(VALUTE).includes(v.valuta)) S.valuta = v.valuta;
+  if (Array.isArray(v.chieste)) S.chieste = v.chieste.filter((x) => x && (x.casa === 'due' || casaDi[x.casa]) && data(x.da) !== null && data(x.a) > oggi && Number.isFinite(x.il)).map(({ casa, da: d, a: f, il }) => ({ casa, da: d, a: f, il })).slice(-6);
 }
 function salva() {
   try { localStorage.setItem(CHIAVE, JSON.stringify(fermo())); } catch { /* memoria non disponibile: si va avanti lo stesso */ }
@@ -97,7 +100,7 @@ async function carica(c) {
   }
 }
 function caricaTutte() {
-  return Promise.all(CASE.map((c) => carica(c.id).then(ridisegna))).then(() => { if (CASE.some((c) => stato[c.id] === 'ok')) letti = Date.now(); aggiornaPrezzi(); });
+  return Promise.all(CASE.map((c) => carica(c.id).then(ridisegnaAppena))).then(() => { if (CASE.some((c) => stato[c.id] === 'ok')) letti = Date.now(); aggiornaPrezzi(); });
 }
 
 /** I prezzi «da» scritti nelle pagine, rimessi a posto con quelli appena letti */
@@ -158,6 +161,9 @@ function vicineDi(o) {
   return r;
 }
 
+/** Le stesse notti chieste da poco: il sito le segna occupate, ma a occuparle è chi sta guardando. Se tornano libere, dopo un giorno si possono richiedere */
+const giaChiesta = (o) => S.chieste.some((x) => (x.casa === o.id || (x.casa === 'due' && DUE.case.includes(o.id))) && daIso(x.da) === S.da && daIso(x.a) === S.a && (Date.now() - x.il < GG || !aperta(o, S.da, S.a)));
+
 /* ------------------------------------------------------------- calendari e conto */
 
 const istanze = [];
@@ -171,7 +177,7 @@ function attiva(el) {
   const n0 = `s${++conta}`;
   const nodi = { cal: $('[data-cal]', el), guida: $('[data-guida]', el), azzera: $('[data-azzera]', el), avviso: $('[data-avviso]', el), nota: $('[data-nota]', el), conto: $('[data-conto]', el), lista: $('[data-lista]', el) };
   const hMese = foglio || casa ? 'h3' : 'h2'; // nella pagina delle prenotazioni i mesi vengono subito dopo il titolo
-  const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, breve: null, toccato: false };
+  const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, breve: null, toccato: false, aperti: [], invio: false, provato: false, esito: null };
   const opzioni = () => (casa ? [una(casa)] : opzioniPer(persone()));
   I.opzioni = opzioni;
   /** Dove si confrontano le case, il calendario mostra il prezzo più basso; scelta una casa mostra la sua, e torna con il conto accanto */
@@ -214,6 +220,7 @@ function attiva(el) {
     const colonna = (s) => (daDomenica && l === 'en' ? (s + 1) % 7 : s);
     const vuoti = colonna(parti(primo).s);
     const aspetta = S.da !== null && S.a === null;
+    const mia = S.da !== null && S.a !== null && os.length === 1 && giaChiesta(os[0]); // le notti appena chieste non si barrano a chi le ha chieste
     let celle = '<td></td>'.repeat(vuoti);
     let conPrezzo = false;
     for (let g = 1; g <= giorni; g++) {
@@ -226,7 +233,7 @@ function attiva(el) {
       const partenza = aspetta && n > S.da && os.some((o) => aperta(o, S.da, Math.max(n, S.da + MIN)));
       const capo = n === S.da || n === S.a;
       const dentro = S.da !== null && S.a !== null && n > S.da && n < S.a;
-      const pieno = min === 0 && !partenza && !capo;
+      const pieno = min === 0 && !partenza && !capo && !(mia && dentro);
       const corta = !passato && !pieno && !arrivo && !partenza && !capo && !dentro;
       if (min) conPrezzo = true;
       const cls = ['g', passato && 'passato', !passato && pieno && 'pieno', corta && 'no-qui', capo && 'capo', dentro && 'dentro'].filter(Boolean).join(' ');
@@ -244,16 +251,17 @@ function attiva(el) {
   }
 
   /** Cambia il contenuto senza far perdere il punto a chi usa la tastiera */
-  function metti(dove, html) {
+  function metti(dove, html, poi) {
     const f = document.activeElement;
     const k = f && dove.contains(f) ? (f.dataset.g ? `[data-g="${f.dataset.g}"]` : f.dataset.k ? `[data-k="${f.dataset.k}"]` : null) : null;
     const cursore = f && f.selectionStart;
     dove.innerHTML = html;
+    if (poi) poi();
     if (!k) return;
     const x = $(k, dove);
     if (!x) return;
     x.focus({ preventScroll: true });
-    if (cursore != null && x.type === 'text') x.setSelectionRange(cursore, cursore);
+    if (cursore != null) x.setSelectionRange(cursore, cursore);
   }
 
   function disegnaMesi() {
@@ -329,11 +337,127 @@ function attiva(el) {
     const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
     return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}
 <div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, posti)}${passo('bambini', t.quantiBambini, 0, posti)}<label class="spunta"><input type="checkbox" id="${n0}-animali" data-animali data-k="animali"${S.animali ? ' checked' : ''}> ${t.animali}</label></div>
-<label class="campo">${t.nome}<input type="text" id="${n0}-nome" data-nome data-k="nome" autocomplete="name" value="${esc(S.nome)}"></label>
-<div class="conto-invio"><a class="btn" data-wa data-k="wa" href="${whatsapp(o)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.wa}</a><a class="btn btn-2" data-mail data-k="mail" href="${mailto(o)}">${t.email}</a></div><p class="piccolo">${t.niente}</p>
-<details class="conto-testo"${I.aperto ? ' open' : ''}><summary>${t.leggi}</summary><p data-testo-msg>${esc(messaggio(o, l))}</p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
+<div class="conto-invio">${viaWa('wa')}${conModulo(o) ? '' : viaMail('mail')}</div><p class="piccolo">${t.niente}</p>
+${conModulo(o) ? moduloHtml() : ''}<details class="conto-testo" data-apre="messaggio"><summary data-k="leggi">${t.leggi}</summary><p data-testo-msg></p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
 ${nelleGiornate()}</div>`;
   }
+
+  const viaWa = (k) => `<a class="btn" data-wa data-k="${k}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.wa}</a>`;
+  const viaMail = (k) => `<a class="btn btn-2" data-mail data-k="${k}">${t.email}</a>`;
+
+  /* il modulo ----------------------------------------------------------------- */
+
+  /** L'app prende le richieste da domani, fino a 90 notti, con almeno un adulto per casa. Negli altri casi, o se la casa non si legge, si scrive un'email */
+  const conModulo = (o) => S.da > oggi && S.a - S.da <= 90 && S.adulti >= o.case.length && !o.case.some((c) => stato[c] === 'errore' || stato[c] === 'spenta');
+  const campo = (k, nome, dentro) => `<label class="campo">${nome}${dentro.replace(' ', ` id="${n0}-${k}" name="${k}" data-campo="${k}" data-k="${k}" `)}</label>${t.errori[k] ? `<p class="campo-errore" id="${n0}-${k}-e" hidden>${t.errori[k]}</p>` : ''}`;
+  const moduloHtml = () => `<form class="conto-modulo" data-modulo novalidate aria-labelledby="${n0}-oppure"><h4 id="${n0}-oppure">${t.oppureQui}</h4>
+${campo('nome', t.nome, '<input type="text" autocomplete="name" maxlength="60" required>')}
+${campo('email', t.tuaEmail, '<input type="email" autocomplete="email" maxlength="255" required>')}
+<details class="conto-altro" data-apre="altro"><summary data-k="altro">${t.altro}</summary>${campo('telefono', t.telefono, '<input type="tel" autocomplete="tel" maxlength="40">')}${campo('testo', t.testo, '<textarea rows="3" maxlength="800"></textarea>')}</details>
+<div class="conto-esito" data-esito="fallita" tabindex="-1" hidden><p>${t.fallita}</p><div class="conto-invio">${viaWa('wa2')}${viaMail('mail2')}</div></div><p class="conto-esito" data-esito="prova" tabindex="-1" hidden>${t.moduloProva}</p>
+<button class="btn btn-2" data-invia data-k="invia">${t.invia}</button><span class="solo-voce" role="status" data-invio></span>
+<p class="piccolo">${t.risponde} <a href="${D.link[l].privacy}">${t.privacy}</a></p></form>
+`;
+  /** Che cosa manca, campo per campo. Fuori dalle pagine italiane il telefono vuole il prefisso: senza, Federico chiamerebbe un altro */
+  const errori = () => {
+    const tel = M.telefono.replace(/\(0\)/g, '').replace(/[^\d+]/g, '');
+    return { nome: S.nome.trim().length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(M.email.trim()), telefono: M.telefono.trim() !== '' && !/^(\+|00)\d{8,15}$/.test(tel) && !(l === 'it' && /^3\d{8,9}$/.test(tel)) };
+  };
+  const adesso = () => [casa || S.casa, S.da, S.a, S.adulti, S.bambini].join();
+  const dice = (tipo) => Boolean(I.esito && I.esito.tipo === tipo && I.esito.per === adesso());
+
+  /** Mette nel conto quello che non dipende da date e prezzi: così mentre si scrive il modulo non si ridisegna */
+  function riempi() {
+    const c = nodi.conto;
+    const o = I.scelta();
+    if (!o || !$('[data-wa]', c)) return;
+    const m = messaggio(o);
+    $('[data-testo-msg]', c).textContent = m;
+    $$('[data-wa]', c).forEach((x) => { x.href = `https://wa.me/${D.wa}?text=${encodeURIComponent(m)}`; });
+    $$('[data-mail]', c).forEach((x) => { x.href = `mailto:${D.email}?subject=${encodeURIComponent(`${nomeDi(o, l)}, ${quando(l)}`)}&body=${encodeURIComponent(m)}`; });
+    const no = I.provato ? errori() : {};
+    $$('[data-campo]', c).forEach((x) => {
+      const k = x.dataset.campo;
+      const v = k === 'nome' ? S.nome : M[k];
+      if (x.value !== v) x.value = v;
+      const e = document.getElementById(`${x.id}-e`);
+      if (!e) return;
+      e.hidden = !no[k];
+      if (no[k]) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', e.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }
+    });
+    $$('[data-esito]', c).forEach((x) => { x.hidden = !dice(x.dataset.esito); });
+    const b = $('[data-invia]', c);
+    if (!b) return;
+    b.textContent = I.invio ? t.invio : dice('fallita') ? t.riprova : t.invia;
+    if (I.invio) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    $('[data-invio]', c).textContent = I.invio ? t.invio : '';
+  }
+  I.riempi = riempi;
+  let scritto = '';
+  function mettiConto(html) {
+    const tutto = (dice('cambiata') ? `<p class="avviso" data-esito="cambiata" tabindex="-1">${t.cambiata}</p>` : '') + html;
+    if (tutto === scritto) { riempi(); return; }
+    scritto = tutto;
+    // i riquadri che si erano aperti restano aperti
+    const aperti = $$('[data-apre][open]', nodi.conto).map((x) => x.dataset.apre);
+    if ($('[data-apre]', nodi.conto)) I.aperti = aperti;
+    metti(nodi.conto, tutto, () => { $$('[data-apre]', nodi.conto).forEach((x) => { x.open = I.aperti.includes(x.dataset.apre); }); riempi(); });
+  }
+  const mostra = (quale, sopra) => {
+    const x = $(quale, nodi.conto);
+    if (sopra) nodi.conto.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+    if (x) x.focus({ preventScroll: Boolean(sopra) });
+  };
+
+  I.manda = async (modulo) => {
+    const o = I.scelta();
+    if (!o || I.invio) return;
+    // il browser può aver riempito i campi da solo, senza dirlo
+    $$('[data-campo]', modulo).forEach((x) => { if (x.name === 'nome') S.nome = x.value; else M[x.name] = x.value; });
+    salva();
+    I.provato = true;
+    I.esito = null;
+    const no = errori();
+    const primo = Object.keys(no).find((k) => no[k]);
+    if (primo) { if (primo === 'telefono') $('[data-apre="altro"]', modulo).open = true; riempi(); mostra(`[data-campo="${primo}"]`); return; }
+    if (art) { I.esito = { tipo: 'prova', per: adesso() }; riempi(); mostra('[data-esito="prova"]'); return; }
+
+    const tot = contoDi(o).totale;
+    const chiesta = { casa: o.id, da: aIso(S.da), a: aIso(S.a) };
+    const per = adesso();
+    I.invio = true;
+    riempi();
+    let r = null;
+    try {
+      r = await (await fetch(D.apiRichiesta, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(60000) } : {}),
+        body: JSON.stringify({ casa: o.id, arrivo: chiesta.da, partenza: chiesta.a, adulti: S.adulti, bambini: S.bambini, animali: S.animali, lingua: l, totale: tot, nome: S.nome, ...M }),
+      })).json();
+    } catch { /* rete giù, o una risposta che non è la nostra: non è partita */ }
+    I.invio = false;
+    // intanto si può aver toccato il calendario: si torna alla richiesta mandata, per dire com'è andata
+    if (adesso() !== per) { S.da = daIso(chiesta.da); S.a = daIso(chiesta.a); if (!casa) S.casa = o.id; }
+    if (r && r.esito === 'ricevuta') {
+      S.chieste.push({ ...chiesta, il: Date.now() });
+      // nell'app quelle notti adesso sono occupate: lo diventano anche qui
+      for (const c of o.case) if (cal[c]) cal[c] = { ...cal[c], notti: cal[c].notti.map((v, i) => (cal[c].primo + i >= S.da && cal[c].primo + i < S.a ? 0 : v)) };
+      I.provato = false;
+      M.testo = '';
+      cambiato();
+      mostra('[data-fatto]', true);
+      segna('modulo', o, tot);
+    } else if (r && r.esito === 'cambiata' && Array.isArray(r.prezzi)) {
+      r.prezzi.forEach((p) => { cal[p.casa] = { primo: daIso(p.primo), notti: p.notti }; stato[p.casa] = 'ok'; });
+      if (!casa && !aperta(o, S.da, S.a)) S.casa = null;
+      I.esito = { tipo: 'cambiata', per: adesso() };
+      cambiato();
+      mostra('[data-esito="cambiata"]', true);
+    } else {
+      I.esito = { tipo: 'fallita', per: adesso() };
+      cambiato();
+      mostra('[data-esito="fallita"]');
+    }
+  };
 
   const cifre = (n) => aIso(n).split('-').reverse().join('/');
   /** Chi scrive in tedesco, francese o spagnolo aggiunge in fondo i dati in italiano, così Federico li legge al volo */
@@ -360,10 +484,8 @@ ${nelleGiornate()}</div>`;
       adulti: t.adulti(S.adulti), bambini: S.bambini ? t.bambini(S.bambini) : '', solo: S.adulti === 1 && !S.bambini, animali: S.animali,
       totale: tot === null ? '' : euro(tot, l), nome: S.nome.trim(),
       perFederico: inItaliano(o, `${cifre(S.da)} - ${cifre(S.a)}`, tot === null ? 'prezzo da dire' : `totale ${tot} euro`),
-    });
+    }) + [M.testo.trim(), M.telefono.trim()].filter(Boolean).map((x) => `\n\n${x}`).join(''); // quello che si è già scritto nel modulo non va riscritto
   }
-  const mailto = (o) => `mailto:${D.email}?subject=${encodeURIComponent(`${nomeDi(o, l)}, ${quando(l)}`)}&body=${encodeURIComponent(messaggio(o))}`;
-  const whatsapp = (o) => `https://wa.me/${D.wa}?text=${encodeURIComponent(messaggio(o))}`;
 
   I.scelta = () => { const o = casa ? una(casa) : opzione(S.casa); return o && S.da !== null && S.a !== null && aperta(o, S.da, S.a) ? o : null; };
   I.messaggio = () => messaggio(I.scelta());
@@ -372,26 +494,28 @@ ${nelleGiornate()}</div>`;
   const chiedi = (testo) => `<div class="conto-chiedi">${testo ? `<p>${testo}</p>` : ''}<a class="btn btn-2" data-saluto data-k="chiedi" href="${viaSaluto(l)}" target="_blank" rel="noopener">${D.icone.whatsapp}${t.scrivi}</a></div>`;
 
   function disegnaConto() {
-    if (S.da === null || S.a === null) { metti(nodi.conto, `<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p>${chiedi(t.dubbi)}</div>`); return; }
+    if (S.da === null || S.a === null) { mettiConto(`<div class="conto"><h3>${t.soggiorno}</h3><p>${t.vuoto}</p>${chiedi(t.dubbi)}</div>`); return; }
+    const sua = casa ? una(casa) : opzione(S.casa);
+    if (sua && giaChiesta(sua)) { mettiConto(`<div class="conto"><h3 data-fatto tabindex="-1">${t.inviata}</h3><p class="conto-quando">${nomeDi(sua, l)}, ${quando(l)}, ${t.notti(S.a - S.da)}</p><p class="conto-dubbio">${t.rispondeA(esc(M.email.trim()))} ${t.nonAncora}</p>${chiedi(t.fretta)}${nelleGiornate()}</div>`); return; }
     if (!casa) {
       const os = opzioni();
       if (S.casa && (!os.some((o) => o.id === S.casa) || !aperta(opzione(S.casa), S.da, S.a))) S.casa = null;
-      if (!S.casa) { metti(nodi.conto, `<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? `${t.scegliCasa}</p>` : `</p>${chiedi(t.nienteLibero)}`}${nelleGiornate()}</div>`); return; }
+      if (!S.casa) { mettiConto(`<div class="conto"><h3>${quando(l)}</h3><p>${t.notti(S.a - S.da)}. ${os.some((o) => aperta(o, S.da, S.a)) ? `${t.scegliCasa}</p>` : `</p>${chiedi(t.nienteLibero)}`}${nelleGiornate()}</div>`); return; }
     }
     const o = I.scelta();
     if (!o) {
       const v = vicineDi(una(casa));
       const altre = altreLibere(casa);
-      metti(nodi.conto, `<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${chiedi(v.length || altre ? '' : t.nienteLibero)}</div>`);
+      mettiConto(`<div class="conto"><h3>${t.occupataTitolo(casaDi[casa].nome, quando(l))}</h3>${v.length ? `<p>${t.vicine}</p><p class="vicine">${v.map((n) => `<button type="button" class="testuale" data-sposta="${n}" data-k="v${n}">${periodo(n, n + S.a - S.da, l, D.mesi[l])}</button>`).join('')}</p>` : ''}${altre ? `<p>${t.altrove}</p><ul class="altrove">${altre}</ul>` : ''}${chiedi(v.length || altre ? '' : t.nienteLibero)}</div>`);
       return;
     }
     const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
     if (persone() > posti) {
       const voci = altreLibere(casa);
-      metti(nodi.conto, `<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : ''}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div>${chiedi(voci ? '' : t.nienteLibero)}</div>`);
+      mettiConto(`<div class="conto"><h3>${t.troppi(nomeDi(o, l), posti, persone())}</h3>${voci ? `<p>${t.altrove}</p><ul class="altrove">${voci}</ul>` : ''}<div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, 8)}${passo('bambini', t.quantiBambini, 0, 8)}</div>${chiedi(voci ? '' : t.nienteLibero)}</div>`);
       return;
     }
-    metti(nodi.conto, contoHtml(o));
+    mettiConto(contoHtml(o));
   }
 
   /* l'elenco delle case --------------------------------------------------------- */
@@ -401,13 +525,15 @@ ${nelleGiornate()}</div>`;
     const scelte = S.da !== null && S.a !== null;
     const righe = os.map((o) => {
       const c = casaDi[o.case[0]];
-      const ok = !scelte || aperta(o, S.da, S.a);
-      const k = scelte && ok ? contoDi(o) : null;
+      const mandata = scelte && giaChiesta(o);
+      const ok = !scelte || mandata || aperta(o, S.da, S.a);
+      const k = scelte && ok && !mandata ? contoDi(o) : null;
       const nome = o.id === 'due' ? t.insieme : c.nome;
       const sotto = o.id === 'due' ? t.insiemeSotto : `${t.dorme(c.posti)}, ${minuscola(c.piano[l])}`;
       const presa = scelte && ok && S.casa === o.id;
       let prezzo = '';
-      if (scelte && ok) prezzo = `<strong>${k.totale === null ? t.richiesta : euro(k.totale, l)}</strong>${k.totale === null ? '' : `<small>${t.media(euro(Math.round(k.totale / k.notti), l))}</small>`}<button type="button" class="btn${presa ? '' : ' btn-2'}" data-scegli="${o.id}" data-k="sc-${o.id}" aria-pressed="${presa}">${presa ? t.scelta : t.scegli}<span class="solo-voce"> ${esc(nome)}</span></button>`;
+      if (mandata) prezzo = `<span class="da">${t.inviata}</span>`;
+      else if (scelte && ok) prezzo = `<strong>${k.totale === null ? t.richiesta : euro(k.totale, l)}</strong>${k.totale === null ? '' : `<small>${t.media(euro(Math.round(k.totale / k.notti), l))}</small>`}<button type="button" class="btn${presa ? '' : ' btn-2'}" data-scegli="${o.id}" data-k="sc-${o.id}" aria-pressed="${presa}">${presa ? t.scelta : t.scegli}<span class="solo-voce"> ${esc(nome)}</span></button>`;
       else if (!scelte && o.id !== 'due') { const v = cal[c.id] ? Object.values(minimiPerMese(cal[c.id])) : []; prezzo = `<span class="da">${v.length ? t.da(euro(Math.min(...v), l)) : t.richiesta}</span>`; }
       const v = scelte && !ok ? vicineDi(o) : [];
       const link = o.id === 'due' ? '' : `<a href="${D.link[l][o.id]}">${t.vedi}<span class="solo-voce"> ${c.nome}</span></a>`;
@@ -490,8 +616,18 @@ ${nelleGiornate()}</div>`;
 }
 
 const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
-function ridisegna() { istanze.forEach((i) => i.disegna()); fascia(); barra(); saluti(); mostraWa(); }
+function ridisegna() { arretrato = false; istanze.forEach((i) => i.disegna()); fascia(); barra(); saluti(); mostraWa(); }
 function cambiato() { salva(); ridisegna(); }
+
+/**
+ * Prezzi e cambi arrivano quando vogliono. Se in quel momento si sta premendo, si aspetta che il dito si alzi: ridisegnando subito, il
+ * pulsante sparirebbe da sotto il dito e il tocco andrebbe perso. Dopo qualche secondo si ridisegna comunque.
+ */
+let dito = 0;
+let arretrato = false;
+const aspetta = (ms) => { clearTimeout(dito); dito = setTimeout(() => { dito = 0; if (arretrato) ridisegna(); }, ms); };
+for (const [evento, ms] of [['pointerdown', 4000], ['pointerup', 350], ['pointercancel', 0], ['click', 0]]) addEventListener(evento, () => aspetta(ms), true);
+function ridisegnaAppena() { if (dito) arretrato = true; else ridisegna(); }
 
 /* ---------------------------------------------------- fascia della prima pagina */
 
@@ -655,14 +791,16 @@ function ripensaci() {
   $('button', domanda).focus();
 }
 /** Un contatto: vale solo se le statistiche sono state accettate */
+function segna(come, o, tot) {
+  if (window.gtag) window.gtag('event', 'generate_lead', { contact_method: come, ...(o ? { casa: o.id } : {}), ...(tot ? { value: tot, currency: 'EUR' } : {}) });
+}
 function contatto(x) {
   if (!window.gtag || !x.href) return;
   const come = x.href.startsWith('mailto:') ? 'email' : x.href.startsWith('tel:') ? 'telefono' : x.href.startsWith('https://wa.me/') ? 'whatsapp' : '';
   if (!come) return;
   const I = istanzaDi(x);
   const o = I && !I.foglio && I.scelta();
-  const tot = o && contoDi(o).totale;
-  window.gtag('event', 'generate_lead', { contact_method: come, ...(o ? { casa: o.id } : {}), ...(tot ? { value: tot, currency: 'EUR' } : {}) });
+  segna(come, o, o && contoDi(o).totale);
 }
 
 /* --------------------------------------------------------------------- foto */
@@ -751,7 +889,7 @@ document.addEventListener('click', (e) => {
     (navigator.clipboard ? navigator.clipboard.writeText(I.messaggio()) : Promise.reject()).then(() => fatto(T[I.l].copiato), () => fatto(T[I.l].noCopia));
   }
 });
-document.addEventListener('toggle', (e) => { if (e.target.matches('.conto-testo')) istanzaDi(e.target).aperto = e.target.open; }, true);
+document.addEventListener('submit', (e) => { if (e.target.matches('[data-modulo]')) { e.preventDefault(); istanzaDi(e.target).manda(e.target); } });
 document.addEventListener('change', (e) => {
   const x = e.target;
   if (x.matches('[data-animali]')) S.animali = x.checked;
@@ -760,15 +898,10 @@ document.addEventListener('change', (e) => {
   cambiato();
 });
 document.addEventListener('input', (e) => {
-  if (!e.target.matches('[data-nome]')) return;
-  S.nome = e.target.value.slice(0, 60);
-  salva();
-  const I = istanzaDi(e.target);
-  const m = I.messaggio();
-  $('[data-testo-msg]', I.el).textContent = m;
-  $('[data-wa]', I.el).href = `https://wa.me/${D.wa}?text=${encodeURIComponent(m)}`;
-  const mail = $('[data-mail]', I.el);
-  mail.href = mail.href.replace(/&body=.*/, `&body=${encodeURIComponent(m)}`);
+  const k = e.target.dataset.campo;
+  if (!k) return;
+  if (k === 'nome') { S.nome = e.target.value; salva(); } else M[k] = e.target.value;
+  istanzaDi(e.target).riempi();
 });
 
 /* ----------------------------------------------------------------- si comincia */
@@ -829,7 +962,7 @@ if (art) {
   }
   if (location.hash === '#case') { const e = document.getElementById('case'); if (e) e.scrollIntoView({ behavior: 'instant' }); }
   const subito = $('[data-pr]');
-  const parte = () => { caricaTutte(); if (!cambi) fetch(D.apiCambio).then((r) => (r.ok ? r.json() : null)).then((c) => { cambi = c && c.tassi ? c : null; ridisegna(); }).catch(() => {}); };
+  const parte = () => { caricaTutte(); if (!cambi) fetch(D.apiCambio).then((r) => (r.ok ? r.json() : null)).then((c) => { cambi = c && c.tassi ? c : null; ridisegnaAppena(); }).catch(() => {}); };
   if (subito) parte();
   else if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
   else setTimeout(parte, 600);
