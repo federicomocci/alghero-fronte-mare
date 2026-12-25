@@ -21,7 +21,7 @@ const fuori = 'target="_blank" rel="noopener"';
 const inglese = (x) => (Array.isArray(x) ? x[0] : x);
 
 export function crea(modo, l, base) {
-  const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, anno: regolePrezzo.imposta.anno });
+  const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
   const art = modo === 'artefatto';
   const FOTO = art ? 'foto' : '/foto';
 
@@ -229,7 +229,7 @@ ${chiudi}`;
   const paginaPrenota = () => `
 <section class="griglia testa-pagina"><h1>${_('Dates and prices', 'Date e prezzi')}</h1><p class="guida-testo">${_('Each night shows the lowest price among the homes that fit you. Choose your dates to compare the totals.', 'Ogni notte mostra il prezzo più basso fra le case adatte a voi. Scegli le date e confronta i totali.')}</p></section>
 <section id="${id('prenota', 'date')}">${prenota(null)}</section>
-<section class="griglia tre come"><div><h2>${_('You ask', 'Chiedi')}</h2><p>${_('Choose the dates and the home, then send Federico the request: on WhatsApp the message is already written, or you can leave your email.', 'Scegli le date e la casa, poi manda la richiesta a Federico: su WhatsApp il messaggio è già scritto, oppure lasci la tua email.')}</p></div><div><h2>${_('Federico confirms', 'Federico conferma')}</h2><p>${_('On WhatsApp usually within minutes, by email it takes a little longer. A {acconto}% deposit, by card or bank transfer, holds the home.', 'Su WhatsApp di solito in pochi minuti, per email ci vuole un po’ di più. Con il {acconto}% di acconto, con carta o bonifico, la casa è tua.')}</p></div><div><h2>${_('You arrive', 'Arrivi')}</h2><p>${_('From 3 PM, the way you prefer: Federico meets you and shows you the home, or you let yourself in with a code. The balance is due when you arrive.', 'Dalle 15:00, come preferisci: Federico ti aspetta e ti mostra la casa, oppure entri per conto tuo con un codice. Il saldo si paga all’arrivo.')}</p></div></section>`;
+<section class="griglia tre come"><div><h2>${_('You ask', 'Chiedi')}</h2><p>${_('Choose the dates and the home, then send Federico the request: on WhatsApp the message is already written, or you can leave your email.', 'Scegli le date e la casa, poi manda la richiesta a Federico: su WhatsApp il messaggio è già scritto, oppure lasci la tua email.')}</p></div><div><h2>${_('Federico confirms', 'Federico conferma')}</h2><p>${_('On WhatsApp usually within minutes, by email it takes a little longer. A {acconto}% deposit, by card or bank transfer, holds the home. Cancel up to {disdetta} days before you arrive and you get it all back.', 'Su WhatsApp di solito in pochi minuti, per email ci vuole un po’ di più. Con il {acconto}% di caparra, con carta o bonifico, la casa è tua. Se disdici almeno {disdetta} giorni prima dell’arrivo, Federico ti rimborsa tutto.')}</p></div><div><h2>${_('You arrive', 'Arrivi')}</h2><p>${_('From 3 PM, the way you prefer: Federico meets you and shows you the home, or you let yourself in with a code. The balance is due when you arrive.', 'Dalle 15:00, come preferisci: Federico ti aspetta e ti mostra la casa, oppure entri per conto tuo con un codice. Il saldo si paga all’arrivo.')}</p></div></section>`;
 
   /* ------------------------------------------------------------ domande */
 

@@ -17,7 +17,7 @@ const indirizzo = (via) => ({ '@type': 'PostalAddress', streetAddress: via, addr
 const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
 
 export function datiStrutturati(k, p, l, base) {
-  const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, anno: regolePrezzo.imposta.anno });
+  const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
   const url = (q) => U + percorso(q, l);
   /** Dal più basso al più alto dell'anno, di una casa o di tutte */
   const fascia = (...ids) => {

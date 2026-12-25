@@ -12,7 +12,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { case_, domande, famiglie, mesi, parcheggi, regolePrezzo, sito } from '../dati.mjs';
-import { LINGUE, PAGINE, fileDi } from '../lingue.mjs';
+import { aIso, daIso, giorno, ultimoRimborso } from '../calcoli.mjs';
+import { LINGUE, MESI, PAGINE, fileDi } from '../lingue.mjs';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, '../..');
@@ -94,6 +95,37 @@ test('tre notti è il minimo, e chi ne vuole meno trova a chi scrivere, in ogni 
     assert.match(aperto, /: $/, `${l}: senza date il messaggio deve finire dove l’ospite le scrive`);
     if (!['en', 'it'].includes(l)) for (const m of [chiesto, aperto]) assert.ok(m.includes('(in italiano)'), `${l}: manca il riassunto per Federico`);
   }
+});
+
+test('chi disdice riceve tutto fino a 30 giorni prima, poi perde la caparra: lo stesso dappertutto, in ogni lingua', () => {
+  // la regola di chi ospita, 25 dicembre 2026
+  assert.deepEqual([regolePrezzo.disdetta, regolePrezzo.acconto], [30, 30]);
+  const regola = domande.flatMap((g) => g.voci).find((x) => x.id === 'cancellare').r;
+  assert.match(regola[0], /^Up to \{disdetta\} days .*in full.*the \{acconto\}% deposit isn’t refunded\.$/);
+  assert.match(regola[1], /^Fino a \{disdetta\} giorni .*tutto.*la caparra del \{acconto\}% non si rimborsa\.$/);
+
+  // il trentesimo giorno prima dell'arrivo è ancora buono, quello dopo no
+  const arrivo = daIso('2027-06-10');
+  const ultimo = (oggi) => { const n = ultimoRimborso(arrivo, daIso(oggi), regolePrezzo); return n === null ? null : aIso(n); };
+  assert.deepEqual(['2026-12-25', '2027-05-11', '2027-05-12', '2027-06-09'].map(ultimo), ['2027-05-11', '2027-05-11', null, null]);
+
+  const T = {};
+  for (const l of LINGUE) new Function('T', 'D', leggi(`_sorgenti/parole/${l}.js`))(T, { regole: regolePrezzo });
+  for (const l of LINGUE) {
+    const g = giorno(daIso('2027-05-11'), l, MESI[l]);
+    const x = T[l].disdetta(g);
+    assert.ok(x.includes(g) && /Federico.*30/.test(x), `${l}: ${x}`);
+    assert.match(T[l].disdettaTardi, /30.*30/, l);
+    const scritta = (l === 'en' ? regola[0] : l === 'it' ? regola[1] : traduzioni[['de', 'fr', 'es'].indexOf(l)][regola[0]]).replace(/\{\w+\}/g, '30');
+    for (const k of ['info', 'home']) assert.ok(leggi(fileDi(k, l)).includes(scritta), `${l}: nella pagina «${k}» manca la regola`);
+    assert.match(leggi(fileDi('prenota', l)).match(/<section class="griglia tre come">[\s\S]*?<\/section>/)[0], /30[\s\S]*30/, `${l}: fra i passi per prenotare manca la regola`);
+  }
+  assert.deepEqual(['1º', '8', '10', '11'].map((n) => T.it.disdetta(`${n} maggio`).split(',')[0]), ['Se disdici entro il 1º maggio', 'Se disdici entro l’8 maggio', 'Se disdici entro il 10 maggio', 'Se disdici entro l’11 maggio']);
+  assert.match(leggi('llms.txt'), /Cancellation: full refund up to 30 days before arrival; after that the 30% deposit/);
+
+  // «acconto» e «acompte» vogliono dire un'altra cosa: chi li riceve deve restituirli
+  const altre = { it: /\baccont/i, fr: /\bacompte/i, es: /\banticipo/i };
+  for (const { l, file } of pagine) if (altre[l]) assert.doesNotMatch(leggi(file), altre[l], file);
 });
 
 test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {

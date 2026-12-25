@@ -6,7 +6,7 @@ import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanze
 import { LINGUE, MESI, NOMI, percorso, voce } from './lingue.mjs';
 import { euro, gradi } from './calcoli.mjs';
 
-const { t: e } = voce('en', { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, anno: regolePrezzo.imposta.anno });
+const { t: e } = voce('en', { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
 const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
 
 export function testiAi(base) {
@@ -29,6 +29,7 @@ ${case_.map(riga).join('\n')}
 - Cleaning, bed linen, bath towels, beach towels, a beach umbrella, Wi-Fi, air conditioning and utilities are included in every home. No service fee
 - Not included: Alghero's tourist tax, €${R.imposta.euro} per person per night for the first ${R.imposta.notti} nights (${R.imposta.anno} rate), children under 12 exempt
 - Minimum stay ${R.minNotti} nights; guests who want fewer can write to Federico with their dates. ${R.acconto}% deposit by card or bank transfer to confirm, balance on arrival
+- Cancellation: full refund up to ${R.disdetta} days before arrival; after that the ${R.acconto}% deposit isn’t refunded
 - Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome
 - Parking: a private space in the building at ${sito.via} (Fronte Mare, Sopra il Mare), a garage at Sky Suite, a garage on request at Sea Suite, free street parking near Attico Vista Mare
 - Contact: WhatsApp ${sito.telScritto} is the fastest way, usually with a reply within minutes. The dates page also has a request form: name and email, nothing to pay until Federico confirms. Also phone, same number, and ${sito.email}

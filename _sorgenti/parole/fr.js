@@ -34,6 +34,8 @@ T.fr = {
   circa: (x) => `Environ ${x}. Vous payez en euros.`, valuta: 'Afficher aussi le total dans une autre devise',
   valute: { '': 'Euros seulement', USD: 'Dollars américains', GBP: 'Livres sterling', CHF: 'Francs suisses', DKK: 'Couronnes danoises', SEK: 'Couronnes suédoises', NOK: 'Couronnes norvégiennes' },
   acconto: `Pour confirmer, ${D.regole.acconto}\u00a0%`, saldo: 'À l’arrivée',
+  disdetta: (g) => `En cas d’annulation jusqu’au ${g}, Federico vous rembourse tout. Ensuite, les arrhes de ${D.regole.acconto}\u00a0% ne sont pas remboursées.`,
+  disdettaTardi: `L’arrivée est dans moins de ${D.regole.disdetta}\u00a0jours\u00a0: si vous annulez, les arrhes de ${D.regole.acconto}\u00a0% ne sont pas remboursées.`,
   imposta: (x, anno) => `À ajouter\u00a0: la taxe de séjour d’Alghero, ${x} pour les adultes (tarif ${anno}\u00a0; les moins de 12\u00a0ans ne paient pas).`,
   giorniQuelli: (m, a, t) => `<b>À ces dates</b>, la mer est à ${m}, il fait jusqu’à ${a} et le soleil se couche à ${t}.`,
   quantiAdulti: 'Adultes', quantiBambini: 'Enfants', animali: 'Nous venons avec un animal', nome: 'Votre nom',

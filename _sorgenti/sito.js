@@ -334,8 +334,9 @@ function attiva(el) {
     const resto = k.totale === null
       ? `<p class="conto-dubbio">${t.richiesta}. ${t.dubbio}</p>`
       : `<dl class="conto-voci">${voci}<div class="tot"><dt>${t.totale}</dt><dd>${euro(k.totale, l)}</dd></div></dl>${cambioHtml(k.totale)}<dl class="conto-voci conto-rate"><div><dt>${t.acconto}</dt><dd>${euro(acc, l)}</dd></div><div><dt>${t.saldo}</dt><dd>${euro(k.totale - acc, l)}</dd></div></dl><p class="piccolo conto-imposta">${t.imposta(euro(imposta(S.adulti, S.a - S.da, D.regole.imposta), l), D.regole.imposta.anno)}</p>`;
+    const fino = ultimoRimborso(S.da, oggi, D.regole);
     const posti = o.case.reduce((s, c) => s + casaDi[c].posti, 0);
-    return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}
+    return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${quando(l)}, ${t.notti(S.a - S.da)}</p>${resto}<p class="piccolo conto-disdetta">${fino === null ? t.disdettaTardi : t.disdetta(giorno(fino, l, D.mesi[l]))}</p>
 <div class="conto-ospiti">${passo('adulti', t.quantiAdulti, 1, posti)}${passo('bambini', t.quantiBambini, 0, posti)}<label class="spunta"><input type="checkbox" id="${n0}-animali" data-animali data-k="animali"${S.animali ? ' checked' : ''}> ${t.animali}</label></div>
 <div class="conto-invio">${viaWa('wa')}${conModulo(o) ? '' : viaMail('mail')}</div><p class="piccolo">${t.niente}</p>
 ${conModulo(o) ? moduloHtml() : ''}<details class="conto-testo" data-apre="messaggio"><summary data-k="leggi">${t.leggi}</summary><p data-testo-msg></p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>

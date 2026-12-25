@@ -28,7 +28,9 @@ Google non usa IndexNow: per lui c'è [Google Search Console](https://search.goo
 
 Ogni casa ha un link segreto dell'app, che dà le notti libere e il prezzo pieno di Airbnb, e che riceve le richieste del modulo. Lo usa solo il server del sito: il link non compare nelle pagine, nelle risposte né nei registri.
 
-**Lo sconto del 10% si toglie qui, e solo qui.** L'app deve continuare a dare il prezzo pieno, altrimenti lo sconto si conta due volte. Per cambiarlo: `SCONTO` in `api/_prezzi.mjs` e `regolePrezzo.sconto` in `_sorgenti/dati.mjs` (una prova controlla che siano uguali). Lo sconto da sette notti in su, il minimo di notti e l'acconto sono in `regolePrezzo`.
+**Lo sconto del 10% si toglie qui, e solo qui.** L'app deve continuare a dare il prezzo pieno, altrimenti lo sconto si conta due volte. Per cambiarlo: `SCONTO` in `api/_prezzi.mjs` e `regolePrezzo.sconto` in `_sorgenti/dati.mjs` (una prova controlla che siano uguali). Lo sconto da sette notti in su, il minimo di notti, la caparra e i giorni per disdire sono in `regolePrezzo`.
+
+**Chi disdice:** fino a 30 giorni prima dell'arrivo, quel giorno compreso, riceve tutto indietro; dopo, la caparra del 30% non si rimborsa (regola di chi ospita, 25 dicembre 2026). È nelle domande, nella pagina «Date e prezzi», nei testi per gli assistenti e sotto il totale, dove c'è la data precisa. In italiano si scrive «caparra» e non «acconto», in francese «arrhes» e non «acompte»: sono le parole che permettono a chi la riceve di tenerla.
 
 Il minimo è di tre notti, ma chi ne vuole meno può chiedere: il calendario non le prende e, dove si ferma, invita a scrivere su WhatsApp con un messaggio già pronto, date comprese (`messaggioBreve` in `_sorgenti/parole/`).
 
@@ -172,7 +174,7 @@ Controllano il server dei prezzi e quello delle richieste con un'app finta, le t
 - Gli altri testi in prima persona: li rilegge chi ospita.
 - Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
-- Condizioni di cancellazione scritte, cauzione, ascensore, culla, riscaldamento, orario del silenzio.
+- Cauzione, ascensore, culla, riscaldamento, orario del silenzio.
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
 - Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.

@@ -59,6 +59,9 @@ export function conto(cal, da, a, regole) {
   return { notti: a - da, righe, somma, sconto, totale: chiedi ? null : somma - sconto };
 }
 
+/** L'ultimo giorno in cui chi disdice riceve tutto indietro, compreso. null se è già passato: la caparra non si rimborsa più */
+export const ultimoRimborso = (arrivo, oggi, regole) => (arrivo - regole.disdetta >= oggi ? arrivo - regole.disdetta : null);
+
 /** I soggiorni liberi più vicini, stessa durata, entro `raggio` giorni prima e dopo */
 export function vicine(cal, da, notti, oggi, raggio = 28) {
   let prima = null;

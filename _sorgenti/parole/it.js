@@ -34,6 +34,8 @@ T.it = {
   circa: (x) => `Circa ${x}. Paghi in euro.`, valuta: 'Mostra il totale anche in un’altra valuta',
   valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi' },
   acconto: `Per confermare, il ${D.regole.acconto}%`, saldo: 'Quando arrivi',
+  disdetta: (g) => `Se disdici entro ${/^(8|11)\b/.test(g) ? 'l’' : 'il '}${g}, Federico ti rimborsa tutto. Dopo, la caparra del ${D.regole.acconto}% non si rimborsa.`,
+  disdettaTardi: `All’arrivo mancano meno di ${D.regole.disdetta} giorni: se poi disdici, la caparra del ${D.regole.acconto}% non si rimborsa.`,
   imposta: (x, anno) => `Da aggiungere: l’imposta di soggiorno di Alghero, ${x} per gli adulti (tariffa ${anno}; sotto i 12 anni non si paga).`,
   giorniQuelli: (m, a, t) => `<b>In quei giorni</b> il mare è a ${m}, le massime arrivano a ${a} e il sole tramonta alle ${t}.`,
   quantiAdulti: 'Adulti', quantiBambini: 'Bambini', animali: 'Portiamo un animale', nome: 'Il tuo nome',

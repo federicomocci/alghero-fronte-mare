@@ -375,7 +375,7 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .conto-giorni { margin-top: 18px; padding: 16px 0; border-top: 1px solid var(--filo); font-size: 18px; color: var(--ink2); }
 .conto-giorni b { color: var(--ink); font-weight: 480; }
 .conto-giorni p + p { margin-top: 8px; }
-.conto-imposta { padding-bottom: 14px; }
+.conto-imposta, .conto-disdetta { padding-bottom: 14px; }
 .conto-ospiti { border-top: 1px solid var(--filo); padding: 6px 0; }
 .conto-ospiti .passo { min-height: 50px; }
 .conto-ospiti .passo-tasti { margin: 0 -14px 0 0; }
@@ -408,6 +408,7 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .prova { display: block; margin-top: 8px; color: var(--ink); }
 .pr-nota .avviso { display: block; margin: 0; color: var(--ink); }
 .conto-dubbio { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--filo); }
+.conto-dubbio + .conto-disdetta { margin-top: 12px; }
 .conto-rate { margin-top: 8px; font-size: 18px; color: var(--ink2); }
 .conto-recapiti { margin-top: 6px; }
 .altrove { margin-top: 6px; }

@@ -34,6 +34,8 @@ T.es = {
   circa: (x) => `Aproximadamente ${x}. Pagas en euros.`, valuta: 'Ver el total también en otra moneda',
   valute: { '': 'Solo euros', USD: 'Dólares estadounidenses', GBP: 'Libras esterlinas', CHF: 'Francos suizos', DKK: 'Coronas danesas', SEK: 'Coronas suecas', NOK: 'Coronas noruegas' },
   acconto: `Para confirmar, el ${D.regole.acconto}\u00a0%`, saldo: 'Al llegar',
+  disdetta: (g) => `Hasta el ${g} puedes cancelar y Federico te lo devuelve todo. Después, la señal del ${D.regole.acconto}\u00a0% no se devuelve.`,
+  disdettaTardi: `Faltan menos de ${D.regole.disdetta} días para la llegada: si cancelas, la señal del ${D.regole.acconto}\u00a0% no se devuelve.`,
   imposta: (x, anno) => `Aparte, la tasa turística de Alghero: ${x} por los adultos (tarifa ${anno}; los menores de 12 años no pagan).`,
   giorniQuelli: (m, a, t) => `<b>En esos días</b> el mar está a ${m}, las máximas llegan a ${a} y el sol se pone a las ${t}.`,
   quantiAdulti: 'Adultos', quantiBambini: 'Niños', animali: 'Llevamos una mascota', nome: 'Tu nombre',
