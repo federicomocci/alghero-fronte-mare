@@ -125,7 +125,7 @@ Quando Federico conferma una richiesta, nel messaggio per l'ospite c'è il link 
 
 Serve una chiave con limitazioni, che può solo aprire e leggere le pagine di pagamento: anche se finisse in mani sbagliate non potrebbe rimborsare né spostare soldi.
 
-1. Entra nell'account Stripe vero, non nella Sandbox, e apri [la pagina già compilata](https://dashboard.stripe.com/apikeys/create?name=Sito%20Alghero%20Fronte%20Mare&permissions%5B%5D=rak_checkout_session_write): l'unico permesso è «Checkout Sessions: Scrittura». La chiave comincia per `rk_live_` e si vede una volta sola.
+1. Entra nell'account Stripe vero, non nella Sandbox, e apri [la pagina già compilata](https://dashboard.stripe.com/apikeys/create?name=Sito%20Alghero%20Fronte%20Mare&permissions%5B%5D=rak_checkout_session_write): l'unico permesso è «Checkout Sessions: Scrittura». La chiave comincia per `rk_live_` e si vede una volta sola. Se la pagina si apre vuota, o Stripe parla di «chiave segreta», è la stessa cosa: scegli i permessi personalizzati, mai l'accesso completo, e dai «Scrittura» solo a «Checkout Sessions».
 2. Su Vercel mettila nella variabile `CHIAVE_STRIPE`, di tipo Secret, per Production e Preview, e ripubblica il sito.
 3. Apri `/api/stato`: deve dire «Caparra con la carta: tutto bene». Per saperlo apre davvero una pagina di pagamento, per una prenotazione che non esiste, e la chiude subito. Lo rifà una volta al giorno: nessuno la vede e non si muovono soldi.
 
