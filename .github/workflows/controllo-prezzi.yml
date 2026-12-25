@@ -1,4 +1,6 @@
-# Ogni mattina chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app, e se l'app riceve le richieste del modulo.
+# Sei volte al giorno chiede al sito in linea se i prezzi delle cinque case si leggono ancora dall'app, se l'app riceve le richieste del
+# modulo e se la caparra si può pagare con la carta. Nella stessa occasione il sito dice all'app le caparre pagate che ancora non sa:
+# succede quando chi paga chiude la pagina prima di tornare sul sito.
 # Se qualcosa non va, per esempio un link cambiato o disattivato, apre una segnalazione in questo progetto (scheda Issues)
 # e la assegna al proprietario, così GitHub gli scrive anche se non segue il progetto.
 # Quando è tutto a posto la chiude da solo.
@@ -7,7 +9,7 @@ name: Controllo dei prezzi
 
 on:
   schedule:
-    - cron: '17 5 * * *' # le 6:17 in Italia, le 7:17 con l'ora legale
+    - cron: '17 5-20/3 * * *' # ogni tre ore, dalle 6:17 alle 21:17 in Italia; con l'ora legale dalle 7:17 alle 22:17
   workflow_dispatch:
 
 permissions:
@@ -24,7 +26,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       STATO: https://www.algherofrontemare.it/api/stato
-      TITOLO: 'Prezzi del sito: qualcosa da sistemare'
+      TITOLO: 'Il sito ha bisogno di una mano'
     steps:
       - name: Chiede al sito, tre volte prima di preoccuparsi
         run: |
@@ -39,12 +41,12 @@ jobs:
           aperta=$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.TITOLO))[0].number // empty')
           if [ "$CODICE" = 200 ]; then
             cat risposta.txt
-            [ -z "$aperta" ] || gh issue close "$aperta" --comment 'Tutto di nuovo a posto.'
+            [ -z "$aperta" ] || gh issue close "$aperta" --comment 'Adesso il controllo non trova più niente da sistemare.'
           elif [ -z "$aperta" ]; then
             {
               if [ "$CODICE" = 500 ] && ! grep -qi '<html' risposta.txt; then sed 's/^/> /' risposta.txt; else echo "La pagina $STATO non ha risposto come doveva (codice $CODICE)."; fi
               echo
-              echo 'Intanto il sito resta aperto: per una casa che non si legge scrive «prezzo su richiesta», e se il modulo non arriva all’app propone WhatsApp ed email. Che cosa fare è scritto in LEGGIMI.md, alle voci «I prezzi» e «Il modulo delle richieste».'
+              echo 'Intanto il sito resta aperto: per una casa che non si legge scrive «prezzo su richiesta», se il modulo non arriva all’app propone WhatsApp ed email, e se la carta non funziona propone il bonifico. Che cosa fare è scritto in LEGGIMI.md, alle voci «I prezzi», «Il modulo delle richieste» e «La caparra».'
             } > avviso.md
             gh issue create --title "$TITOLO" --body-file avviso.md --assignee "$GITHUB_REPOSITORY_OWNER" ||
               gh issue create --title "$TITOLO" --body-file avviso.md

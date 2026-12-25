@@ -13,11 +13,14 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { sito } from '../dati.mjs';
-import { LINGUE, PAGINE, fileDi, percorso } from '../lingue.mjs';
+import { LINGUE, NASCOSTE, PAGINE, fileDi, percorso } from '../lingue.mjs';
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const leggi = (f, da = RADICE) => fs.readFileSync(path.join(da, f), 'utf8');
-const pagine = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => ({ k, l, file: fileDi(k, l), via: percorso(k, l) })));
+const elenco = (x) => Object.keys(x).flatMap((k) => LINGUE.map((l) => ({ k, l, file: fileDi(k, l), via: percorso(k, l) })));
+const pagine = elenco(PAGINE);
+/** Quelle che si aprono solo da un link mandato a una persona */
+const nascoste = elenco(NASCOSTE);
 const vercel = JSON.parse(leggi('vercel.json'));
 const senzaFile = (x) => x.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
 
@@ -30,14 +33,14 @@ const esiste = (via) => {
 test('le pagine sono quelle dei sorgenti di adesso', () => {
   const copia = fs.mkdtempSync(path.join(os.tmpdir(), 'sito-'));
   execFileSync(process.execPath, [path.join(RADICE, '_sorgenti/genera.mjs'), '--fuori', copia]);
-  const file = [...pagine.map((p) => p.file), '404.html', 'sitemap.xml', 'llms.txt', 'llms-full.txt', ...LINGUE.map((l) => `script/sito-${l}.js`)];
+  const file = [...[...pagine, ...nascoste].map((p) => p.file), '404.html', 'sitemap.xml', 'llms.txt', 'llms-full.txt', ...LINGUE.map((l) => `script/sito-${l}.js`)];
   const diverse = file.filter((f) => !fs.existsSync(path.join(RADICE, f)) || leggi(f) !== leggi(f, copia));
   fs.rmSync(copia, { recursive: true });
   assert.deepEqual(diverse, [], 'hai cambiato i sorgenti: rilancia node _sorgenti/genera.mjs');
 });
 
 test('non ci sono pagine rimaste da prima', () => {
-  const giuste = new Set([...pagine.map((p) => p.file), '404.html']);
+  const giuste = new Set([...[...pagine, ...nascoste].map((p) => p.file), '404.html']);
   const cartelle = ['.', ...new Set(pagine.map((p) => path.dirname(p.file)).filter((d) => d !== '.'))];
   const trovate = cartelle.flatMap((d) => fs.readdirSync(path.join(RADICE, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f)));
   assert.deepEqual(trovate.filter((f) => !giuste.has(f)), []);
@@ -82,7 +85,7 @@ test('i dati strutturati si leggono e non dicono cose diverse dalla pagina', () 
 
 test('nessun collegamento rotto', () => {
   const rotti = new Set();
-  for (const { file } of [...pagine, { file: '404.html' }]) {
+  for (const { file } of [...pagine, ...nascoste, { file: '404.html' }]) {
     const h = leggi(file).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
     const id = new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     const vie = [...h.matchAll(/\s(?:href|src|action)="([^"]*)"/g)].map((m) => m[1]);
@@ -121,13 +124,28 @@ const PRIMA = `
 /es/guia/heladerias /es/guia/playas /es/guia/restaurantes /es/guia/rincones-secretos /es/info /es/last-minute-alghero /es/lido-113-fronte-mare
 /es/lido-113-loft /es/reserva-directa-alghero /es/sobre-mi /es/vacaciones-alghero-ninos-familia`.trim().split(/\s+/);
 
+test('la pagina della caparra si apre solo dal suo link: i motori non la trovano e nessuno la conta', () => {
+  assert.equal(nascoste.length, LINGUE.length);
+  const altrove = [...pagine.map((p) => p.file), '404.html', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'robots.txt'].map((f) => [f, leggi(f)]);
+  for (const { l, file, via } of nascoste) {
+    const h = leggi(file);
+    assert.ok(h.startsWith(`<!DOCTYPE html>\n<html lang="${l}">`), `${file}: lingua`);
+    assert.match(h, /<meta name="robots" content="noindex/, file);
+    for (const x of ['rel="canonical"', 'rel="alternate"', 'application/ld+json', '/_vercel/insights', 'data-pr=']) assert.ok(!h.includes(x), `${file}: ${x}`);
+    // «Un momento…» si vede finché il server non risponde: ogni altra situazione è già scritta, ma nascosta
+    const stati = [...h.matchAll(/<div data-quando="(\w+)"( hidden)?><h1>/g)].map((m) => [m[1], Boolean(m[2])]);
+    assert.deepEqual(stati, [['carico', false], ...['da_pagare', 'spento', 'pagata', 'attesa', 'annullata', 'passata', 'niente', 'errore'].map((x) => [x, true])], file);
+    for (const [f, testo] of altrove) assert.ok(!testo.includes(`"${via}"`) && !testo.includes(sito.url + via), `${f} porta a ${via}`);
+  }
+});
+
 test('i vecchi indirizzi funzionano ancora, e i rimandi portano a pagine vere', () => {
   const vie = new Set(pagine.map((p) => p.via));
   const da = new Map(vercel.redirects.map((r) => [r.source.replace(/\/:path\*$|\{\/\}\?$/, ''), r]));
   assert.deepEqual(PRIMA.filter((v) => !vie.has(v) && !da.has(v)), [], 'indirizzi persi');
   for (const r of vercel.redirects) {
     assert.ok(vie.has(r.destination), `${r.source}: ${r.destination} non è una pagina`);
-    assert.ok(!vie.has(r.source.replace(/\/:path\*$|\{\/\}\?$/, '')), `${r.source} è una pagina: il rimando la nasconderebbe`);
+    assert.ok(![...pagine, ...nascoste].some((p) => p.via === r.source.replace(/\/:path\*$|\{\/\}\?$/, '')), `${r.source} è una pagina: il rimando la nasconderebbe`);
     assert.equal(r.permanent, true, r.source);
   }
 });

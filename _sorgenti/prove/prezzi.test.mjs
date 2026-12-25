@@ -148,7 +148,7 @@ test('/api/stato: dice in chiaro che cosa fare, senza mostrare i link', async ()
 
 test('/api/stato: se l\'app non sa ricevere le richieste del modulo lo dice, un guasto passeggero invece no', async () => {
   const con = (codice) => (u) => (u.endsWith('/richiesta') ? di(codice, '') : di(200, risposta(Object.values(CASE).find((c) => env[c.variabile] === u).nome)))();
-  for (const [codice, esito, testo] of [[405, 200, /Modulo delle richieste: tutto bene\./], [503, 200, /tutto bene\.\n$/], [404, 500, /Modulo delle richieste: L'APP NON LO RICEVE/]]) {
+  for (const [codice, esito, testo] of [[405, 200, /Modulo delle richieste: tutto bene\./], [503, 200, /Modulo delle richieste: tutto bene\./], [404, 500, /Modulo delle richieste: L'APP NON LO RICEVE/]]) {
     await conServer(stato, con(codice), async (vai) => { const r = await vai('/api/stato'); assert.equal(r.status, esito, codice); assert.match(await r.text(), testo); });
   }
 });

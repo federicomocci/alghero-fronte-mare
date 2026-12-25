@@ -6,6 +6,13 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 25 Dicembre 2026
 
+### Caparra con la carta
+- Quando Federico conferma, il messaggio per l'ospite contiene il link per pagare il 30% con la carta, su una pagina di Stripe. Va bene anche il bonifico
+- La pagina dice date, totale, caparra, saldo e l'ultimo giorno per disdire con il rimborso completo, nelle cinque lingue. Si apre solo dal suo link: su Google non c'è
+- Quando la caparra arriva, l'app la segna e manda una notifica. Se chi paga chiude la pagina prima di tornare sul sito, ci pensa il controllo automatico, che adesso passa ogni tre ore
+- Il sito resta senza link per pagare finché non c'è la chiave di Stripe su Vercel
+- La pagina sulla privacy dice che cosa riceve Stripe
+
 ### In linea
 - Il sito nuovo prende il posto di quello di prima. Le 92 pagine di prima ci sono ancora: 74 allo stesso indirizzo, 18 rimandano alla pagina più vicina
 - Quando le pagine cambiano, Bing e gli altri motori che usano IndexNow vengono avvisati da soli

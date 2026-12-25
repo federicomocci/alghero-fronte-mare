@@ -249,6 +249,54 @@ ${chiudi}`;
 <section class="griglia voci-ospiti"><h2>${votoTutte}</h2><div>${recensioni.map(recensione).join('')}</div></section>
 ${chiudi}`;
 
+  /* ------------------------------------------------------------ la caparra */
+
+  /**
+   * Si apre dal link che Federico manda quando conferma. Le situazioni possibili sono scritte qui tutte insieme: lo script chiede al
+   * server a che punto è quella prenotazione, mostra i pezzi giusti (data-quando) e ci mette casa, date e importi (data-v).
+   */
+  const paginaCaparra = () => {
+    const v = (k) => `<span data-v="${k}"></span>`;
+    const se = (stati, dentro) => `<div data-quando="${stati}" hidden>${dentro}</div>`;
+    const dice = (stati, titolo, testo) => se(stati, `<h1>${titolo}</h1><p class="guida-testo">${testo}</p>`);
+    const riga = (nome, k, stati = '', classe = '') => `<div${classe ? ` class="${classe}"` : ''}${stati ? ` data-quando="${stati}"` : ''}><dt>${nome}</dt><dd data-v="${k}"></dd></div>`;
+    const viaWa = (testo, classe, quale) => wa(testo, classe).replace(' data-saluto', ` data-scrivi="${quale}"`);
+    const conImporti = 'da_pagare spento pagata';
+    const daPagare = _('The deposit for {casa}', 'La caparra per {casa}', { casa: v('casa') });
+    const messaggi = {
+      caparra: _('Hi Federico! I’m writing about the deposit for {casa}, {quando}.', 'Ciao Federico! Ti scrivo per la caparra di {casa}, {quando}.', { casa: '{casa}', quando: '{quando}' }),
+      bonifico: _('Hi Federico! I’d rather pay the deposit for {casa} ({quando}) by bank transfer. Could you send me the details?', 'Ciao Federico! Preferisco pagare la caparra di {casa} ({quando}) con un bonifico. Mi mandi i dati?', { casa: '{casa}', quando: '{quando}' }),
+      link: _('Hi Federico! The link for the deposit isn’t working for me.', 'Ciao Federico! Il link della caparra non mi funziona.'),
+    };
+    return `
+<section class="griglia caparra" data-caparra${Object.entries(messaggi).map(([k, x]) => ` data-msg-${k}="${esc(x)} "`).join('')}>
+<div class="caparra-testo"><p class="solo-voce" role="status" data-novita></p>
+<div data-quando="carico"><h1>${_('Your deposit', 'La tua caparra')}</h1><p class="guida-testo">${_('One moment…', 'Un momento…')}</p><noscript><p>${_('To pay here you need JavaScript. You can write to Federico:', 'Per pagare da qui serve JavaScript. Puoi scrivere a Federico:')} ${wa('WhatsApp')}, <a href="mailto:${sito.email}">${sito.email}</a></p></noscript></div>
+${dice('da_pagare', daPagare, _('Federico has confirmed your dates. Pay the deposit and the home is yours; the balance is due when you arrive.', 'Federico ha confermato le tue date. Con la caparra la casa è tua, e il saldo lo paghi quando arrivi.'))}
+${dice('spento', daPagare, _('Federico has confirmed your dates. Right now the deposit can’t be paid by card: write to Federico, who will send you the bank details.', 'Federico ha confermato le tue date. In questo momento la caparra non si può pagare con la carta: scrivi a Federico, che ti manda i dati per il bonifico.'))}
+${dice('pagata', _('See you in Alghero', 'Ci vediamo ad Alghero'), _('The deposit has arrived and {casa} is waiting for you. The balance is due when you arrive.', 'La caparra è arrivata e {casa} ti aspetta. Il saldo lo paghi quando arrivi.', { casa: v('casa') }))}
+${dice('attesa', _('Not confirmed yet', 'Manca ancora la conferma'), _('Federico hasn’t confirmed these dates for {casa} yet. After the confirmation you can pay the deposit right here: the link stays the same.', 'Federico non ha ancora confermato queste date per {casa}. Dopo la conferma la caparra si paga da qui: il link resta lo stesso.', { casa: v('casa') }))}
+${dice('annullata', _('This booking has been canceled', 'Questa prenotazione è annullata'), _('For {casa}, on these dates, there’s nothing to pay. If you’ve already paid the deposit, or you’d like other dates, write to Federico.', 'Per {casa}, in queste date, non c’è niente da pagare. Se hai già versato la caparra, o vuoi altre date, scrivi a Federico.', { casa: v('casa') }))}
+${dice('passata', _('The day of arrival has passed', 'Il giorno di arrivo è passato'), _('The deposit for {casa} can’t be paid from here anymore. For the balance, write to Federico.', 'La caparra per {casa} da qui non si può più pagare. Per il saldo scrivi a Federico.', { casa: v('casa') }))}
+${dice('niente', _('This link isn’t complete', 'Il link non è completo'), _('This page opens from the link Federico sends you with the confirmation. Open it again from that message. If it still doesn’t work, write to Federico.', 'Questa pagina si apre dal link che Federico ti manda con la conferma. Riaprila da quel messaggio. Se non funziona, scrivi a Federico.'))}
+${dice('errore', _('This page isn’t loading', 'La pagina non si carica'), _('The problem is on our side, not in your link. Try again in a minute, or write to Federico.', 'Il problema è nostro, non del tuo link. Riprova fra un minuto, oppure scrivi a Federico.'))}
+<div class="conto" data-quando="${conImporti} attesa annullata passata" hidden><dl class="conto-voci">${riga(_('Arrive', 'Arrivo'), 'arrivo')}${riga(_('Leave', 'Partenza'), 'partenza')}${riga(_('Total, {notti}', 'Totale, {notti}', { notti: v('notti') }), 'totale', conImporti)}${riga(_('Deposit, {percento}%', 'Caparra, {percento}%', { percento: v('percento') }), 'caparra', 'da_pagare spento', 'tot')}${riga(`${_('Deposit paid', 'Caparra pagata')} <small data-v="pagata"></small>`, 'caparra', 'pagata', 'tot')}${riga(_('When you arrive', 'Quando arrivi'), 'saldo', conImporti)}</dl></div>
+${se('da_pagare', `<button type="button" class="btn" data-paga><span>${_('Pay {importo} by card', 'Paga {importo} con la carta', { importo: v('caparra') })}</span><span hidden>${_('Opening the payment page…', 'Si apre la pagina per pagare…')}</span></button>
+<p class="avviso" role="alert" data-nonva hidden>${_('The payment page didn’t open. Try again in a moment, or write to Federico.', 'La pagina per pagare non si è aperta. Riprova fra un momento, oppure scrivi a Federico.')}</p>
+<p class="piccolo">${_('You pay on Stripe’s secure page, by card, Apple Pay or Google Pay. Your card number never passes through this website.', 'Paghi sulla pagina sicura di Stripe, con carta, Apple Pay o Google Pay. Il numero della carta da questo sito non passa.')}</p>
+<p class="piccolo" data-v="regola"></p>
+<p class="piccolo">${_('Would you rather pay by bank transfer?', 'Preferisci il bonifico?')} ${viaWa(_('Ask Federico for the details', 'Chiedi i dati a Federico'), '', 'bonifico')}</p>`)}
+${se('pagata', `<p class="piccolo" data-quando="con_carta">${_('Stripe sends the receipt for the payment to your email.', 'La ricevuta del pagamento te la manda Stripe per email.')}</p>
+<h2>${_('While you wait', 'Intanto')}</h2><ul class="temi-riga"><li><a href="${vai('guida')}">${_('Alghero guide', 'Guida di Alghero')}</a></li><li><a href="${vai('info', 'voli')}">${_('Nonstop flights', 'Voli diretti')}</a></li><li><a href="${vai('info')}">${_('Questions and answers', 'Domande e risposte')}</a></li></ul>`)}
+${se('spento', `<p class="azioni">${viaWa(`${icone.whatsapp}${_('Ask for the bank details', 'Chiedi i dati per il bonifico')}`, 'btn', 'bonifico')}</p>`)}
+${se('errore', `<p class="azioni"><button type="button" class="btn" data-riprova>${_('Try again', 'Riprova')}</button>${viaWa(`${icone.whatsapp}${_('Write on WhatsApp', 'Scrivi su WhatsApp')}`, 'btn btn-2', 'caparra')}</p>`)}
+${se('pagata attesa annullata passata niente', `<p class="azioni">${viaWa(`${icone.whatsapp}${_('Write on WhatsApp', 'Scrivi su WhatsApp')}`, 'btn btn-2', 'caparra')}</p>`)}
+<p class="piccolo caparra-contatti" data-quando="niente errore spento" hidden><a href="mailto:${sito.email}">${sito.email}</a>, <a href="tel:${sito.tel}">${sito.telScritto}</a></p></div>
+<figure class="caparra-foto" data-qui-foto></figure>
+${case_.map((c) => `<template data-foto-di="${c.id}">${foto(c.cartella, c.apertura, t(c.sotto), '(min-width:900px) 42vw, 100vw')}</template>`).join('\n')}
+</section>`;
+  };
+
   /* ------------------------------------------------------------ privacy e cookie */
 
   const paginaPrivacy = () => {
@@ -287,5 +335,10 @@ ${privacy.sezioni.map((s) => `<section class="griglia gruppo legale" id="${id('p
     titolo: conMarchio(TITOLI[k][0]), descrizione: TITOLI[k][1], og: casa[k] ? casa[k].og : 'alghero', corpo: casa[k] ? paginaCasa(casa[k]) : corpi[k](),
   }]));
 
-  return { pagine, testata, piedePagina, barra, wa, waVeloce, consenso, foglio, vai, FOTO };
+  /** Pagine che si aprono solo da un link mandato a una persona. Nel file unico non ci sono: lì non c'è un server a cui chiedere */
+  const nascoste = art ? {} : {
+    caparra: { titolo: conMarchio(_('Your deposit', 'La tua caparra')), descrizione: _('The deposit for your stay in Alghero: dates, amounts and secure payment. The balance is due when you arrive.', 'La caparra del tuo soggiorno ad Alghero: date, importi e pagamento sicuro. Il saldo si paga all’arrivo.'), og: 'alghero', corpo: paginaCaparra() },
+  };
+
+  return { pagine, nascoste, testata, piedePagina, barra, wa, waVeloce, consenso, foglio, vai, FOTO };
 }

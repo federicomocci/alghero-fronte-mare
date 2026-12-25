@@ -60,16 +60,25 @@ export const PAGINE = {
   privacy: { en: 'privacy-policy', it: 'privacy-policy', de: 'datenschutz', fr: 'confidentialite', es: 'privacidad' },
 };
 
+/**
+ * Le pagine che si aprono solo da un link mandato a una persona: fuori dalla mappa del sito, da Google e dalle statistiche.
+ * L'indirizzo della caparra è scritto anche in api/_caparra.mjs: una prova controlla che sia lo stesso.
+ */
+export const NASCOSTE = {
+  caparra: { en: 'deposit', it: 'caparra', de: 'anzahlung', fr: 'arrhes', es: 'senal' },
+};
+const dove = (k, l) => (PAGINE[k] ?? NASCOSTE[k])[l];
+
 /** Il percorso di una pagina: /, /en/, /guida-alghero, /en/guide, /de/guide/straende */
 export const percorso = (k, l) => {
-  const f = PAGINE[k][l];
+  const f = dove(k, l);
   const base = l === 'it' ? '/' : `/${l}/`;
   return f === 'index' ? base : base + f;
 };
 /** L'ancora di un posto nella guida, uguale in tutte le lingue: «Neptune’s Grotto» -> neptunes-grotto */
 export const ancora = (nome) => (Array.isArray(nome) ? nome[0] : nome).normalize('NFD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** Il file da scrivere per quella pagina */
-export const fileDi = (k, l) => `${l === 'it' ? '' : `${l}/`}${PAGINE[k][l]}.html`;
+export const fileDi = (k, l) => `${l === 'it' ? '' : `${l}/`}${dove(k, l)}.html`;
 
 /* -------------------------------------------------------------- traduzioni */
 

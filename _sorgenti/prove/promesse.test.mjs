@@ -13,7 +13,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { case_, domande, famiglie, mesi, parcheggi, regolePrezzo, sito } from '../dati.mjs';
 import { aIso, daIso, giorno, ultimoRimborso } from '../calcoli.mjs';
-import { LINGUE, MESI, PAGINE, fileDi } from '../lingue.mjs';
+import { LINGUE, MESI, NASCOSTE, PAGINE, fileDi } from '../lingue.mjs';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, '../..');
@@ -125,7 +125,8 @@ test('chi disdice riceve tutto fino a 30 giorni prima, poi perde la caparra: lo 
 
   // «acconto» e «acompte» vogliono dire un'altra cosa: chi li riceve deve restituirli
   const altre = { it: /\baccont/i, fr: /\bacompte/i, es: /\banticipo/i };
-  for (const { l, file } of pagine) if (altre[l]) assert.doesNotMatch(leggi(file), altre[l], file);
+  const nascoste = Object.keys(NASCOSTE).flatMap((k) => LINGUE.map((l) => ({ l, file: fileDi(k, l) })));
+  for (const { l, file } of [...pagine, ...nascoste]) if (altre[l]) assert.doesNotMatch(leggi(file), altre[l], file);
 });
 
 test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {
@@ -145,10 +146,10 @@ test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {
   }
 });
 
-test('la privacy racconta il modulo com’è', () => {
+test('la privacy racconta il modulo e la caparra come sono', () => {
   for (const { file } of pagine.filter((p) => p.k === 'privacy')) {
     const h = leggi(file);
-    for (const x of ['ToDo Host', 'Supabase', 'Resend', 'Apple', 'Google']) assert.ok(h.includes(x), `${file}: manca ${x}`);
+    for (const x of ['ToDo Host', 'Supabase', 'Resend', 'Apple', 'Google', 'https://stripe.com/privacy', 'Stripe Payments Europe']) assert.ok(h.includes(x), `${file}: manca ${x}`);
   }
   const vercel = JSON.parse(leggi('vercel.json'));
   assert.deepEqual(vercel.regions, ['arn1'], 'la pagina dice che il server è a Stoccolma');

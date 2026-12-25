@@ -761,9 +761,11 @@ function proponi(qui) {
 /* --------------------------------------------- statistiche, solo con il permesso */
 
 const CONSENSO = 'cookie-consent';
+/** La pagina della caparra, se è quella aperta: non si conta mai */
+const cap = $('[data-caparra]');
 function contaConGoogle() {
   window[`ga-disable-${D.ga}`] = false;
-  if (window.gtag) return;
+  if (window.gtag || cap) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
@@ -808,6 +810,105 @@ function contatto(x) {
   const I = istanzaDi(x);
   const o = I && !I.foglio && I.scelta();
   segna(come, o, o && contoDi(o).totale);
+}
+
+/* ------------------------------------------------------------------- caparra */
+
+/** Come euro(), ma con i centesimi se ci sono: il prezzo può averlo concordato Federico */
+const soldi = (n, l) => (Number.isInteger(n) ? euro(n, l) : new Intl.NumberFormat(T[l].formato, { style: 'currency', currency: 'EUR', useGrouping: 'always' }).format(n));
+
+/**
+ * La pagina dove si paga la caparra. Si apre dal link che Federico manda con la conferma: casa e prenotazione stanno dopo il #, che resta
+ * nel browser. A che punto è lo dice il server: qui non si calcola e non si ricorda niente.
+ */
+function caparra() {
+  const codice = (/^#[a-z]+-[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}/.exec(location.hash) || [''])[0];
+  const [casa, id] = [codice.slice(1, codice.indexOf('-')), codice.slice(codice.indexOf('-') + 1)];
+  const l = linguaDi(cap);
+  const t = T[l];
+  const scrivi = (k, testo) => $$(`[data-v="${k}"]`, cap).forEach((x) => { x.textContent = testo; });
+  const novita = $('[data-novita]', cap);
+  const pulsante = $('[data-paga]', cap);
+  const nonVa = $('[data-nonva]', cap);
+
+  function occupato(si) {
+    if (si) pulsante.setAttribute('aria-disabled', 'true'); else pulsante.removeAttribute('aria-disabled');
+    [...pulsante.children].forEach((x, i) => { x.hidden = Boolean(i) !== si; });
+    if (si) novita.textContent = pulsante.lastElementChild.textContent;
+  }
+  function mostra(r) {
+    let quandoE = '';
+    if (r.arrivo) {
+      const [da, a] = [daIso(r.arrivo), daIso(r.partenza)];
+      const anno = (n) => `${l === 'en' ? ', ' : l === 'es' ? ' de ' : ' '}${parti(n).a}`;
+      const fino = ultimoRimborso(da, oggi, D.regole);
+      quandoE = periodo(da, a, l, D.mesi[l]) + anno(a);
+      scrivi('arrivo', lungo(da, l) + anno(da));
+      scrivi('partenza', lungo(a, l) + anno(a));
+      scrivi('notti', t.notti(a - da));
+      scrivi('regola', fino === null ? t.disdettaTardi : t.disdetta(giorno(fino, l, D.mesi[l])));
+    }
+    if (r.caparra) {
+      scrivi('totale', soldi(r.totale, l));
+      scrivi('caparra', soldi(r.caparra, l));
+      scrivi('saldo', soldi(Math.max(0, Math.round((r.totale - r.caparra) * 100) / 100), l));
+      scrivi('percento', Math.round((r.caparra / r.totale) * 100));
+    }
+    if (r.pagata) scrivi('pagata', giorno(daIso(r.pagata), l, D.mesi[l]));
+    const nome = casaDi[casa] ? casaDi[casa].nome : '';
+    scrivi('casa', nome);
+    const stati = [r.esito, r.carta ? 'con_carta' : ''];
+    $$('[data-quando]', cap).forEach((x) => { x.hidden = !x.dataset.quando.split(' ').some((s) => stati.includes(s)); });
+    // il messaggio per WhatsApp dice già di quale soggiorno si parla
+    $$('[data-scrivi]', cap).forEach((x) => {
+      const testo = cap.dataset[`msg${maiuscola(quandoE ? x.dataset.scrivi : 'link')}`].replace('{casa}', nome).replace('{quando}', quandoE);
+      x.href = `https://wa.me/${D.wa}?text=${encodeURIComponent(testo)}`;
+    });
+    nonVa.hidden = true;
+    occupato(false);
+    novita.textContent = $$('h1', cap).find((x) => !x.parentElement.hidden).textContent;
+  }
+
+  async function chiedi(altro) {
+    try {
+      const r = await fetch(D.apiCaparra, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(60000) } : {}),
+        body: JSON.stringify({ casa, id, lingua: l, ...altro }),
+      });
+      const j = await r.json();
+      if (j.indirizzo || $(`[data-quando="${j.esito}"] h1`, cap)) return j;
+    } catch { /* la risposta non è arrivata, o non si capisce */ }
+    return { esito: 'errore' };
+  }
+  async function guarda() {
+    if (!codice) { mostra({ esito: 'niente' }); return; }
+    // chi torna da Stripe ha nell'indirizzo il codice del suo pagamento: serve adesso, poi si toglie
+    const s = new URLSearchParams(location.search).get('s');
+    const r = await chiedi(s ? { s } : {});
+    if (s && r.esito === 'pagata') history.replaceState(null, '', location.pathname + codice);
+    mostra(r);
+  }
+  async function paga() {
+    if (pulsante.hasAttribute('aria-disabled')) return;
+    nonVa.hidden = true;
+    occupato(true);
+    const r = await chiedi({ paga: true });
+    if (r.esito === 'paga' && /^https:\/\/[\w.-]+\.stripe\.com\//.test(r.indirizzo)) { location.href = r.indirizzo; return; }
+    if (r.esito === 'errore' || r.esito === 'paga') { occupato(false); nonVa.hidden = false; return; }
+    mostra(r); // intanto è cambiato qualcosa: per esempio ha già pagato chi viene con lui
+  }
+
+  $('[data-qui-foto]', cap).replaceChildren($(`[data-foto-di="${casaDi[casa] ? casa : 'fronte'}"]`, cap).content.cloneNode(true));
+  // chi cambia lingua resta sulla sua prenotazione, e «Vai al contenuto» non cancella il codice dall'indirizzo
+  if (codice) $$('[data-testa] [data-lingua]').forEach((a) => { a.href = a.getAttribute('href').split('#')[0] + codice; });
+  $('.salta').onclick = (e) => { e.preventDefault(); $('main').focus(); };
+  cap.onclick = (e) => {
+    if (e.target.closest('[data-paga]')) paga();
+    if (e.target.closest('[data-riprova]')) { mostra({ esito: 'carico' }); guarda(); }
+  };
+  // chi da Stripe torna indietro ritrova la pagina com'era quando l'ha lasciata: si guarda di nuovo a che punto è
+  window.onpageshow = (e) => { if (e.persisted) guarda(); };
+  guarda();
 }
 
 /* --------------------------------------------------------------------- foto */
@@ -958,11 +1059,12 @@ if (art) {
 } else {
   ridisegna();
   testate();
+  if (cap) { caparra(); addEventListener('hashchange', caparra); }
   proponi(document.body.dataset.l);
   let risposta = 'rejected';
   try { risposta = localStorage.getItem(CONSENSO); } catch { /* senza memoria non si chiede e non si conta */ }
   if (risposta === 'accepted') contaConGoogle();
-  else if (!risposta) {
+  else if (!risposta && !cap) {
     // si chiede quando si comincia a scorrere: la prima schermata, con le date, resta libera
     const chiedi = () => { if (scrollY > innerHeight * 0.4) { removeEventListener('scroll', chiedi); chiediStatistiche(true); } };
     addEventListener('scroll', chiedi, { passive: true });
@@ -971,8 +1073,10 @@ if (art) {
   const subito = $('[data-pr]');
   const parte = () => { caricaTutte(); if (!cambi) fetch(D.apiCambio).then((r) => (r.ok ? r.json() : null)).then((c) => { cambi = c && c.tassi ? c : null; ridisegnaAppena(); }).catch(() => {}); };
   if (subito) parte();
-  else if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
-  else setTimeout(parte, 600);
+  else if (!cap) { // dove si paga la caparra i prezzi del calendario non servono
+    if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
+    else setTimeout(parte, 600);
+  }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && letti && Date.now() - letti > 6e5) caricaTutte(); });
   try {
     const m = +sessionStorage.getItem(RICORDA);

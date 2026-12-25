@@ -13,11 +13,14 @@
  * Quando non è andata bene la pagina propone WhatsApp e l'email, con il messaggio già scritto: una richiesta non si perde. E si può
  * sempre riprovare, perché l'app riconosce la stessa richiesta e non la salva due volte.
  *
+ * Insieme alla richiesta va all'app l'indirizzo della pagina dove si paga la caparra (`_caparra.mjs`): l'app lo mette nel messaggio
+ * con cui Federico conferma.
+ *
  * Nei registri non finiscono né il link né i dati di chi scrive.
  */
-import { createHmac } from 'node:crypto';
-import { getCache } from '@vercel/functions';
 import { CASE, GIORNO, REGOLE, chiedi, conto, deposito, linkDi, rispondi } from './_prezzi.mjs';
+import { corpoDi, eJson, freno, improntaDi, ipDi } from './_comune.mjs';
+import { caparraPer } from './_caparra.mjs';
 
 /** Due letture dei calendari e fino a due salvataggi: con l'app lenta ci vuole più di un minuto */
 export const config = { maxDuration: 120 };
@@ -64,24 +67,8 @@ export function dividi(adulti, bambini, [prima, seconda]) {
   return a > 0 && adulti - a + bambini - b <= seconda.posti ? [[a, b], [adulti - a, bambini - b]] : null;
 }
 
-/** La connessione di chi scrive. Un indirizzo IPv6 cambia di continuo dentro la stessa linea di casa: ne conta la prima metà */
-export function linea(ip) {
-  if (ip.includes('.')) return ip.slice(ip.lastIndexOf(':') + 1);
-  const [x, y] = ip.split('::').map((p) => p.split(':').filter(Boolean));
-  return (y ? [...x, ...Array(Math.max(0, 8 - x.length - y.length)).fill('0'), ...y] : x).slice(0, 4).join(':');
-}
-
 /** Dieci invii all'ora da una stessa connessione bastano a chiunque: oltre, non si disturba l'app nemmeno per i prezzi */
-const freno = {
-  async troppi(chi) {
-    try {
-      const memoria = getCache({ namespace: 'richieste' });
-      const n = ((await memoria.get(chi)) ?? 0) + 1;
-      await memoria.set(chi, n, { ttl: 3600 });
-      return n > 10;
-    } catch { return false; } // il freno vero è nell'app: questo può mancare
-  },
-};
+const troppeRichieste = freno('richieste', 10);
 
 /** Passa all'app una richiesta per una casa. Dà 'ricevuta', 'cambiata', 'fallita' se l'app non l'ha voluta, 'incerta' se non si sa */
 async function manda(casa, corpo, { env, chiama, entro }) {
@@ -108,13 +95,13 @@ async function manda(casa, corpo, { env, chiama, entro }) {
   }
 }
 
-export async function passa(r, { env = process.env, chiama = fetch, memoria = deposito, troppi = freno.troppi, ip = '' } = {}) {
+export async function passa(r, { env = process.env, chiama = fetch, memoria = deposito, troppi = troppeRichieste, ip = '' } = {}) {
   const entro = Date.now() + ENTRO;
   const ids = INSIEME[r.casa] ?? [r.casa];
   // una chiave sola per tutte le case, così l'app riconosce la stessa persona anche se ne chiede cinque
   const chiave = linkDi('fronte', env) ?? linkDi(ids[0], env);
   if (!chiave) { console.error('[richiesta] mancano i link delle case. Vedi /api/stato'); return { esito: 'fallita' }; }
-  const impronta = createHmac('sha256', chiave).update(linea(ip)).digest('hex').slice(0, 32);
+  const impronta = improntaDi(ip, chiave);
   if (await troppi(impronta)) { console.warn('[richiesta] troppi invii dalla stessa connessione'); return { esito: 'fallita' }; }
 
   const leggi = async () => {
@@ -143,7 +130,7 @@ export async function passa(r, { env = process.env, chiama = fetch, memoria = de
     const esito = await manda(casa, {
       data_checkin: r.arrivo, data_checkout: r.partenza, num_adulti: gruppi[i][0], num_bambini: gruppi[i][1],
       ospite_nome: r.nome, ospite_email: r.email, ospite_telefono: r.telefono, note: [insieme, r.testo].filter(Boolean).join('\n\n'),
-      totale: conti[i].totale, lingua: r.lingua, animale: r.animali, impronta,
+      totale: conti[i].totale, lingua: r.lingua, animale: r.animali, impronta, ...caparraPer(casa, r.lingua, env),
     }, { env, chiama, entro });
     if (esito === 'ricevuta') { arrivata = casa; await memoria.scrivi(casa, occupa(prezzi[i], r)); continue; }
     if (esito === 'cambiata' || (esito === 'fallita' && !conti[i].libere)) {
@@ -164,24 +151,15 @@ function occupa(p, { arrivo, partenza }) {
   return { ...p, notti: p.notti.map((v, i) => (i >= da && i < a ? 0 : v)) };
 }
 
-/** Su Vercel il corpo arriva già letto; altrove si legge qui, e un testo troppo lungo si lascia perdere */
-async function corpoDi(req) {
-  if (req.body !== undefined) return typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-  let s = '';
-  for await (const pezzo of req) if ((s += pezzo).length > 10_000) throw new Error('troppo lungo');
-  return JSON.parse(s);
-}
-
 const CODICI = { ricevuta: 200, cambiata: 409, fallita: 502, meta: 502, incerta: 504 };
 
 export default async function handler(req, res) {
   const dai = (codice, corpo, altre) => rispondi(req, res, codice, corpo, { 'cache-control': 'no-store', ...altre });
   if (req.method !== 'POST') return dai(405, { errore: 'Solo invio.' }, { allow: 'POST' });
-  // un altro sito, per mandare JSON da un browser, dovrebbe prima chiedere il permesso a questo: che non lo dà
-  if (!/^application\/json\b/i.test(req.headers['content-type'] ?? '')) return dai(415, { esito: 'fallita' });
+  if (!eJson(req)) return dai(415, { esito: 'fallita' });
   let modulo = null;
   try { modulo = leggiModulo(await corpoDi(req)); } catch { /* non è JSON */ }
   if (!modulo) return dai(400, { esito: 'fallita' });
-  const r = await passa(modulo, { ip: String(req.headers['x-real-ip'] ?? req.socket?.remoteAddress ?? '') });
+  const r = await passa(modulo, { ip: ipDi(req) });
   return dai(CODICI[r.esito], r);
 }

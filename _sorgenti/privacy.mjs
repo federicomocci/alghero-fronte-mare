@@ -1,7 +1,7 @@
 /**
  * La pagina «Privacy e cookie», in coppie [inglese, italiano].
  * Dice quello che il sito fa davvero: se cambia lo script (sito.js), la memoria del browser o le statistiche, va cambiata anche questa.
- * Fra graffe i collegamenti, che il generatore riempie: {email}, {garante}, {whatsapp}, {vercel}, {vercelAnalytics}, {google}.
+ * Fra graffe i collegamenti, che il generatore riempie: {email}, {garante}, {whatsapp}, {stripe}, {vercel}, {vercelAnalytics}, {google}.
  */
 export const privacy = {
   aggiornata: '2026-12-25',
@@ -10,6 +10,7 @@ export const privacy = {
   collegamenti: {
     garante: ['https://www.garanteprivacy.it', ['Garante per la protezione dei dati personali', 'Garante per la protezione dei dati personali']],
     whatsapp: ['https://www.whatsapp.com/legal/privacy-policy', ['WhatsApp’s privacy policy', 'regole sulla privacy di WhatsApp']],
+    stripe: ['https://stripe.com/privacy', ['Stripe', 'Stripe']],
     vercel: ['https://vercel.com/legal/privacy-policy', ['Vercel', 'Vercel']],
     vercelAnalytics: ['https://vercel.com/docs/analytics/privacy-policy', ['Vercel Web Analytics', 'Vercel Web Analytics']],
     google: ['https://policies.google.com/privacy', ['Google Analytics 4', 'Google Analytics 4']],
@@ -27,6 +28,14 @@ export const privacy = {
         ['The legal basis is your own request and, once you book, our agreement and the law. I keep messages for as long as the request and the stay need them, and accounting documents for as long as the law requires.', 'La base giuridica è la tua richiesta e, quando prenoti, il nostro accordo e la legge. Tengo i messaggi per il tempo che serve alla richiesta e al soggiorno, i documenti contabili per il tempo previsto dalla legge.'],
         ['If a request sent with the form is never confirmed, your name, contact details and message are deleted from the app within four months of the departure date you asked for.', 'Se una richiesta mandata con il modulo non viene confermata, nome, contatti e messaggio si cancellano dall’app entro quattro mesi dalla data di partenza che avevi chiesto.'],
         ['If you write on WhatsApp, {whatsapp} applies too.', 'Se scrivi su WhatsApp valgono anche le {whatsapp}.'],
+      ],
+    },
+    {
+      id: 'caparra', titolo: ['If you pay the deposit by card', 'Se paghi la caparra con la carta'],
+      testo: [
+        ['You pay on a page of {stripe}, the company that handles the payment for me. Your card details go only there, and on that page Stripe’s own rules and cookies apply. The website tells Stripe the home, the dates, the amounts, your language and your email, to which Stripe sends the receipt. On Stripe I see your name, the last four digits of the card, the amount and the date of the payment, and I keep them for as long as the law requires for accounting documents.', 'Paghi su una pagina di {stripe}, la società che si occupa del pagamento per me. I dati della carta vanno solo lì, e su quella pagina valgono le regole e i cookie di Stripe. Il sito dice a Stripe la casa, le date, gli importi, la lingua e la tua email, a cui Stripe manda la ricevuta. Su Stripe io vedo il nome, le ultime quattro cifre della carta, l’importo e la data del pagamento, e li tengo per il tempo che la legge prevede per i documenti contabili.'],
+        ['In Europe the company is Stripe Payments Europe, Limited, in Ireland. It also uses the data for its own purposes, to prevent fraud and to follow the rules on payments, and may transfer them to the United States under the EU–U.S. Data Privacy Framework. The legal basis is our agreement.', 'In Europa la società è Stripe Payments Europe, Limited, in Irlanda. Usa i dati anche per conto proprio, per prevenire le frodi e rispettare le regole sui pagamenti, e può trasferirli negli Stati Uniti nell’ambito del Data Privacy Framework UE-USA. La base giuridica è il nostro accordo.'],
+        ['The link I send you contains a code that stands for your booking. Anyone who has it sees the home, the dates, the amounts and, on the payment page, your email: share it only with people you trust. To stop anyone trying codes at random, the server counts the attempts with a code made from the IP address, as it does for the form.', 'Il link che ti mando contiene un codice che indica la tua prenotazione. Chi ce l’ha vede la casa, le date, gli importi e, nella pagina di pagamento, la tua email: passalo solo a persone di cui ti fidi. Perché nessuno provi codici a caso, il server conta i tentativi con un codice ricavato dall’indirizzo IP, come fa per il modulo.'],
       ],
     },
     {

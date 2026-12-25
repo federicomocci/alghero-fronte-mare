@@ -41,7 +41,9 @@ for (const l of ['de', 'fr', 'es']) {
       if (posti !== pezzi(en, /\{\w+\}/g) && posti !== pezzi(it, /\{\w+\}/g)) no('segnaposto diversi');
       if (pezzi(x, /<[^>]+>/g) !== pezzi(en, /<[^>]+>/g)) no('HTML diverso');
       const nudo = senzaCodice(x);
-      for (const [perche, r] of Object.entries(VIETATI)) if (r.test(nudo)) no(perche);
+      // «Un momento…»: i puntini in fondo dicono che qualcosa sta succedendo
+      const fermo = en.endsWith('…') ? nudo.replace(/…$/, '') : nudo;
+      for (const [perche, r] of Object.entries(VIETATI)) if (r.test(fermo)) no(perche);
       if (SPAZI[l].test(nudo)) no('manca lo spazio che non va a capo');
       if (/^\s|\s$| {2}/.test(x)) no('spazi in più');
       const max = +(nota.match(/(\d+) characters at most/) || [])[1];

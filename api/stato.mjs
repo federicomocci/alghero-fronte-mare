@@ -1,7 +1,11 @@
-/** GET /api/stato: i cinque link funzionano, e l'app riceve le richieste del modulo? In parole semplici, senza mostrare i link. Codice 500 se serve una persona. */
+/**
+ * GET /api/stato: i cinque link funzionano, l'app riceve le richieste del modulo, e la caparra si può pagare con la carta?
+ * In parole semplici, senza mostrare link né chiavi. Codice 500 se serve una persona.
+ */
 import { CASE, GIORNO, chiedi, deposito, linkDi, rispondi } from './_prezzi.mjs';
+import { ripassa } from './_caparra.mjs';
 
-export const config = { maxDuration: 30 };
+export const config = { maxDuration: 60 };
 
 const righe = {
   ok: ({ risposta: { notti } }) => `tutto bene. ${notti.length} notti: ${notti.filter((x) => x !== 0).length} libere, ${notti.filter(Boolean).length} con il prezzo.`,
@@ -23,9 +27,25 @@ async function moduloSpento() {
   try { return (await fetch(`${link}/richiesta`, { signal: AbortSignal.timeout(20 * 1000) })).status === 404; } catch { return false; }
 }
 
+const NUOVA = 'Creane una su Stripe, mettila in CHIAVE_STRIPE, su Vercel, e ripubblica il sito.';
+/** Questa pagina la può aprire chiunque: quante caparre sono arrivate non lo dice */
+const caparre = {
+  ok: () => 'tutto bene.',
+  manca: () => 'non attiva. Nel messaggio di conferma il link per pagare non c\'è. Per attivarla metti la chiave di Stripe in CHIAVE_STRIPE, su Vercel, e ripubblica il sito.',
+  riprova: ({ perche }) => `Stripe adesso non risponde (${perche}).`,
+  indietro: () => 'l\'app adesso non risponde: le caparre appena pagate si segnano al prossimo controllo.',
+  persa: () => 'UNA CAPARRA PAGATA NON È NELL\'APP: la prenotazione è stata tolta, o dalle sue note manca la riga della caparra. Guarda i pagamenti su Stripe.',
+  prova: () => `LA CHIAVE DI STRIPE È QUELLA DI PROVA: serve quella dell'account vero, che comincia per rk_live_. ${NUOVA}`,
+  sbagliata: () => `LA CHIAVE DI STRIPE NON È DEL TIPO GIUSTO: serve una chiave con restrizioni, che comincia per rk_live_. ${NUOVA}`,
+  rifiutata: () => `STRIPE NON ACCETTA PIÙ LA CHIAVE: è stata cancellata o cambiata. ${NUOVA}`,
+  permessi: ({ perche }) => `ALLA CHIAVE DI STRIPE MANCA UN PERMESSO (${perche}). Su Stripe apri la chiave e dai «Scrittura» a «Checkout Sessions».`,
+};
+/** Quando la caparra è solo spenta, o il guasto passa da solo, non serve nessuno */
+const TRANQUILLE = ['ok', 'manca', 'riprova', 'indietro'];
+
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return rispondi(req, res, 405, 'Solo lettura.\n', { allow: 'GET, HEAD' });
-  const [spento, ...esiti] = await Promise.all([moduloSpento(), ...Object.entries(CASE).map(async ([id, c]) => {
+  const [caparra, spento, ...esiti] = await Promise.all([ripassa(), moduloSpento(), ...Object.entries(CASE).map(async ([id, c]) => {
     const r = await chiedi(id);
     if (r.esito === 'riprova') {
       const prima = await deposito.leggi(id);
@@ -33,8 +53,8 @@ export default async function handler(req, res) {
     }
     return { c, r };
   })]);
-  const serve = spento || esiti.some(({ r }) => r.esito !== 'ok' && r.esito !== 'riprova');
+  const serve = spento || !TRANQUILLE.includes(caparra.esito) || esiti.some(({ r }) => r.esito !== 'ok' && r.esito !== 'riprova');
   const quando = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(new Date());
-  const testo = `Prezzi e notti libere, controllo del ${quando}\n\n${esiti.map(({ c, r }) => `${c.nome}: ${righe[r.esito](r, c)}`).join('\n')}\nModulo delle richieste: ${spento ? 'L\'APP NON LO RICEVE. Nella versione in linea manca la pagina che prende le richieste del sito. Intanto a chi lo usa vengono proposti WhatsApp e l\'email.' : 'tutto bene.'}\n`;
+  const testo = `Prezzi e notti libere, controllo del ${quando}\n\n${esiti.map(({ c, r }) => `${c.nome}: ${righe[r.esito](r, c)}`).join('\n')}\nModulo delle richieste: ${spento ? 'L\'APP NON LO RICEVE. Nella versione in linea manca la pagina che prende le richieste del sito. Intanto a chi lo usa vengono proposti WhatsApp e l\'email.' : 'tutto bene.'}\nCaparra con la carta: ${caparre[caparra.esito](caparra)}\n`;
   return rispondi(req, res, serve ? 500 : 200, testo, { 'cache-control': serve ? 'no-store' : 'public, max-age=60, s-maxage=60' });
 }

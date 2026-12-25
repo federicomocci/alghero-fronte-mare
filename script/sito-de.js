@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"disdetta":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"de":"Zweiter Stock"},"foto":"/foto/fronte-mare/hero-terrazza-800.webp?v=708446"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"de":"Dritter Stock"},"foto":"/foto/loft/terrazza-vista-mare-800.webp?v=9d17af"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"de":"Vierter Stock"},"foto":"/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"de":"Dritter Stock"},"foto":"/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"de":"Sechster Stock"},"foto":"/foto/attico/terrazza-lettini-800.webp?v=62fb7c"}],"mesi":{"de":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},"stagione":[[15,15],[14,16],[15,18],[16,20],[19,24],[23,30],[25,33],[26,32],[25,29],[23,25],[20,20],[17,16]],"consigli":{"de":["So still ist Alghero sonst nie: leere Bastionen und ein Tisch, wo immer Sie möchten.","Echte Nebensaison. Das schönste Licht für eine Wanderung an der Punta Giglio.","Die ersten Mittagessen im Freien. Das Meer ist noch kalt, und die Preise gehören zu den niedrigsten des Jahres.","Der Monat zum Wandern: Punta Giglio und Capo Caccia ohne Hitze.","Strandtage fast ohne Menschen. Baden ist etwas für Mutige.","Neben dem September mein Lieblingsmonat: warmes Wasser, weniger Menschen, niedrigere Preise als im August.","Nach Le Bombarde fahren Sie vor 9 Uhr oder am späten Nachmittag.","Alles ist voll, und alles ist lebendig. Wer Platz sucht, fährt hinauf nach Porto Ferro.","Neben dem Juni mein Lieblingsmonat: Das Meer ist so warm wie im Juli, und der Andrang ist vorbei.","Baden kann man noch immer, und die Strände gehören wieder den Einheimischen.","Abendessen in der Altstadt, ohne Tage vorher zu reservieren, und lange Spaziergänge am Meer.","Bastionen, Wein und Sonnenuntergänge um fünf."]},"link":{"de":{"prenota":"/de/buchen","privacy":"/de/datenschutz","fronte":"/de/lido-113-fronte-mare","sopra":"/de/lido-113-loft","sky":"/de/orti-36-sky-suite","sea":"/de/orti-36-sea-suite","attico":"/de/attico-vista-mare"}},"icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","apiRichiesta":"/api/richiesta","ga":"G-SWY4HV4168"};
+const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"disdetta":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"de":"Zweiter Stock"},"foto":"/foto/fronte-mare/hero-terrazza-800.webp?v=708446"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"de":"Dritter Stock"},"foto":"/foto/loft/terrazza-vista-mare-800.webp?v=9d17af"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"de":"Vierter Stock"},"foto":"/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"de":"Dritter Stock"},"foto":"/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"de":"Sechster Stock"},"foto":"/foto/attico/terrazza-lettini-800.webp?v=62fb7c"}],"mesi":{"de":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},"stagione":[[15,15],[14,16],[15,18],[16,20],[19,24],[23,30],[25,33],[26,32],[25,29],[23,25],[20,20],[17,16]],"consigli":{"de":["So still ist Alghero sonst nie: leere Bastionen und ein Tisch, wo immer Sie möchten.","Echte Nebensaison. Das schönste Licht für eine Wanderung an der Punta Giglio.","Die ersten Mittagessen im Freien. Das Meer ist noch kalt, und die Preise gehören zu den niedrigsten des Jahres.","Der Monat zum Wandern: Punta Giglio und Capo Caccia ohne Hitze.","Strandtage fast ohne Menschen. Baden ist etwas für Mutige.","Neben dem September mein Lieblingsmonat: warmes Wasser, weniger Menschen, niedrigere Preise als im August.","Nach Le Bombarde fahren Sie vor 9 Uhr oder am späten Nachmittag.","Alles ist voll, und alles ist lebendig. Wer Platz sucht, fährt hinauf nach Porto Ferro.","Neben dem Juni mein Lieblingsmonat: Das Meer ist so warm wie im Juli, und der Andrang ist vorbei.","Baden kann man noch immer, und die Strände gehören wieder den Einheimischen.","Abendessen in der Altstadt, ohne Tage vorher zu reservieren, und lange Spaziergänge am Meer.","Bastionen, Wein und Sonnenuntergänge um fünf."]},"link":{"de":{"prenota":"/de/buchen","privacy":"/de/datenschutz","fronte":"/de/lido-113-fronte-mare","sopra":"/de/lido-113-loft","sky":"/de/orti-36-sky-suite","sea":"/de/orti-36-sea-suite","attico":"/de/attico-vista-mare"}},"icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","apiRichiesta":"/api/richiesta","apiCaparra":"/api/caparra","ga":"G-SWY4HV4168"};
 const GG = 86400000;
 const daIso = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / GG;
 const aIso = (n) => new Date(n * GG).toISOString().slice(0, 10);
@@ -812,9 +812,10 @@ x.hidden = false;
 });
 }
 const CONSENSO = 'cookie-consent';
+const cap = $('[data-caparra]');
 function contaConGoogle() {
 window[`ga-disable-${D.ga}`] = false;
-if (window.gtag) return;
+if (window.gtag || cap) return;
 window.dataLayer = window.dataLayer || [];
 window.gtag = function gtag() { window.dataLayer.push(arguments); };
 window.gtag('js', new Date());
@@ -856,6 +857,89 @@ if (!come) return;
 const I = istanzaDi(x);
 const o = I && !I.foglio && I.scelta();
 segna(come, o, o && contoDi(o).totale);
+}
+const soldi = (n, l) => (Number.isInteger(n) ? euro(n, l) : new Intl.NumberFormat(T[l].formato, { style: 'currency', currency: 'EUR', useGrouping: 'always' }).format(n));
+function caparra() {
+const codice = (/^#[a-z]+-[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}/.exec(location.hash) || [''])[0];
+const [casa, id] = [codice.slice(1, codice.indexOf('-')), codice.slice(codice.indexOf('-') + 1)];
+const l = linguaDi(cap);
+const t = T[l];
+const scrivi = (k, testo) => $$(`[data-v="${k}"]`, cap).forEach((x) => { x.textContent = testo; });
+const novita = $('[data-novita]', cap);
+const pulsante = $('[data-paga]', cap);
+const nonVa = $('[data-nonva]', cap);
+function occupato(si) {
+if (si) pulsante.setAttribute('aria-disabled', 'true'); else pulsante.removeAttribute('aria-disabled');
+[...pulsante.children].forEach((x, i) => { x.hidden = Boolean(i) !== si; });
+if (si) novita.textContent = pulsante.lastElementChild.textContent;
+}
+function mostra(r) {
+let quandoE = '';
+if (r.arrivo) {
+const [da, a] = [daIso(r.arrivo), daIso(r.partenza)];
+const anno = (n) => `${l === 'en' ? ', ' : l === 'es' ? ' de ' : ' '}${parti(n).a}`;
+const fino = ultimoRimborso(da, oggi, D.regole);
+quandoE = periodo(da, a, l, D.mesi[l]) + anno(a);
+scrivi('arrivo', lungo(da, l) + anno(da));
+scrivi('partenza', lungo(a, l) + anno(a));
+scrivi('notti', t.notti(a - da));
+scrivi('regola', fino === null ? t.disdettaTardi : t.disdetta(giorno(fino, l, D.mesi[l])));
+}
+if (r.caparra) {
+scrivi('totale', soldi(r.totale, l));
+scrivi('caparra', soldi(r.caparra, l));
+scrivi('saldo', soldi(Math.max(0, Math.round((r.totale - r.caparra) * 100) / 100), l));
+scrivi('percento', Math.round((r.caparra / r.totale) * 100));
+}
+if (r.pagata) scrivi('pagata', giorno(daIso(r.pagata), l, D.mesi[l]));
+const nome = casaDi[casa] ? casaDi[casa].nome : '';
+scrivi('casa', nome);
+const stati = [r.esito, r.carta ? 'con_carta' : ''];
+$$('[data-quando]', cap).forEach((x) => { x.hidden = !x.dataset.quando.split(' ').some((s) => stati.includes(s)); });
+$$('[data-scrivi]', cap).forEach((x) => {
+const testo = cap.dataset[`msg${maiuscola(quandoE ? x.dataset.scrivi : 'link')}`].replace('{casa}', nome).replace('{quando}', quandoE);
+x.href = `https://wa.me/${D.wa}?text=${encodeURIComponent(testo)}`;
+});
+nonVa.hidden = true;
+occupato(false);
+novita.textContent = $$('h1', cap).find((x) => !x.parentElement.hidden).textContent;
+}
+async function chiedi(altro) {
+try {
+const r = await fetch(D.apiCaparra, {
+method: 'POST', headers: { 'content-type': 'application/json' }, ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(60000) } : {}),
+body: JSON.stringify({ casa, id, lingua: l, ...altro }),
+});
+const j = await r.json();
+if (j.indirizzo || $(`[data-quando="${j.esito}"] h1`, cap)) return j;
+} catch { /* la risposta non è arrivata, o non si capisce */ }
+return { esito: 'errore' };
+}
+async function guarda() {
+if (!codice) { mostra({ esito: 'niente' }); return; }
+const s = new URLSearchParams(location.search).get('s');
+const r = await chiedi(s ? { s } : {});
+if (s && r.esito === 'pagata') history.replaceState(null, '', location.pathname + codice);
+mostra(r);
+}
+async function paga() {
+if (pulsante.hasAttribute('aria-disabled')) return;
+nonVa.hidden = true;
+occupato(true);
+const r = await chiedi({ paga: true });
+if (r.esito === 'paga' && /^https:\/\/[\w.-]+\.stripe\.com\//.test(r.indirizzo)) { location.href = r.indirizzo; return; }
+if (r.esito === 'errore' || r.esito === 'paga') { occupato(false); nonVa.hidden = false; return; }
+mostra(r); // intanto è cambiato qualcosa: per esempio ha già pagato chi viene con lui
+}
+$('[data-qui-foto]', cap).replaceChildren($(`[data-foto-di="${casaDi[casa] ? casa : 'fronte'}"]`, cap).content.cloneNode(true));
+if (codice) $$('[data-testa] [data-lingua]').forEach((a) => { a.href = a.getAttribute('href').split('#')[0] + codice; });
+$('.salta').onclick = (e) => { e.preventDefault(); $('main').focus(); };
+cap.onclick = (e) => {
+if (e.target.closest('[data-paga]')) paga();
+if (e.target.closest('[data-riprova]')) { mostra({ esito: 'carico' }); guarda(); }
+};
+window.onpageshow = (e) => { if (e.persisted) guarda(); };
+guarda();
 }
 function apriFoto(b) {
 const l = linguaDi(b);
@@ -994,11 +1078,12 @@ if (sostituita && sostituita.ready) sostituita.ready((v) => { riprendi(v); ridis
 } else {
 ridisegna();
 testate();
+if (cap) { caparra(); addEventListener('hashchange', caparra); }
 proponi(document.body.dataset.l);
 let risposta = 'rejected';
 try { risposta = localStorage.getItem(CONSENSO); } catch { /* senza memoria non si chiede e non si conta */ }
 if (risposta === 'accepted') contaConGoogle();
-else if (!risposta) {
+else if (!risposta && !cap) {
 const chiedi = () => { if (scrollY > innerHeight * 0.4) { removeEventListener('scroll', chiedi); chiediStatistiche(true); } };
 addEventListener('scroll', chiedi, { passive: true });
 }
@@ -1006,8 +1091,10 @@ if (location.hash === '#case') { const e = document.getElementById('case'); if (
 const subito = $('[data-pr]');
 const parte = () => { caricaTutte(); if (!cambi) fetch(D.apiCambio).then((r) => (r.ok ? r.json() : null)).then((c) => { cambi = c && c.tassi ? c : null; ridisegnaAppena(); }).catch(() => {}); };
 if (subito) parte();
-else if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
+else if (!cap) { // dove si paga la caparra i prezzi del calendario non servono
+if ('requestIdleCallback' in window) requestIdleCallback(parte, { timeout: 2500 });
 else setTimeout(parte, 600);
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden && letti && Date.now() - letti > 6e5) caricaTutte(); });
 try {
 const m = +sessionStorage.getItem(RICORDA);

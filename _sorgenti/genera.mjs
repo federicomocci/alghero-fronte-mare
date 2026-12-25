@@ -60,7 +60,10 @@ const nonTrovata = (l) => {
 const perse = art ? null : Object.fromEntries(LINGUE.map((l) => [l, nonTrovata(l)]));
 
 // testate e dati per Google si scrivono più avanti, insieme alle pagine: si chiamano già qui, così i loro testi entrano nel conto
-for (const l of LINGUE) for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].waVeloce(k); datiStrutturati(k, p, l, base); }
+for (const l of LINGUE) {
+  for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].waVeloce(k); datiStrutturati(k, p, l, base); }
+  for (const k of Object.keys(S[l].nascoste)) S[l].testata(k);
+}
 
 /* -------------------------------------------------------------- le traduzioni ci sono? */
 
@@ -110,7 +113,7 @@ const datiPer = (ls) => ({
   ...(art
     // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026
     ? { guida: [...temi, gite, famiglie].map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
-    : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', ga: sito.ga }),
+    : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', apiCaparra: '/api/caparra', ga: sito.ga }),
 });
 
 /** Via i commenti e i rientri: nel sorgente servono, a chi visita il sito no */
@@ -198,7 +201,9 @@ function sitoIntero() {
 <link rel="preload" as="font" type="font/woff2" href="/caratteri/ysabeau.woff2" crossorigin>`;
   const scritte = new Set();
   for (const l of LINGUE) {
-    for (const [k, p] of Object.entries(S[l].pagine)) {
+    for (const [k, p] of [...Object.entries(S[l].pagine), ...Object.entries(S[l].nascoste)]) {
+      // una pagina nascosta non si fa trovare e non si fa contare, ma il link mandato su WhatsApp mostra lo stesso titolo e foto
+      const nascosta = k in S[l].nascoste;
       const eroe = k === 'home'
         ? `<link rel="preload" as="image" media="(max-width:719px)" href="/foto/eroe-tel-680.webp" imagesrcset="/foto/eroe-tel-680.webp 680w, /foto/eroe-tel-820.webp 820w, /foto/eroe-tel-1020.webp 1020w" imagesizes="100vw" fetchpriority="high">\n<link rel="preload" as="image" media="(min-width:720px)" href="/foto/eroe-pc-1352.webp" imagesrcset="/foto/eroe-pc-1352.webp 1352w, /foto/eroe-pc-2000.webp 2028w" imagesizes="100vw" fetchpriority="high">`
         : '';
@@ -210,27 +215,26 @@ function sitoIntero() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.titolo)}</title>
 <meta name="description" content="${esc(p.descrizione)}">
-<link rel="canonical" href="${U(k, l)}">
+${nascosta ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${U(k, l)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-${LINGUE.map((x) => `<link rel="alternate" hreflang="${x}" href="${U(k, x)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${U(k, 'en')}">
+${LINGUE.map((x) => `<link rel="alternate" hreflang="${x}" href="${U(k, x)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${U(k, 'en')}">`}
 <meta property="og:type" content="website"><meta property="og:locale" content="${LOCALE[l]}">${LINGUE.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${LOCALE[x]}">`).join('')}<meta property="og:site_name" content="${sito.nome}">
 <meta property="og:title" content="${esc(p.titolo)}"><meta property="og:description" content="${esc(p.descrizione)}"><meta property="og:url" content="${U(k, l)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 ${testaComune}
 ${eroe}
 <style>${stilePagina}</style>
-<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base)).replace(/</g, '\\u003c')}</script>
+${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base)).replace(/</g, '\\u003c')}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
-</head>
+`}</head>
 <body data-l="${l}">
 ${S[l].testata(k)}
 <main id="contenuto" tabindex="-1">${p.corpo}</main>
 ${S[l].piedePagina}
-${S[l].barra}
-${S[l].waVeloce(k)}
+${nascosta ? '' : `${S[l].barra}\n${S[l].waVeloce(k)}`}
 ${S[l].consenso}
-${S[l].foglio}
+${nascosta ? '' : S[l].foglio}
 <script src="${script[l]}" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ Il sito è in linea dal 25 dicembre 2026. Quello che arriva su `main` Vercel lo 
 
 Prima di unire una modifica a `main`:
 
-1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case e per il modulo delle richieste.
+1. Nell'anteprima apri `/api/stato`: deve dire «tutto bene» per tutte e cinque le case, per il modulo delle richieste e per la caparra.
 2. Se hai toccato il calendario o la richiesta, provane una dal telefono: date, casa, totale, messaggio. Anche dall'anteprima il modulo scrive nell'app vera: dopo la prova rifiuta la richiesta, così le notti tornano libere.
 
 Per tornare indietro: su Vercel, nella pagina del progetto, «Instant Rollback» riporta alla pubblicazione subito prima; con il piano gratuito non si va oltre. Il sito vecchio è il commit `69d1e1f`: per rimetterlo si riportano i suoi file su `main`.
@@ -52,7 +52,7 @@ Questo repository è pubblico: i link non vanno mai scritti in un file del proge
 
 Apri `/api/stato`: dice casa per casa se il link risponde, senza mostrarlo.
 
-Ogni mattina lo fa da solo anche GitHub (`.github/workflows/controllo-prezzi.yml`): se c'è qualcosa da sistemare apre una segnalazione nella scheda Issues e la assegna al proprietario del progetto, così GitHub gli manda un'email. Chi altro vuole riceverla preme «Watch» in alto. Quando è tutto a posto la chiude. È attivo dal 25 dicembre 2026. Per provarlo subito: scheda Actions, «Controllo dei prezzi», «Run workflow».
+Ogni tre ore, durante il giorno, lo fa da solo anche GitHub (`.github/workflows/controllo-prezzi.yml`): se c'è qualcosa da sistemare apre una segnalazione nella scheda Issues e la assegna al proprietario del progetto, così GitHub gli manda un'email. Chi altro vuole riceverla preme «Watch» in alto. Quando è tutto a posto la chiude. È attivo dal 25 dicembre 2026. Per provarlo subito: scheda Actions, «Controllo dei prezzi», «Run workflow».
 
 | Che cosa succede | Che cosa fa il sito |
 | --- | --- |
@@ -92,7 +92,51 @@ Finché Federico non risponde, le notti chieste sul sito risultano occupate, su 
 - **Quanti posti letto** ha ogni casa è scritto due volte, in `CASE` in `api/_prezzi.mjs` e in `_sorgenti/dati.mjs`: una prova controlla che siano uguali. Anche nell'app il massimo di ospiti deve essere almeno quello, altrimenti le richieste più numerose non passano.
 - **Nei registri di Vercel** le righe `[richiesta]` dicono perché una non è partita, senza nomi, email o link.
 - **Le funzioni girano a Stoccolma** (`regions` in `vercel.json`), dove stanno l'app e i suoi dati. È scritto anche nella pagina sulla privacy.
-- **Se si cambia l'app**, la pagina che riceve le richieste deve restarci. Se sparisce, `/api/stato` lo dice e il mattino dopo arriva l'avviso di GitHub.
+- **Se si cambia l'app**, la pagina che riceve le richieste deve restarci. Se sparisce, `/api/stato` lo dice ed entro qualche ora arriva l'avviso di GitHub.
+
+## La caparra
+
+Quando Federico conferma una richiesta, nel messaggio per l'ospite c'è il link di una pagina del sito dove si paga il 30% con la carta: `/caparra`, `/en/deposit`, `/de/anzahlung`, `/fr/arrhes`, `/es/senal`. Si paga su una pagina di Stripe, quindi i dati della carta da qui non passano mai. Quando la caparra è arrivata il sito lo dice all'app, che la segna e manda una notifica.
+
+**Quanto si paga lo dice l'app a ogni lettura**, il 30% del totale scritto nella prenotazione, all'euro. Se si concorda uno sconto basta cambiare il totale: il link già mandato chiede la cifra nuova.
+
+| Che cosa succede | Che cosa legge l'ospite |
+| --- | --- |
+| Federico non ha ancora confermato | «Manca ancora la conferma» |
+| Ha confermato | Date, totale, caparra, saldo, e il pulsante per pagare |
+| La caparra è arrivata, con la carta o segnata a mano nell'app dopo un bonifico | «Ci vediamo ad Alghero» |
+| La prenotazione è annullata, o il giorno di arrivo è passato | Che da lì non si paga |
+| Stripe non accetta la chiave | Che la carta adesso non va, e come chiedere i dati per il bonifico |
+| L'app o Stripe non rispondono | Che può riprovare o scrivere |
+
+- **Di pagine di pagamento ce n'è una sola aperta per volta**: se cambia il prezzo o la lingua quella di prima si chiude, così nessuno paga due volte.
+- **Se chi paga chiude il telefono prima di tornare sul sito**, l'app lo sa lo stesso: ci pensa `/api/stato`, che GitHub apre ogni tre ore durante il giorno e che ridice all'app le caparre pagate negli ultimi tre giorni.
+- **Il codice della prenotazione sta dopo il `#`** del link, che il browser tiene per sé: non arriva ai server né alle statistiche. Chi ha il link vede casa, date e importi, mai il nome; l'email compare già scritta solo sulla pagina di Stripe.
+- **La pagina non si trova su Google** e non è nella mappa del sito: si apre solo dal messaggio.
+- **I rimborsi si fanno da Stripe**, a mano. Annullare la prenotazione nell'app non restituisce i soldi.
+- **Le parole contano**: «caparra», «arrhes», «señal», non «acconto» o «acompte». Anche su Stripe.
+- **Nei registri di Vercel** le righe `[caparra]` dicono che cosa non è andato, senza chiave, codici, nomi o email.
+
+### La chiave di Stripe
+
+Serve una chiave con restrizioni, che può solo aprire e leggere le pagine di pagamento: anche se finisse in mani sbagliate non potrebbe rimborsare né spostare soldi.
+
+1. Entra nell'account Stripe vero, non nella Sandbox, e apri [la pagina già compilata](https://dashboard.stripe.com/apikeys/create?name=Sito%20Alghero%20Fronte%20Mare&permissions%5B%5D=rak_checkout_session_write): l'unico permesso è «Checkout Sessions: Scrittura». La chiave comincia per `rk_live_` e si vede una volta sola.
+2. Su Vercel mettila nella variabile `CHIAVE_STRIPE`, di tipo Secret, per Production e Preview, e ripubblica il sito.
+3. Apri `/api/stato`: deve dire «Caparra con la carta: tutto bene».
+
+Finché la chiave non c'è, il sito non promette niente: le richieste arrivano all'app senza la caparra, e nel messaggio di conferma il link non compare. Per spegnere tutto si toglie la chiave e si ripubblica: chi ha già il link legge come fare il bonifico.
+
+Le chiavi di prova (`rk_test_`, `sk_test_`) valgono solo nelle anteprime. Con una chiave di prova in Preview si può pagare con le [carte finte di Stripe](https://docs.stripe.com/testing) e vedere tutto il giro, notifica compresa. Con le carte vere non si fanno prove: Stripe non lo permette.
+
+| `/api/stato` dice | Che cosa fare |
+| --- | --- |
+| non attiva | Manca `CHIAVE_STRIPE`: va bene così, se la carta non si vuole |
+| MANCA UN PERMESSO | Su Stripe, nella chiave, «Checkout Sessions» deve essere su «Scrittura» |
+| NON ACCETTA PIÙ LA CHIAVE, NON È DEL TIPO GIUSTO, È QUELLA DI PROVA | Creane una nuova, come sopra |
+| UNA CAPARRA PAGATA NON È NELL'APP | La prenotazione è stata cancellata dall'app, o dalle sue note è sparita la riga della caparra: guarda chi ha pagato su Stripe |
+
+La versione di Stripe è fissata in `api/_caparra.mjs`: quello che Stripe cambia nelle versioni nuove qui non arriva da solo.
 
 ## Come si cambia il sito
 
@@ -114,6 +158,7 @@ Serve solo Node 18 o più recente, senza installare niente.
 | aspetto | `_sorgenti/stile.css` |
 | calendario e modulo | `_sorgenti/sito.js`, `_sorgenti/calcoli.mjs` |
 | quello che il server fa con una richiesta | `api/richiesta.mjs` |
+| la pagina della caparra e quello che si legge su Stripe | `paginaCaparra` in `_sorgenti/pagine.mjs`, `caparra` in `_sorgenti/sito.js`, `api/_caparra.mjs` |
 | dati per Google e per gli assistenti AI | `_sorgenti/schema.mjs`, `_sorgenti/testi-ai.mjs` |
 | logo, foto, icone | `_sorgenti/logo/logo.py`, `_sorgenti/foto.py`, `_sorgenti/icone.mjs` |
 
@@ -155,7 +200,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi e quello delle richieste con un'app finta, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
+Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file.
 
 ## Da tenere aggiornato
 

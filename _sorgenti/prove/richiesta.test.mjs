@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { CASE, REGOLE, conto as contoServer } from '../../api/_prezzi.mjs';
 import { readFileSync } from 'node:fs';
-import handler, { LIMITI, dividi, leggiModulo, linea, passa } from '../../api/richiesta.mjs';
+import handler, { LIMITI, dividi, leggiModulo, passa } from '../../api/richiesta.mjs';
+import { linea } from '../../api/_comune.mjs';
 import { aIso, conto, daIso, oggiAdAlghero } from '../calcoli.mjs';
 import { case_, regolePrezzo } from '../dati.mjs';
 
@@ -88,6 +89,16 @@ test('la richiesta arriva all’app come l’app la vuole', async () => {
   assert.match(impronta, /^[0-9a-f]{32}$/);
   const { notti } = m.m.get('fronte');
   assert.deepEqual(notti.slice(28, 36), [90, 90, 0, 0, 0, 0, 90, 90], 'le notti chieste sul sito sono già occupate');
+});
+
+test('se la carta funziona, con la richiesta parte anche quanto è la caparra e dove si paga', async () => {
+  const conChiave = { ...env, CHIAVE_STRIPE: ['rk', 'live', 'Finta'.repeat(5)].join('_') };
+  const due = app();
+  await prova({ casa: 'due', adulti: 4, lingua: 'fr', totale: 720 }, due, { env: conChiave });
+  assert.deepEqual(due.arrivate.map((x) => [x.casa, x.caparra]), ['fronte', 'sopra'].map((c) => [c, { percento: 30, pagina: `https://www.algherofrontemare.it/fr/arrhes#${c}-` }]));
+  const senza = app();
+  await prova({}, senza);
+  assert.ok(!('caparra' in senza.arrivate[0]), 'senza la chiave il messaggio di conferma non deve promettere un link che non va');
 });
 
 test('una notte senza prezzo: la richiesta parte lo stesso, con il prezzo da concordare', async () => {
