@@ -10,6 +10,8 @@ export const config = { maxDuration: 60 };
 
 /** Ogni controllo interroga l'app e Stripe: chi insiste non deve togliere il posto agli ospiti */
 const troppeVolte = freno('stato', 30);
+/** Il primo che c'è: se manca, lo dicono le righe delle case */
+const unLink = () => Object.keys(CASE).map((c) => linkDi(c)).find(Boolean);
 
 const righe = {
   ok: ({ risposta: { notti } }) => `tutto bene. ${notti.length} notti: ${notti.filter((x) => x !== 0).length} libere, ${notti.filter(Boolean).length} con il prezzo.`,
@@ -26,8 +28,8 @@ const righe = {
  * non c'è, per esempio perché è stata messa in linea una versione dell'app che non ce l'ha. Un guasto passeggero qui non conta.
  */
 async function moduloSpento() {
-  const link = Object.keys(CASE).map((c) => linkDi(c)).find(Boolean);
-  if (!link) return false; // lo dicono già le righe delle case
+  const link = unLink();
+  if (!link) return false;
   try { return (await fetch(`${link}/richiesta`, { signal: AbortSignal.timeout(20 * 1000) })).status === 404; } catch { return false; }
 }
 
@@ -65,7 +67,8 @@ export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return rispondi(req, res, 405, 'Solo lettura.\n', { allow: 'GET, HEAD' });
   // la risposta buona Vercel la tiene per un minuto, ma per ogni indirizzo: con qualcosa in coda si ricomincerebbe da capo ogni volta
   if (req.url.includes('?')) return rispondi(req, res, 308, '', { location: '/api/stato' });
-  if (await troppeVolte(improntaDi(ipDi(req), 'stato'))) return rispondi(req, res, 429, 'Troppe volte in un\'ora. Riprova più tardi.\n', { 'cache-control': 'no-store' });
+  const segreto = unLink();
+  if (segreto && await troppeVolte(improntaDi(ipDi(req), segreto))) return rispondi(req, res, 429, 'Troppe volte in un\'ora. Riprova più tardi.\n', { 'cache-control': 'no-store' });
   const [caparra, spento, ...esiti] = await Promise.all([ripassa(), moduloSpento(), ...Object.entries(CASE).map(async ([id, c]) => {
     const r = await chiedi(id);
     if (r.esito === 'riprova') {
