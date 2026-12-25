@@ -15,10 +15,12 @@ T.it = {
   aggiungi: 'Scegli',
   guida0: 'Scegli il giorno di arrivo.',
   guida1: (g) => `Arrivi ${g}. Ora scegli il giorno di partenza.`,
-  minimo: 'Il soggiorno minimo è di tre notti: la partenza si è spostata.',
+  minimo: 'Il soggiorno minimo è di tre notti: la partenza si è spostata. Ne vuoi meno?',
+  brevi: (g) => `${g}: meno di tre notti libere. Se ti bastano, chiedi a Federico.`,
+  scriviLui: 'scrivi a Federico',
   mesePrec: 'Mese precedente', meseSucc: 'Mese successivo',
   tutte: 'Mostra tutte le case',
-  nota: (c, p, scelta) => (scelta ? `Prezzo a notte di ${scelta}, tutto compreso.` : c ? 'Prezzo a notte, tutto compreso.' : p > 6 ? 'Prezzo a notte di Fronte Mare e Sopra il Mare insieme, tutto compreso.' : `Prezzo a notte più basso fra le case con almeno ${p} post${p === 1 ? 'o' : 'i'} letto, tutto compreso.`) + ` Soggiorno minimo tre notti. Da sette notti, il ${D.regole.settimana}% in meno.`,
+  nota: (c, p, scelta, via) => (scelta ? `Prezzo a notte di ${scelta}, tutto compreso.` : c ? 'Prezzo a notte, tutto compreso.' : p > 6 ? 'Prezzo a notte di Fronte Mare e Sopra il Mare insieme, tutto compreso.' : `Prezzo a notte più basso fra le case con almeno ${p} post${p === 1 ? 'o' : 'i'} letto, tutto compreso.`) + ` Soggiorno minimo tre notti: per meno notti ${via}. Da sette notti, il ${D.regole.settimana}% in meno.`,
   errore: 'In questo momento i prezzi non si caricano. Scegli lo stesso le date: prezzo e disponibilità te li conferma Federico, di solito in pochi minuti.',
   spenta: 'Per questa casa il prezzo al momento è su richiesta. Scegli le date e ti risponde Federico.',
   esempio: 'Anteprima: i prezzi e le notti libere qui sono inventati, per mostrare come funziona la pagina.',
@@ -56,4 +58,5 @@ T.it = {
     const da = x.stessoMese ? `${x.numero(x.da)}` : x.giorno(x.da) + (x.stessoAnno ? '' : ` ${x.anno(x.da)}`);
     return `Ciao Federico! Vorrei prenotare ${x.casa} ${con(da, 'dal', 'dall’')} ${con(`${x.giorno(x.a)} ${x.anno(x.a)}`, 'al', 'all’')} (${x.notti}). ${x.solo ? 'Sono da solo' : `Siamo ${x.adulti}${x.bambini ? ` e ${x.bambini}` : ''}`}${x.animali ? ', con un animale' : ''}. ${x.totale ? `Il sito mostra un totale di ${x.totale}.` : 'Mi dici il prezzo?'} È ancora ${x.due ? 'tutto libero' : 'libera'}?\n\nGrazie${x.nome ? `,\n${x.nome}` : '!'}`;
   },
+  messaggioBreve: (x) => `Ciao Federico! Vorrei prenotare ${x.casa || 'una delle case'} per ${x.adulti}${x.bambini ? ` e ${x.bambini}` : ''}${x.animali ? ', con un animale' : ''}, ${x.notti ? `solo ${x.notti}: ${x.periodo} ${x.anno}` : `meno di tre notti${x.arrivo ? `, con arrivo ${/^(8|11)\b/.test(x.arrivo) ? 'l’' : 'il '}${x.arrivo} ${x.anno}` : ''}`}. ${x.notti ? 'So che il minimo è tre. ' : ''}Si può fare?\n\n${x.arrivo ? 'Grazie!' : 'Le mie date: '}`,
 };

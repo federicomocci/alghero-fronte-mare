@@ -299,6 +299,8 @@ transition: background-color .18s,color .18s;
 .pr-ospiti .passo{justify-content: flex-start;gap: 26px}
 .pr-ospiti .passo > span:first-child{font-size: 23px}
 .pr-ospiti output{font-size: 23px}
+.pr-avviso{font-size: 20px;line-height: 1.4}
+.pr-avviso:not(:empty){margin-top: 18px}
 .pr-nota{margin-top: 18px;font-size: 17px;line-height: 1.45;color: var(--ink2)}
 .pr-nota .testuale{display: block;color: var(--ink)}
 .cal{display: grid;grid-template-columns: 1fr 1fr;column-gap: clamp(28px,3.4vw,60px)}
@@ -320,12 +322,12 @@ transition: background-color .18s,color .18s;
 .g span{font-size: 14.5px;font-weight: 450;color: var(--ink2);min-height: 17px;letter-spacing: -.01em}
 @media (hover: hover){.g:hover:not(:disabled,[aria-disabled]){box-shadow: inset 0 0 0 1px var(--ink)} }
 .g:focus-visible{outline-offset: -3px}
-.g:disabled{cursor: default}
+.g:disabled,.g[aria-disabled]{cursor: default}
 .g span::after{content: attr(data-p)}
 .g.passato b{color: #b9c0c4}
 .g.pieno b{color: var(--spento);font-weight: 400;text-decoration: line-through;text-decoration-thickness: 1px}
-.g.no-qui{cursor: default}
-.g.no-qui b,.g.no-qui span{color: var(--spento)}
+.g.no-qui b{color: var(--ink2)}
+.g.no-qui[aria-disabled] b{color: var(--spento)}
 .g.dentro{background: var(--velo)}
 .g.capo{background: var(--ink);color: #fff}
 .g.capo b{color: #fff;font-weight: 480;text-decoration: none}
@@ -698,8 +700,9 @@ html{scroll-behavior: smooth}
 <section class="consenso" data-domanda aria-label="Statistik" hidden><p>Darf ich die Besuche mit Cookies von Google Analytics zählen? So sehe ich, welche Seiten nützlich sind. Ohne diese Cookies funktioniert die Website genauso gut. <a href="/de/datenschutz#statistiche">Datenschutz und Cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Nein, danke</button><button type="button" class="btn btn-2" data-risposta="accepted">Ja, gern</button></div></section>
 <dialog class="foglio" data-foglio aria-labelledby="de-foglio-t"><div class="foglio-testa"><h2 id="de-foglio-t">Ihre Reisedaten</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Schließen</button></div>
 <div class="cal" data-cal></div>
+<p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Auswahl löschen</button><a class="btn" href="/de/buchen" data-vedi>Freie Wohnungen zeigen</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Fotos"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Schließen</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Voriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-de.js?v=f3002e9424" defer></script>
+<script src="/script/sito-de.js?v=21961ab8c0" defer></script>
 </body>
 </html>

@@ -105,13 +105,15 @@ ${colonna(_('Contact', 'Contatti'), [wa('WhatsApp'), `<a href="tel:${sito.tel}">
 
   const foglio = `<dialog class="foglio" data-foglio aria-labelledby="${l}-foglio-t"><div class="foglio-testa"><h2 id="${l}-foglio-t">${_('Your dates', 'Le tue date')}</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>${_('Close', 'Chiudi')}</button></div>
 <div class="cal" data-cal></div>
+<p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>${_('Clear dates', 'Cancella le date')}</button><a class="btn" href="${vai('prenota')}" data-vedi>${_('See the free homes', 'Vedi le case libere')}</a></div></dialog>
 <dialog class="lente" data-lente aria-label="${_('Photos', 'Foto')}"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>${_('Close', 'Chiudi')}</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="${_('Previous photo', 'Foto precedente')}">${icone.prec}</button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="${_('Next photo', 'Foto successiva')}">${icone.succ}</button></dialog>`;
 
   const prenota = (c) => `<div class="pr${c ? '' : ' pr-tutte'}" data-pr${c ? ` data-casa="${c}"` : ''}>
 <div class="pr-sx">${c ? '' : `<div class="pr-ospiti">${passo('ospiti', 'prenota', _('How many of you?', 'Quanti siete?'), 2)}</div>`}<div class="pr-guida"><p data-guida aria-live="polite">${_('Choose the day you arrive.', 'Scegli il giorno di arrivo.')}</p><button type="button" class="testuale" data-azzera hidden>${_('Clear dates', 'Cancella le date')}</button></div>
 <div class="cal" data-cal></div>
-<p class="pr-nota" data-nota>${_('Price per night, everything included. Minimum stay three nights.', 'Prezzo a notte, tutto compreso. Soggiorno minimo tre notti.')}</p></div>
+<p class="pr-avviso" data-avviso aria-live="polite"></p>
+<p class="pr-nota" data-nota>${_('Price per night, everything included. Minimum stay three nights; for fewer, write to Federico.', 'Prezzo a notte, tutto compreso. Soggiorno minimo tre notti: per meno notti scrivi a Federico.')}</p></div>
 <div class="pr-dx" data-conto></div>
 ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div>`}
 <noscript><p>${_('The calendar needs JavaScript. You can write to Federico with your dates:', 'Il calendario ha bisogno di JavaScript. Puoi scrivere a Federico con le tue date:')} ${wa('WhatsApp', '', c ? casa[c].nome : '')}, <a href="mailto:${sito.email}">${sito.email}</a></p></noscript></div>`;

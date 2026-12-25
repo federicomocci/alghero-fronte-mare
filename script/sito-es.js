@@ -111,10 +111,12 @@ tuoArrivo: 'tu llegada', tuaPartenza: 'tu salida', dentro: 'durante tu estancia'
 aggiungi: 'Elige',
 guida0: 'Elige el día de llegada.',
 guida1: (g) => `Llegas el ${g}. Ahora elige el día de salida.`,
-minimo: 'La estancia mínima es de tres noches: el día de salida se ha movido.',
+minimo: 'La estancia mínima es de tres noches: el día de salida se ha movido. ¿Quieres menos noches?',
+brevi: (g) => `${g}: menos de tres noches libres. Si te bastan, pregunta a Federico.`,
+scriviLui: 'escribe a Federico',
 mesePrec: 'Mes anterior', meseSucc: 'Mes siguiente',
 tutte: 'Ver todos los apartamentos',
-nota: (c, p, scelta) => (scelta ? `Precio por noche de ${scelta}, con todos los gastos incluidos.` : c ? 'Precio por noche, con todos los gastos incluidos.' : p > 6 ? 'Precio por noche de Fronte Mare y Sopra il Mare juntos, con todos los gastos incluidos.' : `Precio por noche más bajo entre los apartamentos para ${p} persona${p === 1 ? '' : 's'}, con todos los gastos incluidos.`) + ` Estancia mínima de tres noches. A partir de siete noches, un ${D.regole.settimana}\u00a0% menos.`,
+nota: (c, p, scelta, via) => (scelta ? `Precio por noche de ${scelta}, con todos los gastos incluidos.` : c ? 'Precio por noche, con todos los gastos incluidos.' : p > 6 ? 'Precio por noche de Fronte Mare y Sopra il Mare juntos, con todos los gastos incluidos.' : `Precio por noche más bajo entre los apartamentos para ${p} persona${p === 1 ? '' : 's'}, con todos los gastos incluidos.`) + ` Estancia mínima de tres noches; para menos, ${via}. A partir de siete noches, un ${D.regole.settimana}\u00a0% menos.`,
 errore: 'Ahora mismo los precios no se cargan. Elige tus fechas de todos modos: Federico te confirma el precio y la disponibilidad, normalmente en pocos minutos.',
 spenta: 'Ahora mismo el precio de este apartamento es a consultar. Elige las fechas y Federico te responderá.',
 esempio: 'Vista previa: los precios y las noches libres son inventados, para mostrar cómo funciona la página.',
@@ -147,6 +149,7 @@ piccole: 'Sky Suite y Sea Suite son para dos personas, así que no están en est
 barra0: (p) => (p ? `Desde <b>${p}</b> la noche` : 'Fechas y precios'), barraVia0: 'Elegir fechas', barraVia1: 'Ver apartamentos', barraVia2: 'Solicitar', vaiCasa: 'Ver el total',
 fotoDi: (a, b) => `${a} de ${b}`,
 messaggio: (x) => `Hola, Federico:\n\nMe gustaría reservar ${x.casa} del ${x.stessoMese ? x.numero(x.da) : x.giorno(x.da) + (x.stessoAnno ? '' : ` de ${x.anno(x.da)}`)} al ${x.giorno(x.a)} de ${x.anno(x.a)} (${x.notti}), para ${x.adulti}${x.bambini ? ` y ${x.bambini}` : ''}${x.animali ? ', con una mascota' : ''}. ${x.totale ? `La web muestra un total de ${x.totale}.` : '¿Me dices el precio?'} ${x.due ? '¿Siguen libres los dos?' : '¿Sigue libre?'}\n\nGracias${x.nome ? `,\n${x.nome}` : '.'}\n\n${x.perFederico}`,
+messaggioBreve: (x) => `Hola, Federico:\n\nMe gustaría reservar ${x.casa || 'uno de tus apartamentos'} para ${x.adulti}${x.bambini ? ` y ${x.bambini}` : ''}${x.animali ? ', con una mascota' : ''}, ${x.notti ? `solo ${x.notti}: ${x.periodo} de ${x.anno}` : `menos de tres noches${x.arrivo ? `, con llegada el ${x.arrivo} de ${x.anno}` : ''}`}. ${x.notti ? 'Sé que la estancia mínima es de tres noches. ' : ''}¿Sería posible?\n\n${x.arrivo ? `Gracias.\n\n${x.perFederico}` : `${x.perFederico}\n\nMis fechas: `}`,
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -169,6 +172,7 @@ if (!fahrenheit) $$('[data-c]').forEach((x) => { x.textContent = `${x.dataset.c}
 const quando = (l) => periodo(S.da, S.a, l, D.mesi[l]);
 const lungo = (n, l) => giornoLungo(n, l, T[l].giorni, D.mesi[l]);
 const minuscola = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+const maiuscola = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK' };
 const VALUTE_LINGUA = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK' };
 const VALUTE_ZONA = { London: 'GBP', Zurich: 'CHF', Copenhagen: 'DKK', Stockholm: 'SEK', Oslo: 'NOK' };
@@ -291,9 +295,9 @@ const t = T[l];
 const foglio = el.matches('dialog');
 const casa = el.dataset.casa || null;
 const n0 = `s${++conta}`;
-const nodi = { cal: $('[data-cal]', el), guida: $('[data-guida]', el), azzera: $('[data-azzera]', el), nota: $('[data-nota]', el), conto: $('[data-conto]', el), lista: $('[data-lista]', el) };
+const nodi = { cal: $('[data-cal]', el), guida: $('[data-guida]', el), azzera: $('[data-azzera]', el), avviso: $('[data-avviso]', el), nota: $('[data-nota]', el), conto: $('[data-conto]', el), lista: $('[data-lista]', el) };
 const hMese = foglio || casa ? 'h3' : 'h2'; // nella pagina delle prenotazioni i mesi vengono subito dopo il titolo
-const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, avviso: '', toccato: false };
+const I = { el, l, casa, nodi, foglio, mese: null, fuoco: null, breve: null, toccato: false };
 const opzioni = () => (casa ? [una(casa)] : opzioniPer(persone()));
 I.opzioni = opzioni;
 const scelta = () => (casa || foglio ? null : opzioni().find((o) => o.id === S.casa) || null);
@@ -318,6 +322,7 @@ I.fuoco = null;
 I.disegna();
 };
 I.vaiDate = () => { if (S.da !== null && (I.mese === null || !visibile(S.da))) I.mese = indice(S.da); };
+const breve = (os, n) => n + MIN <= oggi + 365 && os.some((o) => aperta(o, n, n + 1));
 function meseHtml(x, i, quante, os) {
 const a = Math.floor(x / 12);
 const m = (x % 12) + 1;
@@ -344,7 +349,7 @@ if (min) conPrezzo = true;
 const cls = ['g', passato && 'passato', !passato && pieno && 'pieno', corta && 'no-qui', capo && 'capo', dentro && 'dentro'].filter(Boolean).join(' ');
 const dice = passato ? t.passato : pieno ? t.occupata : corta ? t.corta : min ? t.aNotte(euro(min, l)) : min === null ? t.chiedi : '';
 const suo = n === S.da ? t.tuoArrivo : n === S.a ? t.tuaPartenza : dentro ? t.dentro : '';
-const chiuso = passato || (!arrivo && !partenza);
+const chiuso = passato || (!arrivo && !partenza && !breve(os, n));
 const data = lungo(n, l);      // «1º marzo» e «1er mars» si leggono così, ma chi comanda a voce dice «1»
 celle += `<td><button type="button" class="${cls}" data-g="${n}" tabindex="${n === I.fuoco ? 0 : -1}"${passato ? ' disabled' : chiuso ? ' aria-disabled="true"' : ''}${capo || dentro ? ' aria-pressed="true"' : ''} aria-label="${[/ 1(º|er)/.test(` ${data}`) && 1, data, dice, suo].filter(Boolean).join(', ')}"><b>${g}</b><span${!passato && min && !corta ? ` data-p="${euro(min, l)}"` : ''}></span></button></td>`;
 if ((vuoti + g) % 7 === 0 && g < giorni) celle += '</tr><tr>';
@@ -379,16 +384,24 @@ metti(nodi.cal, Array.from({ length: q }, (_, i) => meseHtml(I.mese + i, i, q, o
 }
 function disegnaGuida() {
 const suo = scelta();
-const s = S.da === null ? t.guida0 : (suo ? `${nomeDi(suo, l)}. ` : '') + (S.a === null ? t.guida1(lungo(S.da, l)) : `${quando(l)}, ${t.notti(S.a - S.da)}.${I.avviso ? ' ' + I.avviso : ''}`);
+const s = S.da === null ? t.guida0 : (suo ? `${nomeDi(suo, l)}. ` : '') + (S.a === null ? t.guida1(lungo(S.da, l)) : `${quando(l)}, ${t.notti(S.a - S.da)}.`);
 if (nodi.guida.textContent !== s) nodi.guida.textContent = s;
+disegnaAvviso();
 if (nodi.azzera && !foglio) nodi.azzera.hidden = S.da === null;
 if (nodi.nota) {
 const suoi = nelCalendario().flatMap((o) => o.case).map((c) => stato[c]);
 const o = scelta();
 const guaio = suoi.every((x) => x === 'errore' || x === 'spenta') ? (suoi.includes('errore') ? t.errore : t.spenta) : '';
 const prova = art ? (D.dati.vero ? t.istantanea(D.dati.letti[l]) : t.esempio) : '';
-metti(nodi.nota, `${guaio ? `<span class="avviso">${guaio}</span>` : t.nota(casa, persone(), o && nomeDi(o, l))}${o ? ` <button type="button" class="testuale" data-tutte data-k="tutte">${t.tutte}</button>` : ''}${prova && !guaio ? ` <span class="prova">${prova}</span>` : ''}`);
+metti(nodi.nota, `${guaio ? `<span class="avviso">${guaio}</span>` : t.nota(casa, persone(), o && nomeDi(o, l), `<a href="${viaBreve({})}" target="_blank" rel="noopener" data-breve data-k="breve">${t.scriviLui}</a>`)}${o ? ` <button type="button" class="testuale" data-tutte data-k="tutte">${t.tutte}</button>` : ''}${prova && !guaio ? ` <span class="prova">${prova}</span>` : ''}`);
 }
+}
+function disegnaAvviso() {
+const b = I.breve;
+const s = !b ? '' : b.a === null ? t.brevi(maiuscola(lungo(b.da, l))) : t.minimo;
+const via = b && viaBreve(b);
+if (nodi.avviso.textContent !== (b ? `${s} ${t.scrivi}` : '')) nodi.avviso.innerHTML = b ? `${esc(s)} <a href="${via}" target="_blank" rel="noopener" data-breve>${t.scrivi}</a>` : '';
+else if (b) $('a', nodi.avviso).href = via;
 }
 const passo = (k, nome, min, max) => `<div class="passo"><span id="${n0}-${k}">${nome}</span><span class="passo-tasti" role="group" aria-labelledby="${n0}-${k}"><button type="button" data-meno="${k}" data-k="meno-${k}" aria-label="${t.meno}"${S[k] <= min ? ' disabled' : ''}>−</button><output>${S[k]}</output><button type="button" data-piu="${k}" data-k="piu-${k}" aria-label="${t.piu}"${persone() >= max ? ' disabled' : ''}>+</button></span></div>`;
 const nelleGiornate = () => {
@@ -427,16 +440,27 @@ return `<div class="conto"><h3>${nomeDi(o, l)}</h3><p class="conto-quando">${qua
 <details class="conto-testo"${I.aperto ? ' open' : ''}><summary>${t.leggi}</summary><p data-testo-msg>${esc(messaggio(o, l))}</p><button type="button" class="testuale" data-copia data-k="copia">${t.copia}</button><p class="conto-recapiti">${t.oppure} <a href="mailto:${D.email}">${D.email}</a>, <a href="tel:${D.tel}">${D.telScritto}</a></p></details>
 ${nelleGiornate()}</div>`;
 }
+const cifre = (n) => aIso(n).split('-').reverse().join('/');
+const inItaliano = (o, date, coda) => `(${o ? nomeDi(o, l).replace(t.e, ' e ') : 'Una delle case'}${date ? `: ${date}` : ''}, ${S.adulti} adult${S.adulti === 1 ? 'o' : 'i'}${S.bambini ? `, ${S.bambini} bambin${S.bambini === 1 ? 'o' : 'i'}` : ''}${S.animali ? ', un animale' : ''}, ${coda})`;
+function viaBreve({ da = null, a = null }) {
+const o = casa ? una(casa) : opzione(S.casa);
+const testo = t.messaggioBreve({
+casa: o ? nomeDi(o, l) : '', notti: a === null ? '' : t.notti(a - da), periodo: a === null ? '' : periodo(da, a, l, D.mesi[l]),
+arrivo: da === null ? '' : giorno(da, l, D.mesi[l]), anno: da === null ? '' : parti(a === null ? da : a).a,
+adulti: t.adulti(S.adulti), bambini: S.bambini ? t.bambini(S.bambini) : '', animali: S.animali,
+perFederico: inItaliano(o, da === null ? '' : a === null ? `arrivo ${cifre(da)}` : `${cifre(da)} - ${cifre(a)}`, 'meno di tre notti'),
+});
+return `https://wa.me/${D.wa}?text=${encodeURIComponent(testo)}`;
+}
 function messaggio(o) {
 const x = parti(S.da), y = parti(S.a);
 const tot = contoDi(o).totale;
-const cifre = (n) => aIso(n).split('-').reverse().join('/');
 return t.messaggio({
 casa: nomeDi(o, l), due: o.case.length > 1, da: S.da, a: S.a, stessoMese: x.m === y.m && x.a === y.a, stessoAnno: x.a === y.a,
 giorno: (n) => giorno(n, l, D.mesi[l]), numero: (n) => parti(n).g, anno: (n) => parti(n).a, notti: t.notti(S.a - S.da),
 adulti: t.adulti(S.adulti), bambini: S.bambini ? t.bambini(S.bambini) : '', solo: S.adulti === 1 && !S.bambini, animali: S.animali,
 totale: tot === null ? '' : euro(tot, l), nome: S.nome.trim(),
-perFederico: `(${nomeDi(o, l).replace(t.e, ' e ')}: ${cifre(S.da)} - ${cifre(S.a)}, ${S.adulti} adult${S.adulti === 1 ? 'o' : 'i'}${S.bambini ? `, ${S.bambini} bambin${S.bambini === 1 ? 'o' : 'i'}` : ''}${S.animali ? ', un animale' : ''}, ${tot === null ? 'prezzo da dire' : `totale ${tot} euro`})`,
+perFederico: inItaliano(o, `${cifre(S.da)} - ${cifre(S.a)}`, tot === null ? 'prezzo da dire' : `totale ${tot} euro`),
 });
 }
 const mailto = (o) => `mailto:${D.email}?subject=${encodeURIComponent(`${nomeDi(o, l)}, ${quando(l)}`)}&body=${encodeURIComponent(messaggio(o))}`;
@@ -499,11 +523,15 @@ if (nodi.conto) disegnaConto();
 I.scegli = (n) => {
 const os = nelCalendario();
 const partenza = S.da !== null && S.a === null && n > S.da && os.some((o) => aperta(o, S.da, Math.max(n, S.da + MIN)));
-if (!partenza && !os.some((o) => aperta(o, n, n + MIN))) return;
-I.avviso = '';
+const arrivo = os.some((o) => aperta(o, n, n + MIN));
+if (!partenza && !arrivo && !breve(os, n)) return;
+I.breve = null;
 I.fuoco = n;
 I.toccato = true;
-if (partenza) { S.a = Math.max(n, S.da + MIN); if (S.a !== n) I.avviso = t.minimo; } else { S.da = n; S.a = null; }
+if (partenza) {
+S.a = Math.max(n, S.da + MIN);
+if (S.a !== n) I.breve = { da: S.da, a: n };
+} else if (arrivo) { S.da = n; S.a = null; } else { I.breve = { da: n, a: null }; I.disegna(); return; } // meno di tre notti libere: le date restano com'erano
 cambiato();
 };
 nodi.cal.addEventListener('click', (e) => {
@@ -609,8 +637,8 @@ const b = $$('[data-wa-veloce]').find((x) => x.offsetWidth);
 if (!b) return;
 const q = b.getBoundingClientRect();
 const uno = (quali, come) => $$(quali).some((x) => { const z = x.getBoundingClientRect(); return z.width && !x.closest('dialog') && come(z); });
-b.classList.toggle('via', uno('.fascia-wa, .pr a[href^="https://wa.me/"], .chiudi .btn[data-saluto], .piede a[data-saluto]', (z) => z.top > 40 && z.bottom < innerHeight)
-|| uno('.fascia, .cal, .pr-dx', (z) => z.right > q.left && z.left < q.right && z.bottom > q.top && z.top < q.bottom));
+b.classList.toggle('via', uno('.fascia-wa, .pr a[href^="https://wa.me/"]:not([data-breve]), .chiudi .btn[data-saluto], .piede a[data-saluto]', (z) => z.top > 40 && z.bottom < innerHeight)
+|| uno('.fascia, .cal, .pr-avviso, .pr-dx', (z) => z.right > q.left && z.left < q.right && z.bottom > q.top && z.top < q.bottom));
 }
 let inFila = false;
 const riguardaWa = () => { if (!inFila) { inFila = true; requestAnimationFrame(() => { inFila = false; mostraWa(); }); } };
@@ -736,7 +764,7 @@ const f = $$('[data-foglio]').find((y) => linguaDi(y) === linguaDi(x));
 f.showModal();
 const I = istanzaDi(f);
 I.toccato = false;
-I.avviso = '';
+I.breve = null;
 I.disegna();
 return;
 }
@@ -761,8 +789,8 @@ return;
 }
 const I = istanzaDi(x);
 if (!I) return;
-if (d.azzera !== undefined || d.tutte !== undefined) { if (d.azzera !== undefined) S.da = S.a = null; if (!I.casa) S.casa = null; I.avviso = ''; cambiato(); const f = $('[tabindex="0"]', I.nodi.cal); if (f) f.focus({ preventScroll: true }); return; }
-if (d.sposta) { const n = S.a - S.da; S.da = +d.sposta; S.a = S.da + n; I.avviso = ''; I.vaiDate(); }
+if (d.azzera !== undefined || d.tutte !== undefined) { if (d.azzera !== undefined) S.da = S.a = null; if (!I.casa) S.casa = null; I.breve = null; cambiato(); const f = $('[tabindex="0"]', I.nodi.cal); if (f) f.focus({ preventScroll: true }); return; }
+if (d.sposta) { const n = S.a - S.da; S.da = +d.sposta; S.a = S.da + n; I.breve = null; I.vaiDate(); }
 if (d.scegli) {
 S.casa = d.scegli;
 cambiato();

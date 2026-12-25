@@ -58,8 +58,8 @@ export const case_ = [
     sotto: ['Two floors up, straight over the sand.', 'Due piani sopra la sabbia.'],
     piani: ['Two floors up', 'Secondo piano'],
     sintesi: [
-      'Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights.',
-      'Fronte Mare è un appartamento con due camere per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti.',
+      'Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
+      'Fronte Mare è un appartamento con due camere per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'You see the water from the sofa. Slide the door open and you hear it too. A terrace with a table for four, a red lighthouse on its islet, and Capo Caccia closing the horizon.',
@@ -131,8 +131,8 @@ export const case_ = [
     sotto: ['One floor higher, and the whole bay opens.', 'Un piano più su, e il golfo si apre tutto.'],
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
-      'Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights.',
-      'Sopra il Mare è un appartamento mansardato per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una camera matrimoniale, due letti singoli su un soppalco aperto, un bagno, 60 m² di spazio, una terrazza sul golfo e il posto auto privato nel palazzo. Soggiorno minimo tre notti.',
+      'Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
+      'Sopra il Mare è un appartamento mansardato per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una camera matrimoniale, due letti singoli su un soppalco aperto, un bagno, 60 m² di spazio, una terrazza sul golfo e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'Blue tiles underfoot, a roof that slopes, two beds up on an open loft. Meals happen on the terrace, at a long counter that faces the water.',
@@ -208,8 +208,8 @@ export const case_ = [
     sotto: ['Four floors up, above the marina.', 'Quattro piani sopra il porto turistico.'],
     piani: ['Four floors up', 'Quarto piano'],
     sintesi: [
-      'Sky Suite is a modern studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights.',
-      'Sky Suite è un monolocale moderno per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti.',
+      'Sky Suite is a modern studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights; shorter stays on request.',
+      'Sky Suite è un monolocale moderno per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'The kitchen opens straight onto the terrace. From the table you follow the masts in the marina, then the bay, then the cliffs on the other side.',
@@ -266,8 +266,8 @@ export const case_ = [
     sotto: ['Three floors up, the sea between the palms.', 'Tre piani su, il mare tra le palme.'],
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
-      'Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. A garage is available on request. Minimum stay three nights.',
-      'Sea Suite è un monolocale per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza con il mare tra le palme. Il garage c’è su richiesta. Soggiorno minimo tre notti.',
+      'Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. A garage is available on request. Minimum stay three nights; shorter stays on request.',
+      'Sea Suite è un monolocale per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza con il mare tra le palme. Il garage c’è su richiesta. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'White walls, pale wood, linen curtains. By day it’s a living room with a wooden table outside; in the evening the bed comes down from the wall.',
@@ -325,8 +325,8 @@ export const case_ = [
     sotto: ['Six floors up, with a terrace the size of a home.', 'Sei piani su, con una terrazza grande come una casa.'],
     piani: ['Six floors up', 'Sesto piano'],
     sintesi: [
-      'Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights.',
-      'Attico Vista Mare è un attico per sei persone in Via Kennedy 76 ad Alghero. Ha tre camere, due bagni, la cucina completa, l’aria condizionata e una terrazza di 100 m² con lettini, tavolo e vista sul mare sopra i tetti. Soggiorno minimo tre notti.',
+      'Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights; shorter stays on request.',
+      'Attico Vista Mare è un attico per sei persone in Via Kennedy 76 ad Alghero. Ha tre camere, due bagni, la cucina completa, l’aria condizionata e una terrazza di 100 m² con lettini, tavolo e vista sul mare sopra i tetti. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'Three bedrooms, two bathrooms, and a terrace where the day moves with the sun: coffee on one side, loungers on the other, a long table for the evening.',
@@ -556,7 +556,7 @@ export const domande = [
       { id: 'extra', d: ['Is there anything to pay on top?', 'Ci sono costi in più?'], r: ['Only the tourist tax of the town of Alghero. In {anno} it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.', 'Solo l’imposta di soggiorno del Comune di Alghero. Nel {anno} è di 2 € a persona a notte, per le prime sette notti, e sotto i 12 anni non si paga. L’importo per le tue date te lo confermo con la prenotazione.'] },
       { id: 'airbnb', d: ['Why is it less than on Airbnb?', 'Perché costa meno che su Airbnb?'], r: ['Because there’s no platform in between. Every night on this site is {sconto}% below the same night on Airbnb, and you deal with me from the first message.', 'Perché non c’è una piattaforma in mezzo. Ogni notte su questo sito costa il {sconto}% in meno della stessa notte su Airbnb, e parli con me dal primo messaggio.'] },
       { id: 'sicuro', d: ['Is it safe to book directly?', 'È sicuro prenotare direttamente?'], r: ['Yes. Every home is registered with the Italian Ministry of Tourism under its own code, the CIN, which you’ll find on its page, and you receive a receipt. The same homes are on Airbnb with their reviews: read them there, then write to me.', 'Sì. Ogni casa è registrata al Ministero del Turismo con il suo codice, il CIN, che trovi nella sua pagina, e ricevi regolare ricevuta. Le stesse case sono su Airbnb con le recensioni: leggile lì, poi scrivimi.'] },
-      { id: 'minimo', d: ['What is the minimum stay?', 'Qual è il soggiorno minimo?'], r: ['Three nights. From seven nights the price drops by a further {settimana}%.', 'Tre notti. Da sette notti in su il prezzo scende di un altro {settimana}%.'] },
+      { id: 'minimo', d: ['What is the minimum stay?', 'Qual è il soggiorno minimo?'], r: ['Three nights. If you’d like fewer, write to me with your dates and I’ll tell you if I can do it. From seven nights the price drops by a further {settimana}%.', 'Tre notti. Se ne vuoi meno, scrivimi le date e ti dico se posso. Da sette notti in su il prezzo scende di un altro {settimana}%.'] },
       { id: 'cancellare', d: ['What if I need to cancel?', 'E se devo cancellare?'], r: ['Write to me. I’m flexible and we always look for a solution, all the more if you let me know early.', 'Scrivimi. Sono flessibile e cerchiamo sempre una soluzione, soprattutto se mi avvisi con un po’ di anticipo.'] },
     ],
   },

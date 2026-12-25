@@ -1,6 +1,6 @@
 /**
  * Quello che il sito promette è uguale dappertutto: i gradi scritti nelle risposte sono quelli del grafico,
- * WhatsApp è su ogni pagina, le dotazioni di ogni casa sono quelle dette dal padrone di casa,
+ * WhatsApp è su ogni pagina, le dotazioni e il soggiorno minimo sono quelli detti dal padrone di casa,
  * una foto rifatta arriva subito anche a chi aveva già visitato il sito.
  *
  *   node --test "_sorgenti/prove/*.test.mjs"
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { case_, domande, famiglie, mesi, parcheggi, sito } from '../dati.mjs';
+import { case_, domande, famiglie, mesi, parcheggi, regolePrezzo, sito } from '../dati.mjs';
 import { LINGUE, PAGINE, fileDi } from '../lingue.mjs';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
@@ -71,6 +71,29 @@ test('teli mare e ombrellone in tutte le case, garage a Sky, su richiesta a Sea'
   assert.deepEqual(case_.filter((c) => c.parcheggio === 'garage').map((c) => c.id), ['sky']);
   assert.deepEqual(case_.filter((c) => c.parcheggio === 'richiesta').map((c) => c.id), ['sea']);
   for (const { file } of pagine.filter((p) => p.l === 'it')) assert.doesNotMatch(leggi(file), /[Nn]iente (codici|cassett)|sempre di persona/, file);
+});
+
+test('tre notti è il minimo, e chi ne vuole meno trova a chi scrivere, in ogni lingua', () => {
+  assert.equal(regolePrezzo.minNotti, 3);
+  const minimo = domande.flatMap((g) => g.voci).find((x) => x.id === 'minimo').r;
+  assert.match(minimo[0], /^Three nights\. .*write to me/);
+  assert.match(minimo[1], /^Tre notti\. .*scrivimi/);
+  assert.ok(traduzioni.every((d) => d[minimo[0]]), 'manca una traduzione');
+  for (const l of LINGUE) {
+    const D = { regole: regolePrezzo };
+    const T = {};
+    new Function('T', 'D', leggi(`_sorgenti/parole/${l}.js`))(T, D);
+    const t = T[l];
+    assert.ok(t.nota(true, 2, '', '<a>x</a>').includes('<a>x</a>'), `${l}: la nota sotto il calendario non dice a chi scrivere`);
+    assert.match(t.minimo, /\?$/, `${l}: la partenza si sposta senza chiedere se bastano meno notti`);
+    const x = { casa: 'Fronte Mare', adulti: t.adulti(2), bambini: '', animali: false, perFederico: '(in italiano)' };
+    const chiesto = t.messaggioBreve({ ...x, notti: t.notti(2), periodo: '10–12', arrivo: '10', anno: 2027 });
+    const aperto = t.messaggioBreve({ ...x, notti: '', periodo: '', arrivo: '', anno: '' });
+    for (const m of [chiesto, aperto]) { assert.match(m, /Federico[\s\S]*Fronte Mare/, l); assert.doesNotMatch(m, /undefined|null|\$\{/, l); }
+    assert.ok(chiesto.includes(t.notti(2)) && chiesto.includes('10–12') && chiesto.includes('2027'), `${l}: mancano le date`);
+    assert.match(aperto, /: $/, `${l}: senza date il messaggio deve finire dove l’ospite le scrive`);
+    if (!['en', 'it'].includes(l)) for (const m of [chiesto, aperto]) assert.ok(m.includes('(in italiano)'), `${l}: manca il riassunto per Federico`);
+  }
 });
 
 test('la chiave per Bing è la stessa nel file pubblico e nell’avviso', () => {

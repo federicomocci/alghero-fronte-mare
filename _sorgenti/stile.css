@@ -326,6 +326,8 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .pr-ospiti .passo { justify-content: flex-start; gap: 26px; }
 .pr-ospiti .passo > span:first-child { font-size: 23px; }
 .pr-ospiti output { font-size: 23px; }
+.pr-avviso { font-size: 20px; line-height: 1.4; }
+.pr-avviso:not(:empty) { margin-top: 18px; }
 .pr-nota { margin-top: 18px; font-size: 17px; line-height: 1.45; color: var(--ink2); }
 .pr-nota .testuale { display: block; color: var(--ink); }
 
@@ -348,12 +350,12 @@ small, .piccolo { font-size: 17px; line-height: 1.45; color: var(--ink2); font-w
 .g span { font-size: 14.5px; font-weight: 450; color: var(--ink2); min-height: 17px; letter-spacing: -.01em; }
 @media (hover: hover) { .g:hover:not(:disabled, [aria-disabled]) { box-shadow: inset 0 0 0 1px var(--ink); } }
 .g:focus-visible { outline-offset: -3px; }
-.g:disabled { cursor: default; }
+.g:disabled, .g[aria-disabled] { cursor: default; }
 .g span::after { content: attr(data-p); }              /* il prezzo si vede qui; a voce lo dice il nome del pulsante, dopo il giorno */
 .g.passato b { color: #b9c0c4; }
 .g.pieno b { color: var(--spento); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
-.g.no-qui { cursor: default; }
-.g.no-qui b, .g.no-qui span { color: var(--spento); }
+.g.no-qui b { color: var(--ink2); }                      /* libera, ma per meno di tre notti: si può toccare, e sotto compare a chi chiedere */
+.g.no-qui[aria-disabled] b { color: var(--spento); }
 .g.dentro { background: var(--velo); }
 .g.capo { background: var(--ink); color: #fff; }
 .g.capo b { color: #fff; font-weight: 480; text-decoration: none; }

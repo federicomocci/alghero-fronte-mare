@@ -30,6 +30,8 @@ Ogni casa ha un link segreto dell'app, che dà le notti libere e il prezzo pieno
 
 **Lo sconto del 10% si toglie qui, e solo qui.** L'app deve continuare a dare il prezzo pieno, altrimenti lo sconto si conta due volte. Per cambiarlo: `SCONTO` in `api/_prezzi.mjs` e `regolePrezzo.sconto` in `_sorgenti/dati.mjs` (una prova controlla che siano uguali). Lo sconto da sette notti in su, il minimo di notti e l'acconto sono in `regolePrezzo`.
 
+Il minimo è di tre notti, ma chi ne vuole meno può chiedere: il calendario non le prende e, dove si ferma, invita a scrivere su WhatsApp con un messaggio già pronto, date comprese (`messaggioBreve` in `_sorgenti/parole/`).
+
 ### Dove vanno i link
 
 Su Vercel, nel progetto: Settings → Environment Variables. Una variabile per casa, valida per Production e Preview. Poi si ripubblica, perché Vercel le legge solo a ogni nuova pubblicazione.
