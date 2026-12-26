@@ -16,5 +16,9 @@ for (const f of fs.readdirSync(CARTELLA, { recursive: true })) {
 
 /** Le larghezze di una foto, dalla più piccola. nome è il file senza misura: loft/cucina, grandi/loft, eroe-pc */
 export const misure = (nome) => { if (!larghezze.has(nome)) throw new Error(`Manca la foto foto/${nome}: la prepara foto.py`); return larghezze.get(nome); };
-/** L'elenco per srcset. dove: la cartella delle foto come la vede la pagina */
-export const serie = (dove, nome, massimo = Infinity) => misure(nome).filter((w) => w <= massimo).map((w) => `${dove}/${nome}-${w}.webp ${w}w`).join(', ');
+/** L'elenco per srcset. dove: la cartella delle foto come la vede la pagina. solo: quali larghezze proporre; senza, tutte */
+export const serie = (dove, nome, solo) => {
+  const tutte = misure(nome);
+  const scelte = solo ? tutte.filter((w) => solo.includes(w)) : tutte;
+  return (scelte.length ? scelte : tutte.slice(-1)).map((w) => `${dove}/${nome}-${w}.webp ${w}w`).join(', ');
+};

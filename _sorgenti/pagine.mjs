@@ -25,7 +25,8 @@ export function crea(modo, l, base) {
   const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
   const art = modo === 'artefatto';
   const FOTO = art ? 'foto' : '/foto';
-  const srcset = (nome) => serie(FOTO, nome, art ? 2400 : Infinity);     // il file unico fa a meno delle più grandi, per pesare meno
+  // il file unico si guarda con un link privato, che accetta 256 file per volta: tiene solo le misure più nitide
+  const srcset = (nome) => serie(FOTO, nome, art ? [1320, 1600, 1920, 2400] : undefined);
 
   const vai = (k, dove = '', lingua = l) => (art ? `#${lingua}-${k}${dove ? '-' + dove : ''}` : percorso(k, lingua) + (dove ? '#' + dove : ''));
   const id = (k, x) => (art ? `${l}-${k}-${x}` : x);
@@ -46,7 +47,7 @@ export function crea(modo, l, base) {
 
   /** sizes, al telefono, non supera 100vw nemmeno se la foto è più larga dello schermo: 1200 pixel bastano, e pesano la metà di 1600 */
   const foto = (c, n, alt, sizes, extra = '') =>
-    `<img src="${FOTO}/${c}/${n}-800.webp" srcset="${srcset(`${c}/${n}`)}" sizes="${sizes}" width="1600" height="1067" alt="${esc(alt)}"${extra || ' loading="lazy" decoding="async"'}>`;
+    `<img src="${FOTO}/${c}/${n}-${art ? 1600 : 800}.webp" srcset="${srcset(`${c}/${n}`)}" sizes="${sizes}" width="1600" height="1067" alt="${esc(alt)}"${extra || ' loading="lazy" decoding="async"'}>`;
   /** La stessa foto in piedi, 4 a 5, per gli schermi alti e stretti */
   const inPiedi = (nome, sizes, media = '(max-width:719px)') => `<source media="${media}" srcset="${srcset(`grandi/${nome}`)}" sizes="${sizes}" width="854" height="1067">`;
 

@@ -178,7 +178,7 @@ ${S[l].barra('home')}
 ${S[l].foglio}
 </div>`).join('\n');
   const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il sito con lo stile nuovo</title><meta name="claude:search" content="The whole algherofrontemare.it website in its new look, before it goes live: five sea-view homes in Alghero, Sardinia, with large photos, comparison, booking calendar and prices, questions, the host, and a local guide to beaches, restaurants, aperitivo, gelato and day trips. English, Italian, German, French and Spanish.">
+<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il sito prima di andare in linea</title><meta name="claude:search" content="The whole algherofrontemare.it website with its latest changes, before they go live: five sea-view homes in Alghero, Sardinia, with large photos, comparison, booking calendar and prices, questions, the host, and a local guide to beaches, restaurants, aperitivo, gelato and day trips. English, Italian, German, French and Spanish.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${ASPETTO.tinta}"><meta name="color-scheme" content="light">
 <style>${ASPETTO.caratteri(b64)}${ASPETTO.css}</style></head>
 <body>${corpo}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
