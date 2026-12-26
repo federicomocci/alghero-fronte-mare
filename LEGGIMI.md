@@ -298,7 +298,7 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 
 - «Chi ti ospita» dice che Federico vive ad Alghero da sette anni: è un testo di prima, va confermato.
 - La guida: il 26 dicembre 2026 chi ospita ha scelto i posti nuovi, che si sono aggiunti a quelli di prima. La sta rifacendo anche nell'app: quando è pronta le due si riallineano.
-- Slow Bakery: le fonti danno due indirizzi, via Eleonora d'Arborea 26 e via Cagliari 30. Nella guida c'è solo il collegamento alla mappa.
+- Slow Bakery: le fonti più recenti (maggio 2026) danno via Eleonora d'Arborea 26, prima era in via Cagliari 30. Da confermare; nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
 - «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
 - Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
