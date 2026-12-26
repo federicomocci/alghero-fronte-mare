@@ -231,8 +231,13 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .mm-mare{position: absolute;left: 0;right: 0;bottom: calc(var(--f) * 100% + 12px + var(--s) * 70px);color: var(--notte);font: 700 clamp(25px,2.3vw,40px)/1.1 var(--titoli)}
 .mm-eti{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
 .mm-nome{font-size: 19px;font-weight: 700}
+.con-pioggia{height: clamp(460px,40vw,610px)}
+.mm-pioggia{display: inline-flex;align-items: center;gap: 5px}
+.mm-pioggia svg{flex: none;width: 15px;height: 15px}
+.mare-via{margin-top: 14px;font-weight: 700}
+.mare-via a{display: inline-flex;align-items: center;min-height: 44px}
 .mare-nota{background: var(--notte);color: #fff;padding: 0 var(--m) clamp(56px,6vw,96px);font-size: 17px;line-height: 1.5}
-.mare-nota span{display: block;max-width: 46em}
+.mare-nota > span{display: block;max-width: 46em}
 .arrivare{padding-top: var(--sez)}
 .arrivare h2 + p{margin-top: 26px}
 .voli{width: 100%}
@@ -315,6 +320,22 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .mappa .qui::after{content: '';position: absolute;left: -4px;top: -4px;width: 8px;height: 8px;border-radius: 50%;background: var(--sabbia)}
 .mappa .qui span{left: 25px;font-size: 19px}
 .mappa figcaption{padding: 14px var(--m) 0;font-size: 17px;line-height: 1.5}
+.citta > svg{-webkit-mask-image: linear-gradient(to right,#000 84%,transparent);mask-image: linear-gradient(to right,#000 84%,transparent)}
+.citta ul{aspect-ratio: 6 / 6.5}
+.citta li:is(.zona,.scala)::before,.citta li:is(.zona,.scala)::after{content: none}
+.citta li > div{position: absolute;left: 20px;top: 0;display: grid;width: max-content;transform: translateY(-50%)}
+.citta .qui > div{left: 27px}
+.citta li > div :is(a,span,small){position: static;padding-block: 4px;line-height: 1.3}
+.citta .casa a{font-size: 19px}
+.citta .zona{color: #fff}
+.citta .zona > div{left: auto;right: 0;justify-items: end}
+.citta .sotto > div{right: auto;left: 0;top: max(34px,3.8vw);justify-items: center;transform: translateX(-50%)}
+.citta .freccia > div{right: auto;left: 0;justify-items: start}
+.citta .zona a:focus-visible{outline-color: #fff}
+.citta small{font-weight: 500}
+.citta .freccia svg{display: inline-block;width: 17px;height: 17px;margin: 0 5px -3px -4px;fill: none;stroke: currentColor;stroke-width: 3}
+.citta .scala{width: 16.667%;height: auto;border-top: 3px solid #fff;color: #fff}
+.citta .scala span{position: static;display: block;padding-block: 6px;font-weight: 500}
 .dove-testo p{margin-top: 20px}
 .dove-testo .cin{margin-top: 26px;font-size: 17px;line-height: 1.5}
 .distanze{width: 100%}
@@ -326,7 +347,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .altre > .testo{align-items: center;padding-bottom: clamp(30px,3.4vw,56px)}
 .altre .azioni{margin: 0}
 .confronto{padding-top: clamp(44px,4.6vw,84px)}
-.confronto ul{display: grid;grid-template-columns: repeat(var(--quante,5),minmax(0,1fr));grid-template-rows: auto repeat(9,auto);column-gap: 8px}
+.confronto ul{display: grid;grid-template-columns: repeat(var(--quante,5),minmax(0,1fr));grid-template-rows: auto repeat(10,auto);column-gap: 8px}
 .confronto li{display: grid;grid-row: 1 / -1;grid-template-rows: subgrid;min-width: 0}
 .confronto .grande{height: min(74vh,34.3vw)}
 .confronto .velo{--sopra: 80px;padding-inline: clamp(16px,1.7vw,32px);padding-bottom: 22px}
@@ -352,6 +373,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .gruppo .apribili{margin-top: -8px}
 .legale > div > p{max-width: 38em}
 .legale > div > p + p{margin-top: 18px}
+.gruppo .azioni{margin-top: 26px;padding-left: 58px;font-weight: 700}
 .legale + .aggiornata{padding-bottom: var(--sez)}
 .apertura + .legale{padding-top: var(--sez)}
 .tabella-cookie{width: 100%;margin-bottom: 26px;line-height: 1.45}
@@ -381,6 +403,30 @@ code{font: inherit}
 .coppie > div + div{margin-top: 30px}
 .pratica dl + p{margin-top: 34px}
 .pratica div > p + p{margin-top: 20px}
+.zone-confronto h2{margin-bottom: clamp(30px,3.4vw,56px)}
+.tabella-zone{width: 100%;line-height: 1.4}
+.tabella-zone :is(th,td){padding: 0 28px 24px 0;vertical-align: top}
+.tabella-zone thead th{font-size: 17px;font-weight: 500}
+.tabella-zone tbody th{width: 27%;font-size: clamp(20px,1.6vw,24px)}
+.tabella-zone .eti{display: none}
+.zone-confronto .piccolo{margin-top: 12px}
+.zona-una{padding-top: var(--sez)}
+.zona-una .testo > div > p + p{margin-top: 18px}
+.zona-una .coppie{margin-top: 32px}
+.zona-una .grandi{margin-top: clamp(38px,4.4vw,76px)}
+.zona-foto img{width: 100%;height: min(88vh,54vw);object-fit: cover}
+.aggiornata{padding-top: clamp(56px,6vw,96px);font-size: 17px}
+@media (min-width: 900px){.scelte + .anno{padding-top: 0} }
+.dodici{padding-top: var(--sez)}
+.dodici > h2{padding-bottom: clamp(44px,4.6vw,80px)}
+.dodici .zona-foto{margin-block: clamp(72px,7.4vw,128px)}
+.mesi-uno{display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: clamp(64px,6.4vw,112px) var(--gap)}
+.mese h3{font-size: clamp(35px,3.7vw,66px);line-height: 1.07;letter-spacing: -.016em}
+.mese dl{display: flex;flex-wrap: wrap;gap: 14px clamp(20px,2vw,36px);margin-top: 22px}
+.mese dt{font-size: 17px;line-height: 1.35}
+.mese dd{font-size: 23px;line-height: 1.35;font-weight: 700;white-space: nowrap}
+.mese p{margin-top: 10px;max-width: 33em}
+.mese .mese-consiglio{margin-top: 24px;font-weight: 700}
 .tramonti{margin-top: var(--sez);padding-block: var(--sez);background: var(--notte);color: #fff}
 .tramonti .mesi-in-fila tbody{grid-template-columns: repeat(6,minmax(0,1fr));gap: 30px 12px}
 .tramonti .mesi-in-fila td{font: 700 clamp(29px,2.6vw,44px)/1.25 var(--titoli);letter-spacing: -.015em}
@@ -613,9 +659,9 @@ html.fermo{overflow: hidden}
 .con-mappa > .testo{padding-left: var(--m)}
 .con-mappa > .mappa{order: 0}
 .dove-mappa .dove-testo{padding: 44px var(--m) 0}
-.mappa li:not(.t){display: none}
-.mappa :is(svg,ul){width: 80%}
-.mappa ul{right: auto}
+.mappa:not(.citta) li:not(.t){display: none}
+.mappa:not(.citta) :is(svg,ul){width: 80%}
+.mappa:not(.citta) ul{right: auto}
 .mappa li :is(a,span){font-size: 16px}
 .mappa .qui span{font-size: 17px}
 .in-tre{grid-template-columns: minmax(0,1fr);row-gap: 44px}
@@ -632,7 +678,7 @@ html.fermo{overflow: hidden}
 .mesi-mare a{position: static;align-items: flex-start;justify-content: flex-start;padding: 0 8px;text-align: left}
 .mm-mare{position: static;order: 1;color: #fff;font-size: 29px;line-height: 1.3;white-space: nowrap}
 .mm-eti{position: static;width: auto;height: auto;clip-path: none;font: 500 17px/1 var(--testi)}
-.mm-aria{order: 2} .mm-prezzo{order: 3}
+.mm-aria{order: 2} .mm-pioggia{order: 2} .mm-prezzo{order: 3}
 .mare-nota{padding-top: 34px;padding-bottom: var(--sez)}
 }
 @media (max-width: 719px) {
@@ -688,7 +734,7 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .voli th,.voli td{padding-bottom: 24px}
 .voli th{width: 56%;padding-right: 16px}
 .apribili summary{padding-left: 52px}
-.apribili p,.brevi .azioni{padding-left: 52px}
+.apribili p,:is(.brevi,.gruppo) .azioni{padding-left: 52px}
 .casa-testa .azioni .btn{flex: 1}
 .quante-1,.quante-2,.stanza:nth-child(even) .quante-2,.quante-3,.quante-4{height: auto;grid-template-columns: 1fr 1fr;grid-template-rows: none;grid-auto-rows: auto;gap: 6px}
 .quante-1 .apri-foto,.quante-2 .apri-foto,.quante-3 .apri-foto:first-child,.quante-4 .apri-foto:is(:first-child,:last-child){grid-column: 1 / -1}
@@ -700,6 +746,20 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .tabella-cookie thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
 .tabella-cookie :is(tbody,tr,th,td){display: block;width: auto !important;padding: 0}
 .tabella-cookie tr{padding-bottom: 26px}
+.tabella-zone thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
+.tabella-zone :is(tbody,tr,th,td){display: block;width: auto;padding: 0}
+.tabella-zone tr + tr{margin-top: 34px}
+.tabella-zone tbody th{width: auto;margin-bottom: 6px;font-size: 22px}
+.tabella-zone td{display: grid;grid-template-columns: 7em minmax(0,1fr);gap: 0 14px;padding-top: 5px}
+.tabella-zone .eti{display: block}
+.zona-foto img{height: auto;aspect-ratio: 5 / 4}
+.mesi-uno{grid-template-columns: minmax(0,1fr);gap: 62px}
+.mese dl{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 14px 12px}
+.citta :is(svg,ul){width: calc(100% - 34px)}
+.citta ul{right: auto}
+.citta .qui > div{left: 22px}
+.citta :is(.casa a,.qui span){max-width: 6.8em;font-size: 16px;white-space: normal;text-wrap: balance}
+.citta .sotto > div{top: 25px}
 .pr-ospiti .passo{gap: 12px}
 .scelta{grid-template-columns: minmax(0,1fr) auto;gap: 0 16px}
 .scelta img{grid-column: 1 / -1;grid-row: auto;width: 100vw;max-width: none;margin: 0 calc(var(--m) * -1) 16px}
@@ -775,7 +835,7 @@ body:has(.eroe-mare) .proposta span{display: none}
 @media (min-width: 560px) and (max-width: 719px) and (max-height: 500px){body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 142px);top: calc(max(100svh,330px) - 142px)} }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Cinco apartamentos vacacionales con vistas al mar en Alghero, Cerdeña, que se reservan directamente con el anfitrión. Dos están en Via Lido 113, a 10 metros de la playa del Lido.","url":"https://www.algherofrontemare.it/es/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=8199d1","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp?v=c44ed1"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/es/sobre-mi","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"CollectionPage","@id":"https://www.algherofrontemare.it/es/guia#pagina","url":"https://www.algherofrontemare.it/es/guia","name":"Guía de Alghero: qué ver, playas y dónde comer","description":"36 sitios de Alghero y alrededores elegidos por alguien que vive aquí: playas, restaurantes, aperitivo, helados, excursiones y un plan de tres días.","inLanguage":"es","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-25","author":{"@id":"https://www.algherofrontemare.it/#federico"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/es/"},{"@type":"ListItem","position":2,"name":"Guía de Alghero"}]},{"@type":"ItemList","name":"Guía de Alghero: qué ver, playas y dónde comer","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.algherofrontemare.it/es/guia/playas","name":"Las playas de Alghero, empezando por la más cercana"},{"@type":"ListItem","position":2,"url":"https://www.algherofrontemare.it/es/guia/restaurantes","name":"Dónde comer en Alghero"},{"@type":"ListItem","position":3,"url":"https://www.algherofrontemare.it/es/guia/bares-aperitivo","name":"El aperitivo en Alghero"},{"@type":"ListItem","position":4,"url":"https://www.algherofrontemare.it/es/guia/heladerias","name":"Helados en Alghero"},{"@type":"ListItem","position":5,"url":"https://www.algherofrontemare.it/es/guia/experiencias","name":"Qué hacer en Alghero"},{"@type":"ListItem","position":6,"url":"https://www.algherofrontemare.it/es/guia/rincones-secretos","name":"Rincones tranquilos cerca de Alghero"},{"@type":"ListItem","position":7,"url":"https://www.algherofrontemare.it/es/guia/excursiones","name":"Excursiones de un día desde Alghero"},{"@type":"ListItem","position":8,"url":"https://www.algherofrontemare.it/es/vacaciones-alghero-ninos-familia","name":"Alghero con niños"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Cinco apartamentos vacacionales con vistas al mar en Alghero, Cerdeña, que se reservan directamente con el anfitrión. Dos están en Via Lido 113, a 10 metros de la playa del Lido.","url":"https://www.algherofrontemare.it/es/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=8199d1","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp?v=c44ed1"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/es/sobre-mi","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"CollectionPage","@id":"https://www.algherofrontemare.it/es/guia#pagina","url":"https://www.algherofrontemare.it/es/guia","name":"Guía de Alghero: qué ver, playas y dónde comer","description":"36 sitios de Alghero y alrededores elegidos por alguien que vive aquí: playas, restaurantes, aperitivo, helados, excursiones y un plan de tres días.","inLanguage":"es","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-26","author":{"@id":"https://www.algherofrontemare.it/#federico"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/es/"},{"@type":"ListItem","position":2,"name":"Guía de Alghero"}]},{"@type":"ItemList","name":"Guía de Alghero: qué ver, playas y dónde comer","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.algherofrontemare.it/es/guia/playas","name":"Las playas de Alghero, empezando por la más cercana"},{"@type":"ListItem","position":2,"url":"https://www.algherofrontemare.it/es/guia/restaurantes","name":"Dónde comer en Alghero"},{"@type":"ListItem","position":3,"url":"https://www.algherofrontemare.it/es/guia/bares-aperitivo","name":"El aperitivo en Alghero"},{"@type":"ListItem","position":4,"url":"https://www.algherofrontemare.it/es/guia/heladerias","name":"Helados en Alghero"},{"@type":"ListItem","position":5,"url":"https://www.algherofrontemare.it/es/guia/experiencias","name":"Qué hacer en Alghero"},{"@type":"ListItem","position":6,"url":"https://www.algherofrontemare.it/es/guia/rincones-secretos","name":"Rincones tranquilos cerca de Alghero"},{"@type":"ListItem","position":7,"url":"https://www.algherofrontemare.it/es/guia/excursiones","name":"Excursiones de un día desde Alghero"},{"@type":"ListItem","position":8,"url":"https://www.algherofrontemare.it/es/vacaciones-alghero-ninos-familia","name":"Alghero con niños"},{"@type":"ListItem","position":9,"url":"https://www.algherofrontemare.it/es/donde-alojarse-en-alghero","name":"Dónde alojarse en Alghero"},{"@type":"ListItem","position":10,"url":"https://www.algherofrontemare.it/es/cuando-ir-a-alghero","name":"Cuándo ir a Alghero"}]}]}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -800,7 +860,9 @@ body:has(.eroe-mare) .proposta span{display: none}
 <li><a class="grande" href="/es/guia/experiencias"><picture><source media="(max-width:719px)" srcset="/foto/grandi/esperienze-560.webp?v=4feb89 560w, /foto/grandi/esperienze-854.webp?v=1e80ad 854w, /foto/grandi/esperienze-1320.webp?v=807206 1320w, /foto/grandi/esperienze-1600.webp?v=7f1241 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/alghero/citta-vecchia-800.webp?v=0f07d6" srcset="/foto/alghero/citta-vecchia-800.webp?v=0f07d6 800w, /foto/alghero/citta-vecchia-1200.webp?v=9567f7 1200w, /foto/alghero/citta-vecchia-1600.webp?v=76ae87 1600w, /foto/alghero/citta-vecchia-2400.webp?v=ebfa74 2400w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="El casco antiguo de Alghero al otro lado del agua, con el campanario de la catedral" loading="lazy" decoding="async"></picture><div class="velo"><h2>Qué hacer</h2><span class="grande-riga">Si solo tienes tiempo para una cosa, que sea el barco.</span></div></a><p class="testo">Un día en barco, Gruta de Neptuno, Casco antiguo y murallas, Punta Giglio, A caballo por Porto Ferro, Museo del Coral, Nuraghe Palmavera, Asinara</p></li>
 <li><a class="grande" href="/es/guia/rincones-secretos"><picture><source media="(max-width:719px)" srcset="/foto/grandi/nascosti-560.webp?v=3884a1 560w, /foto/grandi/nascosti-854.webp?v=1c4cb1 854w" sizes="100vw" width="854" height="1067"><img src="/foto/alghero/acqua-800.webp?v=aee6f7" srcset="/foto/alghero/acqua-800.webp?v=aee6f7 800w, /foto/alghero/acqua-1200.webp?v=6a5864 1200w, /foto/alghero/acqua-1600.webp?v=246f4c 1600w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="El agua frente al Lido de Alghero, vista desde arriba" loading="lazy" decoding="async"></picture><div class="velo"><h2>Rincones tranquilos</h2><span class="grande-riga">Cuesta un poco más llegar, y por eso mismo son mejores.</span></div></a><p class="testo">Vasche di Ciù Peppì, Calas del Lazzaretto, El final de Mugoni</p></li>
 <li><a class="grande" href="/es/guia/excursiones"><picture><source media="(max-width:719px)" srcset="/foto/grandi/gite-560.webp?v=3382bb 560w, /foto/grandi/gite-854.webp?v=e408ea 854w, /foto/grandi/gite-1320.webp?v=4574af 1320w, /foto/grandi/gite-1600.webp?v=c72cc3 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/attico/terrazza-sedie-800.webp?v=e3d88d" srcset="/foto/attico/terrazza-sedie-800.webp?v=e3d88d 800w, /foto/attico/terrazza-sedie-1200.webp?v=478780 1200w, /foto/attico/terrazza-sedie-1600.webp?v=475da6 1600w, /foto/attico/terrazza-sedie-2400.webp?v=3b5908 2400w, /foto/attico/terrazza-sedie-3200.webp?v=4d7190 3200w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="Dos sillas blancas y una mesita en la terraza del ático, con el mar más allá de los tejados" loading="lazy" decoding="async"></picture><div class="velo"><h2>Excursiones</h2><span class="grande-riga">Siete excursiones que empiezan después del desayuno y acaban con la cena en casa.</span></div></a><p class="testo">Bosa, Stintino y La Pelosa, Asinara, Castelsardo, Saccargia y Santu Antine, Argentiera y Porto Ferro, Anghelu Ruju y Sella &amp; Mosca</p></li>
-<li><a class="grande" href="/es/vacaciones-alghero-ninos-familia"><picture><source media="(max-width:719px)" srcset="/foto/grandi/famiglie-560.webp?v=631ea1 560w, /foto/grandi/famiglie-854.webp?v=f48704 854w, /foto/grandi/famiglie-1320.webp?v=0200be 1320w, /foto/grandi/famiglie-1600.webp?v=788e8c 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/cameretta-2-800.webp?v=2f18ec" srcset="/foto/fronte-mare/cameretta-2-800.webp?v=2f18ec 800w, /foto/fronte-mare/cameretta-2-1200.webp?v=547eeb 1200w, /foto/fronte-mare/cameretta-2-1600.webp?v=f09a7c 1600w, /foto/fronte-mare/cameretta-2-2400.webp?v=30058e 2400w, /foto/fronte-mare/cameretta-2-3200.webp?v=d522aa 3200w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="La litera del segundo dormitorio de Fronte Mare" loading="lazy" decoding="async"></picture><div class="velo"><h2>Con niños</h2><span class="grande-riga">Qué apartamento, qué playa y qué puedes dejar fuera de la maleta.</span></div></a></li></ul></section>
+<li><a class="grande" href="/es/vacaciones-alghero-ninos-familia"><picture><source media="(max-width:719px)" srcset="/foto/grandi/famiglie-560.webp?v=631ea1 560w, /foto/grandi/famiglie-854.webp?v=f48704 854w, /foto/grandi/famiglie-1320.webp?v=0200be 1320w, /foto/grandi/famiglie-1600.webp?v=788e8c 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/cameretta-2-800.webp?v=2f18ec" srcset="/foto/fronte-mare/cameretta-2-800.webp?v=2f18ec 800w, /foto/fronte-mare/cameretta-2-1200.webp?v=547eeb 1200w, /foto/fronte-mare/cameretta-2-1600.webp?v=f09a7c 1600w, /foto/fronte-mare/cameretta-2-2400.webp?v=30058e 2400w, /foto/fronte-mare/cameretta-2-3200.webp?v=d522aa 3200w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="La litera del segundo dormitorio de Fronte Mare" loading="lazy" decoding="async"></picture><div class="velo"><h2>Con niños</h2><span class="grande-riga">Qué apartamento, qué playa y qué puedes dejar fuera de la maleta.</span></div></a></li>
+<li><a class="grande" href="/es/donde-alojarse-en-alghero"><picture><img src="/foto/alghero/citta-vicina-800.webp?v=cfa2a1" srcset="/foto/alghero/citta-vicina-800.webp?v=cfa2a1 800w, /foto/alghero/citta-vicina-1200.webp?v=38122f 1200w" sizes="(min-width:720px) 80vw, 200vw" width="1600" height="1067" alt="El casco antiguo y el puerto de Alghero al otro lado de la bahía, vistos desde el Lido" loading="lazy" decoding="async"></picture><div class="velo"><h2>Dónde alojarse</h2><span class="grande-riga">Seis zonas, de la playa al casco antiguo, y para quién es cada una.</span></div></a><p class="testo">Lido, Puerto, Casco antiguo, Paseo marítimo, Fertilia, Porto Conte</p></li>
+<li><a class="grande" href="/es/cuando-ir-a-alghero"><picture><source media="(max-width:719px)" srcset="/foto/grandi/quando-560.webp?v=000510 560w, /foto/grandi/quando-854.webp?v=af6e30 854w, /foto/grandi/quando-1320.webp?v=13195e 1320w, /foto/grandi/quando-1600.webp?v=b94c07 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/alghero/spiaggia-e-mare-800.webp?v=84286d" srcset="/foto/alghero/spiaggia-e-mare-800.webp?v=84286d 800w, /foto/alghero/spiaggia-e-mare-1200.webp?v=d8b223 1200w, /foto/alghero/spiaggia-e-mare-1600.webp?v=15532a 1600w, /foto/alghero/spiaggia-e-mare-2400.webp?v=da5129 2400w, /foto/alghero/spiaggia-e-mare-3200.webp?v=e62dc3 3200w" sizes="(min-width:720px) 54vw, 100vw" width="1600" height="1067" alt="La playa del Lido un día de primavera: arena clara, agua turquesa y el islote con el faro" loading="lazy" decoding="async"></picture><div class="velo"><h2>Cuándo venir</h2><span class="grande-riga">Doce meses, cada uno con su mar, su calor, su lluvia y sus precios.</span></div></a></li></ul></section>
 <section class="tre-giorni con-mappa"><div class="testo"><h2>Si tienes tres días</h2><ol><li><h3>Primer día: el Lido y el casco antiguo</h3><p>Por la mañana, la playa de enfrente. Por la tarde, al centro a pie, junto al mar. Murallas al atardecer, cena en Lo Romanì y un helado por las callejuelas.</p></li><li><h3>Segundo día: Capo Caccia desde el mar</h3><p>Un día entero en barco hasta la Gruta de Neptuno, con paradas para bañarse. Por la noche, algo ligero: tapas en MoS o una tabla en Sant Miquel.</p></li><li><h3>Tercer día: las playas del norte</h3><p>Le Bombarde antes de las nueve, mejillones con patatas fritas en J&amp;B. Por la tarde, ve a Mugoni, camina hacia el norte hasta encontrar sitio y quédate a ver la puesta de sol.</p></li></ol></div><figure class="mappa"><svg viewBox="0 0 100 116.67" aria-hidden="true"><path fill="var(--notte)" d="M0 0H100V116.67H0Z"/><path fill="var(--sabbia)" fill-rule="evenodd" transform="scale(4.17) translate(18.6 20.4)" d="M1.94 8.62l0.07 0l-0.02-0.19l0.12-0.63l-0.58-1.63l-0.51-1.03l-0.3-1.08l-0.37-1.13l-0.72-1.06l0.31 0.07l0.14-0.07l0.06-0.28l-0.36-0.26l0.47 0.03l0.08-0.24l-0.01-0.37l-0.04-0.12l-0.1-0.22l-0.82-1.37l-0.26-0.29l-0.28-0.23l-0.51-0.3l-0.55-0.13l-0.03 0.04l0.01 0.23l-0.8-0.03l-0.34 0.07l-0.41 0.18l-0.11 0.11l0.02 0.25l-0.37 0.44l-0.22-0.11l-0.36-0.03l-0.51 0.04l-0.27 0.16l-0.13 0.16l0.03 0.68l-0.19 0.56l-1.15 0.05l-0.58-0.03l-0.82-0.17l-0.36-0.03l-0.14 0.09l-0.14 0.16l-0.23 0.03l-0.38-0.23l-0.08-0.41l0-0.17l1.07-1.86l0.41-0.04l0.18-0.16l0.06-0.18l0.1-0.45l0-0.15l-0.11-0.27l-0.5-0.9l-0.23-0.28l-0.37-0.22l-0.35-0.12l-0.31-0.05l-0.28 0.01l-0.26 0.11l-0.13 0.16l-0.01 0.12l0.07 0.27l-0.1 0.64l-0.57 0.8l-0.77 0.58l-0.19 0.5l0.19 0.19l-0.13 0.7l-0.19-0.17l-0.08-0.1l-0.14-0.02l-0.19 0.13l-0.12 0.24l-0.12 0.37l0 0.14l0.08 0.19l0.14 0.14l0.11 0.63l-0.07 0.79l-0.05 0.06l-0.08 0l-0.16-0.07l-0.28-0.61l0-0.67l-0.68-1.48l-0.2-1.3l-0.05-0.73l0.09-0.33l-0.21-0.71l-0.18-0.25l-0.02-0.72l0.03-0.18l0.29-0.3l0.09-0.06l0.11 0l0.17 0.06l0.23 0l0.28-0.03l0.24-0.11l0.15-0.07l0.09-0.1l0.01-0.08l-0.06-0.16l1.17-0.59l0.56-0.04l0.31-0.26l0.23-1.16l0.25-1.48l0.35-0.86l0.19-0.29l-0.01-0.04l-0.17-0.13l-0.01-0.32l0.12-0.09l0.13 0.02l0.41-0.16l0.05-0.1l0.02-0.38l-0.06-0.34l-0.08-0.14l-0.23-0.13l-1.87-0.45l-0.31-0.14l-0.06-0.1l0-0.3l0.08-0.23l0.01-0.15l-0.17-0.35l-0.18-0.27l-0.16-0.2l-0.87-0.57l-0.4-0.32l-0.08-0.24l-0.06-0.09l-0.09 0l-0.57-0.8l-0.97-0.44l1.77-2l0.55-1.47l0.45-0.54l0.06-1.53l-0.51-1.11l2-2.35l0.04-0.56l0.74-0.96l-0.04-1.05l1.18-1.67l0.98-2.16l-0.07-0.8l0.44-1.2l-0.1-0.52l-0.77-1.22l-1.77-1.21l-0.22-0.4l0.16-0.4l-1.27-1.57l1.11-2.25l0.71-0.82l0.35-1.1l0.52 0.21l-0.13 0.16l0.57 0.93l1.97 1.3l-0.26 1.07l-0.48 0.17l0.67 2.32l-0.26 0.66l0.52 0.94l3.7 4.39l2.66 2.09l2.48 0.37l0.44-0.21l0.15-0.78l1.05-0.29l1.87 0.2l-1.89-0.17l-0.85 0.24l-0.34 1.09l2.02 0.33l1.55-0.06l0.22-0.28l2.07 0.1l2.05 1.66l1.43 0.61l3.04-0.1l3.96-0.7l2.96-1.1l2.34-1.41l1.71-1.63l0.72-2.05l1.51-1.09l2.71-1.2l1.42-1.32l0.46 0.02l0.5-0.42l0.52 0.54l0.74 0.09l1.18-0.6l2.41 0.24l2.09-0.92l3.55-3.55l2.61-3.48l0.89-2.46l-0.61-0.57l0.7-0.34l0.61 0.31l0.28-0.27l-0.42-0.58l-0.09-0.64l0.85 0.11l0.98-0.93l1.04 0l0.42-0.22l0.23-0.56l0.48-0.11l1.73-1.74l1.69-2.25l0.97-0.8l0.03-0.66l0.72-1.18l0.54-0.2l1.28-2.1l2.91-1.59l0.47 0.14l0.73 1.04l3.99-0.72l1.28-1.45l-0.33-0.51l0.14-0.4l2.4 0l0.85-0.64l0.76-0.84l0.27-0.74l-1.07-1.18l-0.38-1.29l0.13-0.3l5.44 0l0 111.32l-63.61 0l-0.45-1.57l1.44-5.99l0.36-0.46l-0.02-1.28l-0.99-0.82l-0.38-0.77l-0.28-1.96l-0.82-0.51l-0.99 0.11l-0.6-0.79l-0.21-0.78l-3.17-0.76l-0.47 0.28l-0.58-0.18l0.11-1.23l-0.39-1.13l0.48-0.36l0.37-0.85l1.02-4.25l-0.32-2.36l-0.98-2.55l-1.05-4.18l-0.49-0.6l-0.48 0.14l-1.09-0.55l0.13 0l-0.4-0.14l-0.32 0.14l-0.01 0l-0.15 0.06l-0.27 0.03l-0.07-0.09l0.02-0.01l0.01 0.01zM46.5-48.78l-0.02 0.34l-0.13-0.01l0.15-0.33zM-7.89-51.61l2.09-0.69l0.48-0.38l1.21-2.32l0.73-0.52l0.89 0.08l-0.25-1.37l-0.72-0.99l0.22-0.88l2.48-0.2l0.47-0.26l0.09-0.63l0.58-0.71l0.65 0.78l0.08 0.6l-0.32 0.3l0.6 0.54l1.05 0.35l0.28 0.44l0.16 0.44l-0.16 0.31l-0.9 0.84l0.41 1.31l-0.1 0.76l-0.57 0.64l-0.56 0.13l-3.71-1.31l-0.58 1.04l-0.84 0.13l-0.49 0.4l0.54 0.59l-2.57 2.42l1.06-0.28l0.3 1.58l0.39 0.14l0.68 1.19l-0.22 0.91l-0.52 0.83l-3.68-0.23l-0.24-0.29l0.18-0.32l0.56-0.01l-0.52-1.2l1.57-2.14l-0.88-0.62l0.33-0.65l-0.25-0.75zM-7.56-44.57l0.03 0.87l-0.67 0.25l-0.42-0.47l0.2-1.19l0.86 0.54zM-13.84 0.76l0.05-0.11l0.19-0.08l0.05 0.14l-0.1 0.16l-0.19 0.07l0-0.18zM-14.66-2.71l-0.17-0.03l-0.05-0.1l0.15-0.26l0.06-0.01l0.29 0.01l0.08 0.08l-0.04 0.07l-0.32 0.24z"/></svg>
 <ul><li class="d" style="left:72.5%;top:67.54%;--x:12px;--y:-2px"><a href="/es/guia/playas#maria-pia">Maria Pia</a></li><li class="d m" style="left:57.33%;top:70.14%;--x:-14px;--y:20px"><a href="/es/guia/playas#le-bombarde">Le Bombarde</a></li><li class="d t" style="left:40.75%;top:58%;--x:12px;--y:-5px"><a href="/es/guia/playas#mugoni">Mugoni</a></li><li class="s m t" style="left:39.17%;top:31%;--x:-12px;--y:0px"><a href="/es/guia/playas#porto-ferro">Porto Ferro</a></li><li class="d t" style="left:18.21%;top:7.07%;--x:12px;--y:-2px"><a href="/es/guia/playas#argentiera">Argentiera</a></li><li class="c m t" style="left:23%;top:78.11%;--x:12px;--y:24px"><a href="/es/guia/experiencias#neptunes-grotto">Gruta de Neptuno</a></li><li class="d t" style="left:77.25%;top:80.46%;--x:12px;--y:2px"><a href="/es/guia/experiencias#the-old-town-and-the-ramparts">Casco antiguo</a></li><li class="d m" style="left:39.21%;top:76.14%;--x:-8px;--y:20px"><a href="/es/guia/experiencias#punta-giglio">Punta Giglio</a></li><li class="c" style="left:52.5%;top:65.75%;--x:0px;--y:-19px"><a href="/es/guia/experiencias#nuraghe-palmavera">Palmavera</a></li><li class="s m" style="left:81.88%;top:91.36%;--x:-12px;--y:0px"><a href="/es/guia/rincones-secretos#vasche-di-ciu-peppi">Vasche di Ciù Peppì</a></li><li class="d t vuoto" style="left:69.38%;top:51.14%;--x:12px;--y:0px"><span>Aeropuerto</span></li><li class="qui d t" style="left:77.5%;top:72.86%"><span>Via Lido 113</span></li></ul>
 <figcaption>La costa de Alghero. La Pelosa queda más al norte, a 55 km.</figcaption></figure></section>
@@ -808,7 +870,7 @@ body:has(.eroe-mare) .proposta span{display: none}
 <footer class="piede" data-piede><a class="piede-nome" href="/es/">Alghero Fronte Mare</a>
 <div class="piede-colonne">
 <div><h2>Apartamentos</h2><ul><li><a href="/es/lido-113-fronte-mare">Fronte Mare</a></li><li><a href="/es/lido-113-loft">Sopra il Mare</a></li><li><a href="/es/orti-36-sky-suite">Sky Suite</a></li><li><a href="/es/orti-36-sea-suite">Sea Suite</a></li><li><a href="/es/attico-vista-mare">Attico Vista Mare</a></li><li><a href="/es/apartamento-vacaciones-alghero-mar">Comparar los cinco</a></li></ul></div>
-<div><h2>Tu estancia</h2><ul><li><a href="/es/reservar">Fechas y precios</a></li><li><a href="/es/info">Preguntas y respuestas</a></li><li><a href="/es/sobre-mi">Tu anfitrión</a></li><li><a href="/es/vacaciones-alghero-ninos-familia">Con niños</a></li></ul></div>
+<div><h2>Tu estancia</h2><ul><li><a href="/es/reservar">Fechas y precios</a></li><li><a href="/es/info">Preguntas y respuestas</a></li><li><a href="/es/sobre-mi">Tu anfitrión</a></li><li><a href="/es/donde-alojarse-en-alghero">Dónde alojarse</a></li><li><a href="/es/cuando-ir-a-alghero">Cuándo venir</a></li><li><a href="/es/vacaciones-alghero-ninos-familia">Con niños</a></li></ul></div>
 <div><h2>Guía de Alghero</h2><ul><li><a href="/es/guia/playas">Playas</a></li><li><a href="/es/guia/restaurantes">Restaurantes</a></li><li><a href="/es/guia/bares-aperitivo">Aperitivo</a></li><li><a href="/es/guia/heladerias">Helados</a></li><li><a href="/es/guia/experiencias">Qué hacer</a></li><li><a href="/es/guia/rincones-secretos">Rincones tranquilos</a></li><li><a href="/es/guia/excursiones">Excursiones</a></li></ul></div>
 <div><h2>Contacto</h2><ul><li><a href="https://wa.me/393293370792?text=%C2%A1Hola%2C%20Federico!%20Te%20escribo%20desde%20tu%20web.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></div>
 </div>

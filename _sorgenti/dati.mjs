@@ -25,7 +25,6 @@ export const sito = {
   titolare: 'Federico Mocci',
   piva: '02821390909',
   ga: 'G-SWY4HV4168', // Google Analytics: parte solo se chi visita dice di sì
-  aggiornato: '2026-12-25',
 };
 
 /* Le regole di prezzo che la pagina racconta. Lo sconto su Airbnb lo toglie il server: se cambia qui, va cambiato anche SCONTO in api/_prezzi.mjs (le prove controllano). */
@@ -48,6 +47,7 @@ export const case_ = [
     slug: 'lido-113-fronte-mare',
     cartella: 'fronte-mare',
     nome: 'Fronte Mare',
+    tipo: ['Apartment', 'Appartamento'],
     lido: true, parcheggio: 'posto',
     posti: 4, camere: 2, bagni: 1, piano: 2, mq: 65, terrazza: 12,
     via: 'Via Lido 113',
@@ -61,8 +61,8 @@ export const case_ = [
     gemella: { di: 'sopra', riga: ['Same building, same view, one floor lower.', 'Stesso palazzo e stessa vista, un piano più giù.'] },
     piani: ['Two floors up', 'Secondo piano'],
     sintesi: [
-      'Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
-      'Fronte Mare è un appartamento con due camere per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
+      'Fronte Mare is a two-bedroom beachfront apartment for four in Alghero, Sardinia, at Via Lido 113, ten meters (33 feet) from the sand. It has a 12 m² (130 sq ft) terrace facing the sea, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
+      'Fronte Mare è un appartamento vista mare con due camere, per quattro persone, ad Alghero, in Sardegna. È in Via Lido 113, a dieci metri dalla spiaggia: ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'You see the water from the sofa. Slide the door open and you hear it too. A terrace with a table for four, a red lighthouse on its islet, and Capo Caccia closing the horizon.',
@@ -124,6 +124,7 @@ export const case_ = [
     slug: 'lido-113-loft',
     cartella: 'loft',
     nome: 'Sopra il Mare',
+    tipo: ['Top-floor apartment', 'Mansarda'],
     lido: true, parcheggio: 'posto',
     posti: 4, camere: 1, bagni: 1, piano: 3, mq: 60,
     via: 'Via Lido 113',
@@ -135,8 +136,8 @@ export const case_ = [
     gemella: { di: 'fronte', riga: ['Same building, same view, one floor higher.', 'Stesso palazzo e stessa vista, un piano più su.'] },
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
-      'Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
-      'Sopra il Mare è un appartamento mansardato per quattro persone in Via Lido 113 ad Alghero, a 10 metri dalla spiaggia. Ha una camera matrimoniale, due letti singoli su un soppalco aperto, un bagno, 60 m² di spazio, una terrazza sul golfo e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
+      'Sopra il Mare is a top-floor beachfront apartment for four in Alghero, Sardinia, at Via Lido 113, ten meters (33 feet) from the sand. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
+      'Sopra il Mare è un appartamento mansardato vista mare per quattro persone, ad Alghero, in Sardegna. È all’ultimo piano di Via Lido 113, a dieci metri dalla spiaggia: ha una camera matrimoniale, due letti singoli su un soppalco aperto, un bagno, 60 m² di spazio, una terrazza sul golfo e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'Blue tiles underfoot, a roof that slopes, two beds up on an open loft. Meals happen on the terrace, at a long counter that faces the water.',
@@ -201,10 +202,11 @@ export const case_ = [
     slug: 'orti-36-sky-suite',
     cartella: 'sky-suite',
     nome: 'Sky Suite',
+    tipo: ['Studio', 'Monolocale'],
     parcheggio: 'garage',
-    posti: 2, bagni: 1, piano: 4,
+    posti: 2, camere: 0, bagni: 1, piano: 4,
     via: 'Via degli Orti 36',
-    lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
+    lat: 40.56481, lon: 8.31856, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2000U2517',
     letti: [['Double', 1]],
     apertura: 'hero-terrazza',
@@ -212,8 +214,8 @@ export const case_ = [
     sotto: ['Four floors up, above the marina.', 'Quattro piani sopra il porto turistico.'],
     piani: ['Four floors up', 'Quarto piano'],
     sintesi: [
-      'Sky Suite is a modern studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights; shorter stays on request.',
-      'Sky Suite è un monolocale moderno per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti, meno su richiesta.',
+      'Sky Suite is a modern sea-view studio for two in Alghero, Sardinia, at Via degli Orti 36. Lido beach is a five-minute walk away, the old town about ten. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights; shorter stays on request.',
+      'Sky Suite è un monolocale moderno vista mare per due, ad Alghero, in Sardegna. È in Via degli Orti 36: la spiaggia del Lido è a cinque minuti a piedi, il centro storico a una decina. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'The kitchen opens straight onto the terrace. From the table you follow the masts in the marina, then the bay, then the cliffs on the other side.',
@@ -267,10 +269,11 @@ export const case_ = [
     slug: 'orti-36-sea-suite',
     cartella: 'sea-suite',
     nome: 'Sea Suite',
+    tipo: ['Studio', 'Monolocale'],
     parcheggio: 'richiesta',
-    posti: 2, bagni: 1, piano: 3,
+    posti: 2, camere: 0, bagni: 1, piano: 3,
     via: 'Via degli Orti 36',
-    lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
+    lat: 40.56481, lon: 8.31856, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2000U1818',
     letti: [['Double', 1]],
     apertura: 'terrazza-vista-mare',
@@ -278,8 +281,8 @@ export const case_ = [
     sotto: ['Three floors up, the sea between the palms.', 'Tre piani su, il mare tra le palme.'],
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
-      'Sea Suite is a studio for two at Via degli Orti 36 in Alghero, Sardinia, between the old town and Lido beach, a five-minute walk away. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with a view of the sea through the palms. A garage is available on request. Minimum stay three nights; shorter stays on request.',
-      'Sea Suite è un monolocale per due in Via degli Orti 36 ad Alghero, tra il centro storico e la spiaggia del Lido, a cinque minuti a piedi. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata e una terrazza con il mare tra le palme. Il garage c’è su richiesta. Soggiorno minimo tre notti, meno su richiesta.',
+      'Sea Suite is a light sea-view studio for two in Alghero, Sardinia, at Via degli Orti 36, between Lido beach, five minutes away on foot, and the old town, about ten. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with the sea between the palms. A garage is available on request. Minimum stay three nights; shorter stays on request.',
+      'Sea Suite è un monolocale luminoso per due, con la terrazza e il mare tra le palme, ad Alghero, in Sardegna. È in Via degli Orti 36, fra la spiaggia del Lido, a cinque minuti a piedi, e il centro storico, a una decina. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa e l’aria condizionata. Il garage c’è su richiesta. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'White walls, pale wood, linen curtains. By day it’s a living room with a wooden table outside; in the evening the bed comes down from the wall.',
@@ -326,10 +329,11 @@ export const case_ = [
     slug: 'attico-vista-mare',
     cartella: 'attico',
     nome: 'Attico Vista Mare',
+    tipo: ['Penthouse', 'Attico'],
     parcheggio: 'strada',
     posti: 6, camere: 3, bagni: 2, piano: 6, terrazza: 100,
     via: 'Via Kennedy 76',
-    lat: null, lon: null, // da Google Maps, con cinque decimali: le chiede Google per le case vacanza
+    lat: 40.55239, lon: 8.32046, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2SYQH3ADR',
     letti: null, // da confermare con Federico
     apertura: 'terrazza-lettini',
@@ -337,8 +341,8 @@ export const case_ = [
     sotto: ['Six floors up, with a terrace the size of a home.', 'Sei piani su, con una terrazza grande come una casa.'],
     piani: ['Six floors up', 'Sesto piano'],
     sintesi: [
-      'Attico Vista Mare is a penthouse for six at Via Kennedy 76 in Alghero, Sardinia. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and a view of the sea over the rooftops. Minimum stay three nights; shorter stays on request.',
-      'Attico Vista Mare è un attico per sei persone in Via Kennedy 76 ad Alghero. Ha tre camere, due bagni, la cucina completa, l’aria condizionata e una terrazza di 100 m² con lettini, tavolo e vista sul mare sopra i tetti. Soggiorno minimo tre notti, meno su richiesta.',
+      'Attico Vista Mare is a sea-view penthouse for six in Alghero, Sardinia, at Via Kennedy 76, in town: the seafront is four minutes away on foot, the old town seven. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and the sea over the rooftops. Minimum stay three nights; shorter stays on request.',
+      'Attico Vista Mare è un attico per sei persone ad Alghero, in Sardegna, in Via Kennedy 76. È in città: il lungomare è a quattro minuti a piedi, il centro storico a sette. Ha tre camere, due bagni, la cucina completa, l’aria condizionata e una terrazza di 100 m² con lettini, tavolo e vista sul mare sopra i tetti. Soggiorno minimo tre notti, meno su richiesta.',
     ],
     intro: [
       'Three bedrooms, two bathrooms, and a terrace where the day moves with the sun: coffee on one side, loungers on the other, a long table for the evening.',
@@ -439,20 +443,21 @@ export const parcheggi = {
    Aria: massime giornaliere alla stazione dell'aeroporto (NOAA GSOD, 16520), 2021-agosto 2025.
      14,7 16,2 17,6 20,0 24,3 30,4 32,8 32,1 28,9 25,2 19,8 16,4. Un giorno su dieci, a luglio, supera i 37.
      noaa-gsod-pds.s3.amazonaws.com
+   Pioggia: giorni con almeno 1 mm alla stessa stazione, media 2011-2020 (gli anni con le misure complete), circa 610 mm l'anno.
    I numeri scritti nelle risposte (domande e famiglie) vanno d'accordo con questi: lo controlla una prova. */
 export const mesi = [
-  { n: 1, mare: 15, aria: 15 },
-  { n: 2, mare: 14, aria: 16 },
-  { n: 3, mare: 15, aria: 18 },
-  { n: 4, mare: 16, aria: 20 },
-  { n: 5, mare: 19, aria: 24 },
-  { n: 6, mare: 23, aria: 30 },
-  { n: 7, mare: 25, aria: 33 },
-  { n: 8, mare: 26, aria: 32 },
-  { n: 9, mare: 25, aria: 29 },
-  { n: 10, mare: 23, aria: 25 },
-  { n: 11, mare: 20, aria: 20 },
-  { n: 12, mare: 17, aria: 16 },
+  { n: 1, mare: 15, aria: 15, pioggia: 10 },
+  { n: 2, mare: 14, aria: 16, pioggia: 10 },
+  { n: 3, mare: 15, aria: 18, pioggia: 7 },
+  { n: 4, mare: 16, aria: 20, pioggia: 7 },
+  { n: 5, mare: 19, aria: 24, pioggia: 6 },
+  { n: 6, mare: 23, aria: 30, pioggia: 3 },
+  { n: 7, mare: 25, aria: 33, pioggia: 2 },
+  { n: 8, mare: 26, aria: 32, pioggia: 3 },
+  { n: 9, mare: 25, aria: 29, pioggia: 5 },
+  { n: 10, mare: 23, aria: 25, pioggia: 6 },
+  { n: 11, mare: 20, aria: 20, pioggia: 10 },
+  { n: 12, mare: 17, aria: 16, pioggia: 8 },
 ];
 
 /* Il consiglio di Federico per ogni mese: compare quando si scelgono le date */
@@ -481,13 +486,17 @@ export const distanze = [
   { cosa: ['Old town', 'Centro storico'], quanto: ['2 km (1.2 mi), 25 minutes on foot along the sea', '2 km, 25 minuti a piedi lungo il mare'] },
   { cosa: ['Alghero airport', 'Aeroporto di Alghero'], quanto: ['12 km (7.5 mi), 15 minutes by car', '12 km, 15 minuti in auto'] },
 ];
+/* Misurate sulle strade di OpenStreetMap, 80 metri al minuto, il 26 dicembre 2026 */
 export const distanzeOrti = [
   { cosa: ['Lido beach', 'Spiaggia del Lido'], quanto: ['About 5 minutes on foot', 'Circa 5 minuti a piedi'] },
-  { cosa: ['Old town', 'Centro storico'], quanto: ['A short walk', 'Una passeggiata breve'] },
+  { cosa: ['Old town', 'Centro storico'], quanto: ['850 m (0.5 mi), about 10 minutes on foot', '850 m, una decina di minuti a piedi'] },
+  { cosa: ['Boats to Neptune’s Grotto', 'Barche per le Grotte di Nettuno'], quanto: ['650 m (0.4 mi), 8 minutes on foot', '650 m, 8 minuti a piedi'] },
   { cosa: ['Alghero airport', 'Aeroporto di Alghero'], quanto: ['About 15 minutes by car', 'Circa 15 minuti in auto'] },
 ];
 export const distanzeAttico = [
-  { cosa: ['The sea and the old town', 'Il mare e il centro storico'], quanto: ['Both within easy reach', 'Comodi da raggiungere'] },
+  { cosa: ['Seafront', 'Lungomare'], quanto: ['300 m (1,000 ft), 4 minutes on foot', '300 m, 4 minuti a piedi'] },
+  { cosa: ['Old town', 'Centro storico'], quanto: ['550 m (1,800 ft), 7 minutes on foot', '550 m, 7 minuti a piedi'] },
+  { cosa: ['Lido beach', 'Spiaggia del Lido'], quanto: ['1.7 km (1 mi), 20 minutes on foot', '1,7 km, 20 minuti a piedi'] },
   { cosa: ['Alghero airport', 'Aeroporto di Alghero'], quanto: ['15 to 20 minutes by car', '15-20 minuti in auto'] },
 ];
 
@@ -496,7 +505,7 @@ export const distanzeAttico = [
 /** Il paragrafo «come si arriva» della prima pagina: qui ogni lingua ha il suo, perché ognuno parte da un posto diverso */
 export const arrivare = {
   en: ['From New York, one flight and a drive across the island', 'The nonstop flights from New York land in Olbia, on the other side of Sardinia: about two hours by car, coast to coast. From Rome, London, Dublin and Munich you land in Alghero, fifteen minutes from the door.'],
-  it: ['Quindici minuti dall’aeroporto', 'Da Roma si vola diretto tutto l’anno. Nell’estate 2027 ci sono voli diretti anche da Milano, Bologna, Venezia, Napoli, Firenze, Torino e Verona. Dall’aeroporto di Alghero alla porta sono quindici minuti di macchina.'],
+  it: ['Quindici minuti dall’aeroporto', 'Da Roma c’è il volo diretto. Nell’estate 2027 ci sono voli diretti anche da Milano, Bologna, Venezia, Napoli, Firenze, Torino e Verona. Dall’aeroporto di Alghero alla porta sono quindici minuti di macchina.'],
   de: ['Fünfzehn Minuten vom Flughafen', 'Im Sommer 2027 fliegen Sie direkt aus München, Memmingen und Frankfurt-Hahn nach Alghero. Vom Flughafen bis zur Haustür sind es fünfzehn Minuten mit dem Auto.'],
   fr: ['À quinze minutes de l’aéroport', 'À l’été 2027, des vols directs relient Paris, Lyon, Bordeaux et Bruxelles Charleroi à Alghero. De l’aéroport à votre porte, comptez quinze minutes en voiture.'],
   es: ['A quince minutos del aeropuerto', 'En el verano de 2027 hay vuelos directos a Alghero desde Barcelona y Madrid. Del aeropuerto a la puerta de casa son quince minutos en coche.'],
@@ -508,7 +517,7 @@ export const voli = {
   righe: {
     jfk: { da: ['New York JFK', 'New York JFK'], a: 'Olbia', chi: 'Delta', quando: ['Nonstop from May, four times a week', 'Diretto da maggio, quattro volte a settimana'] },
     ewr: { da: ['New York Newark', 'New York Newark'], a: 'Olbia', chi: 'United', quando: ['Nonstop, planned from late May 2027', 'Diretto, previsto da fine maggio 2027'] },
-    fco: { da: ['Rome Fiumicino', 'Roma Fiumicino'], a: 'Alghero', chi: 'Aeroitalia', quando: ['Nonstop, all year', 'Diretto, tutto l’anno'] },
+    fco: { da: ['Rome Fiumicino', 'Roma Fiumicino'], a: 'Alghero', chi: 'Aeroitalia', quando: ['Nonstop; dates after mid-January 2027 to be confirmed', 'Diretto; date dopo metà gennaio 2027 da confermare'] }, // il 17 novembre 2026 la compagnia ha chiesto di lasciare la rotta dal 15 gennaio: da ricontrollare
     mil: { da: ['Milan Malpensa and Bergamo', 'Milano Malpensa e Bergamo'], a: 'Alghero', chi: 'Ryanair', quando: ['Nonstop, summer 2027', 'Diretto, estate 2027'] },
     bvn: { da: ['Bologna, Venice and Naples', 'Bologna, Venezia e Napoli'], a: 'Alghero', chi: 'Ryanair', quando: ['Nonstop, summer 2027', 'Diretto, estate 2027'] },
     ftv: { da: ['Florence, Turin and Verona', 'Firenze, Torino e Verona'], a: 'Alghero', chi: 'Volotea', quando: ['Nonstop, summer 2027', 'Diretto, estate 2027'] },
@@ -587,13 +596,13 @@ export const domande = [
     ],
   },
   {
-    id: 'posizione', gruppo: ['Location and getting here', 'Dove siamo e come si arriva'],
+    id: 'posizione', gruppo: ['Location and getting here', 'Dove siamo e come si arriva'], altro: ['zone', ['Which area to choose', 'Quale zona scegliere']],
     voci: [
-      { id: 'spiaggia', d: ['How far is the beach?', 'Quanto dista la spiaggia?'], r: ['From Fronte Mare and Sopra il Mare, ten meters (33 feet): you cross Via Lido at the crosswalk and you’re on the sand. From the Sky and Sea Suites it’s about five minutes on foot.', 'Da Fronte Mare e Sopra il Mare dieci metri: attraversi Via Lido sulle strisce e sei sulla sabbia. Dalle Suite Sky e Sea circa cinque minuti a piedi.'] },
+      { id: 'spiaggia', d: ['How far is the beach?', 'Quanto dista la spiaggia?'], r: ['From Fronte Mare and Sopra il Mare, ten meters (33 feet): you cross Via Lido at the crosswalk and you’re on the sand. From the Sky and Sea Suites it’s about five minutes on foot. From Attico Vista Mare it’s about twenty to the Lido, and four to the seafront.', 'Da Fronte Mare e Sopra il Mare dieci metri: attraversi Via Lido sulle strisce e sei sulla sabbia. Dalle Suite Sky e Sea circa cinque minuti a piedi. Dall’Attico Vista Mare una ventina fino al Lido, e quattro fino al lungomare.'] },
       { id: 'parcheggio', d: ['Is there parking?', 'C’è il parcheggio?'], r: ['At Via Lido 113 you have your own space in the building’s private lot, free of charge. Sky Suite has a garage, and at Sea Suite there’s one on request: tell me when you book. Otherwise you park for free on the streets nearby, and the same goes for Attico Vista Mare.', 'In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare.'] },
       { id: 'auto', d: ['Do I need a car?', 'Serve la macchina?'], r: ['Not for the beach, groceries, restaurants or the old town: you walk. For Le Bombarde, Capo Caccia or Stintino a car is the easiest way.', 'Per la spiaggia, la spesa, i ristoranti e il centro storico no: si va a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo.'] },
       { id: 'aeroporto', d: ['How do I get there from the airport?', 'Come si arriva dall’aeroporto?'], r: ['Alghero airport (AHO) is 12 km (7.5 miles) away, 15 minutes by taxi or rental car. From Olbia (OLB), where the New York flights land, it’s about two hours by car across the island.', 'L’aeroporto di Alghero (AHO) è a 12 km, 15 minuti in taxi o in auto. Da Olbia (OLB) sono circa due ore di macchina.', 'For German, French and Spanish translate the Italian version (no New York flights)'] },
-      { id: 'centro', d: ['How far is the old town?', 'Quanto dista il centro storico?'], r: ['Two kilometers (1.2 miles) from Via Lido 113: 25 minutes on foot, all of it along the sea.', 'Due chilometri da Via Lido 113: 25 minuti a piedi, tutti sul lungomare.'] },
+      { id: 'centro', d: ['How far is the old town?', 'Quanto dista il centro storico?'], r: ['Two kilometers (1.2 miles) from Via Lido 113: 25 minutes on foot, all of it along the sea. From the Sky and Sea Suites it’s about ten minutes, from Attico Vista Mare seven.', 'Due chilometri da Via Lido 113: 25 minuti a piedi, tutti sul lungomare. Dalle Suite Sky e Sea una decina di minuti, dall’Attico Vista Mare sette.'] },
       { id: 'spesa', d: ['Where do I buy groceries?', 'Dove faccio la spesa?'], r: ['There’s a supermarket 200 meters from Via Lido 113 and a pharmacy 300 meters away.', 'C’è un supermercato a 200 metri da Via Lido 113 e una farmacia a 300.'] },
       { id: 'traghetto', d: ['Can I come by ferry?', 'E se arrivo in traghetto?'], r: ['Yes. The nearest port is Porto Torres, 35 km (22 miles) away, with ferries from Genoa, Civitavecchia and Barcelona.', 'Il porto più vicino è Porto Torres, a 35 km, collegato con Genova, Civitavecchia e Barcellona.'] },
     ],
@@ -609,7 +618,7 @@ export const domande = [
     ],
   },
   {
-    id: 'quando', gruppo: ['When to come', 'Quando venire'],
+    id: 'quando', gruppo: ['When to come', 'Quando venire'], altro: ['quando', ['When to come, month by month', 'Quando venire, mese per mese']],
     voci: [
       { id: 'mese', d: ['What is the best month to visit Alghero?', 'Qual è il mese migliore per una vacanza ad Alghero?'], r: ['June and September. The sea is at 73 to 77°F (23 to 25°C), the beaches are calmer and prices are below August. May and October are lovely if you don’t need to swim every day.', 'Giugno e settembre: il mare è tra 23 e 25 gradi, le spiagge sono più tranquille e i prezzi più bassi di agosto. Maggio e ottobre sono ottimi se non ti interessa fare il bagno ogni giorno.'] },
       { id: 'bagno', d: ['When is the sea warm enough to swim?', 'Quando si può fare il bagno?'], r: ['From June to October the average sea temperature is between 73 and 79°F (23 to 26°C). In May it’s around 66°F (19°C).', 'Da giugno a ottobre la temperatura media del mare sta tra 23 e 26 gradi. A maggio è intorno ai 19.'] },
@@ -707,7 +716,7 @@ export const luoghi = [
   { c: 'mangiare', nome: 'MoS', dove: ['Alghero', 'Alghero'], testo: ['Very good tapas with plenty for vegetarians. An aperitivo that turns into dinner.', 'Tapas molto buone, con tanta scelta vegetariana. L’aperitivo che diventa cena.'], q: 'MoS Alghero' },
   { c: 'mangiare', nome: 'Il Piccolo Lido', dove: ['Alghero', 'Alghero'], testo: ['From pizza to more careful dishes, with good vegetarian choices. Everyone agrees on it.', 'Dalla pizza ai piatti più elaborati, con buone scelte vegetariane. Mette d’accordo tutti.'], q: 'Il Piccolo Lido Alghero' },
   { c: 'mangiare', nome: 'Il Lido', dove: ['On the beach', 'Sulla spiaggia'], testo: ['Pizza by the meter, eaten practically on the sand. Half a meter feeds two.', 'Pizza al metro, praticamente sulla sabbia. Mezzo metro basta per due.'], q: 'Il Lido Alghero' },
-  { c: 'mangiare', nome: 'Alguer Mia', dove: ['Lido', 'Zona Lido'], testo: ['Good pizza, good everything else. You go for the food, not the setting.', 'Buona la pizza, buono il resto. Ci vai per il cibo, non per la posizione.'], q: 'Alguer Mia Alghero' },
+  { c: 'mangiare', nome: 'Alguer Mia', dove: ['Lido area', 'Zona Lido'], testo: ['Good pizza, good everything else. You go for the food, not the setting.', 'Buona la pizza, buono il resto. Ci vai per il cibo, non per la posizione.'], q: 'Alguer Mia Alghero' },
   { c: 'mangiare', nome: 'Vegamare', dove: ['On the beach, summer only', 'Sulla spiaggia, solo d’estate'], testo: ['Entirely vegetarian, right on the beach.', 'Tutto vegetariano, direttamente sulla spiaggia.'], q: 'Vegamare Alghero' },
 
   { c: 'bere', nome: 'Prosciutteria Sant Miquel', dove: ['Old town', 'Centro storico'], testo: ['A wine bar run by a husband and wife: Sardinian sausage, ham, local cheeses.', 'Enoteca di marito e moglie: salsicce sarde, prosciutto, formaggi locali.'], q: 'Prosciutteria Sant Miquel Alghero' },
@@ -805,6 +814,119 @@ export const famiglie = {
   ],
 };
 
+/* ------------------------------------------------------------ dove dormire */
+
+/* Fatti, non consigli di Federico: strade e distanze da OpenStreetMap, a piedi 80 metri al minuto; ZTL, Fertilia, autobus e parco dalle pagine
+   ufficiali e dalle guide locali. Controllati il 26 dicembre 2026.
+   Di ogni zona: com'è, per chi va bene, che cosa sapere prima, e nella tabella quanto distano spiaggia e centro e se serve la macchina.
+   x,y sulla mappa della città (disegni.mjs), in km da Via Lido 113: dove si scrive il nome, sull'acqua. */
+export const zone = {
+  id: 'zone', nome: ['Where to stay', 'Dove dormire'], aggiornata: '2026-12-26',
+  intro: ['Six areas, from the beach to the old town, and who each one suits.', 'Sei zone, dalla spiaggia al centro storico, e per chi va bene ognuna.'],
+  titolo: ['Where to stay in Alghero', 'Dove dormire ad Alghero'],
+  apre: ['If you’re coming for the sea, stay on the Lido; if you’re coming for the evenings, stay in the old town. They’re twenty-five minutes apart on foot, along the water, and in between there’s the marina, handy for both. South of the walls there’s the rocky seafront, a few minutes from the lanes. Fertilia and Porto Conte are farther out, and there you’ll want a car. Our five homes are in three of these areas. I’ll tell you about the others too: the right one for you may be one of those.', 'Se vieni per il mare dormi al Lido, se vieni per le sere dormi nel centro storico. Fra l’uno e l’altro ci sono venticinque minuti a piedi, lungo l’acqua, e in mezzo c’è il porto, comodo per tutti e due. A sud delle mura c’è il lungomare di scogli, a pochi minuti dai vicoli. Fertilia e Porto Conte sono più lontane, e lì conviene avere la macchina. Le nostre cinque case stanno in tre di queste zone. Le altre te le racconto lo stesso: magari quella giusta per te è un’altra.'],
+  scelte: [
+    [['With small children', 'Con bambini piccoli'], ['The Lido. The sand starts across the road, and the water stays shallow for tens of meters.', 'Il Lido. La sabbia comincia dall’altra parte della strada, e il fondale resta basso per decine di metri.']],
+    [['Without a car', 'Senza macchina'], ['The Lido, the marina or the old town. From all three you walk to a beach, to dinner and to the boats for Neptune’s Grotto.', 'Il Lido, il porto o il centro storico. Da tutti e tre vai a piedi in spiaggia, a cena e alle barche per le Grotte di Nettuno.']],
+    [['For the evenings', 'Per uscire la sera'], ['The old town, or just outside it: from the marina and from the southern seafront it’s about ten minutes on foot.', 'Il centro storico, o appena fuori: dal porto e dal lungomare a sud sono una decina di minuti a piedi.']],
+    [['For silence', 'Per il silenzio'], ['Porto Conte, with a car: pine woods, cliffs and a nature park all around.', 'Porto Conte, con la macchina: intorno ci sono pinete, falesie e un parco naturale.']],
+    [['With an early flight', 'Se hai il volo presto'], ['Fertilia is the closest to the airport. From the Lido it’s fifteen minutes by car.', 'Fertilia è la più vicina all’aeroporto. Dal Lido sono quindici minuti di macchina.']],
+  ],
+  elenco: [
+    {
+      id: 'lido', nome: ['The Lido', 'Il Lido'], corto: ['Lido', 'Lido'], x: -0.3, y: 0.42,
+      spiaggia: ['Across the road', 'Dall’altra parte della strada'], centro: ['25 minutes on foot', '25 minuti a piedi'], auto: ['Not needed', 'Non serve'],
+      testo: ['It’s the town’s own beach: more than a kilometer (0.6 mi) of pale sand and, right behind it, a road with homes, gelato shops, restaurants and a supermarket. In the morning you cross over and you’re in the water. In the evening you eat on the beach, or walk along the sea to the old town: two kilometers (1.2 mi), twenty-five minutes.', 'È la spiaggia della città: più di un chilometro di sabbia chiara e, subito dietro, una strada con case, gelaterie, ristoranti e un supermercato. La mattina attraversi e sei in acqua. La sera ceni sulla spiaggia, o cammini lungo il mare fino al centro storico: due chilometri, venticinque minuti.'],
+      scegli: ['you’d like to go in the water more than once a day, or you’re traveling with children.', 'vuoi scendere in acqua più volte al giorno, o viaggi con i bambini.'],
+      sappi: ['in August the beach fills up. And the old town isn’t around the corner: it’s a walk.', 'ad agosto la spiaggia si riempie. E il centro storico non è dietro l’angolo: è una passeggiata.'],
+      case: ['fronte', 'sopra'],
+    },
+    {
+      id: 'porto', nome: ['Between the marina and the Lido', 'Fra il porto e il Lido'], corto: ['Marina', 'Porto'], x: -0.88, y: 1.5,
+      spiaggia: ['5 minutes on foot', '5 minuti a piedi'], centro: ['About 10 minutes on foot', 'Una decina di minuti a piedi'], auto: ['Not needed', 'Non serve'],
+      testo: ['It’s the middle way, in every sense. On one side the docks of the marina and the old town, about ten minutes away; on the other Lido beach, five. The boats to Neptune’s Grotto leave from the port too. Once you’ve arrived, the car can stay where it is.', 'È la via di mezzo, in tutti i sensi. Da una parte i pontili del porto turistico e il centro storico, a una decina di minuti; dall’altra la spiaggia del Lido, a cinque. Dal porto partono anche le barche per le Grotte di Nettuno. La macchina, una volta arrivati, può restare ferma.'],
+      scegli: ['there are two of you and you’d like to do everything on foot.', 'siete in due e volete fare tutto a piedi.'],
+      sappi: ['you see the sea from above, over the marina and the palms. For the sand there are those five minutes.', 'il mare lo vedi dall’alto, sopra il porto e le palme. Per la sabbia ci sono quei cinque minuti.'],
+      case: ['sky', 'sea'],
+    },
+    {
+      id: 'centro-storico', nome: ['The old town', 'Il centro storico'], corto: ['Old town', 'Centro storico'], x: -0.5, y: 2.24,
+      spiaggia: ['About 10 minutes on foot', 'Una decina di minuti a piedi'], centro: ['You’re in it', 'Ci sei già'], auto: ['Not needed, and it can’t enter the lanes', 'Non serve, e nei vicoli non entra'],
+      testo: ['Lanes, towers, churches and ramparts over the sea: it’s the oldest part of Alghero, and the liveliest in the evening. Dinner is downstairs and the sunset is at the end of the street. What it doesn’t have is sand: the nearest beach is outside the walls, about ten minutes on foot. And the lanes are a restricted traffic zone, the ZTL: only cars with a permit go in, so ask where to leave yours before you book.', 'Vicoli, torri, chiese e bastioni sul mare: è la parte più antica di Alghero, e la più viva la sera. Hai i ristoranti sotto casa e il tramonto in fondo alla via. La sabbia invece non c’è: la spiaggia più vicina è fuori dalle mura, a una decina di minuti a piedi. E nei vicoli c’è la ZTL: entra solo chi ha il permesso, quindi chiedi dove si lascia la macchina prima di prenotare.'],
+      scegli: ['you’re coming for the dinners, the walks and the photographs.', 'vieni per le cene, le passeggiate e le fotografie.'],
+      sappi: ['in summer people stay out late, and in the lanes you hear everything.', 'd’estate si resta fuori fino a tardi, e nei vicoli si sente tutto.'],
+      vicine: ['We have no homes here. The closest are {attico}, seven minutes away on foot, and {sky} and {sea}, about ten.', 'Qui non abbiamo case. Le più vicine sono {attico}, a sette minuti a piedi, e {sky} e {sea}, a una decina.'],
+    },
+    {
+      id: 'lungomare', nome: ['The seafront, south of the walls', 'Il lungomare, a sud delle mura'], corto: ['Seafront', 'Lungomare'], x: 0.0, y: 3.12,
+      spiaggia: ['5 minutes to a small cove, 20 to the Lido', '5 minuti a una piccola cala, 20 al Lido'], centro: ['Under 10 minutes on foot', 'Meno di 10 minuti a piedi'], auto: ['Not needed', 'Non serve'],
+      testo: ['Past the walls the Lungomare Dante begins: rocks, benches, and the sun going down straight ahead. It’s real town, with everyday shops and streets, and the old town is less than ten minutes away on foot. For a quick swim there’s a small sandy cove. For the big beach, the Lido, it’s twenty minutes on foot.', 'Passate le mura comincia il lungomare Dante: scogli, panchine e il sole che scende di fronte. È città vera, con i negozi e le strade di tutti i giorni, e il centro storico è a meno di dieci minuti a piedi. Per un bagno veloce c’è una piccola cala di sabbia. Per la spiaggia grande, quella del Lido, sono venti minuti a piedi.'],
+      scegli: ['there are five or six of you and you need space, or you want to be in town with the sea at the end of the street.', 'siete in cinque o sei e vi serve spazio, o volete stare in città con il mare in fondo alla via.'],
+      sappi: ['the coast here is rock, not sand. You leave the car on the street nearby, for free.', 'qui la costa è di scogli, non di sabbia. La macchina si lascia in strada, gratis, nelle vie intorno.'],
+      case: ['attico'],
+    },
+    {
+      id: 'fertilia', nome: 'Fertilia', corto: 'Fertilia', x: -2.25, y: -1.86, sotto: true,
+      spiaggia: ['15 minutes on foot, Maria Pia', 'Un quarto d’ora a piedi, Maria Pia'], centro: ['6 km (4 mi), 10 minutes by car', '6 km, 10 minuti in macchina'], auto: ['Handy; there’s a bus too', 'Comoda; c’è anche l’autobus'],
+      testo: ['A small, orderly town, founded in 1936, that grew after the war when it took in families from Istria and Dalmatia. It has its own little harbor, and Maria Pia beach is fifteen minutes away on foot. The center of Alghero is six kilometers (4 mi) away: ten minutes by car, or the airport bus, which comes by about once an hour.', 'Un paese piccolo e ordinato, fondato nel 1936 e cresciuto nel dopoguerra con gli esuli dell’Istria e della Dalmazia. Ha il suo porticciolo, e la spiaggia di Maria Pia è a un quarto d’ora a piedi. Il centro di Alghero è a sei chilometri: dieci minuti di macchina, o l’autobus dell’aeroporto, che passa circa ogni ora.'],
+      scegli: ['you like quiet evenings, you have an early flight, or you’re aiming for Le Bombarde.', 'vuoi sere tranquille, hai un volo presto o punti alle Bombarde.'],
+      sappi: ['for dinner in the old town you need the car or the bus every time.', 'per cenare in centro ogni volta serve la macchina o l’autobus.'],
+    },
+    {
+      id: 'porto-conte', nome: 'Porto Conte', corto: 'Porto Conte', x: -3.22, y: -0.2, freccia: ['13 km (8 mi)', '13 km'],
+      spiaggia: ['A few minutes by car', 'Pochi minuti in macchina'], centro: ['13 to 20 km (8 to 12 mi), up to 25 minutes by car', 'Da 13 a 20 km, fino a 25 minuti in macchina'], auto: ['You need one', 'Serve'],
+      testo: ['A wide, sheltered bay inside a nature park, between Punta Giglio and Capo Caccia. There are Mugoni beach, the trails, a few hotels and not many houses. It’s the quietest place of all, and the farthest: from thirteen to twenty kilometers (8 to 12 mi) from the center, depending on where you sleep.', 'Una baia grande e riparata dentro un parco naturale, fra Punta Giglio e Capo Caccia. Ci sono la spiaggia di Mugoni, i sentieri, qualche albergo e poche case. È il posto più silenzioso di tutti, e il più lontano: da tredici a venti chilometri dal centro, secondo dove dormi.'],
+      scegli: ['you’re coming for nature, snorkeling and the trails.', 'vieni per la natura, lo snorkeling e i sentieri.'],
+      sappi: ['without a car you don’t get around. With one, it takes up to twenty-five minutes to reach the center.', 'senza macchina non ti muovi. Con la macchina, per il centro ci vogliono fino a venticinque minuti.'],
+    },
+  ],
+};
+
+/* ----------------------------------------------------------- quando venire */
+
+/* I numeri vengono da «mesi», il consiglio da «consigliMese». Qui c'è il fatto che completa ogni mese, con un collegamento fra {a} e {b}.
+   Da rivedere ogni inverno: la data di Pasqua (marzo o aprile) e il periodo di Cap d'Any. Fonti: Sardegna Turismo, AGI, L'Unione Sarda. */
+export const quando = {
+  id: 'quando', nome: ['When to come', 'Quando venire'], aggiornata: '2026-12-26',
+  intro: ['Twelve months, each with its sea, its heat, its rain and its prices.', 'Dodici mesi, ognuno con il suo mare, il suo caldo, la sua pioggia e i suoi prezzi.'],
+  titolo: ['The best time to visit Alghero', 'Quando andare ad Alghero'],
+  apre: ['June and September are the best months for most people: warm sea, long days, lower prices than August. July and August are the hottest and the fullest. May and October are right if you don’t need to swim every day. From November to March Alghero goes back to being a quiet town by the sea.', 'Giugno e settembre sono i mesi migliori per quasi tutti: mare caldo, giornate lunghe e prezzi più bassi di agosto. Luglio e agosto sono i più caldi e i più pieni. Maggio e ottobre vanno bene se non ti interessa fare il bagno ogni giorno. Da novembre a marzo Alghero torna una città tranquilla sul mare.'],
+  scelte: [
+    [['To swim', 'Per fare il bagno'], ['From June to October. On average the sea is between 73 and 79°F (23 to 26°C).', 'Da giugno a ottobre. In media il mare sta tra 23 e 26 gradi.']],
+    [['With children', 'Con i bambini'], ['From June to September: warm water, shallow at the Lido, and lifeguards in season.', 'Da giugno a settembre: acqua calda, fondale basso al Lido e bagnini in stagione.']],
+    [['To walk', 'Per camminare'], ['April. Punta Giglio and Capo Caccia without the heat.', 'Aprile. Punta Giglio e Capo Caccia senza il caldo.']],
+    [['To spend less', 'Per spendere meno'], ['March and April. Prices are among the lowest of the year, and lunch is already outdoors.', 'Marzo e aprile. I prezzi sono fra i più bassi dell’anno, e a pranzo si sta già fuori.']],
+    [['For peace and quiet', 'Per stare tranquilli'], ['From November to February: empty ramparts and a table wherever you like.', 'Da novembre a febbraio: bastioni vuoti e un tavolo dove vuoi.']],
+  ],
+  mesi: [
+    { testo: ['The New Year events, Cap d’Any in Catalan, go on into the first days of the month. After that the town goes back to its own rhythm.', 'Gli appuntamenti di Cap d’Any, il Capodanno in catalano, vanno avanti nei primi giorni del mese. Poi la città riprende il suo passo.'] },
+    { testo: ['The sea is at its coldest of the year. There’s Carnival before Lent, and {a}the old town{b} without the crowds.', 'Il mare è al punto più freddo dell’anno. Prima della Quaresima c’è il Carnevale, e {a}il centro storico{b} si gira senza folla.'], via: ['esperienze', 'centro-storico'] },
+    { testo: ['In 2027 Easter is on March 28. For Holy Week, a tradition more than five centuries old, the street lamps of the old town are wrapped in red cloth and the processions pass through the lanes.', 'Nel 2027 Pasqua è il 28 marzo. Per la Settimana Santa, una tradizione di oltre cinque secoli, i lampioni del centro storico si coprono di drappi rossi e le processioni passano per i vicoli.'] },
+    { testo: ['The boats to {a}Neptune’s Grotto{b} start again, and so do the summer flights. For most people the water is still too cold.', 'Ripartono le barche per le {a}Grotte di Nettuno{b}, e anche i voli dell’estate. Per quasi tutti l’acqua è ancora troppo fredda.'], via: ['esperienze', 'grotte-di-nettuno'] },
+    { testo: ['It’s a good month for the day trips: Bosa, Castelsardo, Asinara. From mid-May you {a}need a booking{b} to go into La Pelosa.', 'È un buon mese per le gite: Bosa, Castelsardo, l’Asinara. Da metà maggio per entrare alla Pelosa {a}serve la prenotazione{b}.'], via: ['spiagge', 'come-si-entra'] },
+    { testo: ['The evenings are {a}the longest of the year{b}. On the night of the 23rd, for the feast of San Giovanni, bonfires are lit on the beach.', 'Le sere sono {a}le più lunghe dell’anno{b}. La notte del 23, per San Giovanni, si accendono i falò sulla spiaggia.'], via: ['bere', 'tramonto'] },
+    { testo: ['It’s the hottest month and the driest: about two days of rain in all. For July and August write early: {a}Fronte Mare{b} is the most requested of the five homes.', 'È il mese più caldo e il più asciutto: in tutto piove un paio di giorni. Per luglio e agosto conviene scrivere presto: {a}Fronte Mare{b} è la più richiesta delle cinque case.'], via: ['fronte'] },
+    { testo: ['The sea is at its warmest. On the 15th, for Ferragosto, there are fireworks over the port. For {a}dinner{b}, book a few days ahead.', 'Il mare è al punto più caldo dell’anno. Il 15, per Ferragosto, ci sono i fuochi d’artificio sul porto. Per {a}cena{b} prenota con qualche giorno di anticipo.'], via: ['mangiare'] },
+    { testo: ['The water cools more slowly than the air, so the swims are still long ones. When the first rain comes, keep the day for {a}a trip inland{b}.', 'L’acqua si raffredda più piano dell’aria, quindi si nuota ancora a lungo. Quando arriva la prima pioggia, tieni la giornata per {a}una gita nell’interno{b}.'], via: ['gite'] },
+    { testo: ['The sea is as warm as in June. From mid-month you walk into {a}La Pelosa{b} without a booking.', 'Il mare è caldo come a giugno. Da metà mese alla {a}Pelosa{b} si entra senza prenotare.'], via: ['spiagge', 'come-si-entra'] },
+    { testo: ['It’s one of the rainiest months, with about ten wet days. At the end of it the New Year events begin, Cap d’Any in Catalan, and they go on into January.', 'È uno dei mesi più piovosi, con una decina di giorni di pioggia. Alla fine cominciano gli appuntamenti di Cap d’Any, il Capodanno in catalano, e arrivano fino a gennaio.'] },
+    { testo: ['There are lights in the lanes and the events of Cap d’Any. {a}Neptune’s Grotto{b} is closed on the 24th and 25th, and whenever the sea is rough.', 'Ci sono le luci nei vicoli e gli appuntamenti di Cap d’Any. Le {a}Grotte di Nettuno{b} sono chiuse il 24 e il 25, e quando il mare è mosso.'], via: ['esperienze', 'grotte-di-nettuno'] },
+  ],
+  foto: { dopo: 6, nome: 'acqua' }, // una pausa a metà anno
+  voli: ['From November to March there are fewer nonstop flights: {a}check them{b} before you choose your dates.', 'Da novembre a marzo i voli diretti sono meno: {a}controllali{b} prima di scegliere le date.'],
+  numeri: [
+    [['The sea', 'Il mare'], ['The average of five recent years, 2022 to 2026, measured by satellite off Alghero (NOAA). Near the shore, on summer afternoons, it’s often warmer.', 'La media di cinque anni recenti, dal 2022 al 2026, misurata dal satellite davanti ad Alghero (NOAA). Vicino a riva, nei pomeriggi d’estate, spesso è più caldo.']],
+    [['Highs and rain', 'Massime e pioggia'], ['From the weather station at Alghero airport: average daily highs from 2021 to 2025, and days with at least one millimeter of rain from 2011 to 2020.', 'Dalla stazione meteo dell’aeroporto di Alghero: la media delle massime di ogni giorno dal 2021 al 2025, e i giorni con almeno un millimetro di pioggia dal 2011 al 2020.']],
+    [['The sunset', 'Il tramonto'], ['Calculated for Alghero on the 15th of each month.', 'Calcolato per Alghero, il 15 di ogni mese.']],
+    [['The price', 'Il prezzo'], ['The lowest of that month among the five homes, for one night, everything included.', 'Il più basso di quel mese fra le cinque case, per una notte, tutto compreso.']],
+  ],
+};
+
+/** Tutte le pagine della guida, nell'ordine dell'indice: da qui le prendono menu, piede, indice, dati per Google e testi per gli assistenti */
+export const guida = [...temi, gite, famiglie, zone, quando];
+/** Quelle fatte di posti, con l'elenco e il collegamento alla mappa */
+export const conPosti = [...temi, gite];
+
 /* -------------------------------------------------------------- aperture */
 
 const dallaCasa = (id, nome) => [casa[id].cartella, nome, casa[id].spazi.flatMap((s) => s.foto).find(([n]) => n === nome)[1]];
@@ -814,6 +936,7 @@ const dallaCasa = (id, nome) => [casa[id].cartella, nome, casa[id].spazi.flatMap
  * Al telefono se ne usa un ritaglio in piedi, foto/grandi/<pagina>, o quello scritto in «alta»: li prepara foto.py.
  * chiara: il cielo è quasi bianco, e il titolo ci sta sopra in blu. Nelle altre il titolo è bianco, in basso.
  * dove: quale parte resta in vista quando lo schermo è più basso della foto, se non va bene quella di tutte.
+ * scheda: un ritaglio diverso per la scheda della guida, dove il nome sta in basso.
  */
 export const aperture = {
   prenota: { foto: dallaCasa('fronte', 'terrazza-mare-2') },
@@ -828,4 +951,6 @@ export const aperture = {
   nascosti: { foto: ['alghero', 'acqua', ['The water off the Lido in Alghero, seen from above', 'L’acqua davanti al Lido di Alghero, vista dall’alto']] },
   gite: { foto: dallaCasa('attico', 'terrazza-sedie') },
   famiglie: { foto: ['fronte-mare', 'cameretta-2', ['The bunk bed in the second bedroom of Fronte Mare', 'Il letto a castello nella seconda camera di Fronte Mare']] },
+  zone: { foto: ['alghero', 'citta-dal-lido', ['The old town and the port of Alghero across the bay, seen from the Lido', 'Il centro storico e il porto di Alghero oltre il golfo, visti dal Lido']], scheda: 'citta-vicina', chiara: true, dove: '50% 88%' },
+  quando: { foto: ['alghero', 'spiaggia-e-mare', ['Lido beach on a spring day: pale sand, turquoise water and the islet with the lighthouse', 'La spiaggia del Lido in un giorno di primavera: sabbia chiara, acqua turchese e l’isolotto con il faro']], chiara: true, dove: '50% 74%' },
 };

@@ -6,6 +6,16 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 26 Dicembre 2026
 
+### Più facile da trovare: due pagine nuove e dati più precisi
+- «Dove dormire ad Alghero»: sei zone a confronto, con una mappa disegnata per il sito, le distanze a piedi e che cosa sapere prima. Racconta anche le zone dove non ci sono case
+- «Quando andare ad Alghero, mese per mese»: mare, massime, giorni di pioggia, tramonto e prezzo più basso di ogni mese, con quello che succede in città
+- Tutte e due sono in cinque lingue, nella guida e collegate dalle altre pagine: la guida passa da otto a dieci argomenti
+- Ogni pagina di una casa comincia dicendo che cos'è: che tipo di casa, per quante persone, in che via, quanto distano spiaggia e centro storico
+- Sky, Sea e Attico hanno la mappa e le distanze a piedi, e il punto esatto nei dati per Google. Sky e Sea sono indicate come monolocali
+- La data che i motori leggono per ogni pagina è quella in cui è cambiata davvero. Prima era uguale per tutte
+- Il volo da Roma: non c'è più scritto «tutto l'anno», perché la compagnia ha chiesto di lasciare la rotta da metà gennaio 2027
+- In francese, nella home, alcune parole con il trattino andavano a capo da sole: corretto
+
 ### Fronte Mare e Sopra il Mare, una accanto all'altra
 - Nella home le due case di Via Lido stanno affiancate, con lo stesso orizzonte, lo stesso isolotto e lo stesso Capo Caccia: si vede che hanno la stessa vista. Sotto il titolo c'è scritto che sono nello stesso palazzo, al secondo e al terzo piano
 - Fronte Mare ha la foto della copertina del sito

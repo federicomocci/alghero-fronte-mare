@@ -2,9 +2,9 @@
  * llms.txt e llms-full.txt: lo stesso contenuto del sito in testo semplice, in inglese,
  * per gli assistenti che preferiscono leggerlo così. Nasce dagli stessi dati delle pagine.
  */
-import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanzeAttico, compreso, voli, domande, temi, gite, famiglie, piatti, luoghi, treGiorni } from './dati.mjs';
+import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanzeAttico, compreso, voli, domande, temi, gite, famiglie, zone, quando, consigliMese, guida, piatti, luoghi, treGiorni } from './dati.mjs';
 import { LINGUE, MESI, NOMI, percorso, voce } from './lingue.mjs';
-import { euro, gradi } from './calcoli.mjs';
+import { daIso, euro, gradi, ora, tramonto } from './calcoli.mjs';
 
 const { t: e } = voce('en', { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
 const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -44,10 +44,10 @@ ${case_.map(riga).join('\n')}
 
 ## Alghero guide
 
-${luoghi.length} places chosen by Federico, plus day trips.
+${luoghi.length} places chosen by Federico, plus day trips, where to stay and when to come.
 
 - [Three days in Alghero, and an index](${u('guida')})
-${[...temi, gite, famiglie].map((x) => `- [${e(x.titolo)}](${u(x.id)}): ${e(x.intro)}`).join('\n')}
+${guida.map((x) => `- [${e(x.titolo)}](${u(x.id)}): ${e(x.intro)}`).join('\n')}
 
 ## Optional
 
@@ -60,11 +60,11 @@ ${[...temi, gite, famiglie].map((x) => `- [${e(x.titolo)}](${u(x.id)}): ${e(x.in
   const completo = `${breve.replace(/\n## Optional[\s\S]*$/, '')}
 ## Seasons and prices
 
-Lowest price per night by month, as of ${base.data}. The live price of each night is on ${u('prenota')}. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025).
+Lowest price per night by month, as of ${base.data}. The live price of each night is on ${u('prenota')}. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025). Rain is the number of days with at least 1 mm at the same station (2011–2020). Sunset is on the 15th.
 
-| Month | Sea | Average high |${conPrezzo.map((c) => ` ${c.nome} |`).join('')}
-| --- | --- | --- |${conPrezzo.map(() => ' --- |').join('')}
-${mesi.map((m) => `| ${MESI.en[m.n - 1]} | ${gradi(m.mare, 'en')}°F (${m.mare}°C) | ${gradi(m.aria, 'en')}°F (${m.aria}°C) |${conPrezzo.map((c) => ` ${base.casa[c.id][m.n] ? euro(base.casa[c.id][m.n], 'en') : 'on request'} |`).join('')}`).join('\n')}
+| Month | Sea | Average high | Days of rain | Sunset |${conPrezzo.map((c) => ` ${c.nome} |`).join('')}
+| --- | --- | --- | --- | --- |${conPrezzo.map(() => ' --- |').join('')}
+${mesi.map((m) => `| ${MESI.en[m.n - 1]} | ${gradi(m.mare, 'en')}°F (${m.mare}°C) | ${gradi(m.aria, 'en')}°F (${m.aria}°C) | ${m.pioggia} | ${ora(tramonto(daIso(`2027-${String(m.n).padStart(2, '0')}-15`)), 'en')} |${conPrezzo.map((c) => ` ${base.casa[c.id][m.n] ? euro(base.casa[c.id][m.n], 'en') : 'on request'} |`).join('')}`).join('\n')}
 
 Included in every home: ${compreso.tutte.map((x) => e(x)).join(', ').toLowerCase()}. At ${sito.via} also: ${e(compreso.auto.posto).toLowerCase()}. At Sky Suite also: ${e(compreso.auto.garage).toLowerCase()}.
 
@@ -108,6 +108,26 @@ ${piatti.map(([a, b]) => `- ${e(a)}: ${e(b)}`).join('\n')}
 ${e(gite.apre)}
 
 ${gite.luoghi.map(posto).join('\n')}
+
+### ${e(zone.titolo)}
+
+${e(zone.apre)}
+
+${zone.scelte.map(([a, b]) => `- ${e(a)}: ${e(b)}`).join('\n')}
+
+| Area | To the beach | To the old town | Car | Our homes there |
+| --- | --- | --- | --- | --- |
+${zone.elenco.map((z) => `| ${e(z.nome)} | ${e(z.spiaggia)} | ${e(z.centro)} | ${e(z.auto)} | ${(z.case || []).map((c) => casa[c].nome).join(', ') || 'None'} |`).join('\n')}
+
+${zone.elenco.map((z) => `**${e(z.nome)}.** ${e(z.testo)} It’s for you if ${e(z.scegli)} Good to know: ${e(z.sappi)}`).join('\n\n')}
+
+### ${e(quando.titolo)}
+
+${e(quando.apre)}
+
+${quando.scelte.map(([a, b]) => `- ${e(a)}: ${e(b)}`).join('\n')}
+
+${quando.mesi.map((x, n) => `**${MESI.en[n]}.** ${e(consigliMese[n])} ${e(x.testo, { a: '', b: '' })}`).join('\n\n')}
 
 ### ${e(F.titolo)}
 

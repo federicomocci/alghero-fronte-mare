@@ -1,17 +1,18 @@
 /**
- * Le pagine della guida: l'indice, i sei temi, le gite e «con i bambini».
+ * Le pagine della guida: l'indice, i sei temi, le gite, «con i bambini», «dove dormire» e «quando venire».
  * I posti, i testi e le foto d'apertura stanno in dati.mjs; qui ci sono la forma e le cose pratiche.
  * X è quello che pagine.mjs mette a disposizione: _ e t per i testi, vai per i collegamenti, apre per la foto grande, mappa e così via.
  */
-import { luoghi, temi, gite, famiglie, treGiorni, piatti, casa } from './dati.mjs';
-import { ancora } from './lingue.mjs';
-import { daIso, ora, tramonto } from './calcoli.mjs';
+import { luoghi, guida, conPosti, famiglie, zone, quando, mesi, consigliMese, treGiorni, piatti, case_, casa } from './dati.mjs';
+import { MESI, ancora } from './lingue.mjs';
+import { temperatura } from './disegni.mjs';
+import { daIso, euro, ora, tramonto } from './calcoli.mjs';
 
-const TEMI = [...temi, gite, famiglie];
+const TEMI = guida;
 const postiDi = (x) => x.luoghi || luoghi.filter((p) => p.c === x.id);
 
 export function pagineGuida(X) {
-  const { l, art, _, t, vai, id, foto, inPiedi, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, tabellaMesi, dataScritta, fuori, mappa } = X;
+  const { l, art, _, t, M, vai, id, foto, inPiedi, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, minoreMese, tabellaMesi, mesiMare, grandi, maiuscola, dataScritta, fuori, mappa, mappaCitta } = X;
 
   const maps = (q) => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(q)}`;
   const link = (u, nome) => `<a href="${u}" ${fuori}>${nome}</a>`;
@@ -23,7 +24,7 @@ export function pagineGuida(X) {
   /** Un tema è una fotografia da toccare, con il nome sopra. largo: quanto è larga la foto dal computer; stretto: al telefono */
   const quadro = (x, tag, dentro, largo, stretto) => {
     const a = apertura(x.id);
-    return `<a class="grande" href="${vai(x.id)}"><picture>${inPiedi(a.alta, stretto)}${foto(a.foto[0], a.foto[1], t(a.foto[2]), largo)}</picture><div class="velo"><${tag}>${t(x.nome)}</${tag}>${dentro}</div></a>`;
+    return `<a class="grande" href="${vai(x.id)}"><picture>${a.scheda ? '' : inPiedi(a.alta, stretto)}${foto(a.foto[0], a.scheda || a.foto[1], t(a.foto[2]), a.scheda ? `(min-width:720px) 80vw, ${2 * parseInt(stretto)}vw` : largo)}</picture><div class="velo"><${tag}>${t(x.nome)}</${tag}>${dentro}</div></a>`;
   };
 
   /** In fondo a ogni tema, i quattro che vengono dopo */
@@ -55,8 +56,9 @@ ${presenta(t(x.apre))}`;
 
   const ordinare = () => pratica(id('mangiare', 'cosa-ordinare'), _('What to order', 'Cosa ordinare'), coppie(piatti));
 
-  /** L'ora del tramonto a metà di ogni mese, calcolata per Alghero */
-  const tramonti = () => `<section class="tramonti" id="${id('bere', 'tramonto')}"><div class="testo a-fianco"><h2>${_('What time the sun sets', 'A che ora tramonta il sole')}</h2><p class="guida">${_('Be seated half an hour earlier: the best light comes before the sun touches the sea, and stays a while after.', 'Siediti mezz’ora prima: la luce migliore arriva prima che il sole tocchi l’acqua, e resta ancora un po’ dopo.')}</p></div>${tabellaMesi(_('In Alghero, on the 15th of each month', 'Ad Alghero, il 15 di ogni mese'), Array.from({ length: 12 }, (x, k) => [k + 1, ora(tramonto(daIso(`2027-${String(k + 1).padStart(2, '0')}-15`)), l)]))}</section>`;
+  /** L'ora del tramonto a metà di un mese, calcolata per Alghero */
+  const tramontoDi = (n) => ora(tramonto(daIso(`2027-${String(n).padStart(2, '0')}-15`)), l);
+  const tramonti = () => `<section class="tramonti" id="${id('bere', 'tramonto')}"><div class="testo a-fianco"><h2>${_('What time the sun sets', 'A che ora tramonta il sole')}</h2><p class="guida">${_('Be seated half an hour earlier: the best light comes before the sun touches the sea, and stays a while after.', 'Siediti mezz’ora prima: la luce migliore arriva prima che il sole tocchi l’acqua, e resta ancora un po’ dopo.')}</p></div>${tabellaMesi(_('In Alghero, on the 15th of each month', 'Ad Alghero, il 15 di ogni mese'), Array.from({ length: 12 }, (x, k) => [k + 1, tramontoDi(k + 1)]))}</section>`;
 
   const nettuno = () => pratica(id('esperienze', 'grotte-di-nettuno'), _('Neptune’s Grotto: by boat or on foot', 'Grotte di Nettuno: in barca o a piedi'), `${coppie([
     [_('By boat', 'In barca'), _('From the port of Alghero, about forty minutes each way along the cliffs: count two and a half hours in all. Boats run in season and when the sea allows. The boat ticket and the cave ticket are separate.', 'Dal porto di Alghero, circa quaranta minuti all’andata e quaranta al ritorno lungo la falesia: in tutto due ore e mezza. Le barche partono in stagione e quando il mare lo permette. Il biglietto della barca e quello della grotta sono separati.')],
@@ -70,8 +72,9 @@ ${presenta(t(x.apre))}`;
 
   const dopo = { spiagge: pelosa, mangiare: ordinare, bere: tramonti, esperienze: () => nettuno() + cittaVecchia() + giglio() };
 
-  /** Le scelte in breve: «se hai un giorno solo…». Per le spiagge c'è accanto la mappa della costa */
-  const scelte = (x) => (x.scelte ? `<section class="scelte${x.id === 'spiagge' ? ' con-mappa' : ''}" aria-label="${_('In short', 'In breve')}"><dl class="testo">${x.scelte.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl>${x.id === 'spiagge' ? mappa() : ''}</section>` : '');
+  /** Le scelte in breve: «se hai un giorno solo…». Accanto alle spiagge c'è la mappa della costa, accanto alle zone quella della città */
+  const MAPPE = { spiagge: mappa, zone: mappaCitta };
+  const scelte = (x) => (x.scelte ? `<section class="scelte${MAPPE[x.id] ? ' con-mappa' : ''}" aria-label="${_('In short', 'In breve')}"><dl class="testo">${x.scelte.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl>${MAPPE[x.id] ? MAPPE[x.id]() : ''}</section>` : '');
 
   /* ------------------------------------------------------------ una pagina per tema */
 
@@ -85,11 +88,12 @@ ${altriTemi(x.id)}`;
 
   /* ------------------------------------------------------------ l'indice */
 
-  const nomi = (x) => postiDi(x).map((p) => t(p.nome)).join(', ');
+  /** Sotto ogni fotografia, i nomi che si trovano dentro */
+  const nomi = (x) => (x === zone ? zone.elenco : conPosti.includes(x) ? postiDi(x) : []).map((p) => t(p.corto || p.nome)).join(', ');
   const paginaGuida = () => `
 ${apre(apertura('guida'), _('Alghero, from someone who lives here', 'Alghero, da\u00a0chi ci\u00a0vive'))}
 ${presenta(_('The beaches where I swim, the tables where I eat, the places I take my friends. They aren’t the only good ones, but they’re the ones I’m sure about. If you find another that tempts you, write to me and I’ll tell you what I think.', 'Le spiagge dove faccio il bagno, i tavoli dove mangio, i posti dove porto gli amici. Non sono gli unici, ma sono quelli che consiglio con certezza. Se ne trovi un altro che ti ispira, scrivimi: ti dico subito che cosa ne penso.'))}
-<section class="temi" id="${id('guida', 'temi')}"><ul class="grandi">${TEMI.map((x) => `<li>${quadro(x, 'h2', `<span class="grande-riga">${t(x.intro)}</span>`, '(min-width:720px) 54vw, 100vw', '100vw')}${x.id === 'famiglie' ? '' : `<p class="testo">${nomi(x)}</p>`}</li>`).join('\n')}</ul></section>
+<section class="temi" id="${id('guida', 'temi')}"><ul class="grandi">${TEMI.map((x) => `<li>${quadro(x, 'h2', `<span class="grande-riga">${t(x.intro)}</span>`, '(min-width:720px) 54vw, 100vw', '100vw')}${nomi(x) ? `<p class="testo">${nomi(x)}</p>` : ''}</li>`).join('\n')}</ul></section>
 <section class="tre-giorni con-mappa"><div class="testo"><h2>${_('If you have three days', 'Se hai tre giorni')}</h2><ol>${treGiorni.map((g) => `<li><h3>${t(g.t)}</h3><p>${t(g.r)}</p></li>`).join('')}</ol></div>${mappa()}</section>
 ${contatto()}`;
 
@@ -115,6 +119,68 @@ ${tre(_('When they’ve had enough of the beach', 'Quando di spiaggia ne hanno a
 ${contatto()}
 ${altriTemi('famiglie')}`;
 
+  /* ------------------------------------------------------------ dove dormire */
+
+  const aggiornata = (x) => `<p class="testo aggiornata">${_('Updated on {data}.', 'Aggiornata il {data}.', { data: dataScritta(x.aggiornata) })}</p>`;
+  const nomiCase = Object.fromEntries(case_.map((c) => [c.id, `<a href="${vai(c.id)}">${c.nome}</a>`]));
+  const GEMELLE = { fronte: 'insieme-fronte', sopra: 'insieme-sopra' };
+
+  /** Al telefono le righe si impilano e ogni misura porta il suo nome: i ruoli scritti a mano la fanno restare una tabella anche per chi la ascolta */
+  const tabellaZone = () => {
+    const colonne = [[_('To the beach', 'Spiaggia'), 'spiaggia'], [_('Old town', 'Centro storico'), 'centro'], [_('Car', 'Macchina'), 'auto']];
+    return `<table class="tabella-zone" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${_('Area', 'Zona')}</th>${colonne.map(([n]) => `<th scope="col" role="columnheader">${n}</th>`).join('')}</tr></thead>
+<tbody role="rowgroup">${zone.elenco.map((z) => `<tr role="row"><th scope="row" role="rowheader"><a href="${vai('zone', z.id)}">${t(z.nome)}</a></th>${colonne.map(([n, k]) => `<td role="cell"><span class="eti" aria-hidden="true">${n}</span> ${t(z[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  };
+
+  /** Una zona: com'è, per chi, che cosa sapere, e le case che ci abbiamo */
+  const unaZona = (z) => {
+    const sue = (z.case || []).map((c) => casa[c]);
+    return `<section class="zona-una" id="${id('zone', z.id)}"><div class="testo a-fianco"><h2>${t(z.nome)}</h2><div><p>${t(z.testo)}</p>${z.vicine ? `<p>${t(z.vicine, nomiCase)}</p>` : ''}${coppie([[_('It’s for you if…', 'Fa per te se…'), z.scegli], [_('Good to know', 'Da sapere'), maiuscola(t(z.sappi))]])}</div></div>
+${sue.length ? grandi(sue, { intere: sue.length === 1 ? [sue[0].id] : [], classe: sue.length > 1 ? ' quattro' : '', gemelle: z.id === 'lido' ? GEMELLE : {} }) : ''}</section>`;
+  };
+
+  const paginaZone = () => `
+${inizio(zone)}
+${scelte(zone)}
+<section class="testo zone-confronto" id="${id('zone', 'confronto')}"><h2>${_('The six areas compared', 'Le sei zone a confronto')}</h2>${tabellaZone()}<p class="piccolo">${_('Walking times are measured on the streets, at a normal pace.', 'I tempi a piedi sono misurati sulle strade, a passo normale.')}</p></section>
+${zone.elenco.map(unaZona).join('\n')}
+${aggiornata(zone)}
+${contatto()}
+${altriTemi('zone')}`;
+
+  /* ------------------------------------------------------------ quando venire */
+
+  const nomeAncora = (n) => ancora(MESI.en[n - 1]);
+  /** Un testo con un collegamento fra {a} e {b} */
+  const conVia = (testo, via) => t(testo, { a: via ? `<a href="${vai(...via)}">` : '', b: via ? '</a>' : '' });
+
+  /** Un mese: i numeri in fila, il consiglio di Federico e il fatto che lo completa */
+  const unMese = (m) => {
+    const p = minoreMese(m.n), x = quando.mesi[m.n - 1];
+    const numeri = [
+      [_('Sea', 'Mare'), temperatura(m.mare, l)], [_('Highs', 'Massime'), temperatura(m.aria, l)], [_('Rain', 'Pioggia'), _('{n} days', '{n} giorni', { n: m.pioggia })],
+      [_('Sunset', 'Tramonto', null, 'Label above a time, as in 19:38, in a narrow column: 14 characters at most'), tramontoDi(m.n)],
+      [_('Price', 'Prezzo'), `<span data-da-tutte="${m.n}">${p ? _('from {prezzo}', 'da {prezzo}', { prezzo: euro(p, l) }) : _('on request', 'su richiesta')}</span>`],
+    ];
+    return `<article class="mese" id="${id('quando', nomeAncora(m.n))}"><h3>${maiuscola(M(m.n))}</h3><dl>${numeri.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="mese-consiglio">${t(consigliMese[m.n - 1])}</p><p>${conVia(x.testo, x.via)}</p></article>`;
+  };
+  const alcuni = (da, a) => `<div class="testo mesi-uno">${mesi.slice(da, a).map(unMese).join('\n')}</div>`;
+
+  const paginaQuando = () => `
+${inizio(quando)}
+${scelte(quando)}
+<section class="mare anno" aria-labelledby="${id('quando', 'anno')}"><div class="testo"><h2 id="${id('quando', 'anno')}">${_('The year at a glance', 'L’anno in un colpo d’occhio')}</h2><p class="guida">${_('The big number is the sea. Under each month there are the highs, the days of rain and the lowest price per night. Tap a month to read about it.', 'Il numero grande è il mare. Sotto ogni mese trovi le massime, i giorni di pioggia e il prezzo più basso a notte. Tocca un mese per leggere com’è.')}</p></div>
+${mesiMare((m) => vai('quando', nomeAncora(m.n)), { goccia: true })}
+<p class="mare-nota"><span>${conVia(quando.voli, ['info', 'voli'])}</span></p></section>
+<section class="dodici"><h2 class="testo">${_('Alghero, month by month', 'Alghero, mese per mese')}</h2>
+${alcuni(0, quando.foto.dopo)}
+<figure class="zona-foto">${foto('alghero', quando.foto.nome, _('The water off the Lido in Alghero, seen from above', 'L’acqua davanti al Lido di Alghero, vista dall’alto'), '(min-width:720px) 100vw, 100vw')}</figure>
+${alcuni(quando.foto.dopo, 12)}</section>
+${pratica(id('quando', 'numeri'), _('Where the numbers come from', 'Da dove vengono i numeri'), coppie(quando.numeri))}
+${aggiornata(quando)}
+${contatto()}
+${altriTemi('quando')}`;
+
   /* ------------------------------------------------------------ titoli */
 
   const quanti = (k) => ({ n: luoghi.filter((x) => x.c === k).length });
@@ -128,8 +194,10 @@ ${altriTemi('famiglie')}`;
     nascosti: [_('Quiet corners and small coves near Alghero', 'Luoghi segreti e calette vicino ad Alghero', null, T), _('Three quiet places near Alghero: quarry pools at the water’s edge, small coves and the far end of a pine-shaded beach.', 'Tre posti tranquilli vicino ad Alghero: vasche scavate nella roccia a filo d’acqua, calette e la fine di una spiaggia tra i pini.', null, DD)],
     gite: [_('Day trips from Alghero: Bosa, Stintino, Asinara', 'Gite da Alghero: Bosa, Stintino, Asinara', null, T), _('Seven day trips from Alghero with distances and what to see: Bosa, Stintino and La Pelosa, Asinara, Castelsardo, Saccargia, Argentiera.', 'Sette gite da Alghero con le distanze e che cosa vedere: Bosa, Stintino e La Pelosa, Asinara, Castelsardo, Saccargia, Argentiera.', null, DD)],
     famiglie: [_('Alghero with children: homes, beaches, tips', 'Vacanze ad Alghero con i bambini: case e spiagge', null, T), _('Alghero with children: which home to choose, three easy beaches, what you can leave out of the suitcase and what to do away from the sea.', 'Alghero con i bambini: quale casa scegliere, tre spiagge facili, che cosa non mettere in valigia e che cosa fare lontano dal mare.', null, DD)],
+    zone: [_('Where to stay in Alghero: the areas compared', 'Dove dormire ad Alghero: quale zona scegliere', null, T), _('Lido, marina, old town, southern seafront, Fertilia or Porto Conte: what each area of Alghero is like, how far the beach is and whether you need a car.', 'Lido, porto, centro storico, lungomare, Fertilia o Porto Conte: com’è ogni zona di Alghero, quanto dista la spiaggia e se serve la macchina.', null, DD)],
+    quando: [_('Best time to visit Alghero, month by month', 'Quando andare ad Alghero, mese per mese', null, T), _('Sea temperature, highs, days of rain, sunset and prices in Alghero for every month of the year, and when to come to swim or to walk.', 'Temperatura del mare, massime, giorni di pioggia, tramonto e prezzi ad Alghero mese per mese, e quando venire per fare il bagno o per camminare.', null, DD)],
   });
 
-  const corpi = { guida: paginaGuida, famiglie: paginaFamiglie, ...Object.fromEntries([...temi, gite].map((x) => [x.id, () => tema(x)])) };
+  const corpi = { guida: paginaGuida, famiglie: paginaFamiglie, zone: paginaZone, quando: paginaQuando, ...Object.fromEntries(conPosti.map((x) => [x.id, () => tema(x)])) };
   return { corpi, titoli, riga };
 }

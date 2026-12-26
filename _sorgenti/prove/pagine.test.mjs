@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { sito } from '../dati.mjs';
+import { case_, sito } from '../dati.mjs';
 import { LINGUE, NASCOSTE, PAGINE, fileDi, percorso } from '../lingue.mjs';
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -80,6 +80,33 @@ test('i dati strutturati si leggono e non dicono cose diverse dalla pagina', () 
     assert.ok(blocchi.length >= 1, file);
     const testo = JSON.stringify(blocchi);
     assert.ok(!/undefined|\[object|NaN|\{\w+\}/.test(testo), `${file}: un valore è rimasto vuoto`);
+  }
+});
+
+test('ogni pagina dice la data in cui è cambiata davvero, la stessa ai motori e nella mappa del sito', () => {
+  const date = JSON.parse(leggi('_sorgenti/date-pagine.json'));
+  assert.deepEqual(Object.keys(date).sort(), Object.keys(PAGINE).sort(), 'rilancia node _sorgenti/genera.mjs');
+  const mappa = new Map([...leggi('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const domani = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  for (const { k, l, file, via } of pagine) {
+    const [data] = date[k][l];
+    assert.match(data, /^20\d\d-\d\d-\d\d$/, file);
+    assert.ok(data <= domani, `${file}: ${data} deve ancora venire`);
+    assert.equal(mappa.get(sito.url + via), data, `${file}: nella mappa del sito`);
+    assert.ok(leggi(file).includes(`"dateModified":"${data}"`), `${file}: nei dati per i motori`);
+  }
+});
+
+test('ogni casa ha il suo punto sulla mappa e dice che cos’è', () => {
+  for (const c of case_) {
+    for (const l of LINGUE) {
+      const h = leggi(fileDi(c.id, l));
+      const casa = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])['@graph']).find((x) => x['@type'] === 'VacationRental');
+      const { latitude, longitude } = casa.geo || casa;
+      assert.ok(latitude > 40.54 && latitude < 40.6 && longitude > 8.28 && longitude < 8.33, `${c.id} ${l}: ${latitude}, ${longitude}`);
+      assert.equal(casa.containsPlace.numberOfBedrooms, c.camere, `${c.id} ${l}`);
+      assert.match(h, /<section class="testo casa-intro"><p>[^<]+<\/p><p class="guida">[^<]{80,}<\/p>/, `${c.id} ${l}: manca la frase che dice che cos’è`);
+    }
   }
 });
 

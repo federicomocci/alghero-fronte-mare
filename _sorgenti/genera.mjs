@@ -14,7 +14,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sito, case_, casa, mesi, consigliMese, regolePrezzo, temi, gite, famiglie, aperture } from './dati.mjs';
+import { sito, case_, casa, mesi, consigliMese, regolePrezzo, guida, aperture } from './dati.mjs';
 import { icone } from './disegni.mjs';
 import { misure, serie } from './misure.mjs';
 import { LINGUE, LOCALE, MESI, NOMI, PAGINE, doppi, fileDi, inPiu, incontrati, mancano, percorso, voce } from './lingue.mjs';
@@ -84,6 +84,25 @@ if (buchi.length && !process.argv.includes('--bozza')) {
   process.exit(1);
 }
 
+/* ------------------------------------------------------------ quando è cambiata ogni pagina */
+
+/**
+ * I motori di ricerca si fidano della data di una pagina solo se è vera. Qui si confronta quello che una pagina dice (titolo, descrizione,
+ * testi, foto, dati) con l'ultima volta: se è cambiato, la sua data diventa oggi. I prezzi «da», che si muovono ogni giorno, non contano:
+ * per il confronto la pagina si scrive con un prezzo finto, uguale dappertutto. Le date stanno in date-pagine.json, che si salva con il sito.
+ */
+const DATE = 'date-pagine.json';
+const dateSalvate = JSON.parse(leggi(DATE));
+const datePagine = art ? {} : Object.fromEntries(LINGUE.map((l) => {
+  const finto = { ...base, massimo: {}, casa: Object.fromEntries(case_.map((c) => [c.id, Object.fromEntries(mesi.map((m) => [m.n, 100]))])) };
+  return [l, Object.fromEntries(Object.entries(crea(modo, l, finto).pagine).map(([k, p]) => {
+    const segno = impronta(conImpronta(JSON.stringify([p.titolo, p.descrizione, p.corpo, datiStrutturati(k, p, l, finto)])), 12);
+    const [data, prima] = dateSalvate[k]?.[l] || [];
+    return [k, [segno === prima ? data : aIso(oggiAdAlghero()), segno]];
+  }))];
+}));
+const cambiata = (k, l) => datePagine[l][k][0];
+
 /* ------------------------------------------------------------------ script */
 
 /** Per il file unico: prezzi e notti veri di un certo momento, oppure inventati */
@@ -113,7 +132,7 @@ const datiPer = (ls) => ({
   icone: { prec: icone.prec, succ: icone.succ, whatsapp: icone.whatsapp },
   ...(art
     // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026
-    ? { guida: [...temi, gite, famiglie].map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
+    ? { guida: guida.map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
     : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', apiCaparra: '/api/caparra', ga: sito.ga }),
 });
 
@@ -246,7 +265,7 @@ ${LINGUE.map((x) => `<link rel="alternate" hreflang="${x}" href="${U(k, x)}">`).
 ${testaComune}
 ${primaFoto(k)}
 <style>${stilePagina}</style>
-${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base)).replace(/</g, '\\u003c')}</script>
+${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base, cambiata(k, l))).replace(/</g, '\\u003c')}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 `}</head>
@@ -296,8 +315,11 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
 
   // mappa del sito, con le cinque lingue di ogni pagina e le foto delle case
   const fotoDi = (k) => (casa[k] ? [[casa[k].cartella, casa[k].apertura], ...casa[k].spazi.flatMap((s) => s.foto).map(([n]) => [casa[k].cartella, n])] : []);
-  const voci = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => `<url><loc>${U(k, l)}</loc><lastmod>${sito.aggiornato}</lastmod>${LINGUE.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${U(k, x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${U(k, 'en')}"/>${fotoDi(k).map(([c, n]) => `<image:image><image:loc>${sito.url}/foto/${c}/${n}-1600.webp</image:loc></image:image>`).join('')}</url>`));
+  const voci = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => `<url><loc>${U(k, l)}</loc><lastmod>${cambiata(k, l)}</lastmod>${LINGUE.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${U(k, x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${U(k, 'en')}"/>${fotoDi(k).map(([c, n]) => `<image:image><image:loc>${sito.url}/foto/${c}/${n}-1600.webp</image:loc></image:image>`).join('')}</url>`));
   scrivi('sitemap.xml', conImpronta(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${voci.join('\n')}\n</urlset>\n`));
+
+  // una copia di prova legge le date e non le cambia
+  if (FUORI === RADICE) fs.writeFileSync(path.join(QUI, DATE), `{\n${Object.keys(PAGINE).map((k) => ` "${k}": ${JSON.stringify(Object.fromEntries(LINGUE.map((l) => [l, datePagine[l][k]])))}`).join(',\n')}\n}\n`);
 
   const ai = testiAi(base);
   scrivi('llms.txt', ai.breve);

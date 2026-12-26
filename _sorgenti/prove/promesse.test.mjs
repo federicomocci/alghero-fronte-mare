@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { case_, domande, famiglie, mesi, parcheggi, regolePrezzo, sito } from '../dati.mjs';
+import { case_, domande, famiglie, mesi, parcheggi, quando, regolePrezzo, sito } from '../dati.mjs';
 import { aIso, daIso, giorno, ultimoRimborso } from '../calcoli.mjs';
 import { LINGUE, MESI, NASCOSTE, PAGINE, fileDi, percorso } from '../lingue.mjs';
 
@@ -33,6 +33,7 @@ test('i gradi scritti nelle risposte sono quelli del grafico', () => {
     [voce('bagno'), [estremi('mare', 6, 10), [mesi[4].mare]]],
     [voce('caldo'), [due('aria', 7, 8), due('aria', 6, 9)]],
     [bambini, [estremi('mare', 6, 9)]],
+    [quando.scelte.find(([a]) => a[0] === 'To swim')[1], [estremi('mare', 6, 10)]],
   ];
   for (const [[en, it], gruppi] of attesi) {
     const gradi = gruppi.flat();

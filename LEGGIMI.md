@@ -1,6 +1,6 @@
 # Il sito di Alghero Fronte Mare
 
-Venti pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
+Ventidue pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
 
 ## In linea
 
@@ -15,7 +15,7 @@ Per tornare indietro: su Vercel, nella pagina del progetto, «Instant Rollback»
 
 ## Google, Bing e gli assistenti AI
 
-`sitemap.xml` elenca le cento pagine con le loro traduzioni e si aggiorna da sola. Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
+`sitemap.xml` elenca le 110 pagine con le loro traduzioni e si aggiorna da sola. Di ogni pagina dice anche quando è cambiata, e la data è vera: vedi «Le date delle pagine». Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
 
 Google non usa IndexNow: per lui c'è [Google Search Console](https://search.google.com/search-console). Nel DNS di `algherofrontemare.it` c'è già un codice di verifica di Google (il record TXT `google-site-verification`, visto il 25 dicembre 2026): non va tolto, e quasi sempre vuol dire che qualcuno ha già aggiunto il dominio a Search Console. Una volta sola e a mano:
 
@@ -230,6 +230,19 @@ La copertina di ogni casa è `apertura` in `_sorgenti/dati.mjs`.
 
 Stanno in `mesi`, in `_sorgenti/dati.mjs`, con le fonti: il mare dal satellite davanti ad Alghero (2022-2026), l'aria dalle massime dell'aeroporto (2021-2025). Se li cambi, una prova dice quali risposte vanno riscritte.
 
+### «Dove dormire» e «Quando andare»
+
+Rispondono alle due domande che si fanno prima di scegliere la casa. Testi e numeri sono `zone` e `quando` in `_sorgenti/dati.mjs`, la struttura è in `_sorgenti/pagine-guida.mjs`.
+
+- **Le zone** sono sei, anche quelle dove non ci sono case: chi legge deve poter scegliere davvero. I minuti a piedi sono misurati sulle strade, a 80 metri al minuto.
+- **La mappa** è disegnata da `mappaCitta`, in `_sorgenti/disegni.mjs`, con costa e strade di `_sorgenti/citta.mjs`. Vengono da OpenStreetMap: la riga «© OpenStreetMap» sotto la mappa è obbligatoria e non va tolta. I punti delle case sono `lat` e `lon` in `_sorgenti/dati.mjs`, gli stessi che legge Google: se si spostano, vanno rimisurati anche i minuti.
+- **I mesi**: mare e massime sono quelli di `mesi`. I giorni di pioggia stanno lì accanto: la media 2011-2020 dei giorni con almeno un millimetro, dalla stazione dell'aeroporto (NOAA, 16520). Il tramonto lo calcola il programma. Il prezzo è il più basso del mese in `_sorgenti/prezzi-base.json`; dove l'app non ne ha ancora uno c'è «su richiesta».
+- **Che cosa invecchia**: le frasi legate a un anno, come la data di Pasqua. Sono nella tabella «Da tenere aggiornato».
+
+### Le date delle pagine
+
+I motori di ricerca si fidano della data di una pagina solo se è vera. Il programma confronta ogni pagina con l'ultima volta e cambia la sua data solo se sono cambiati testi, foto o dati; i prezzi «da», che si muovono ogni giorno, non contano. Le date stanno in `_sorgenti/date-pagine.json`: lo scrive il programma, e va salvato insieme alle pagine.
+
 ### «Quanti siete?»
 
 Nella home (`.scegli`) i numeri portano al confronto; nel confronto tolgono dall'elenco le case troppo piccole. La regola è `adatte`, in `_sorgenti/sito.js`: usa i posti letto di `_sorgenti/dati.mjs`, e oltre i sei posti propone le due di Via Lido insieme. Le frasi della risposta sono `inQuanti`, in `_sorgenti/parole/`. Il numero scelto vale anche per il calendario. Una prova controlla che con 3 restino Fronte Mare, Sopra il Mare e l'Attico, in ogni lingua.
@@ -248,7 +261,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file. Dove c'è [Playwright](https://playwright.dev) aprono anche la pagina della caparra in un browser vero, dal link della conferma al pagamento; altrove quella prova si salta.
+Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, le date delle pagine, il punto di ogni casa sulla mappa, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file. Dove c'è [Playwright](https://playwright.dev) aprono anche la pagina della caparra in un browser vero, dal link della conferma al pagamento; altrove quella prova si salta.
 
 ## Da tenere aggiornato
 
@@ -259,7 +272,9 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 | prenotazione della Pelosa | in primavera | `_sorgenti/pagine-guida.mjs` |
 | voto e numero di recensioni | ogni tanto | `_sorgenti/dati.mjs` |
 | gradi del mare e dell'aria | ogni due o tre anni | `mesi` in `_sorgenti/dati.mjs` |
-| data dell'ultima revisione | dopo ogni modifica importante | `sito.aggiornato` in `_sorgenti/dati.mjs` |
+| data di Pasqua, mese del Carnevale, date di Cap d'Any | a ogni inizio d'anno | `quando.mesi` in `_sorgenti/dati.mjs` |
+| volo da Roma tutto l'anno | da metà gennaio 2027: la compagnia ha chiesto di lasciare la rotta | `voli` e le domande in `_sorgenti/dati.mjs` |
+| «Aggiornata il …» in «Dove dormire» e «Quando andare» | quando si rileggono i loro contenuti | `aggiornata` di `zone` e `quando`, in `_sorgenti/dati.mjs` |
 
 ## Ancora da decidere
 
@@ -269,7 +284,7 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
 - Cauzione, ascensore, culla, riscaldamento, orario del silenzio.
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
-- Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
+- Via degli Orti 36 e Via Kennedy 76: i punti sulla mappa vengono da OpenStreetMap, li deve confermare chi ospita. Se cambiano, vanno rimisurati anche i minuti a piedi (`lat`, `lon`, `distanzeOrti` e `distanzeAttico` in `_sorgenti/dati.mjs`).
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
 - Tenda di Sopra il Mare: quando c'è quella nuova, foto e testi vanno aggiornati (vedi «Le foto»).
 - Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico e qualche foto dei posti della guida.

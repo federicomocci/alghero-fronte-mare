@@ -128,6 +128,8 @@ FOTO = {
     'attico': {
         'terrazza-sedie': FUORI(.2, vivo=.28, luce=.045), 'terrazza-lettini': FUORI(.2, vivo=.28, luce=.045), 'hero-terrazza': FUORI(.2, vivo=.28, luce=.045), 'soggiorno-1': DENTRO, 'soggiorno-libreria': DENTRO, 'cucina': DENTRO, 'cucina-terrazza': DENTRO,
         'camera-matrimoniale': DENTRO, 'camera-terrazza': DENTRO, 'cameretta': DENTRO, 'bagno-vasca': DENTRO, 'bagno-doccia': DENTRO},
+    # Alghero, vista da Via Lido 113: gli originali sono già ritagliati, per lasciare fuori la strada con le macchine parcheggiate
+    'alghero': {'citta-dal-lido': FUORI(), 'spiaggia-e-mare': FUORI()},
 }
 
 # Cinque terrazze, un orizzonte: (casa, foto, y dell'orizzonte, x del ritaglio). L'orizzonte cade sempre al 46% dell'altezza.
@@ -170,12 +172,14 @@ GRANDI = [('fronte-mare', 'fronte-mare', 'hero-terrazza', 490), ('loft', 'loft',
 GEMELLE = [('insieme-fronte', 'fronte-mare', 'hero-terrazza', 626, 180, 624), ('insieme-sopra', 'loft', 'terrazza-vista-mare', 621, 168, 717)]
 
 # Le foto con cui si aprono le altre pagine, in piedi per il telefono: (pagina, casa, foto, x, y, larghezza del ritaglio 4 a 5).
-# Senza casa è la foto aerea, che è larga 1920 e basta: non c'è un originale più grande. Da distese si usano le foto intere, o i tre ritagli qui sotto
+# Senza casa è la foto aerea, che è larga 1920 e basta: non c'è un originale più grande. Da distese si usano le foto intere, o i ritagli qui sotto
 APERTURE = [('prenota', 'fronte-mare', 'terrazza-mare-2', 430, 0, 854), ('info', 'fronte-mare', 'soggiorno-vista-mare', 130, 0, 854), ('chi', 'loft', 'bancone-mare', 378, 0, 854),
             ('guida', 'fronte-mare', 'vista-alghero', 713, 0, 854), ('mangiare', 'sky-suite', 'tavolo-dettaglio', 240, 167, 720), ('bere', 'sea-suite', 'spumante', 290, 0, 854),
             ('gelato', 'fronte-mare', 'vista-alghero', 0, 0, 854), ('esperienze', 'fronte-mare', 'vista-alghero', 900, 120, 700), ('nascosti', None, 'hero-alghero', 275, 333, 583),
-            ('gite', 'attico', 'terrazza-sedie', 160, 0, 854), ('famiglie', 'fronte-mare', 'cameretta-2', 430, 0, 854)]
-DISTESE = [('palme', 'fronte-mare', 'vista-alghero', 0, 133, 960), ('citta-vecchia', 'fronte-mare', 'vista-alghero', 640, 133, 960), ('acqua', None, 'hero-alghero', 0, 367, 1000)]
+            ('gite', 'attico', 'terrazza-sedie', 160, 0, 854), ('famiglie', 'fronte-mare', 'cameretta-2', 430, 0, 854),
+            ('zone', 'alghero', 'citta-dal-lido', 40, 0, 854), ('quando', 'alghero', 'spiaggia-e-mare', 500, 0, 854)]
+DISTESE = [('palme', 'fronte-mare', 'vista-alghero', 0, 133, 960), ('citta-vecchia', 'fronte-mare', 'vista-alghero', 640, 133, 960), ('acqua', None, 'hero-alghero', 0, 367, 1000),
+           ('citta-vicina', 'alghero', 'citta-dal-lido', 0, 427, 960)]     # la città più in alto: nelle schede della guida il nome sta in basso, e la coprirebbe
 # Le foto che riempiono lo schermo di un computer
 INTERE = {(c, f) for _, c, f, _ in GRANDI} | {(c, f) for _, c, f, *_ in APERTURE if c}
 

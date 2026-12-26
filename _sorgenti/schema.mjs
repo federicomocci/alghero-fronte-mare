@@ -3,7 +3,7 @@
  * I nomi dei servizi sono quelli in inglese previsti da Google per le case vacanza.
  * I voti non ci sono di proposito: Google non accetta recensioni scritte dal sito su se stesso.
  */
-import { sito, regolePrezzo, case_, casa as perId, domande, luoghi, temi, gite, famiglie } from './dati.mjs';
+import { sito, regolePrezzo, case_, casa as perId, domande, luoghi, guida, conPosti, zone } from './dati.mjs';
 import { LINGUE, ancora, percorso, voce } from './lingue.mjs';
 import { privacy } from './privacy.mjs';
 
@@ -16,7 +16,8 @@ const foto = (c, n) => `${U}/foto/${c}/${n}-1600.webp`;
 const indirizzo = (via) => ({ '@type': 'PostalAddress', streetAddress: via, addressLocality: sito.citta, postalCode: sito.cap, addressRegion: sito.provincia, addressCountry: 'IT' });
 const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
 
-export function datiStrutturati(k, p, l, base) {
+/** cambiata: il giorno in cui la pagina è cambiata davvero (lo sa genera.mjs) */
+export function datiStrutturati(k, p, l, base, cambiata) {
   const { _, t } = voce(l, { sconto: regolePrezzo.sconto, settimana: regolePrezzo.settimana, acconto: regolePrezzo.acconto, disdetta: regolePrezzo.disdetta, anno: regolePrezzo.imposta.anno });
   const url = (q) => U + percorso(q, l);
   /** Dal più basso al più alto dell'anno, di una casa o di tutte */
@@ -49,7 +50,7 @@ export function datiStrutturati(k, p, l, base) {
       '@type': 'Accommodation', additionalType: 'EntirePlace', floorLevel: String(c.piano),
       ...(c.mq ? { floorSize: { '@type': 'QuantitativeValue', value: c.mq, unitCode: 'MTK' } } : {}),
       occupancy: { '@type': 'QuantitativeValue', value: c.posti },
-      ...(c.camere ? { numberOfBedrooms: c.camere } : {}), numberOfBathroomsTotal: c.bagni,
+      numberOfBedrooms: c.camere, ...(c.camere ? {} : { numberOfRooms: 1 }), numberOfBathroomsTotal: c.bagni, // un monolocale: zero camere, una stanza
       ...(c.letti ? { bed: c.letti.map(([typeOfBed, numberOfBeds]) => ({ '@type': 'BedDetails', typeOfBed, numberOfBeds })) } : {}),
       amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ['kitchen', true], ['petsAllowed', true], ['selfCheckinCheckout', true], ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
         .map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value })),
@@ -57,14 +58,14 @@ export function datiStrutturati(k, p, l, base) {
   });
 
   const briciole = (...voci) => ({ '@type': 'BreadcrumbList', itemListElement: [[sito.nome, url('home')], ...voci].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, ...(item ? { item } : {}) })) });
-  const elenco = (name, voci, tipo) => ({ '@type': 'ItemList', name, numberOfItems: voci.length, itemListElement: voci.map((x, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': tipo, name: t(x.nome), description: t(x.testo), url: `${url(k)}#${ancora(x.nome)}` } })) });
+  const elenco = (name, voci, tipo, punto = (x) => ancora(x.nome)) => ({ '@type': 'ItemList', name, numberOfItems: voci.length, itemListElement: voci.map((x, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': tipo, name: t(x.nome), description: t(x.testo), url: `${url(k)}#${punto(x)}` } })) });
   const LE_CASE = [_('The homes', 'Le case'), url('case')];
   const GUIDA = [_('Alghero guide', 'Guida di Alghero'), url('guida')];
   const TIPI = { spiagge: 'Beach', mangiare: 'Restaurant', bere: 'BarOrPub', gelato: 'IceCreamShop', nascosti: 'TouristAttraction', esperienze: 'TouristAttraction', gite: 'TouristAttraction' };
 
   const pagina = {
     '@type': { info: 'FAQPage', chi: 'ProfilePage', case: 'CollectionPage', guida: 'CollectionPage' }[k] || 'WebPage',
-    '@id': `${url(k)}#pagina`, url: url(k), name: p.titolo, description: p.descrizione, inLanguage: l, isPartOf: { '@id': SITO }, dateModified: sito.aggiornato,
+    '@id': `${url(k)}#pagina`, url: url(k), name: p.titolo, description: p.descrizione, inLanguage: l, isPartOf: { '@id': SITO }, dateModified: cambiata,
   };
   const grafo = [{ '@type': 'WebSite', '@id': SITO, url: `${U}/`, name: sito.nome, inLanguage: LINGUE, publisher: { '@id': ATT } }, attivita, federico, pagina];
 
@@ -79,13 +80,14 @@ export function datiStrutturati(k, p, l, base) {
   }
   if (k === 'guida') {
     pagina.author = { '@id': FED };
-    grafo.push(briciole([GUIDA[0]]), { '@type': 'ItemList', name: p.titolo, itemListElement: [...temi, gite, famiglie].map((x, n) => ({ '@type': 'ListItem', position: n + 1, url: url(x.id), name: t(x.titolo) })) });
+    grafo.push(briciole([GUIDA[0]]), { '@type': 'ItemList', name: p.titolo, itemListElement: guida.map((x, n) => ({ '@type': 'ListItem', position: n + 1, url: url(x.id), name: t(x.titolo) })) });
   }
-  const tema = [...temi, gite, famiglie].find((x) => x.id === k);
+  const tema = guida.find((x) => x.id === k);
   if (tema) {
     pagina.author = { '@id': FED };
     grafo.push(briciole(GUIDA, [t(tema.nome)]));
-    if (k !== 'famiglie') grafo.push(elenco(t(tema.titolo), tema.luoghi || luoghi.filter((x) => x.c === k), TIPI[k]));
+    if (conPosti.includes(tema)) grafo.push(elenco(t(tema.titolo), tema.luoghi || luoghi.filter((x) => x.c === k), TIPI[k]));
+    if (tema === zone) grafo.push(elenco(t(zone.titolo), zone.elenco, 'Place', (x) => x.id));
   }
   if (k === 'info') {
     pagina.mainEntity = domande.flatMap((g) => g.voci).filter((x) => !x.solo || x.solo.includes(l)).map((x) => ({ '@type': 'Question', name: t(x.d), acceptedAnswer: { '@type': 'Answer', text: senzaCodice(t(x.r)) } }));

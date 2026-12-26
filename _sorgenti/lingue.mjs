@@ -48,6 +48,8 @@ export const PAGINE = {
   nascosti: { en: 'guide/secret-spots', it: 'luoghi-segreti', de: 'guide/geheimtipps', fr: 'guide/coins-secrets', es: 'guia/rincones-secretos' },
   gite: { en: 'guide/day-trips', it: 'gite-da-alghero', de: 'guide/ausfluege', fr: 'guide/excursions', es: 'guia/excursiones' },
   famiglie: { en: 'alghero-holiday-with-children', it: 'vacanze-alghero-bambini-famiglia', de: 'alghero-urlaub-mit-kindern', fr: 'vacances-alghero-enfants-famille', es: 'vacaciones-alghero-ninos-familia' },
+  zone: { en: 'where-to-stay-in-alghero', it: 'dove-dormire-ad-alghero', de: 'alghero-wo-uebernachten', fr: 'ou-dormir-a-alghero', es: 'donde-alojarse-en-alghero' },
+  quando: { en: 'best-time-to-visit-alghero', it: 'quando-andare-ad-alghero', de: 'beste-reisezeit-alghero', fr: 'quand-partir-a-alghero', es: 'cuando-ir-a-alghero' },
   chi: { en: 'about', it: 'chi-sono', de: 'ueber-mich', fr: 'a-propos', es: 'sobre-mi' },
   info: { en: 'info', it: 'info-utili', de: 'info', fr: 'infos', es: 'info' },
   privacy: { en: 'privacy-policy', it: 'privacy-policy', de: 'datenschutz', fr: 'confidentialite', es: 'privacidad' },
