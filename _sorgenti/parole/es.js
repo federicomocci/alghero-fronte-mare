@@ -62,6 +62,12 @@ T.es = {
   nonLibera: 'No está libre todas esas noches', prossime: 'No está libre todas esas noches. Fechas cercanas:', virgolette: (x) => `«${x}» Federico`,
   insieme: 'Fronte Mare y Sopra il Mare, juntos', insiemeSotto: 'Mismo edificio, para 8 personas',
   piccole: 'Sky Suite y Sea Suite son para dos personas, así que no están en esta lista.',
+  inQuanti: (n, nomi, quante) => {
+    const q = n === 1 ? 'una persona' : `${['dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][n - 2]} personas`;
+    if (quante === 5) return `Para ${q} valen los cinco apartamentos.`;
+    if (n > 6) return `Para ${q}, quedaos con ${nomi} juntos: mismo edificio, para ocho personas.`;
+    return n > 4 ? `Para ${q}: ${nomi}. O Fronte Mare y Sopra il Mare juntos: mismo edificio, para ocho personas.` : `Para ${q}: ${nomi}.`;
+  },
   barra0: (p) => (p ? `Desde <b>${p}</b> la noche` : 'Fechas y precios'), barraVia0: 'Elegir fechas', barraVia1: 'Ver apartamentos', barraVia2: 'Solicitar', vaiCasa: 'Ver el total',
   fotoDi: (a, b) => `${a} de ${b}`,
   messaggio: (x) => `Hola, Federico:\n\nMe gustaría reservar ${x.casa} del ${x.stessoMese ? x.numero(x.da) : x.giorno(x.da) + (x.stessoAnno ? '' : ` de ${x.anno(x.da)}`)} al ${x.giorno(x.a)} de ${x.anno(x.a)} (${x.notti}), para ${x.adulti}${x.bambini ? ` y ${x.bambini}` : ''}${x.animali ? ', con una mascota' : ''}. ${x.totale ? `La web muestra un total de ${x.totale}.` : '¿Me dices el precio?'} ${x.due ? '¿Siguen libres los dos?' : '¿Sigue libre?'}\n\nGracias${x.nome ? `,\n${x.nome}` : '.'}\n\n${x.perFederico}`,

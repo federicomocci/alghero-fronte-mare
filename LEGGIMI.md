@@ -212,6 +212,10 @@ La copertina di ogni casa è `apertura` in `_sorgenti/dati.mjs`.
 
 Stanno in `mesi`, in `_sorgenti/dati.mjs`, con le fonti: il mare dal satellite davanti ad Alghero (2022-2026), l'aria dalle massime dell'aeroporto (2021-2025). Se li cambi, una prova dice quali risposte vanno riscritte.
 
+### «Quanti siete?»
+
+Nella home (`.scegli`) i numeri portano al confronto; nel confronto tolgono dall'elenco le case troppo piccole. La regola è `adatte`, in `_sorgenti/sito.js`: usa i posti letto di `_sorgenti/dati.mjs`, e oltre i sei posti propone le due di Via Lido insieme. Le frasi della risposta sono `inQuanti`, in `_sorgenti/parole/`. Il numero scelto vale anche per il calendario. Una prova controlla che con 3 restino Fronte Mare, Sopra il Mare e l'Attico, in ogni lingua.
+
 ### WhatsApp
 
 Il pulsante che resta sullo schermo apre la conversazione con un messaggio già cominciato: la casa della pagina e, se sono state scelte, date e ospiti. Si nasconde quando coprirebbe le date, il calendario o il totale, e quando nella pagina c'è già un altro pulsante WhatsApp in vista. Il numero è `sito.wa` in `_sorgenti/dati.mjs`.

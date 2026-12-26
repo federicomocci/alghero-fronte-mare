@@ -139,7 +139,8 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .frase-grande{max-width: 15.5em;font: 700 clamp(37px,5.6vw,104px)/1.1 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
 .frase-grande a{text-decoration-thickness: .06em;text-underline-offset: .12em}
 .frase .guida{margin-top: clamp(28px,3.2vw,52px)}
-.case-grandi > .testo{padding-bottom: clamp(30px,3.4vw,56px)}
+.case-grandi > .testo{display: flex;flex-wrap: wrap;justify-content: space-between;align-items: baseline;gap: 6px var(--gap);padding-bottom: clamp(30px,3.4vw,56px)}
+.case-grandi > .testo a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 700}
 .grandi{display: grid;grid-template-columns: 1fr 1fr;gap: 8px}
 .grandi li{min-width: 0}
 .grandi .intera{grid-column: 1 / -1}
@@ -155,8 +156,25 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .grande:focus-visible{outline-color: #fff;outline-offset: -8px}
 .quattro .grande{height: 36vw}
 .quattro h3{font-size: clamp(34px,3.4vw,62px)}
-.dopo-foto{padding-top: clamp(34px,3.6vw,60px);align-items: center}
-.dopo-foto .azioni{margin: 0}
+.quanti :is(h2,h3){font-size: clamp(30px,2.6vw,44px);line-height: 1.15;letter-spacing: -.012em}
+.numeri{display: grid;grid-template-columns: repeat(8,minmax(0,1fr));gap: 10px;max-width: 760px;margin-top: 22px}
+.numeri :is(a,button){display: grid;place-items: center;width: 100%;aspect-ratio: 1;border-radius: 999px;background: var(--rilievo);font-size: clamp(22px,1.75vw,28px);line-height: 1;font-weight: 700;text-decoration: none;transition: background-color .2s,color .2s}
+.numeri :is(a,button):hover{background: #cfe3e7}
+.numeri :is(a,button):is([aria-pressed='true'],[aria-current]){background: var(--notte);color: #fff}
+.quanti-esito{max-width: 36em;min-height: 3.2em;margin-top: 20px}
+.quanti-esito .testuale{display: block}
+.apertura .a-fianco{margin-top: clamp(24px,2.4vw,42px)}
+.apertura .a-fianco .guida{margin-top: 0}
+.scegli{--rilievo: var(--acqua);margin-top: 8px;padding-block: clamp(72px,8.4vw,150px);background: var(--notte);color: #fff}
+.scegli + .lido{margin-top: 8px}
+.scegli h2{font-size: clamp(50px,5.4vw,104px);line-height: 1;letter-spacing: -.024em}
+.scegli .guida{margin-top: clamp(20px,2vw,34px)}
+.scegli .quanti{align-self: end}
+.scegli :is(.numeri a,.btn){color: var(--notte)}
+.scegli .btn{background: var(--sabbia)}
+.scegli :is(.numeri a,.btn):hover{background: #fff}
+.scegli .numeri a[aria-current]{background: #fff;color: var(--notte);box-shadow: 0 0 0 4px var(--notte),0 0 0 8px #fff}
+.scegli :focus-visible{outline-color: #fff}
 .lido{margin-top: var(--sez)}
 .tre + .lido{margin-top: 0}
 .lido-foto{position: relative;height: min(94vh,62vw);overflow: hidden;background: #8fb3cf}
@@ -303,7 +321,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .altre > .testo{align-items: center;padding-bottom: clamp(30px,3.4vw,56px)}
 .altre .azioni{margin: 0}
 .confronto{padding-top: clamp(44px,4.6vw,84px)}
-.confronto ul{display: grid;grid-template-columns: repeat(5,minmax(0,1fr));grid-template-rows: auto repeat(9,auto);column-gap: 8px}
+.confronto ul{display: grid;grid-template-columns: repeat(var(--quante,5),minmax(0,1fr));grid-template-rows: auto repeat(9,auto);column-gap: 8px}
 .confronto li{display: grid;grid-row: 1 / -1;grid-template-rows: subgrid;min-width: 0}
 .confronto .grande{height: min(74vh,34.3vw)}
 .confronto .velo{--sopra: 80px;padding-inline: clamp(16px,1.7vw,32px);padding-bottom: 22px}
@@ -313,7 +331,17 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .confronto dl{display: grid;grid-row: 2 / -1;grid-template-rows: subgrid;padding: 26px clamp(16px,1.7vw,32px) 0;font-size: 18px;line-height: 1.45}
 .confronto dl > div{padding-top: 20px}
 .confronto dt{font-weight: 700;white-space: nowrap}
-.confronto li:not(:first-child) dt{opacity: 0}
+.confronto li:not([hidden]) ~ li dt{opacity: 0}
+@media (min-width: 1100px) {
+.confronto .poche h2{font-size: clamp(34px,3.4vw,64px)}
+.confronto .poche .da{font-size: clamp(19px,1.5vw,24px)}
+.confronto .poche .velo,.confronto .poche dl{padding-inline: clamp(20px,2.2vw,42px)}
+.confronto .una-sola{display: block}
+.confronto .una-sola li{grid-template-columns: minmax(0,1fr) minmax(0,1fr);grid-template-rows: none;align-items: center}
+.confronto .una-sola .grande{height: min(86vh,48vw)}
+.confronto .una-sola dl{display: block;grid-row: auto;padding: 20px var(--m) 20px var(--gap);font-size: 20px}
+.confronto .una-sola dl > div{display: grid;grid-template-columns: minmax(0,4fr) minmax(0,7fr);gap: 16px;padding-block: 8px}
+}
 .gruppo{padding-bottom: clamp(72px,7.6vw,128px)}
 .gruppo > h2{font-size: clamp(33px,3.2vw,56px)}
 .gruppo .apribili{margin-top: -8px}
@@ -556,6 +584,8 @@ html.fermo{overflow: hidden}
 .pr-dx{margin-top: 56px}
 .pr-tutte .pr-dx{grid-column: 1;grid-row: auto;order: 3}
 .pr-lista{margin-top: 56px}
+.numeri{grid-template-columns: repeat(4,minmax(0,1fr));max-width: 480px}
+.numeri :is(a,button){aspect-ratio: auto;height: 62px;font-size: 23px}
 .confronto ul{display: block}
 .confronto li{grid-template-columns: minmax(0,1fr) minmax(0,1fr);grid-template-rows: none;align-items: center}
 .confronto li + li{margin-top: 8px}
@@ -565,7 +595,7 @@ html.fermo{overflow: hidden}
 .confronto dl{display: block;grid-row: auto;padding: 20px var(--m)}
 .confronto dl > div{display: grid;grid-template-columns: minmax(0,4fr) minmax(0,6fr);gap: 16px;padding-block: 7px}
 .confronto dt{white-space: normal}
-.confronto li:not(:first-child) dt{opacity: 1}
+.confronto li:not([hidden]) ~ li dt{opacity: 1}
 }
 @media (max-width: 899px) {
 .a-fianco,.casa-testa,.federico{grid-template-columns: minmax(0,1fr)}
@@ -623,6 +653,9 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,540px
 .eroe-chiara picture{top: 30%;height: 70%}
 .eroe-chiara img{object-position: 50% 100%}
 .apertura{padding-top: calc(var(--testa) + 62px)}
+.quanti-esito{min-height: 4.8em}
+.apertura .a-fianco{row-gap: 38px}
+.scegli .quanti{margin-top: 14px}
 .grandi{grid-template-columns: minmax(0,1fr)}
 .grandi li .grande{height: auto;aspect-ratio: 4 / 5}
 .grandi :is(h2,h3){font-size: 46px}
@@ -742,11 +775,12 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 <section class="eroe" aria-label="Alghero Fronte Mare"><picture><source media="(orientation:portrait)" srcset="/foto/eroe-tel-560.webp?v=2cdd6f 560w, /foto/eroe-tel-840.webp?v=941659 840w, /foto/eroe-tel-1120.webp?v=0316ae 1120w" sizes="100vw" width="560" height="1067"><img src="/foto/eroe-pc-1126.webp?v=68ebd0" srcset="/foto/eroe-pc-1126.webp?v=68ebd0 1126w, /foto/eroe-pc-2026.webp?v=9e7d06 2027w" sizes="100vw" width="1126" height="640" fetchpriority="high" alt="Das Meer von Alghero durch die offene Terrassentür von Fronte Mare, am Horizont der rote Leuchtturm"></picture>
 <div class="eroe-testo"><h1>Aufwachen mit Blick aufs Meer. <span class="eroe-sotto">Fünf Ferienwohnungen am Meer in Alghero, Sardinien</span></h1>
 <p class="azioni"><button type="button" class="btn" data-apri>Wann kommen Sie?</button><a class="tondo" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a></p></div></section>
-<section class="testo frase"><p class="frase-grande">Zehn Meter bis zum Sand. Der Kaffee auf der Terrasse. Und für alles andere ist <a href="/de/ueber-mich">Federico</a> da, hier zu Hause.</p>
+<section class="testo frase"><p class="frase-grande">Zehn Meter bis zum Sand. Der Kaffee auf der Terrasse. Und für alles andere ist <a href="/de/ueber-mich">Federico</a> da, in Alghero zu Hause.</p>
 <p class="guida">Die zehn Meter gelten für <a href="/de/lido-113-fronte-mare">Fronte Mare</a> und <a href="/de/lido-113-loft">Sopra il Mare</a> in der Via Lido 113. <a href="/de/orti-36-sky-suite">Sky Suite</a>, <a href="/de/orti-36-sea-suite">Sea Suite</a> und <a href="/de/attico-vista-mare">Attico Vista Mare</a> blicken über die Dächer der Stadt auf dasselbe Meer. Zu allen fünf gehören eine Terrasse und eine komplette Küche.</p></section>
-<section class="case-grandi" aria-labelledby="case"><div class="testo"><h2 id="case">Fünf Terrassen, ein Horizont</h2></div>
-<ul class="grandi"><li class="intera"><a class="grande" href="/de/lido-113-fronte-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/fronte-mare-560.webp?v=9895d7 560w, /foto/grandi/fronte-mare-854.webp?v=9b2a7a 854w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="100vw" width="1600" height="1067" alt="Fronte Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Fronte Mare</h3><span class="grande-riga">Im zweiten Stock, direkt über dem Sand.</span><span class="da" data-da="fronte">Ab <b>194 €</b> pro Nacht</span></div></a></li><li class="intera"><a class="grande" href="/de/lido-113-loft"><picture><source media="(max-width:719px)" srcset="/foto/grandi/loft-560.webp?v=268e1e 560w, /foto/grandi/loft-854.webp?v=54e642 854w" sizes="100vw" width="854" height="1067"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af 800w, /foto/loft/terrazza-vista-mare-1600.webp?v=efceac 1600w" sizes="100vw" width="1600" height="1067" alt="Sopra il Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sopra il Mare</h3><span class="grande-riga">Einen Stock höher öffnet sich die ganze Bucht.</span><span class="da" data-da="sopra">Ab <b>167 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sky-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sky-suite-560.webp?v=324891 560w, /foto/grandi/sky-suite-854.webp?v=19d3fe 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c 800w, /foto/sky-suite/hero-terrazza-1600.webp?v=a2bcc3 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sky Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sky Suite</h3><span class="grande-riga">Im vierten Stock, über dem Yachthafen.</span><span class="da" data-da="sky">Ab <b>99 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sea-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sea-suite-560.webp?v=b745c5 560w, /foto/grandi/sea-suite-854.webp?v=45dd7e 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b 800w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=d3760f 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sea Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sea Suite</h3><span class="grande-riga">Im dritten Stock, das Meer zwischen den Palmen.</span><span class="da" data-da="sea">Ab <b>86 €</b> pro Nacht</span></div></a></li><li class="intera"><a class="grande" href="/de/attico-vista-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/attico-560.webp?v=ac9701 560w, /foto/grandi/attico-854.webp?v=c4d170 854w" sizes="100vw" width="854" height="1067"><img src="/foto/attico/terrazza-lettini-800.webp?v=62fb7c" srcset="/foto/attico/terrazza-lettini-800.webp?v=62fb7c 800w, /foto/attico/terrazza-lettini-1600.webp?v=c56715 1600w" sizes="100vw" width="1600" height="1067" alt="Attico Vista Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Attico Vista Mare</h3><span class="grande-riga">Im sechsten Stock, mit einer Terrasse, so groß wie eine Wohnung.</span><span class="da" data-da="attico">Ab <b>194 €</b> pro Nacht</span></div></a></li></ul>
-<div class="testo a-fianco dopo-foto"><p class="guida">Vor jedem Tisch liegt dasselbe Meer. Sie wählen, aus welcher Höhe Sie es sehen und zu wievielt Sie kommen.</p><p class="azioni"><a class="btn btn-2" href="/de/ferienwohnung-alghero-am-meer">Wohnungen vergleichen</a></p></div></section>
+<section class="case-grandi" aria-labelledby="case"><div class="testo"><h2 id="case">Fünf Terrassen, ein Horizont</h2><p><a href="/de/ferienwohnung-alghero-am-meer">Wohnungen vergleichen</a></p></div>
+<ul class="grandi"><li class="intera"><a class="grande" href="/de/lido-113-fronte-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/fronte-mare-560.webp?v=9895d7 560w, /foto/grandi/fronte-mare-854.webp?v=9b2a7a 854w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="100vw" width="1600" height="1067" alt="Fronte Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Fronte Mare</h3><span class="grande-riga">Im zweiten Stock, direkt über dem Sand.</span><span class="da" data-da="fronte">Ab <b>194 €</b> pro Nacht</span></div></a></li><li class="intera"><a class="grande" href="/de/lido-113-loft"><picture><source media="(max-width:719px)" srcset="/foto/grandi/loft-560.webp?v=268e1e 560w, /foto/grandi/loft-854.webp?v=54e642 854w" sizes="100vw" width="854" height="1067"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af 800w, /foto/loft/terrazza-vista-mare-1600.webp?v=efceac 1600w" sizes="100vw" width="1600" height="1067" alt="Sopra il Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sopra il Mare</h3><span class="grande-riga">Einen Stock höher öffnet sich die ganze Bucht.</span><span class="da" data-da="sopra">Ab <b>167 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sky-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sky-suite-560.webp?v=324891 560w, /foto/grandi/sky-suite-854.webp?v=19d3fe 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c 800w, /foto/sky-suite/hero-terrazza-1600.webp?v=a2bcc3 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sky Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sky Suite</h3><span class="grande-riga">Im vierten Stock, über dem Yachthafen.</span><span class="da" data-da="sky">Ab <b>99 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sea-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sea-suite-560.webp?v=b745c5 560w, /foto/grandi/sea-suite-854.webp?v=45dd7e 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b 800w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=d3760f 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sea Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sea Suite</h3><span class="grande-riga">Im dritten Stock, das Meer zwischen den Palmen.</span><span class="da" data-da="sea">Ab <b>86 €</b> pro Nacht</span></div></a></li><li class="intera"><a class="grande" href="/de/attico-vista-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/attico-560.webp?v=ac9701 560w, /foto/grandi/attico-854.webp?v=c4d170 854w" sizes="100vw" width="854" height="1067"><img src="/foto/attico/terrazza-lettini-800.webp?v=62fb7c" srcset="/foto/attico/terrazza-lettini-800.webp?v=62fb7c 800w, /foto/attico/terrazza-lettini-1600.webp?v=c56715 1600w" sizes="100vw" width="1600" height="1067" alt="Attico Vista Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Attico Vista Mare</h3><span class="grande-riga">Im sechsten Stock, mit einer Terrasse, so groß wie eine Wohnung.</span><span class="da" data-da="attico">Ab <b>194 €</b> pro Nacht</span></div></a></li></ul></section>
+<section class="scegli" aria-labelledby="quale"><div class="testo a-fianco"><div><h2 id="quale">Welche Wohnung passt zu Ihnen?</h2><p class="guida">Vor jedem Tisch liegt dasselbe Meer. Sie wählen, aus welcher Höhe Sie es sehen und zu wievielt Sie kommen.</p></div>
+<div class="quanti"><h3 id="quanti">Wie viele Personen?</h3><ul class="numeri" aria-labelledby="quanti"><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="1" aria-label="1 Person">1</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="2" aria-label="2 Personen">2</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="3" aria-label="3 Personen">3</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="4" aria-label="4 Personen">4</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="5" aria-label="5 Personen">5</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="6" aria-label="6 Personen">6</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="7" aria-label="7 Personen">7</a></li><li><a href="/de/ferienwohnung-alghero-am-meer" data-per="8" aria-label="8 Personen">8</a></li></ul><p class="azioni"><a class="btn" href="/de/ferienwohnung-alghero-am-meer">Wohnungen vergleichen</a></p></div></div></section>
 <section class="lido"><div class="lido-foto"><picture><source media="(max-width:719px)" srcset="/foto/grandi/lido-560.webp?v=61485f 560w, /foto/grandi/lido-854.webp?v=70e2c1 854w" sizes="100vw" width="854" height="1066"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="100vw" width="1600" height="1067" alt="Der Lido-Strand und die Bucht von Alghero von oben" loading="lazy" decoding="async"></picture><div class="velo"><h2>Alghero-Tipps von einem, der hier lebt</h2><p class="guida">Die 36 Orte, an denen Federico isst, badet und der Sonne beim Untergehen zusieht. Keine Touristenfallen. <a href="/de/guide">Zum Reiseführer</a></p></div></div>
 <div class="testo tre"><div><h3>Porto Ferro</h3><p>Mein Lieblingsstrand. Groß, wild, golden, oft windig, mit Surfern. Hier ist sogar mitten im August Platz.</p></div><div><h3>Trattoria Lo Romanì</h3><p>Mein Lieblingsrestaurant. Echte sardische Küche, großzügige Portionen, immer dieselbe Qualität.</p></div><div><h3>Ein Tag auf dem Boot</h3><p>Wahrscheinlich das Schönste, was Sie hier machen können: Grotten, kleine Buchten, Badestopps. Wenn es geht, nehmen Sie den ganzen Tag.</p></div></div>
 <ul class="temi-riga"><li><a href="/de/guide/straende">Strände</a></li><li><a href="/de/guide/restaurants">Restaurants</a></li><li><a href="/de/guide/bars-aperitivo">Aperitivo</a></li><li><a href="/de/guide/eis">Eis</a></li><li><a href="/de/guide/erlebnisse">Unternehmungen</a></li><li><a href="/de/guide/geheimtipps">Ruhige Ecken</a></li><li><a href="/de/guide/ausfluege">Ausflüge</a></li><li><a href="/de/alghero-urlaub-mit-kindern">Mit Kindern</a></li></ul></section>
@@ -780,6 +814,6 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Auswahl löschen</button><a class="btn" href="/de/buchen" data-vedi>Freie Wohnungen zeigen</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Fotos"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Schließen</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Voriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-de.js?v=cb888bc714" defer></script>
+<script src="/script/sito-de.js?v=d98b844a5e" defer></script>
 </body>
 </html>

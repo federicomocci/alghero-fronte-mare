@@ -62,6 +62,12 @@ T.it = {
   nonLibera: 'Non è libera tutte queste notti', prossime: 'Non è libera tutte queste notti. Date vicine:', virgolette: (x) => `«${x}» Federico`,
   insieme: 'Fronte Mare e Sopra il Mare insieme', insiemeSotto: 'Stesso palazzo, 8 posti letto',
   piccole: 'Sky Suite e Sea Suite hanno due posti letto, quindi non sono in questo elenco.',
+  inQuanti: (n, nomi, quante) => {
+    const q = ['una persona', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto'][n - 1];
+    if (quante === 5) return `${n === 1 ? 'Per' : 'In'} ${q} vanno bene tutte e cinque.`;
+    if (n > 6) return `In ${q} prendete insieme ${nomi}: stesso palazzo, otto posti letto.`;
+    return n > 4 ? `In ${q} va bene ${nomi}. Oppure Fronte Mare e Sopra il Mare insieme: stesso palazzo, otto posti letto.` : `In ${q} vanno bene ${nomi}.`;
+  },
   barra0: (p) => (p ? `Da <b>${p}</b> a notte` : 'Date e prezzi'), barraVia0: 'Scegli le date', barraVia1: 'Vedi le case', barraVia2: 'Richiedi', vaiCasa: 'Vedi il totale',
   fotoDi: (a, b) => `${a} di ${b}`,
   messaggio: (x) => {

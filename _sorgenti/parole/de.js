@@ -62,6 +62,12 @@ T.de = {
   nonLibera: 'Nicht in allen diesen Nächten frei', prossime: 'Nicht in allen diesen Nächten frei. Freie Termine davor oder danach:', virgolette: (x) => `„${x}“ Federico`,
   insieme: 'Fronte Mare und Sopra il Mare zusammen', insiemeSotto: 'Im selben Haus, für 8 Personen',
   piccole: 'Sky Suite und Sea Suite sind für zwei Personen, deshalb fehlen sie in dieser Liste.',
+  inQuanti: (n, nomi, quante) => {
+    const q = n === 1 ? 'eine Person' : `${['zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht'][n - 2]} Personen`;
+    if (quante === 5) return `Für ${q} passen alle fünf Wohnungen.`;
+    if (n > 6) return `Für ${q} nehmen Sie ${nomi} zusammen: im selben Haus, mit Platz für acht.`;
+    return n > 4 ? `Für ${q} passt ${nomi}. Oder Fronte Mare und Sopra il Mare zusammen: im selben Haus, mit Platz für acht.` : `Für ${q} passen ${nomi}.`;
+  },
   barra0: (p) => (p ? `Ab <b>${p}</b> pro Nacht` : 'Termine und Preise'), barraVia0: 'Datum wählen', barraVia1: 'Wohnungen zeigen', barraVia2: 'Anfragen', vaiCasa: 'Gesamtpreis zeigen',
   fotoDi: (a, b) => `${a} von ${b}`,
   messaggio: (x) => `Hallo Federico,\n\nich möchte ${x.casa} vom ${x.stessoMese ? `${x.numero(x.da)}.` : x.giorno(x.da) + (x.stessoAnno ? '' : ` ${x.anno(x.da)}`)} bis ${x.giorno(x.a)} ${x.anno(x.a)} buchen (${x.notti}), für ${x.adulti}${x.bambini ? ` und ${x.bambini}` : ''}${x.animali ? ', mit einem Haustier' : ''}. ${x.totale ? `Die Website zeigt einen Gesamtpreis von ${x.totale}.` : 'Können Sie mir den Preis nennen?'} ${x.due ? 'Sind beide noch frei?' : 'Ist die Wohnung noch frei?'}\n\nVielen Dank${x.nome ? `\n${x.nome}` : '!'}\n\n${x.perFederico}`,

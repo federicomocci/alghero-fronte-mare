@@ -159,6 +159,12 @@ dorme: (n) => `Sleeps ${n}`, media: (p) => `about ${p} a night`, scegli: 'Choose
 nonLibera: 'Not free on all these nights', prossime: 'Not free on all these nights. Nearest dates:', virgolette: (x) => `“${x}” Federico`,
 insieme: 'Fronte Mare and Sopra il Mare, together', insiemeSotto: 'Same building, sleeps 8',
 piccole: 'Sky Suite and Sea Suite sleep two, so they aren’t in this list.',
+inQuanti: (n, nomi, quante) => {
+const q = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n - 1];
+if (quante === 5) return `All five homes have room for ${q}.`;
+if (n > 6) return `For ${q}, take ${nomi} together: same building, and they sleep eight.`;
+return n > 4 ? `${nomi} has room for ${q}. Or take Fronte Mare and Sopra il Mare together: same building, and they sleep eight.` : `${nomi} have room for ${q}.`;
+},
 barra0: (p) => (p ? `From <b>${p}</b> a night` : 'Dates and prices'), barraVia0: 'Choose dates', barraVia1: 'See the homes', barraVia2: 'Request', vaiCasa: 'See the total',
 fotoDi: (a, b) => `${a} of ${b}`,
 messaggio: (x) => `Hi Federico,\n\nI’d like to book ${x.casa} from ${x.giorno(x.da)}${x.stessoAnno ? '' : `, ${x.anno(x.da)}`} to ${x.giorno(x.a)}, ${x.anno(x.a)} (${x.notti}), for ${x.adulti}${x.bambini ? ` and ${x.bambini}` : ''}${x.animali ? ', with a pet' : ''}. ${x.totale ? `The website shows a total of ${x.totale}.` : 'Could you tell me the price?'} ${x.due ? 'Are they both still free?' : 'Is it still free?'}\n\nThank you${x.nome ? `,\n${x.nome}` : '!'}`,
@@ -195,7 +201,7 @@ const paese = (p || '').toUpperCase();
 if (paese && !(paese === 'US' && !inAmerica)) return VALUTE[paese] || '';
 return VALUTE_LINGUA[l] || VALUTE_ZONA[ZONA.replace('Europe/', '')] || '';
 };
-const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, animali: false, nome: '', valuta: valutaDiCasa(), chieste: [] };
+const S = { da: null, a: null, casa: null, adulti: 2, bambini: 0, detto: false, animali: false, nome: '', valuta: valutaDiCasa(), chieste: [] };
 const M = { email: '', telefono: '', testo: '' };
 const persone = () => S.adulti + S.bambini;
 const CHIAVE = 'afm-soggiorno';
@@ -208,6 +214,7 @@ const da = data(v.da), a = data(v.a);
 if (da !== null && da >= oggi) { S.da = da; S.a = a !== null && a - da >= MIN ? a : null; }
 S.adulti = numero(v.adulti, 1, 8, S.adulti);
 S.bambini = numero(v.bambini, 0, 8 - S.adulti, S.bambini);
+if (v.detto === true) S.detto = true;
 if (v.casa === 'due' || casaDi[v.casa]) S.casa = v.casa;
 if (typeof v.animali === 'boolean') S.animali = v.animali;
 if (typeof v.nome === 'string') S.nome = v.nome.slice(0, 60);
@@ -226,7 +233,7 @@ try { riprendi(JSON.parse(localStorage.getItem(CHIAVE) || 'null')); } catch { /*
 if (!art) {
 const q = new URLSearchParams(location.search);
 if (q.get('arrivo') || q.get('ospiti')) {
-riprendi({ da: q.get('arrivo'), a: q.get('partenza'), adulti: q.get('ospiti') && +q.get('ospiti') !== persone() ? q.get('ospiti') : S.adulti, bambini: q.get('ospiti') && +q.get('ospiti') !== persone() ? 0 : S.bambini, casa: q.get('casa') });
+riprendi({ da: q.get('arrivo'), a: q.get('partenza'), adulti: q.get('ospiti') && +q.get('ospiti') !== persone() ? q.get('ospiti') : S.adulti, bambini: q.get('ospiti') && +q.get('ospiti') !== persone() ? 0 : S.bambini, detto: Boolean(q.get('ospiti')), casa: q.get('casa') });
 salva(); // chi apre un link ricevuto ritrova le date anche nelle altre pagine
 }
 }
@@ -701,7 +708,7 @@ istanze.push(I);
 return I;
 }
 const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
-function ridisegna() { arretrato = false; istanze.forEach((i) => i.disegna()); contaOspiti(); barra(); saluti(); }
+function ridisegna() { arretrato = false; istanze.forEach((i) => i.disegna()); contaOspiti(); confronta(); barra(); saluti(); }
 function cambiato() { salva(); ridisegna(); }
 let dito = 0;
 let arretrato = false;
@@ -715,6 +722,41 @@ $$('[data-n="ospiti"]').forEach((x) => { x.textContent = persone(); });
 $$('[data-meno="ospiti"]').forEach((b) => { b.disabled = persone() <= 1; });
 $$('[data-piu="ospiti"]').forEach((b) => { b.disabled = persone() >= 8; });
 }
+const adatte = (p) => { const v = CASE.filter((c) => c.posti >= p).map((c) => c.id); return v.length ? v : DUE.case; };
+function confronta() {
+const p = persone();
+$$('.numeri [data-per]').forEach((b) => {
+const scelto = S.detto && +b.dataset.per === p;
+if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', scelto);
+else if (scelto) b.setAttribute('aria-current', 'true');
+else b.removeAttribute('aria-current');
+});
+$$('[data-confronto]').forEach((elenco) => {
+const l = linguaDi(elenco);
+const v = S.detto ? adatte(p) : CASE.map((c) => c.id);
+const poche = v.length < 4;
+elenco.style.setProperty('--quante', v.length);
+elenco.classList.toggle('poche', poche);
+elenco.classList.toggle('una-sola', v.length === 1);
+$$('[data-di]', elenco).forEach((c) => { c.hidden = !v.includes(c.dataset.di); });
+const media = poche ? 'all' : '(max-width:1099px)';
+$$('source', elenco).forEach((s) => { if (s.media !== media) s.media = media; });
+const esito = $$('[data-esito]').find((x) => linguaDi(x) === l);
+if (!esito.dataset.prima) esito.dataset.prima = esito.textContent;
+const nomi = v.map((c) => casaDi[c].nome.replace(/ /g, '\u00a0')); // un nome non si spezza fra due righe
+const testo = S.detto ? T[l].inQuanti(p, nomi.slice(0, -1).join(', ') + (nomi.length > 1 ? T[l].e : '') + nomi[nomi.length - 1], v.length) : esito.dataset.prima;
+if (esito.textContent !== testo) esito.textContent = testo; // chi ascolta la pagina lo sente solo quando cambia
+esito.nextElementSibling.hidden = v.length === CASE.length;
+});
+}
+function risposto() {
+if (!art) {
+const q = new URLSearchParams(location.search);
+if (S.detto) q.set('ospiti', persone()); else q.delete('ospiti');
+history.replaceState(null, '', location.pathname + (`${q}` ? `?${q}` : '') + location.hash);
+}
+if (!calmo()) $$('[data-confronto] [data-di]:not([hidden])').forEach((c) => { if (c.animate) c.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); });
+}
 function barra() {
 $$('[data-barra]').forEach((b) => {
 if (!b.parentElement.offsetParent && !b.parentElement.offsetHeight) return;
@@ -726,7 +768,7 @@ const via = $('[data-barra-via]', b);
 const c = qui && qui.casa;
 let testo;
 if (S.da !== null && S.a !== null) { const k = o && contoDi(o); testo = `<b>${quando(l)}</b>${k && k.totale !== null ? `<br>${euro(k.totale, l)}` : ''}`; } else {
-const v = CASE.filter((x) => !c || x.id === c).flatMap((x) => (cal[x.id] ? Object.values(minimiPerMese(cal[x.id])) : []));
+const v = CASE.filter((x) => (c ? x.id === c : !S.detto || x.posti >= persone())).flatMap((x) => (cal[x.id] ? Object.values(minimiPerMese(cal[x.id])) : []));
 testo = t.barra0(v.length ? euro(Math.min(...v), l) : '');
 }
 $('[data-barra-testo]', b).innerHTML = testo;
@@ -978,7 +1020,15 @@ if (d.chiudi !== undefined) { x.closest('dialog').close(); return; }
 if (d.vedi !== undefined) { x.closest('dialog').close(); return; }
 if (x.matches('.apri-foto')) { apriFoto(x); return; }
 if (d.lentePasso) { x.closest('dialog').vai(+d.lentePasso); return; }
-if (d.per) { S.adulti = +d.per; S.bambini = 0; cambiato(); return; } // «siete in otto?»: il calendario si apre già per otto
+if (d.per || d.rivedi !== undefined) { // «quanti siete?» e «siete in otto?»: anche il calendario poi si apre già per quel numero
+S.detto = Boolean(d.per);
+S.adulti = +d.per || 2;
+S.bambini = 0;
+cambiato();
+if (x.tagName === 'BUTTON') risposto();
+if (!d.per) $('.numeri button', x.closest('.quanti')).focus({ preventScroll: true }); // il pulsante appena toccato è sparito
+return;
+}
 if (d.mese) {
 if (art) meseVoluto = +d.mese;
 else try { sessionStorage.setItem(RICORDA, d.mese); } catch { /* niente */ }
@@ -990,6 +1040,7 @@ const q = d.piu ? 1 : -1;
 if (k === 'ospiti') { if (q < 0 && S.adulti === 1) S.bambini--; else S.adulti += q; } else S[k] += q;
 S.adulti = Math.max(1, S.adulti);
 S.bambini = Math.max(0, S.bambini);
+S.detto = true;
 cambiato();
 return;
 }

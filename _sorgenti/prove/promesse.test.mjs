@@ -13,7 +13,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { case_, domande, famiglie, mesi, parcheggi, regolePrezzo, sito } from '../dati.mjs';
 import { aIso, daIso, giorno, ultimoRimborso } from '../calcoli.mjs';
-import { LINGUE, MESI, NASCOSTE, PAGINE, fileDi } from '../lingue.mjs';
+import { LINGUE, MESI, NASCOSTE, PAGINE, fileDi, percorso } from '../lingue.mjs';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, '../..');
@@ -144,6 +144,37 @@ test('calendario e modulo hanno tutte le parole, in ogni lingua', () => {
     // prima la casa arrivata a Federico, poi l'altra: scambiate direbbero il contrario
     for (const x of [meta, presa]) assert.match(x, /Uno.*Due/, l);
   }
+});
+
+test('nel confronto si dice quanti si è, e restano solo le case con posto per tutti', () => {
+  // la regola è quella vera, presa dallo script del sito
+  const adatte = new Function('CASE', 'DUE', `${leggi('_sorgenti/sito.js').match(/^const adatte = .*$/m)[0]} return adatte;`)(case_, { case: ['fronte', 'sopra'] });
+  const tutte = case_.map((c) => c.id);
+  const grandi = tutte.filter((c) => !['sky', 'sea'].includes(c));
+  const ospiti = [1, 2, 3, 4, 5, 6, 7, 8];
+  assert.deepEqual(ospiti.map(adatte), [tutte, tutte, grandi, grandi, ['attico'], ['attico'], ['fronte', 'sopra'], ['fronte', 'sopra']]);
+  const T = {};
+  for (const l of LINGUE) {
+    const confronto = leggi(fileDi('case', l));
+    assert.deepEqual([...confronto.matchAll(/<button type="button" data-per="(\d)" aria-pressed="false" aria-label="[^"]*\1/g)].map((m) => +m[1]), ospiti, l);
+    assert.deepEqual([...confronto.matchAll(/<li data-di="(\w+)"/g)].map((m) => m[1]), tutte, l);
+    // nella home gli stessi numeri portano al confronto della stessa lingua
+    assert.deepEqual([...leggi(fileDi('home', l)).matchAll(/<a href="([^"]+)" data-per="(\d)"/g)].map((m) => `${m[1]} ${m[2]}`), ospiti.map((n) => `${percorso('case', l)} ${n}`), l);
+    new Function('T', 'D', leggi(`_sorgenti/parole/${l}.js`))(T, { regole: regolePrezzo });
+    const frasi = ospiti.map((n) => { const v = adatte(n).map((c) => case_.find((x) => x.id === c).nome); const f = T[l].inQuanti(n, v.join(T[l].e), v.length); if (n > 2) for (const x of v) assert.ok(f.includes(x), `${l} ${n}: manca ${x}`); return f; });
+    assert.equal(new Set(frasi).size, 8, l);
+    for (const f of frasi) assert.doesNotMatch(f, /undefined|Sky|Sea Suite/, l);
+    // oltre i quattro posti si dice sempre che le due di Via Lido si prendono insieme
+    for (const f of frasi.slice(4)) assert.match(f, /Fronte Mare.*Sopra il Mare/, l);
+  }
+});
+
+test('la frase grande della home: a dieci metri dalla sabbia, e Federico vive ad Alghero, non nelle case', () => {
+  for (const l of LINGUE) {
+    const frase = leggi(fileDi('home', l)).match(/<p class="frase-grande">([\s\S]*?)<\/p>/)[1];
+    assert.match(frase, />Federico<\/a>[^<]*Alghero[^<]*\.$/, l);
+  }
+  assert.match(leggi(fileDi('home', 'it')), />A dieci metri dalla sabbia\. Il caffè in terrazza\. E per tutto il resto c’è <a [^>]*>Federico<\/a>, che vive qui ad Alghero\.</);
 });
 
 test('la privacy racconta il modulo e la caparra come sono', () => {

@@ -6,7 +6,13 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 26 Dicembre 2026
 
-### Lo stile caldo, su tutte le pagine (ramo di prova `claude/stile-caldo`)
+### Quale casa, in quanti siete
+- Nella home, dopo le cinque foto, una fascia scura chiede «Quanti siete?»: ogni numero apre il confronto con le case già scelte. C'è un collegamento anche accanto al titolo «Cinque terrazze, un orizzonte»
+- Nel confronto si tocca un numero e restano solo le case con posto per tutti: con 3, Sky e Sea spariscono. Da cinque in su dice anche che Fronte Mare e Sopra il Mare si possono prendere insieme
+- Il numero arriva fino al calendario e finisce nell'indirizzo (`?ospiti=3`), così il link si può mandare
+- La frase grande della home dice «A dieci metri dalla sabbia», e che Federico vive ad Alghero: prima sembrava che vivesse nelle case
+
+### Lo stile caldo, su tutte le pagine
 - Titoli in Fraunces 700, testi e pulsanti in Figtree 500 e 700, ospitati nel sito. Corpo 18px al telefono, niente sotto 16px
 - Tre colori: blu notte, sabbia, acqua chiara. Via le righe, i riquadri e la linea che attraversava il nome
 - Foto grandi da bordo a bordo, con il titolo sopra. La home apre con «Svegliati davanti al mare.» e il pulsante «Quando vieni?»; ogni casa è una foto grande, tutta da toccare

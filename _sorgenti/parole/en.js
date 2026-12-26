@@ -62,6 +62,12 @@ T.en = {
   nonLibera: 'Not free on all these nights', prossime: 'Not free on all these nights. Nearest dates:', virgolette: (x) => `“${x}” Federico`,
   insieme: 'Fronte Mare and Sopra il Mare, together', insiemeSotto: 'Same building, sleeps 8',
   piccole: 'Sky Suite and Sea Suite sleep two, so they aren’t in this list.',
+  inQuanti: (n, nomi, quante) => {
+    const q = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n - 1];
+    if (quante === 5) return `All five homes have room for ${q}.`;
+    if (n > 6) return `For ${q}, take ${nomi} together: same building, and they sleep eight.`;
+    return n > 4 ? `${nomi} has room for ${q}. Or take Fronte Mare and Sopra il Mare together: same building, and they sleep eight.` : `${nomi} have room for ${q}.`;
+  },
   barra0: (p) => (p ? `From <b>${p}</b> a night` : 'Dates and prices'), barraVia0: 'Choose dates', barraVia1: 'See the homes', barraVia2: 'Request', vaiCasa: 'See the total',
   fotoDi: (a, b) => `${a} of ${b}`,
   messaggio: (x) => `Hi Federico,\n\nI’d like to book ${x.casa} from ${x.giorno(x.da)}${x.stessoAnno ? '' : `, ${x.anno(x.da)}`} to ${x.giorno(x.a)}, ${x.anno(x.a)} (${x.notti}), for ${x.adulti}${x.bambini ? ` and ${x.bambini}` : ''}${x.animali ? ', with a pet' : ''}. ${x.totale ? `The website shows a total of ${x.totale}.` : 'Could you tell me the price?'} ${x.due ? 'Are they both still free?' : 'Is it still free?'}\n\nThank you${x.nome ? `,\n${x.nome}` : '!'}`,
