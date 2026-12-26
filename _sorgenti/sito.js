@@ -954,7 +954,7 @@ function apriFoto(b) {
   const tutte = $$('.apri-foto', b.closest('.stanze'));
   const nastro = $('[data-nastro]', lente);
   let i = tutte.indexOf(b);
-  nastro.innerHTML = tutte.map((x) => `<figure><img src="${x.dataset.foto}" alt="${esc(x.dataset.testo)}" width="1600" height="1067" loading="lazy"></figure>`).join('');
+  nastro.innerHTML = tutte.map((x) => `<figure><img src="${x.dataset.foto}" srcset="${$('img', x).srcset}" sizes="100vw" alt="${esc(x.dataset.testo)}" width="1600" height="1067" loading="lazy"></figure>`).join('');
   const scrivi = () => { $('[data-lente-testo]', lente).textContent = `${tutte[i].dataset.testo}. ${T[l].fotoDi(i + 1, tutte.length)}`; };
   const vai = (k, liscio) => { i = (k + tutte.length) % tutte.length; nastro.scrollTo({ left: i * nastro.clientWidth, behavior: liscio && !calmo() ? 'smooth' : 'auto' }); scrivi(); };
   lente.vai = (k) => vai(i + k, true);

@@ -52,24 +52,18 @@ cloud (Edit → Network access) devono essere consentiti `drive.google.com` e
 
 Scrivi in chat qualcosa come "ho caricato le foto nuove del Loft".
 Claude le prepara nelle misure giuste, per telefono e computer,
-dà nomi descrittivi, le mette in `images/<casa>/`, aggiorna galleria,
-copertina e anteprima WhatsApp in tutte le lingue e poi svuota questa
-cartella.
+dà nomi descrittivi, le mette in `_sorgenti/originali/<casa>/`, aggiorna
+galleria, copertina e anteprima WhatsApp in tutte le lingue e poi svuota
+questa cartella.
 
 ## Cosa servirebbe (aggiornato al 26 dicembre 2026)
 
-- **Per prime, in alta definizione**: le copertine delle cinque case, la
-  colazione in terrazza che apre la prima pagina e la foto dall'alto del
-  Lido. Sono quelle a tutto schermo, e oggi sono larghe 1600 pixel (1920
-  quella dall'alto).
+- **Il Lido dall'alto**: è l'unica foto grande rimasta piccola, 1920 pixel.
 - **Alghero**: qualche foto tua di gelato, bastioni, porto e una cala, per
   la guida.
-- **Loft** e **Sea Suite**: fatte (servizio fotografico nuovo, 12 e 10 foto).
-- **Sky Suite**: manca la camera da letto; il soggiorno con meno oggetti
-  in giro.
-- **Fronte Mare**: già buone. Si possono aggiungere la spiaggia sotto
-  casa, il palazzo con l'ingresso, il parcheggio, ombrellone e sedie.
-- **Attico**: a posto.
+- **Fronte Mare**: si possono aggiungere la spiaggia sotto casa, il palazzo
+  con l'ingresso, il parcheggio, ombrellone e sedie.
+- Le altre foto delle case sono a posto, in alta definizione.
 
 Per tutte: foto orizzontali, luce naturale, letti rifatti e niente
 oggetti personali, almeno una foto della vista da ogni casa.

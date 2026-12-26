@@ -241,6 +241,14 @@ export const case_ = [
         ],
       },
       {
+        nome: ['The bed', 'Il letto'],
+        testo: ['A double that folds down from the wall. Close it in the morning and the room is a living room again.', 'Un matrimoniale che scende dalla parete. La mattina lo chiudi e la stanza torna un soggiorno.'],
+        foto: [
+          ['letto-aperto', ['Double bed folded down from the wall in the Sky Suite, beside the striped sofa', 'Letto matrimoniale a scomparsa aperto nella Sky Suite, accanto al divano a righe']],
+          ['letto-chiuso', ['The same corner with the bed folded into the wall', 'Lo stesso angolo con il letto chiuso nella parete']],
+        ],
+      },
+      {
         nome: ['Bathroom', 'Bagno'],
         testo: ['Blue and white, with a shower.', 'Blu e bianco, con la doccia.'],
         foto: [
@@ -801,6 +809,7 @@ const dallaCasa = (id, nome) => [casa[id].cartella, nome, casa[id].spazi.flatMap
  * La foto con cui si apre ogni pagina: cartella, nome, che cosa si vede. Sono tutte fotografie vere delle case e di Alghero.
  * Al telefono se ne usa un ritaglio in piedi, foto/grandi/<pagina>, o quello scritto in «alta»: li prepara foto.py.
  * chiara: il cielo è quasi bianco, e il titolo ci sta sopra in blu. Nelle altre il titolo è bianco, in basso.
+ * dove: quale parte resta in vista quando lo schermo è più basso della foto, se non va bene quella di tutte.
  */
 export const aperture = {
   prenota: { foto: dallaCasa('fronte', 'terrazza-mare-2') },
@@ -809,7 +818,7 @@ export const aperture = {
   guida: { foto: ['fronte-mare', 'vista-alghero', ['The old town of Alghero across the water, with the bell tower of the cathedral', 'La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale']], chiara: true },
   spiagge: { foto: ['alghero', 'lido', ['Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto']], alta: 'lido' },
   mangiare: { foto: dallaCasa('sky', 'tavolo-dettaglio') },
-  bere: { foto: dallaCasa('sea', 'terrazza') },
+  bere: { foto: ['sea-suite', 'spumante', ['Sparkling rosé from Alghero, two glasses and a bowl of strawberries on the terrace of the Sea Suite', 'Uno spumante rosé di Alghero, due calici e una ciotola di fragole sulla terrazza della Sea Suite']], dove: '50% 12%' },
   gelato: { foto: ['alghero', 'palme', ['Palms by the sea in Alghero, with the town across the water', 'Le palme sul mare di Alghero, con la città dall’altra parte dell’acqua']], chiara: true },
   esperienze: { foto: ['alghero', 'citta-vecchia', ['The old town of Alghero across the water, with the bell tower of the cathedral', 'La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale']], chiara: true },
   nascosti: { foto: ['alghero', 'acqua', ['The water off the Lido in Alghero, seen from above', 'L’acqua davanti al Lido di Alghero, vista dall’alto']] },

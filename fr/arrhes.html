@@ -103,9 +103,12 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .proposta a{display: inline-flex;align-items: center;min-height: 46px;font-weight: 700}
 .eroe{position: relative;display: flex;width: 100%;height: 100vh;height: 100svh;min-height: 540px;max-height: 1300px;overflow: hidden;background: #b5d0ea}
 .eroe picture,.eroe img{position: absolute;inset: 0;width: 100%;height: 100%;object-fit: cover}
-.eroe img{object-position: 50% 36%}
-.eroe-testo{position: relative;display: flex;flex-direction: column;width: 100%;padding: calc(var(--testa) + clamp(26px,5.4vh,64px)) var(--m) clamp(28px,6vh,72px)}
-.eroe h1{font-size: clamp(60px,min(7.4vw,14.2vh),136px);line-height: .99;letter-spacing: -.025em}
+.eroe img{object-position: 50% 0}
+.eroe-mare::before{content: '';position: absolute;inset: 0 0 auto;z-index: 1;height: 50%;background: linear-gradient(to bottom,rgb(247 243 236 / .42),rgb(247 243 236 / .16) 110px,rgb(247 243 236 / .12) 70%,rgb(247 243 236 / 0))}
+.eroe-testo{position: relative;z-index: 1;display: flex;flex-direction: column;width: 100%;padding: calc(var(--testa) + clamp(26px,5.4vh,64px)) var(--m) clamp(28px,6vh,72px)}
+.eroe h1{font-size: clamp(60px,min(var(--grande,7.4vw),14.2vh),136px);line-height: .99;letter-spacing: -.025em}
+.eroe-mare:lang(de){--grande: 6.1vw}
+.eroe-mare:lang(fr){--grande: 6.9vw}
 .eroe-sotto{display: block;margin-top: .75em;font: 700 clamp(20px,1.75vw,29px)/1.3 var(--testi);letter-spacing: 0}
 .eroe .azioni{margin-top: auto}
 .eroe .btn{min-height: 66px;padding-inline: 44px;font-size: 21px}
@@ -547,6 +550,7 @@ dialog::backdrop{background: rgb(6 50 74 / .62)}
 .foglio-piede{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-top: 24px}
 .lente{width: 100vw;height: 100vh;height: 100dvh;background: var(--notte);color: #fff}
 .lente :focus-visible{outline-color: #fff}
+.lente .lente-nastro:focus-visible{outline: none}
 .lente[open]{display: grid;grid-template-rows: minmax(0,1fr) auto}
 .lente-nastro{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior: contain}
 .lente-nastro::-webkit-scrollbar{display: none}
@@ -632,11 +636,10 @@ small,.piccolo{font-size: 16px}
 .firma{font-size: 23px}
 .btn-testa{display: none}
 .proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
-body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
 .eroe h1{font-size: clamp(40px,13vw,62px);line-height: 1.02}
 .eroe-sotto{margin-top: .7em;font-size: 19px}
-.eroe img{object-position: 50% 45%}
 .eroe .azioni{flex-wrap: nowrap;gap: 12px}
 .eroe .azioni .btn{flex: 1;min-height: 62px;padding-inline: 20px;font-size: 20px}
 .eroe .tondo{width: 62px;height: 62px}
@@ -734,23 +737,35 @@ html{scroll-behavior: smooth}
 }
 @keyframes scende{from{transform: translateY(-100%)} }
 @keyframes respira{from{transform: scale(1.045)} }
+@media (max-width: 719px) and (orientation: portrait) {
+.eroe-mare{--foto: calc(382px + 14.8vh + 109.4vw)}
+.eroe-mare img{height: max(100%,var(--foto));object-position: 42% 0}
+}
 @media (max-width: 719px) and (max-height: 620px) {
 .eroe{min-height: 500px}
-body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
+.eroe-mare{--foto: calc(420px + 64vw)}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
 .eroe-testo{padding-top: calc(var(--testa) + 14px);padding-bottom: 24px}
 .eroe h1{font-size: clamp(36px,11.4vw,46px)}
-.eroe img{object-position: 50% 14%}
 }
 @media (min-width: 560px) and (max-height: 500px) {
 .eroe{min-height: 330px}
 .eroe-testo{padding-top: calc(var(--testa) + 6px);padding-bottom: 22px}
-.eroe h1{font-size: clamp(40px,6.4vw,60px)}
-.eroe img{object-position: 50% 24%}
+.eroe h1{font-size: clamp(38px,min(6.4vw,var(--grande,6.4vw)),60px)}
 .eroe .btn{min-height: 54px;font-size: 19px}
 .eroe .tondo{width: 54px;height: 54px}
 .eroe-velo,.eroe-velo.bassa,.eroe-chiara{height: 100vh;height: 100svh;min-height: 330px}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 73px);top: calc(max(100svh,330px) - 73px);right: var(--m);left: auto}
+body:has(.eroe-mare) .proposta span{display: none}
 .eroe-velo h1,.eroe-chiara h1{font-size: clamp(40px,6.4vw,60px)}
+.lente-nastro figure{padding: 0 76px}
+.lente-nastro img{max-height: calc(100vh - 64px);max-height: calc(100dvh - 64px)}
+.lente-testo{min-height: 64px;padding: 10px 84px;font-size: 16px;line-height: 1.35;display: grid;place-content: center}
+.lente :is(.lente-prec,.lente-succ){top: calc(50% - 28px);bottom: auto;width: 54px;height: 54px}
+.lente .lente-prec{left: 10px} .lente .lente-succ{right: 10px}
+.lente .chiudi-x{right: 14px}
 }
+@media (min-width: 560px) and (max-width: 719px) and (max-height: 500px){body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 142px);top: calc(max(100svh,330px) - 142px)} }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
 </head>
@@ -792,11 +807,11 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 <div data-quando="pagata persa attesa annullata passata niente" hidden><p class="azioni"><a class="btn btn-2" href="https://wa.me/393293370792?text=Bonjour%20Federico%C2%A0!%20Je%20vous%20%C3%A9cris%20depuis%20votre%20site.%20" target="_blank" rel="noopener" data-scrivi="caparra"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Écrire sur WhatsApp</a></p></div>
 <p class="piccolo caparra-contatti" data-quando="niente errore verifica persa spento" hidden><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a>, <a href="tel:+393293370792">+39 329 337 0792</a></p></div>
 <figure class="caparra-foto" data-qui-foto></figure>
-<template data-foto-di="fronte"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="(min-width:900px) 80vw, 125vw" width="1600" height="1067" alt="Au deuxième étage, juste au-dessus du sable." loading="lazy" decoding="async"></template>
-<template data-foto-di="sopra"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af 800w, /foto/loft/terrazza-vista-mare-1600.webp?v=efceac 1600w" sizes="(min-width:900px) 80vw, 125vw" width="1600" height="1067" alt="Un étage plus haut, et toute la baie s’ouvre." loading="lazy" decoding="async"></template>
-<template data-foto-di="sky"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c 800w, /foto/sky-suite/hero-terrazza-1600.webp?v=a2bcc3 1600w" sizes="(min-width:900px) 80vw, 125vw" width="1600" height="1067" alt="Au quatrième étage, au-dessus du port de plaisance." loading="lazy" decoding="async"></template>
-<template data-foto-di="sea"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b 800w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=d3760f 1600w" sizes="(min-width:900px) 80vw, 125vw" width="1600" height="1067" alt="Au troisième étage, la mer entre les palmiers." loading="lazy" decoding="async"></template>
-<template data-foto-di="attico"><img src="/foto/attico/terrazza-lettini-800.webp?v=62fb7c" srcset="/foto/attico/terrazza-lettini-800.webp?v=62fb7c 800w, /foto/attico/terrazza-lettini-1600.webp?v=c56715 1600w" sizes="(min-width:900px) 80vw, 125vw" width="1600" height="1067" alt="Au sixième étage, avec une terrasse grande comme un appartement." loading="lazy" decoding="async"></template>
+<template data-foto-di="fronte"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d 800w, /foto/fronte-mare/hero-terrazza-1200.webp?v=1ddf77 1200w, /foto/fronte-mare/hero-terrazza-1600.webp?v=8199d1 1600w, /foto/fronte-mare/hero-terrazza-2400.webp?v=b585cc 2400w, /foto/fronte-mare/hero-terrazza-3200.webp?v=bb23b0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Au deuxième étage, juste au-dessus du sable." loading="lazy" decoding="async"></template>
+<template data-foto-di="sopra"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=b8cb20" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=b8cb20 800w, /foto/loft/terrazza-vista-mare-1200.webp?v=e1dc61 1200w, /foto/loft/terrazza-vista-mare-1600.webp?v=74d014 1600w, /foto/loft/terrazza-vista-mare-2400.webp?v=d5493b 2400w, /foto/loft/terrazza-vista-mare-3200.webp?v=1ed860 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Un étage plus haut, et toute la baie s’ouvre." loading="lazy" decoding="async"></template>
+<template data-foto-di="sky"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=942029" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=942029 800w, /foto/sky-suite/hero-terrazza-1200.webp?v=bf90fc 1200w, /foto/sky-suite/hero-terrazza-1600.webp?v=fb8bb2 1600w, /foto/sky-suite/hero-terrazza-2400.webp?v=fce1eb 2400w, /foto/sky-suite/hero-terrazza-3200.webp?v=738d13 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Au quatrième étage, au-dessus du port de plaisance." loading="lazy" decoding="async"></template>
+<template data-foto-di="sea"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff 800w, /foto/sea-suite/terrazza-vista-mare-1200.webp?v=b6ad45 1200w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=e06525 1600w, /foto/sea-suite/terrazza-vista-mare-2400.webp?v=701fc4 2400w, /foto/sea-suite/terrazza-vista-mare-3200.webp?v=1729f0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Au troisième étage, la mer entre les palmiers." loading="lazy" decoding="async"></template>
+<template data-foto-di="attico"><img src="/foto/attico/terrazza-lettini-800.webp?v=f1a9c6" srcset="/foto/attico/terrazza-lettini-800.webp?v=f1a9c6 800w, /foto/attico/terrazza-lettini-1200.webp?v=a275c6 1200w, /foto/attico/terrazza-lettini-1600.webp?v=d3c480 1600w, /foto/attico/terrazza-lettini-2400.webp?v=33e8e3 2400w, /foto/attico/terrazza-lettini-3200.webp?v=4b3bb0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Au sixième étage, avec une terrasse grande comme un appartement." loading="lazy" decoding="async"></template>
 </section></main>
 <footer class="piede" data-piede><a class="piede-nome" href="/fr/">Alghero Fronte Mare</a>
 <div class="piede-colonne">
@@ -808,6 +823,6 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 <ul class="piede-lingue" aria-label="Langue"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr" aria-current="true">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
 <div class="piede-legale"><p>Codes nationaux d’identification (CIN) : Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardaigne, Italie. Numéro de TVA 02821390909.</p><p><a href="/fr/confidentialite">Confidentialité et cookies</a> <button type="button" data-consenso>Modifier ma réponse sur les statistiques</button></p></div></footer>
 <section class="consenso" data-domanda aria-label="Statistiques" hidden><p>Puis-je compter les visites avec les cookies de Google Analytics ? Ils me disent quelles pages sont utiles. Sans eux, le site fonctionne tout aussi bien. <a href="/fr/confidentialite#statistiche">Confidentialité et cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Non merci</button><button type="button" class="btn btn-2" data-risposta="accepted">Oui, d’accord</button></div></section>
-<script src="/script/sito-fr.js?v=42f4c5c3d6" defer></script>
+<script src="/script/sito-fr.js?v=8e2ba47b3b" defer></script>
 </body>
 </html>

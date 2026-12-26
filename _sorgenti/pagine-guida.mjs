@@ -11,7 +11,7 @@ const TEMI = [...temi, gite, famiglie];
 const postiDi = (x) => x.luoghi || luoghi.filter((p) => p.c === x.id);
 
 export function pagineGuida(X) {
-  const { l, art, _, t, vai, id, foto, FOTO, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, tabellaMesi, dataScritta, fuori, mappa } = X;
+  const { l, art, _, t, vai, id, foto, inPiedi, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, tabellaMesi, dataScritta, fuori, mappa } = X;
 
   const maps = (q) => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(q)}`;
   const link = (u, nome) => `<a href="${u}" ${fuori}>${nome}</a>`;
@@ -23,8 +23,7 @@ export function pagineGuida(X) {
   /** Un tema è una fotografia da toccare, con il nome sopra. largo: quanto è larga la foto dal computer; stretto: al telefono */
   const quadro = (x, tag, dentro, largo, stretto) => {
     const a = apertura(x.id);
-    const alta = `${FOTO}/grandi/${a.alta}`;
-    return `<a class="grande" href="${vai(x.id)}"><picture><source media="(max-width:719px)" srcset="${alta}-560.webp 560w, ${alta}-854.webp 854w" sizes="${stretto}" width="854" height="1067">${foto(a.foto[0], a.foto[1], t(a.foto[2]), largo)}</picture><div class="velo"><${tag}>${t(x.nome)}</${tag}>${dentro}</div></a>`;
+    return `<a class="grande" href="${vai(x.id)}"><picture>${inPiedi(a.alta, stretto)}${foto(a.foto[0], a.foto[1], t(a.foto[2]), largo)}</picture><div class="velo"><${tag}>${t(x.nome)}</${tag}>${dentro}</div></a>`;
   };
 
   /** In fondo a ogni tema, i quattro che vengono dopo */
@@ -101,7 +100,7 @@ ${contatto()}`;
   const LETTI = { fronte: 'cameretta-1', sopra: 'soppalco-letti', attico: 'cameretta' };
   const casaPer = ([c, quando, perche]) => {
     const [n, alt] = casa[c].spazi.flatMap((s) => s.foto).find(([x]) => x === LETTI[c]);
-    return `<li><a class="grande" href="${vai(c)}">${foto(casa[c].cartella, n, t(alt), '(min-width:720px) 48vw, 188vw')}<div class="velo"><span class="grande-riga">${t(quando)}</span><h3>${casa[c].nome}</h3>${daPrezzo(c)}</div></a><p class="testo">${t(perche)}</p></li>`;
+    return `<li><a class="grande" href="${vai(c)}">${foto(casa[c].cartella, n, t(alt), '(min-width:720px) 48vw, 100vw')}<div class="velo"><span class="grande-riga">${t(quando)}</span><h3>${casa[c].nome}</h3>${daPrezzo(c)}</div></a><p class="testo">${t(perche)}</p></li>`;
   };
   const tre = (titolo, via, voci) => `<section class="terzetto"><div class="testo a-fianco"><h2>${titolo}</h2><p class="azioni">${via}</p></div><div class="testo tre">${voci.map(([n, x]) => `<div><h3>${n}</h3><p>${t(x)}</p></div>`).join('')}</div></section>`;
 

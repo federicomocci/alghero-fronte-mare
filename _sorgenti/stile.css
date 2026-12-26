@@ -96,10 +96,14 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
 
 .eroe { position: relative; display: flex; width: 100%; height: 100vh; height: 100svh; min-height: 540px; max-height: 1300px; overflow: hidden; background: #b5d0ea; }
 .eroe picture, .eroe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.eroe img { object-position: 50% 36%; }
-/* sul cielo la scritta è blu: niente velo, il mare resta com'è */
-.eroe-testo { position: relative; display: flex; flex-direction: column; width: 100%; padding: calc(var(--testa) + clamp(26px, 5.4vh, 64px)) var(--m) clamp(28px, 6vh, 72px); }
-.eroe h1 { font-size: clamp(60px, min(7.4vw, 14.2vh), 136px); line-height: .99; letter-spacing: -.025em; }
+.eroe img { object-position: 50% 0; }
+/* la prima pagina: il titolo è blu e sta nel cielo. Dietro, le nuvole si schiariscono appena; il mare e la tavola restano com'erano */
+.eroe-mare::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 50%; background: linear-gradient(to bottom, rgb(247 243 236 / .42), rgb(247 243 236 / .16) 110px, rgb(247 243 236 / .12) 70%, rgb(247 243 236 / 0)); }
+.eroe-testo { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; padding: calc(var(--testa) + clamp(26px, 5.4vh, 64px)) var(--m) clamp(28px, 6vh, 72px); }
+.eroe h1 { font-size: clamp(60px, min(var(--grande, 7.4vw), 14.2vh), 136px); line-height: .99; letter-spacing: -.025em; }
+/* in tedesco e in francese il titolo è più lungo: un po' più piccolo resta su una riga, e non scende sul mare */
+.eroe-mare:lang(de) { --grande: 6.1vw; }
+.eroe-mare:lang(fr) { --grande: 6.9vw; }
 .eroe-sotto { display: block; margin-top: .75em; font: 700 clamp(20px, 1.75vw, 29px)/1.3 var(--testi); letter-spacing: 0; }
 .eroe .azioni { margin-top: auto; }
 .eroe .btn { min-height: 66px; padding-inline: 44px; font-size: 21px; }
@@ -608,6 +612,7 @@ dialog::backdrop { background: rgb(6 50 74 / .62); }
 .foglio-piede { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
 .lente { width: 100vw; height: 100vh; height: 100dvh; background: var(--notte); color: #fff; }
 .lente :focus-visible { outline-color: #fff; }
+.lente .lente-nastro:focus-visible { outline: none; }     /* è grande quanto lo schermo: il contorno sarebbe solo una riga bianca sotto la foto */
 .lente[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .lente-nastro { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
 .lente-nastro::-webkit-scrollbar { display: none; }
@@ -703,11 +708,10 @@ html.fermo { overflow: hidden; }
   .btn-testa { display: none; }
   .proposta { right: auto; left: var(--m); font-size: 16px; padding: 0 16px; }
   /* sulla prima pagina sta sopra il pulsante, dove la foto non ha scritte */
-  body:has(.eroe:not(.eroe-velo, .eroe-chiara)) .proposta { top: calc(max(100vh, 540px) - clamp(28px, 6vh, 72px) - 124px); top: calc(max(100svh, 540px) - clamp(28px, 6vh, 72px) - 124px); }
+  body:has(.eroe-mare) .proposta { top: calc(max(100vh, 540px) - clamp(28px, 6vh, 72px) - 124px); top: calc(max(100svh, 540px) - clamp(28px, 6vh, 72px) - 124px); }
   .proposta span { display: none; }
   .eroe h1 { font-size: clamp(40px, 13vw, 62px); line-height: 1.02; }
   .eroe-sotto { margin-top: .7em; font-size: 19px; }
-  .eroe img { object-position: 50% 45%; }
   .eroe .azioni { flex-wrap: nowrap; gap: 12px; }
   .eroe .azioni .btn { flex: 1; min-height: 62px; padding-inline: 20px; font-size: 20px; }
   .eroe .tondo { width: 62px; height: 62px; }
@@ -807,25 +811,39 @@ html.fermo { overflow: hidden; }
 }
 @keyframes scende { from { transform: translateY(-100%); } }
 @keyframes respira { from { transform: scale(1.045); } }
-/* telefoni bassi, o con le barre del browser aperte: più cielo, perché il titolo resti sopra l'orizzonte */
+/* in piedi la foto è un po' più alta dello schermo, e in basso si taglia: il cielo basta al titolo in ogni lingua, e il mare resta libero */
+@media (max-width: 719px) and (orientation: portrait) {
+  .eroe-mare { --foto: calc(382px + 14.8vh + 109.4vw); }
+  .eroe-mare img { height: max(100%, var(--foto)); object-position: 42% 0; }
+}
+/* telefoni bassi, o con le barre del browser aperte */
 @media (max-width: 719px) and (max-height: 620px) {
   .eroe { min-height: 500px; }
-  body:has(.eroe:not(.eroe-velo, .eroe-chiara)) .proposta { top: calc(max(100vh, 500px) - 148px); top: calc(max(100svh, 500px) - 148px); }
+  .eroe-mare { --foto: calc(420px + 64vw); }
+  body:has(.eroe-mare) .proposta { top: calc(max(100vh, 500px) - 148px); top: calc(max(100svh, 500px) - 148px); }
   .eroe-testo { padding-top: calc(var(--testa) + 14px); padding-bottom: 24px; }
   .eroe h1 { font-size: clamp(36px, 11.4vw, 46px); }
-  .eroe img { object-position: 50% 14%; }
 }
 /* telefono di traverso */
 @media (min-width: 560px) and (max-height: 500px) {
   .eroe { min-height: 330px; }
   .eroe-testo { padding-top: calc(var(--testa) + 6px); padding-bottom: 22px; }
-  .eroe h1 { font-size: clamp(40px, 6.4vw, 60px); }
-  .eroe img { object-position: 50% 24%; }
+  .eroe h1 { font-size: clamp(38px, min(6.4vw, var(--grande, 6.4vw)), 60px); }
   .eroe .btn { min-height: 54px; font-size: 19px; }
   .eroe .tondo { width: 54px; height: 54px; }
   .eroe-velo, .eroe-velo.bassa, .eroe-chiara { height: 100vh; height: 100svh; min-height: 330px; }
+  body:has(.eroe-mare) .proposta { top: calc(max(100vh, 330px) - 73px); top: calc(max(100svh, 330px) - 73px); right: var(--m); left: auto; }   /* accanto ai pulsanti: in alto c'è il titolo */
+  body:has(.eroe-mare) .proposta span { display: none; }
   .eroe-velo h1, .eroe-chiara h1 { font-size: clamp(40px, 6.4vw, 60px); }
+  /* chi gira il telefono vuole vedere la foto grande: prende tutta l'altezza, con le frecce ai lati */
+  .lente-nastro figure { padding: 0 76px; }
+  .lente-nastro img { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); }
+  .lente-testo { min-height: 64px; padding: 10px 84px; font-size: 16px; line-height: 1.35; display: grid; place-content: center; }
+  .lente :is(.lente-prec, .lente-succ) { top: calc(50% - 28px); bottom: auto; width: 54px; height: 54px; }
+  .lente .lente-prec { left: 10px; } .lente .lente-succ { right: 10px; }
+  .lente .chiudi-x { right: 14px; }
 }
+@media (min-width: 560px) and (max-width: 719px) and (max-height: 500px) { body:has(.eroe-mare) .proposta { top: calc(max(100vh, 330px) - 142px); top: calc(max(100svh, 330px) - 142px); } }   /* qui il pulsante è largo quanto lo schermo: sta sopra */
 /* telefoni stretti: il prezzo nella barra resta su due righe anche in francese */
 @media (max-width: 374px) { .barra { gap: 9px; padding-left: 16px; padding-right: 12px; } .barra .btn { padding-inline: 15px; } }
 

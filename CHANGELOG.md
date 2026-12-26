@@ -6,6 +6,16 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 26 Dicembre 2026
 
+### Foto in alta definizione
+- Tutte le foto delle case sono rifatte dai file del fotografo: arrivano a 2400 pixel, 3200 le copertine. Prima si fermavano a 1600
+- Sette foto (la copertina di Fronte Mare e sei di Sky) avevano perso un quinto del colore in una vecchia conversione: ora hanno quello originale
+- La home apre con la terrazza di Fronte Mare e Capo Caccia di fronte
+- Sky Suite: una sezione nuova, «Il letto», con la stessa stanza a letto aperto e a letto chiuso
+- La pagina degli aperitivi apre con lo spumante sulla terrazza di Sea
+- Al telefono le pagine delle case pesano dal 16 al 38% in meno di prima, la home il 5% in più. Dal computer pesano di più, perché le foto sono più grandi
+- Una foto toccata si apre a tutto schermo, anche con il telefono di traverso
+- Gli originali stanno in `_sorgenti/originali/` e non vanno in linea
+
 ### Quale casa, in quanti siete
 - Nella home, dopo le cinque foto, una fascia scura chiede «Quanti siete?»: ogni numero apre il confronto con le case già scelte. C'è un collegamento anche accanto al titolo «Cinque terrazze, un orizzonte»
 - Nel confronto si tocca un numero e restano solo le case con posto per tutti: con 3, Sky e Sea spariscono. Da cinque in su dice anche che Fronte Mare e Sopra il Mare si possono prendere insieme

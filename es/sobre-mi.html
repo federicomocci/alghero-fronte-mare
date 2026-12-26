@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#f7f3ec"><meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/caratteri/fraunces-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/caratteri/figtree-500.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/caratteri/figtree-700.woff2" crossorigin>
-<link rel="preload" as="image" media="(orientation:portrait)" href="/foto/grandi/chi-560.webp?v=e6e93c" imagesrcset="/foto/grandi/chi-560.webp?v=e6e93c 560w, /foto/grandi/chi-854.webp?v=ae35dd 854w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" as="image" media="(orientation:landscape)" href="/foto/loft/terrazza-tenda-800.webp?v=c75c97" imagesrcset="/foto/loft/terrazza-tenda-800.webp?v=c75c97 800w, /foto/loft/terrazza-tenda-1600.webp?v=ee2396 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation:portrait)" href="/foto/grandi/chi-560.webp?v=440c52" imagesrcset="/foto/grandi/chi-560.webp?v=440c52 560w, /foto/grandi/chi-854.webp?v=d744a9 854w, /foto/grandi/chi-1320.webp?v=c1bf6d 1320w, /foto/grandi/chi-1600.webp?v=0cdd3d 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation:landscape)" href="/foto/loft/terrazza-tenda-800.webp?v=83e55a" imagesrcset="/foto/loft/terrazza-tenda-800.webp?v=83e55a 800w, /foto/loft/terrazza-tenda-1200.webp?v=5008de 1200w, /foto/loft/terrazza-tenda-1600.webp?v=85c747 1600w, /foto/loft/terrazza-tenda-2400.webp?v=e7fc2f 2400w, /foto/loft/terrazza-tenda-3200.webp?v=20c5b3 3200w" imagesizes="100vw" fetchpriority="high">
 <style>@font-face{font-family:Fraunces;font-style:normal;font-weight:700;font-display:swap;src:url(/caratteri/fraunces-700.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:swap;src:url(/caratteri/figtree-500.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:swap;src:url(/caratteri/figtree-700.woff2) format('woff2')}
@@ -107,9 +107,12 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .proposta a{display: inline-flex;align-items: center;min-height: 46px;font-weight: 700}
 .eroe{position: relative;display: flex;width: 100%;height: 100vh;height: 100svh;min-height: 540px;max-height: 1300px;overflow: hidden;background: #b5d0ea}
 .eroe picture,.eroe img{position: absolute;inset: 0;width: 100%;height: 100%;object-fit: cover}
-.eroe img{object-position: 50% 36%}
-.eroe-testo{position: relative;display: flex;flex-direction: column;width: 100%;padding: calc(var(--testa) + clamp(26px,5.4vh,64px)) var(--m) clamp(28px,6vh,72px)}
-.eroe h1{font-size: clamp(60px,min(7.4vw,14.2vh),136px);line-height: .99;letter-spacing: -.025em}
+.eroe img{object-position: 50% 0}
+.eroe-mare::before{content: '';position: absolute;inset: 0 0 auto;z-index: 1;height: 50%;background: linear-gradient(to bottom,rgb(247 243 236 / .42),rgb(247 243 236 / .16) 110px,rgb(247 243 236 / .12) 70%,rgb(247 243 236 / 0))}
+.eroe-testo{position: relative;z-index: 1;display: flex;flex-direction: column;width: 100%;padding: calc(var(--testa) + clamp(26px,5.4vh,64px)) var(--m) clamp(28px,6vh,72px)}
+.eroe h1{font-size: clamp(60px,min(var(--grande,7.4vw),14.2vh),136px);line-height: .99;letter-spacing: -.025em}
+.eroe-mare:lang(de){--grande: 6.1vw}
+.eroe-mare:lang(fr){--grande: 6.9vw}
 .eroe-sotto{display: block;margin-top: .75em;font: 700 clamp(20px,1.75vw,29px)/1.3 var(--testi);letter-spacing: 0}
 .eroe .azioni{margin-top: auto}
 .eroe .btn{min-height: 66px;padding-inline: 44px;font-size: 21px}
@@ -551,6 +554,7 @@ dialog::backdrop{background: rgb(6 50 74 / .62)}
 .foglio-piede{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-top: 24px}
 .lente{width: 100vw;height: 100vh;height: 100dvh;background: var(--notte);color: #fff}
 .lente :focus-visible{outline-color: #fff}
+.lente .lente-nastro:focus-visible{outline: none}
 .lente[open]{display: grid;grid-template-rows: minmax(0,1fr) auto}
 .lente-nastro{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior: contain}
 .lente-nastro::-webkit-scrollbar{display: none}
@@ -636,11 +640,10 @@ small,.piccolo{font-size: 16px}
 .firma{font-size: 23px}
 .btn-testa{display: none}
 .proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
-body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
 .eroe h1{font-size: clamp(40px,13vw,62px);line-height: 1.02}
 .eroe-sotto{margin-top: .7em;font-size: 19px}
-.eroe img{object-position: 50% 45%}
 .eroe .azioni{flex-wrap: nowrap;gap: 12px}
 .eroe .azioni .btn{flex: 1;min-height: 62px;padding-inline: 20px;font-size: 20px}
 .eroe .tondo{width: 62px;height: 62px}
@@ -738,26 +741,38 @@ html{scroll-behavior: smooth}
 }
 @keyframes scende{from{transform: translateY(-100%)} }
 @keyframes respira{from{transform: scale(1.045)} }
+@media (max-width: 719px) and (orientation: portrait) {
+.eroe-mare{--foto: calc(382px + 14.8vh + 109.4vw)}
+.eroe-mare img{height: max(100%,var(--foto));object-position: 42% 0}
+}
 @media (max-width: 719px) and (max-height: 620px) {
 .eroe{min-height: 500px}
-body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
+.eroe-mare{--foto: calc(420px + 64vw)}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
 .eroe-testo{padding-top: calc(var(--testa) + 14px);padding-bottom: 24px}
 .eroe h1{font-size: clamp(36px,11.4vw,46px)}
-.eroe img{object-position: 50% 14%}
 }
 @media (min-width: 560px) and (max-height: 500px) {
 .eroe{min-height: 330px}
 .eroe-testo{padding-top: calc(var(--testa) + 6px);padding-bottom: 22px}
-.eroe h1{font-size: clamp(40px,6.4vw,60px)}
-.eroe img{object-position: 50% 24%}
+.eroe h1{font-size: clamp(38px,min(6.4vw,var(--grande,6.4vw)),60px)}
 .eroe .btn{min-height: 54px;font-size: 19px}
 .eroe .tondo{width: 54px;height: 54px}
 .eroe-velo,.eroe-velo.bassa,.eroe-chiara{height: 100vh;height: 100svh;min-height: 330px}
+body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 73px);top: calc(max(100svh,330px) - 73px);right: var(--m);left: auto}
+body:has(.eroe-mare) .proposta span{display: none}
 .eroe-velo h1,.eroe-chiara h1{font-size: clamp(40px,6.4vw,60px)}
+.lente-nastro figure{padding: 0 76px}
+.lente-nastro img{max-height: calc(100vh - 64px);max-height: calc(100dvh - 64px)}
+.lente-testo{min-height: 64px;padding: 10px 84px;font-size: 16px;line-height: 1.35;display: grid;place-content: center}
+.lente :is(.lente-prec,.lente-succ){top: calc(50% - 28px);bottom: auto;width: 54px;height: 54px}
+.lente .lente-prec{left: 10px} .lente .lente-succ{right: 10px}
+.lente .chiudi-x{right: 14px}
 }
+@media (min-width: 560px) and (max-width: 719px) and (max-height: 500px){body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 142px);top: calc(max(100svh,330px) - 142px)} }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Cinco apartamentos vacacionales con vistas al mar en Alghero, Cerdeña, que se reservan directamente con el anfitrión. Dos están en Via Lido 113, a 10 metros de la playa del Lido.","url":"https://www.algherofrontemare.it/es/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp?v=efceac"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/es/sobre-mi","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"ProfilePage","@id":"https://www.algherofrontemare.it/es/sobre-mi#pagina","url":"https://www.algherofrontemare.it/es/sobre-mi","name":"Federico, tu anfitrión en Alghero | Alghero Fronte Mare","description":"Federico vive en Alghero: responde a tus mensajes, te recibe en persona o con un código, como prefieras, y sabe dónde se come bien.","inLanguage":"es","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-25","mainEntity":{"@id":"https://www.algherofrontemare.it/#federico"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/es/"},{"@type":"ListItem","position":2,"name":"Tu anfitrión"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Cinco apartamentos vacacionales con vistas al mar en Alghero, Cerdeña, que se reservan directamente con el anfitrión. Dos están en Via Lido 113, a 10 metros de la playa del Lido.","url":"https://www.algherofrontemare.it/es/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=8199d1","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp?v=74d014"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/es/sobre-mi","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"ProfilePage","@id":"https://www.algherofrontemare.it/es/sobre-mi#pagina","url":"https://www.algherofrontemare.it/es/sobre-mi","name":"Federico, tu anfitrión en Alghero | Alghero Fronte Mare","description":"Federico vive en Alghero: responde a tus mensajes, te recibe en persona o con un código, como prefieras, y sabe dónde se come bien.","inLanguage":"es","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-25","mainEntity":{"@id":"https://www.algherofrontemare.it/#federico"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/es/"},{"@type":"ListItem","position":2,"name":"Tu anfitrión"}]}]}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -772,11 +787,11 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 </header>
 <aside class="proposta" data-proposta hidden></aside>
 <main id="contenuto" tabindex="-1">
-<section class="eroe eroe-velo"><picture><source media="(orientation:portrait)" srcset="/foto/grandi/chi-560.webp?v=e6e93c 560w, /foto/grandi/chi-854.webp?v=ae35dd 854w" sizes="100vw" width="854" height="1067"><img src="/foto/loft/terrazza-tenda-800.webp?v=c75c97" srcset="/foto/loft/terrazza-tenda-800.webp?v=c75c97 800w, /foto/loft/terrazza-tenda-1600.webp?v=ee2396 1600w" sizes="100vw" width="1600" height="1067" alt="Una mesa puesta en la terraza de Sopra il Mare, con la bahía de Alghero detrás" fetchpriority="high"></picture>
+<section class="eroe eroe-velo"><picture><source media="(orientation:portrait)" srcset="/foto/grandi/chi-560.webp?v=440c52 560w, /foto/grandi/chi-854.webp?v=d744a9 854w, /foto/grandi/chi-1320.webp?v=c1bf6d 1320w, /foto/grandi/chi-1600.webp?v=0cdd3d 1600w" sizes="100vw" width="854" height="1067"><img src="/foto/loft/terrazza-tenda-800.webp?v=83e55a" srcset="/foto/loft/terrazza-tenda-800.webp?v=83e55a 800w, /foto/loft/terrazza-tenda-1200.webp?v=5008de 1200w, /foto/loft/terrazza-tenda-1600.webp?v=85c747 1600w, /foto/loft/terrazza-tenda-2400.webp?v=e7fc2f 2400w, /foto/loft/terrazza-tenda-3200.webp?v=20c5b3 3200w" sizes="100vw" width="1600" height="1067" alt="Una mesa puesta en la terraza de Sopra il Mare, con la bahía de Alghero detrás" fetchpriority="high"></picture>
 <div class="velo"><h1>Soy Federico</h1></div></section>
 <section class="testo casa-intro"><p>Soy sardo, de Sassari, y vivo en Alghero desde hace siete años.</p><p class="guida">Antes viajé mucho. Luego volví y entendí que era aquí donde quería quedarme. Recibir huéspedes es mi trabajo, el único que tengo. Cuando escribes, el que responde soy yo.</p></section>
 <section class="testo tre come"><div><h2>Antes de que vengas</h2><p>Me dices las fechas y con quién vienes. Te digo qué apartamento elegiría yo, aunque sea el más barato.</p></div><div><h2>El día que llegas</h2><p>Eliges tú. Puedo esperarte en la puerta, enseñarte cómo funciona todo y marcarte en el mapa los sitios buenos. O entras por tu cuenta con un código y, si necesitas algo, me escribes.</p></div><div><h2>Mientras estás aquí</h2><p>Si necesitas mesa en un restaurante o un día en barco, te lo reservo encantado. Si algo se rompe, voy y lo arreglo, o busco a quien pueda hacerlo.</p></div></section>
-<section class="lido fronte-mare"><div class="lido-foto"><picture><source media="(max-width:719px)" srcset="/foto/grandi/lido-560.webp?v=61485f 560w, /foto/grandi/lido-854.webp?v=70e2c1 854w" sizes="100vw" width="854" height="1066"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="100vw" width="1600" height="1067" alt="La playa del Lido desde el aire: Via Lido pasa justo detrás de la arena" loading="lazy" decoding="async"></picture><div class="velo"><h2>Qué entiendo por «frente al mar»</h2><p class="guida">Primera línea, sin ningún edificio delante. Entre Via Lido 113 y la playa solo está la calle: la cruzas y estás en la arena. Los otros tres apartamentos ven el mar desde lo alto, y te lo digo de entrada.</p></div></div></section>
+<section class="lido fronte-mare"><div class="lido-foto"><picture><source media="(max-width:719px)" srcset="/foto/grandi/lido-560.webp?v=acee49 560w, /foto/grandi/lido-854.webp?v=d89855 854w, /foto/grandi/lido-1024.webp?v=74080f 1024w" sizes="100vw" width="854" height="1067"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1200.webp?v=ffefa3 1200w, /foto/alghero/lido-1600.webp?v=61abf7 1600w, /foto/alghero/lido-1920.webp?v=0eb773 1920w" sizes="100vw" width="1600" height="1067" alt="La playa del Lido desde el aire: Via Lido pasa justo detrás de la arena" loading="lazy" decoding="async"></picture><div class="velo"><h2>Qué entiendo por «frente al mar»</h2><p class="guida">Primera línea, sin ningún edificio delante. Entre Via Lido 113 y la playa solo está la calle: la cruzas y estás en la arena. Los otros tres apartamentos ven el mar desde lo alto, y te lo digo de entrada.</p></div></div></section>
 <section class="testo voci"><h2 class="voto">4,94 sobre 5, en 218 reseñas de huéspedes</h2><div class="recensioni"><figure class="recensione"><blockquote><p>Es un lugar maravilloso, y puede que Federico sea la persona más amable del planeta. Nos recibió y nos dio todas las recomendaciones que necesitábamos. ¡La ubicación es perfecta y el aparcamiento privado y cerrado es una gran ventaja!</p></blockquote><figcaption>Matt, Texas, Estados Unidos<small>Traducida del inglés</small></figcaption></figure><figure class="recensione"><blockquote><p>Somos una familia de cuatro y lo pasamos de maravilla. El apartamento estaba muy bien equipado, con todo lo que hace falta. Federico fue un anfitrión estupendo, amable y servicial, y es muy fácil comunicarse con él. ¡Muy recomendable!</p></blockquote><figcaption>Marlén, una familia de cuatro<small>Traducida del inglés</small></figcaption></figure><figure class="recensione"><blockquote><p>Un apartamento precioso, y la vista desde el balcón es muy bonita. Todo está limpio. El anfitrión es amabilísimo y muy servicial, y responde enseguida.</p></blockquote><figcaption>Ramune, huésped en Via Lido 113<small>Traducida del inglés</small></figcaption></figure><figure class="recensione"><blockquote><p>¡Unas vacaciones maravillosas! Federico es una persona excepcional que se ocupa de todo lo que le pides. El apartamento está limpio y muy bien equipado. ¡Gracias, Federico!</p></blockquote><figcaption>Phil, Alemania<small>Traducida del alemán</small></figcaption></figure></div></section>
 <section class="testo chiudi"><h2>¿Cuándo te gustaría venir?</h2><p class="guida">Elige las fechas y verás al momento el precio completo. O escribe a Federico por WhatsApp: suele responder en pocos minutos.</p><p class="azioni"><a class="btn" href="/es/reservar">Elegir fechas</a><a class="btn btn-2" href="https://wa.me/393293370792?text=%C2%A1Hola%2C%20Federico!%20Te%20escribo%20desde%20tu%20web.%20" target="_blank" rel="noopener" data-saluto><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escribir por WhatsApp</a></p><ul class="contatti"><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></section></main>
 <footer class="piede" data-piede><a class="piede-nome" href="/es/">Alghero Fronte Mare</a>
@@ -795,6 +810,6 @@ body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Borrar fechas</button><a class="btn" href="/es/reservar" data-vedi>Ver apartamentos libres</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Fotos"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Cerrar</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-es.js?v=a31025a274" defer></script>
+<script src="/script/sito-es.js?v=0f66b8a3c2" defer></script>
 </body>
 </html>

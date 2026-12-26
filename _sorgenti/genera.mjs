@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sito, case_, casa, mesi, consigliMese, regolePrezzo, temi, gite, famiglie, aperture } from './dati.mjs';
 import { icone } from './disegni.mjs';
+import { misure, serie } from './misure.mjs';
 import { LINGUE, LOCALE, MESI, NOMI, PAGINE, doppi, fileDi, inPiu, incontrati, mancano, percorso, voce } from './lingue.mjs';
 import { crea } from './pagine.mjs';
 import { datiStrutturati } from './schema.mjs';
@@ -220,10 +221,8 @@ ${ASPETTO.file.map((f) => `<link rel="preload" as="font" type="font/woff2" href=
     if (k !== 'home' && !casa[k] && !aperture[k]) return '';
     const [cartella, nome] = casa[k] ? [casa[k].cartella, casa[k].apertura] : k === 'home' ? [] : aperture[k].foto;
     const alta = casa[k] ? cartella : k === 'home' ? '' : aperture[k].alta || k;
-    const [inPiedi, distesa] = k === 'home'
-      ? [[['/foto/eroe-tel-560.webp', '560w'], ['/foto/eroe-tel-840.webp', '840w'], ['/foto/eroe-tel-1120.webp', '1120w']], [['/foto/eroe-pc-1126.webp', '1126w'], ['/foto/eroe-pc-2026.webp', '2027w']]]
-      : [['560', '854'].map((n) => [`/foto/grandi/${alta}-${n}.webp`, `${n}w`]), ['800', '1600'].map((n) => [`/foto/${cartella}/${nome}-${n}.webp`, `${n}w`])];
-    return [['portrait', inPiedi], ['landscape', distesa]].map(([verso, v]) => `<link rel="preload" as="image" media="(orientation:${verso})" href="${v[0][0]}" imagesrcset="${v.map((x) => x.join(' ')).join(', ')}" imagesizes="100vw" fetchpriority="high">`).join('\n');
+    const [inPiedi, distesa] = k === 'home' ? ['eroe-tel', 'eroe-pc'] : [`grandi/${alta}`, `${cartella}/${nome}`];
+    return [['portrait', inPiedi], ['landscape', distesa]].map(([verso, f]) => `<link rel="preload" as="image" media="(orientation:${verso})" href="/foto/${f}-${misure(f)[0]}.webp" imagesrcset="${serie('/foto', f)}" imagesizes="100vw" fetchpriority="high">`).join('\n');
   };
   const scritte = new Set();
   for (const l of LINGUE) {
@@ -281,7 +280,7 @@ ${testaComune}
 <body class="persa">
 <header class="testa"><a class="firma" href="/">${sito.nome}</a></header>
 <main>${LINGUE.map((l) => `<section class="testo apertura" lang="${l}" data-titolo="${esc(perse[l].titolo)}"${l === 'en' ? '' : ' hidden'}>${perse[l].corpo}</section>`).join('\n')}
-<figure><img src="/foto/alghero/lido-800.webp" srcset="/foto/alghero/lido-800.webp 800w, /foto/alghero/lido-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt=""></figure></main>
+<figure><img src="/foto/alghero/lido-800.webp" srcset="${serie('/foto', 'alghero/lido')}" sizes="100vw" width="1600" height="1066" alt=""></figure></main>
 <script>(() => {
 const L = ${JSON.stringify(LINGUE)};
 const strada = (location.pathname.match(/^\\/(${LINGUE.filter((l) => l !== 'it').join('|')})(\\/|$)/) || [])[1];

@@ -186,13 +186,27 @@ Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace
 
 ### Le foto
 
-Gli originali stanno in `images/`, quelle del sito in `foto/`. `_sorgenti/foto.py` dà a tutte la luce di una giornata limpida: cambia solo luce e colore, non aggiunge e non toglie niente. I ritagli grandi stanno in `foto/grandi/` (in piedi, per il telefono), in `foto/alghero/` (distesi, per il computer) e in `foto/eroe-*` (la prima pagina). Per rifare solo quelli, senza toccare le altre foto:
+Gli originali stanno in `_sorgenti/originali/`, larghi 3200 pixel (4800 quelli da cui si ritaglia): non vanno in linea. Quelle del sito stanno in `foto/`, ognuna in più misure, e il browser prende da solo quella adatta allo schermo. `_sorgenti/foto.py` dà a tutte la luce di una giornata limpida: cambia solo luce e colore, non aggiunge e non toglie niente. I ritagli grandi stanno in `foto/grandi/` (in piedi, per il telefono), in `foto/alghero/` (distesi, per il computer) e in `foto/eroe-*` (la prima pagina).
+
+Per una foto nuova, dal file del fotografo:
+
+```bash
+python3 -B _sorgenti/foto.py originale ~/Scaricati/DSC_0123.jpg sky-suite/terrazza-sera
+```
+
+Non trasformare i file del fotografo con altri programmi: alcuni hanno colori più ampi di quelli dello schermo (Adobe RGB) e senza il loro profilo si spengono. Era successo a sette foto, fra cui la copertina di Fronte Mare. Il comando qui sopra il profilo lo legge.
+
+Poi il nome della foto va aggiunto in due posti: in `FOTO`, dentro `_sorgenti/foto.py`, con il trattamento (`FUORI` o `DENTRO`), e nella sua casa in `_sorgenti/dati.mjs`, con la descrizione in inglese e in italiano. Per rifare solo le foto di una casa, o solo i ritagli:
+
+```bash
+python3 -B _sorgenti/foto.py sky-suite
+```
 
 ```bash
 python3 -B _sorgenti/foto.py ritagli
 ```
 
-Gli originali sono larghi 1600 pixel, 1920 quello dall'alto: su uno schermo grande si vedono un po' morbidi. Se arrivano file più grandi dal fotografo, si mettono in `images/` con lo stesso nome.
+Quali misure esistono lo legge `_sorgenti/misure.mjs` dalla cartella `foto/`: se ne aggiungi o ne togli una, le pagine si adeguano da sole. La vecchia cartella `images/` resta perché qualcuno può avere ancora quegli indirizzi.
 
 Dopo aver rifatto le foto servono anche questi due, nell'ordine:
 
@@ -253,4 +267,4 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
 - Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
-- Foto originali più grandi di 1600 pixel, un ritratto di Federico, qualche foto dei posti della guida.
+- Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico e qualche foto dei posti della guida.
