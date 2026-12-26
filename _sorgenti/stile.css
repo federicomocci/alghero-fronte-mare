@@ -285,7 +285,7 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
 /* il punto sta prima di ogni dato: quello che finirebbe a inizio riga resta fuori dal bordo e non si vede */
 .dati { display: flex; flex-wrap: wrap; margin-left: -1.15em; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.5; font-weight: 700; clip-path: inset(0 0 0 1.1em); }
 .dati li::before { content: '·'; display: inline-block; width: 1.15em; text-align: center; }
-.casa-testa .da { display: block; margin-top: 4px; font-size: clamp(19px, 1.6vw, 24px); }
+.casa-testa .voto-casa, .casa-testa .da { display: block; margin-top: 4px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.5; }
 .casa-testa .azioni { margin: 0; flex-wrap: nowrap; }
 .casa-intro { padding-block: clamp(40px, 5vw, 88px) var(--sez); }
 .casa-intro p:first-child { max-width: 21em; font: 700 clamp(29px, 3.5vw, 62px)/1.22 var(--titoli); letter-spacing: -.014em; }
@@ -379,7 +379,8 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
    Il nome di ogni riga si legge una volta sola, a sinistra; sotto i 1100 px ogni casa sta per conto suo, e il nome torna accanto a ogni dato */
 
 .confronto { padding-top: clamp(44px, 4.6vw, 84px); }
-.confronto ul { display: grid; grid-template-columns: repeat(var(--quante, 5), minmax(0, 1fr)); grid-template-rows: auto repeat(10, auto); column-gap: 8px; }
+/* la foto, poi una riga per ogni voce della tabella: se le voci cambiano cambia anche il numero, altrimenti le ultime si sovrappongono (lo controlla una prova) */
+.confronto ul { display: grid; grid-template-columns: repeat(var(--quante, 5), minmax(0, 1fr)); grid-template-rows: auto repeat(11, auto); column-gap: 8px; }
 .confronto li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; min-width: 0; }
 .confronto .grande { height: min(74vh, 34.3vw); }
 .confronto .velo { --sopra: 80px; padding-inline: clamp(16px, 1.7vw, 32px); padding-bottom: 22px; }

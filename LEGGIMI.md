@@ -283,7 +283,9 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 | Grotta Verde: da maggio a ottobre, su prenotazione | in primavera | `luoghi` in `_sorgenti/dati.mjs` |
 | guide dei ristoranti: La Saletta e Musciora Bottega nelle edizioni 2027, Musciora nella Michelin | a fine anno, quando escono le nuove | `luoghi` in `_sorgenti/dati.mjs` |
 | voto, recensioni e anni da host, dal profilo Airbnb | ogni tanto; letti il 26 dicembre 2026 | `voto`, `recensioni` e `anniHost` di `sito`, in `_sorgenti/dati.mjs` |
-| voto e recensioni di Fronte Mare, dal suo annuncio | ogni tanto; quelli scritti (4,99 e 108) sono di prima | `voto` e `recensioni` della casa, in `_sorgenti/dati.mjs` |
+| anni ad Alghero: «otto anni», detto da chi ospita il 26 dicembre 2026 | una volta l'anno | la frase nella home e in «Chi ti ospita», in `_sorgenti/pagine.mjs`, con le sue traduzioni |
+| voto e recensioni di ogni casa, dal suo annuncio Airbnb | ogni tanto; letti il 26 dicembre 2026 | `voto` e `recensioni` delle case, in `_sorgenti/dati.mjs` |
+| ascensore, letti, garage, culla, seggiolone, lavastoviglie, animali, strada che si sente in terrazza: dagli annunci Airbnb, letti il 26 dicembre 2026 | quando cambia un annuncio | `piani`, `sappi`, `letti`, `animali`, `compreso`, `parcheggi` e le domande, in `_sorgenti/dati.mjs` |
 | gradi del mare e dell'aria | ogni due o tre anni | `mesi` in `_sorgenti/dati.mjs` |
 | data di Pasqua, mese del Carnevale, date di Cap d'Any | a ogni inizio d'anno | `quando.mesi` in `_sorgenti/dati.mjs` |
 | volo da Roma tutto l'anno | da metà gennaio 2027: la compagnia ha chiesto di lasciare la rotta | `voli` e le domande in `_sorgenti/dati.mjs` |
@@ -292,20 +294,20 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 ## Deciso
 
 - Ricci di mare: restano in «Dove mangiare», anche se in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Lo ha deciso chi ospita, il 26 dicembre 2026.
+- Annunci Airbnb: il numero di ogni casa (`annuncio`, in `_sorgenti/dati.mjs`) va solo nei dati per Google, nella voce `sameAs`. Nelle pagine non c'è nessun link ad Airbnb, altrimenti gli ospiti prenotano là; lo controllano le prove.
+- Mappa: i punti di Via degli Orti 36 e Via Kennedy 76 vengono da OpenStreetMap e vanno d'accordo, entro una cinquantina di metri, con quelli degli annunci Airbnb. Se cambiano, vanno rimisurati anche i minuti a piedi (`lat`, `lon`, `distanzeOrti` e `distanzeAttico` in `_sorgenti/dati.mjs`).
 - Bar Sport: resta fuori dalla guida. Con quel nome non si trova, e chi ospita ha deciso di lasciar perdere, il 26 dicembre 2026.
 
 ## Ancora da decidere
 
-- «Chi ti ospita» dice che Federico vive ad Alghero da sette anni: è un testo di prima, va confermato.
 - La guida: il 26 dicembre 2026 chi ospita ha scelto i posti nuovi, che si sono aggiunti a quelli di prima. La sta rifacendo anche nell'app: quando è pronta le due si riallineano.
 - Slow Bakery: le fonti più recenti (maggio 2026) danno via Eleonora d'Arborea 26, prima era in via Cagliari 30. Da confermare; nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
 - «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
-- Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
+- Entrata da soli all'Attico: il sito la offre in tutte le case, l'annuncio Airbnb dell'Attico dice che si accoglie di persona. Lo deve dire chi ospita (`selfCheckinCheckout` in `_sorgenti/schema.mjs`, e i testi sull'arrivo).
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
-- Cauzione, ascensore, culla, riscaldamento, orario del silenzio.
-- Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
-- Via degli Orti 36 e Via Kennedy 76: i punti sulla mappa vengono da OpenStreetMap, li deve confermare chi ospita. Se cambiano, vanno rimisurati anche i minuti a piedi (`lat`, `lon`, `distanzeOrti` e `distanzeAttico` in `_sorgenti/dati.mjs`).
+- Cauzione, riscaldamento, orario del silenzio.
+- Metri quadri di Attico, Sky Suite e Sea Suite.
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
 - Tenda di Sopra il Mare: quando c'è quella nuova, foto e testi vanno aggiornati (vedi «Le foto»).
 - Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico, un tramonto vero per la pagina «Tramonti», che ora si apre con la terrazza che guarda Capo Caccia di giorno, e qualche foto dei posti della guida: «Gelato» e «Cose da fare» mostrano la stessa veduta.

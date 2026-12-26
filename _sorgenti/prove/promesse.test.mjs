@@ -231,3 +231,48 @@ test('l’indirizzo di ogni foto cambia quando cambia la foto', () => {
   assert.ok(viste > 1000, `solo ${viste} foto trovate`);
   assert.deepEqual([...guai].slice(0, 10), [], 'rilancia node _sorgenti/genera.mjs');
 });
+
+test('gli annunci Airbnb: ognuno nei dati per Google della sua casa, mai come link da toccare', () => {
+  const numeri = case_.map((c) => c.annuncio);
+  for (const c of case_) assert.match(c.annuncio || '', /^\d{8,19}$/, `${c.nome}: manca il numero dell'annuncio`);
+  assert.equal(new Set(numeri).size, case_.length, 'due case hanno lo stesso annuncio');
+  for (const { k, l, file } of pagine) {
+    const html = leggi(file);
+    assert.doesNotMatch(html, /<a\b[^>]*href="[^"]*airbnb\./i, `${file}: un link manda gli ospiti su Airbnb`);
+    const dati = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])['@graph'] || []);
+    for (const n of dati.filter((x) => x['@type'] === 'VacationRental' && x.identifier)) {
+      const c = case_.find((x) => x.cin === n.identifier);
+      assert.deepEqual(n.sameAs, [`https://www.airbnb.it/rooms/${c.annuncio}`], `${file} (${k}, ${l}): ${c.nome} ha l'annuncio di un'altra casa`);
+    }
+    if (case_.some((c) => c.id === k)) assert.equal(html.split('airbnb.it/rooms/').length - 1, 1, `${file}: un solo annuncio, il suo`);
+  }
+});
+
+test('ogni casa mostra il suo voto, e quello che può deludere si legge prima di prenotare', () => {
+  const T = { // ascensore, fino a dove arriva all'Attico, auto piccola, animali di piccola taglia
+    en: ['elevator', 'to the fifth', 'for a small car', 'Small pets'],
+    it: ['ascensore', 'fino al quinto', 'per un’auto piccola', 'animali di piccola taglia'],
+    de: ['Aufzug', 'bis zum fünften', 'für ein kleines Auto', 'Kleine Haustiere'],
+    fr: ['ascenseur', 'jusqu’au cinquième', 'pour une petite voiture', 'animaux de petite taille'],
+    es: ['ascensor', 'hasta la quinta', 'para un coche pequeño', 'mascotas pequeñas'],
+  };
+  const pezzo = (h, inizio, fine) => { const i = h.indexOf(inizio); assert.ok(i > 0, inizio); return h.slice(i, h.indexOf(fine, i)); };
+  for (const l of LINGUE) {
+    const [ascensore, quinto, auto, taglia] = T[l];
+    const confronto = leggi(fileDi('case', l));
+    const spazi = +confronto.match(/\.confronto ul\s*\{[^}]*grid-template-rows:\s*auto repeat\((\d+),/)[1];
+    for (const c of case_) {
+      assert.equal(pezzo(confronto, `<li data-di="${c.id}">`, '</dl>').split('<dt>').length - 1, spazi, `${l}: le ultime righe del confronto si sovrappongono`);
+      const h = leggi(fileDi(c.id, l)), dati = pezzo(h, '<ul class="dati">', '</ul>'), voto = pezzo(h, '<p class="voto-casa">', '</p>');
+      const colonna = pezzo(confronto, `<li data-di="${c.id}">`, '</dl>');
+      const [n, r] = [l === 'en' ? String(c.voto) : String(c.voto).replace('.', ','), String(c.recensioni)];
+      assert.ok(c.voto >= 1 && c.voto <= 5 && c.recensioni > 0, c.nome);
+      for (const x of [voto, colonna]) assert.ok(x.includes(`${n} `) && x.includes(r), `${l}, ${c.nome}: il voto non è il suo`);
+      for (const x of [dati, colonna]) { assert.ok(x.includes(ascensore), `${l}, ${c.nome}: manca l'ascensore`); assert.equal(x.includes(quinto), c.id === 'attico', `${l}, ${c.nome}: dove arriva l'ascensore`); }
+      const compreso = pezzo(h, 'class="compreso-liste"', '</section>');
+      for (const x of [compreso, colonna]) assert.equal(x.includes(auto), c.id === 'sky', `${l}, ${c.nome}: il garage di Sky va bene per un'auto piccola`);
+      assert.equal(compreso.includes(taglia), c.animali === 'piccoli', `${l}, ${c.nome}: animali`);
+    }
+  }
+  assert.deepEqual(case_.filter((c) => c.animali === 'piccoli').map((c) => c.id), ['sea']);
+});

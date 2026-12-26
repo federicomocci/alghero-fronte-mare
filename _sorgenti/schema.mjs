@@ -41,7 +41,7 @@ export function datiStrutturati(k, p, l, base, cambiata) {
 
   const casa = (c) => ({
     '@type': 'VacationRental', '@id': idCasa(c), additionalType: c.id === 'attico' ? 'Penthouse' : 'Apartment', identifier: c.cin,
-    name: c.nome, description: t(c.sintesi), url: url(c.id),
+    name: c.nome, description: t(c.sintesi), url: url(c.id), ...(c.annuncio ? { sameAs: [`https://www.airbnb.it/rooms/${c.annuncio}`] } : {}),
     image: [foto(c.cartella, c.apertura), ...c.spazi.flatMap((s) => s.foto).map(([n]) => foto(c.cartella, n))],
     address: indirizzo(c.via), ...(c.lido ? { latitude: sito.lat, longitude: sito.lon } : c.lat ? { latitude: c.lat, longitude: c.lon } : {}),
     telephone: sito.tel, ...(fascia(c.id) ? { priceRange: fascia(c.id) } : {}),
@@ -52,7 +52,7 @@ export function datiStrutturati(k, p, l, base, cambiata) {
       occupancy: { '@type': 'QuantitativeValue', value: c.posti },
       numberOfBedrooms: c.camere, ...(c.camere ? {} : { numberOfRooms: 1 }), numberOfBathroomsTotal: c.bagni, // un monolocale: zero camere, una stanza
       ...(c.letti ? { bed: c.letti.map(([typeOfBed, numberOfBeds]) => ({ '@type': 'BedDetails', typeOfBed, numberOfBeds })) } : {}),
-      amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ['kitchen', true], ['petsAllowed', true], ['selfCheckinCheckout', true], ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
+      amenityFeature: [['ac', true], ['wifi', true], ['balcony', true], ['kitchen', true], ['petsAllowed', true], ['selfCheckinCheckout', true], ['crib', true], ...(c.id === 'attico' ? [] : [['elevator', true]]), ...(c.lido ? [['beachAccess', true]] : []), ...(c.id === 'fronte' ? [['childFriendly', true]] : []), ['internetType', 'Free'], ['parkingType', 'Free'], ['licenseNum', c.cin]]
         .map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value })),
     },
   });

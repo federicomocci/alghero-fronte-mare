@@ -12,7 +12,7 @@ const senzaCodice = (s) => String(s).replace(/<[^>]+>/g, '');
 export function testiAi(base) {
   const u = (k, l = 'en') => sito.url + percorso(k, l);
   const da = (id) => { const v = Object.values(base.casa[id] || {}); return v.length ? ` From ${euro(Math.min(...v), 'en')} a night.` : ''; };
-  const riga = (c) => `- [${c.nome}](${u(c.id)}): ${e(c.sintesi)}${da(c.id)} Registration code (CIN) ${c.cin}`;
+  const riga = (c) => `- [${c.nome}](${u(c.id)}): ${e(c.sintesi)}${da(c.id)} Rated ${c.voto} out of 5 across ${c.recensioni} reviews on Airbnb. Registration code (CIN) ${c.cin}`;
   const R = regolePrezzo;
   const breve = `# ${sito.nome}
 
@@ -30,8 +30,9 @@ ${case_.map(riga).join('\n')}
 - Not included: Alghero's tourist tax, €${R.imposta.euro} per person per night for the first ${R.imposta.notti} nights (${R.imposta.anno} rate), children under 12 exempt
 - Minimum stay ${R.minNotti} nights; guests who want fewer can write to Federico with their dates. Once Federico confirms, guests pay a ${R.acconto}% deposit, by card on Stripe’s secure page or by bank transfer, and the balance on arrival
 - Cancellation: full refund up to ${R.disdetta} days before arrival; after that the ${R.acconto}% deposit isn’t refunded
-- Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome
-- Parking: a private space in the building at ${sito.via} (Fronte Mare, Sopra il Mare), a garage at Sky Suite, a garage on request at Sea Suite, free street parking near Attico Vista Mare
+- Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome, only small ones at Sea Suite
+- Elevator: in every building. At Attico Vista Mare it stops one floor below, so the last flight of stairs is on foot
+- Parking: a private space in the building at ${sito.via} (Fronte Mare, Sopra il Mare), a garage for a small car at Sky Suite, a garage on request at Sea Suite, free street parking near Attico Vista Mare
 - Contact: WhatsApp ${sito.telScritto} is the fastest way, usually with a reply within minutes. The dates page also has a request form: name and email, nothing to pay until Federico confirms. Also phone, same number, and ${sito.email}
 
 ## Pages

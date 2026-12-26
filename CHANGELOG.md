@@ -6,6 +6,20 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 26 Dicembre 2026
 
+### Quello che dicono gli annunci Airbnb, anche sul sito
+- Ogni casa mostra il suo voto e le sue recensioni, all'inizio della pagina e nel confronto. Fronte Mare è a 4,99 in 140 recensioni: il sito ne diceva 108
+- Si legge prima di prenotare quello che potrebbe deludere: l'ascensore dell'Attico arriva al quinto piano, il garage di Sky va bene per un'auto piccola, in Via Lido d'estate in terrazza la strada si sente, la seconda camera di Fronte Mare è piccola, a Sea gli animali sono benvenuti se di piccola taglia
+- Ascensore, culla, seggiolone e lavastoviglie: ora sono scritti nelle pagine delle case, nelle domande e in «Con i bambini»
+- Nei dati per Google ogni casa è collegata al suo annuncio, e ci sono i letti dell'Attico, la culla e l'ascensore. Nelle pagine non c'è nessun link ad Airbnb
+- Chi ospita vive ad Alghero da otto anni
+
+### I numeri del profilo Airbnb
+- 4,95 su 5 in 268 recensioni, Superhost, ospita da 8 anni: nella home e in «Chi ti ospita»
+
+### La guida con i posti scelti da chi ospita
+- Due pagine nuove, «Dove fare colazione» e «Dove vedere il tramonto»: la guida passa da dieci a dodici argomenti
+- Ventidue posti nuovi fra ristoranti, colazioni, aperitivi, tramonti, cose da vedere e posti nascosti
+
 ### Più facile da trovare: due pagine nuove e dati più precisi
 - «Dove dormire ad Alghero»: sei zone a confronto, con una mappa disegnata per il sito, le distanze a piedi e che cosa sapere prima. Racconta anche le zone dove non ci sono case
 - «Quando andare ad Alghero, mese per mese»: mare, massime, giorni di pioggia, tramonto e prezzo più basso di ogni mese, con quello che succede in città

@@ -54,14 +54,15 @@ export const case_ = [
     posti: 4, camere: 2, bagni: 1, piano: 2, mq: 65, terrazza: 12,
     via: 'Via Lido 113',
     cin: 'IT090003B4000F3434',
-    voto: 4.99, recensioni: 108,
+    annuncio: '19275604', // su Airbnb: va solo nei dati per Google, mai come link nelle pagine
+    voto: 4.99, recensioni: 140, // il voto e le recensioni di ogni casa vengono dal suo annuncio: letti il 26 dicembre 2026
     letti: [['Double', 1], ['Bunk bed', 1]],
     apertura: 'hero-terrazza',
     og: 'fronte-mare',
     sotto: ['Two floors up, straight over the sand.', 'Due piani sopra la sabbia.'],
     // le due case di Via Lido si presentano una con l'altra: questa riga prende il posto di «sotto» sulla foto che viene dopo la gemella, o nella sua pagina
     gemella: { di: 'sopra', riga: ['Same building, same view, one floor lower.', 'Stesso palazzo e stessa vista, un piano più giù.'] },
-    piani: ['Two floors up', 'Secondo piano'],
+    piani: ['Two floors up with an elevator', 'Secondo piano con ascensore'],
     sintesi: [
       'Fronte Mare is a two-bedroom beachfront apartment for four in Alghero, Sardinia, at Via Lido 113, ten meters (33 feet) from the sand. It has a 12 m² (130 sq ft) terrace facing the sea, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
       'Fronte Mare è un appartamento vista mare con due camere, per quattro persone, ad Alghero, in Sardegna. È in Via Lido 113, a dieci metri dalla spiaggia: ha una terrazza di 12 m² sul mare, un bagno, 65 m² di spazio e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
@@ -71,7 +72,7 @@ export const case_ = [
       'Il mare lo vedi dal divano. Apri la porta finestra e lo senti. Una terrazza con il tavolo per quattro, un faro rosso sul suo isolotto e Capo Caccia che chiude l’orizzonte.',
     ],
     scegli: ['you’re traveling with small children, or you’d like two real bedrooms.', 'viaggi con bambini piccoli, o vuoi due camere vere.'],
-    sappi: ['it’s the most requested of the five. For July and August, write early.', 'è la più richiesta delle cinque. Per luglio e agosto conviene scrivere presto.'],
+    sappi: ['it’s the most requested of the five. For July and August, write early. In summer the seafront is lively: you hear the street from the terrace, while indoors, with the double glazing closed, it’s quiet.', 'è la più richiesta delle cinque. Per luglio e agosto conviene scrivere presto. D’estate il lungomare è vivo: in terrazza la strada si sente, in casa, con i doppi vetri chiusi, si sta tranquilli.'],
     tabella: {
       terrazza: ['12 m² (130 sq ft), over the beach', '12 m², sopra la spiaggia'],
       letti: ['One double, one bunk bed', 'Un matrimoniale, un letto a castello'],
@@ -102,7 +103,7 @@ export const case_ = [
       },
       {
         nome: ['Main bedroom', 'Camera matrimoniale'],
-        testo: ['A double bed, a built-in wardrobe, sheer curtains and air conditioning.', 'Letto matrimoniale, armadio a muro, tende chiare e aria condizionata.'],
+        testo: ['A double bed, a built-in wardrobe, sheer curtains and air conditioning. It faces the courtyard, so it’s the quietest room.', 'Letto matrimoniale, armadio a muro, tende chiare e aria condizionata. Dà sul cortile: è la stanza più silenziosa.'],
         foto: [
           ['camera-matrimoniale-1', ['Main bedroom with sea-green walls and a double bed', 'Camera matrimoniale con pareti verde acqua']],
           ['camera-matrimoniale-2', ['Main bedroom, looking toward the living room and the sea', 'Camera matrimoniale, sul fondo il soggiorno e il mare']],
@@ -110,7 +111,7 @@ export const case_ = [
       },
       {
         nome: ['Second bedroom', 'Seconda camera'],
-        testo: ['A bunk bed, a chest of drawers and its own glass door. For children, teenagers or two friends.', 'Un letto a castello, una cassettiera e la sua porta finestra. Per bambini, ragazzi o due amici.'],
+        testo: ['A bunk bed, a chest of drawers and its own glass door. It’s a small room: perfect for children and teenagers, a little tight for two adults.', 'Un letto a castello, una cassettiera e la sua porta finestra. È piccola: perfetta per bambini e ragazzi, un po’ stretta per due adulti.'],
         foto: [['cameretta-1', ['Second bedroom with a white bunk bed and a glass door', 'Seconda camera con letto a castello bianco e porta finestra']]],
       },
       {
@@ -131,12 +132,14 @@ export const case_ = [
     posti: 4, camere: 1, bagni: 1, piano: 3, mq: 60,
     via: 'Via Lido 113',
     cin: 'IT090003B4000U3808',
+    annuncio: '1688219882687922404',
+    voto: 5, recensioni: 18,
     letti: [['Double', 1], ['Single', 2]],
     apertura: 'terrazza-vista-mare',
     og: 'loft',
     sotto: ['One floor higher, and the whole bay opens.', 'Un piano più su, e il golfo si apre tutto.'],
     gemella: { di: 'fronte', riga: ['Same building, same view, one floor higher.', 'Stesso palazzo e stessa vista, un piano più su.'] },
-    piani: ['Three floors up', 'Terzo piano'],
+    piani: ['Three floors up with an elevator', 'Terzo piano con ascensore'],
     sintesi: [
       'Sopra il Mare is a top-floor beachfront apartment for four in Alghero, Sardinia, at Via Lido 113, ten meters (33 feet) from the sand. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
       'Sopra il Mare è un appartamento mansardato vista mare per quattro persone, ad Alghero, in Sardegna. È all’ultimo piano di Via Lido 113, a dieci metri dalla spiaggia: ha una camera matrimoniale, due letti singoli su un soppalco aperto, un bagno, 60 m² di spazio, una terrazza sul golfo e il posto auto privato nel palazzo. Soggiorno minimo tre notti, meno su richiesta.',
@@ -146,7 +149,7 @@ export const case_ = [
       'Pavimenti blu, il tetto che scende, due letti sul soppalco. Si mangia in terrazza, a un lungo bancone rivolto verso l’acqua.',
     ],
     scegli: ['there are two of you, your children are older, or the view comes before everything else.', 'siete in due, avete ragazzi grandi, o la vista viene prima di tutto.'],
-    sappi: ['the loft is reached by a steep ladder and the ceilings follow the roof. It suits children from about six.', 'al soppalco si sale con una scala ripida e i soffitti seguono il tetto. Va bene per bambini dai sei anni circa.'],
+    sappi: ['the loft is reached by a steep ladder, so it suits children from about six. The ceilings follow the roof and are low in places. In summer you hear the street from the terrace.', 'al soppalco si sale con una scala ripida: va bene per bambini dai sei anni circa. I soffitti seguono il tetto e in alcuni punti sono bassi. D’estate in terrazza la strada si sente.'],
     tabella: {
       terrazza: ['A long counter over the bay', 'Un lungo bancone sul golfo'],
       letti: ['One double, two singles on the loft', 'Un matrimoniale, due singoli sul soppalco'],
@@ -210,11 +213,13 @@ export const case_ = [
     via: 'Via degli Orti 36',
     lat: 40.56481, lon: 8.31856, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2000U2517',
+    annuncio: '1647303606461635930',
+    voto: 5, recensioni: 17,
     letti: [['Double', 1]],
     apertura: 'hero-terrazza',
     og: 'sky-suite',
     sotto: ['Four floors up, above the marina.', 'Quattro piani sopra il porto turistico.'],
-    piani: ['Four floors up', 'Quarto piano'],
+    piani: ['Four floors up with an elevator', 'Quarto piano con ascensore'],
     sintesi: [
       'Sky Suite is a modern sea-view studio for two in Alghero, Sardinia, at Via degli Orti 36. Lido beach is a five-minute walk away, the old town about ten. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning, a terrace over the marina and the bay, and a garage. Minimum stay three nights; shorter stays on request.',
       'Sky Suite è un monolocale moderno vista mare per due, ad Alghero, in Sardegna. È in Via degli Orti 36: la spiaggia del Lido è a cinque minuti a piedi, il centro storico a una decina. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa, l’aria condizionata, una terrazza sul porto turistico e sul golfo e il garage. Soggiorno minimo tre notti, meno su richiesta.',
@@ -224,7 +229,7 @@ export const case_ = [
       'La cucina si apre direttamente sulla terrazza. Dal tavolo segui gli alberi delle barche nel porto, poi il golfo, poi le falesie dall’altra parte.',
     ],
     scegli: ['there are two of you, and you’d like to leave the car in the garage and walk to the beach and the old town.', 'siete in due e volete lasciare la macchina in garage e andare a piedi in spiaggia e in centro.'],
-    sappi: ['bed and living room share the same space.', 'letto e soggiorno sono nello stesso ambiente.'],
+    sappi: ['bed and living room share the same space. The garage and its ramp are narrow: fine for a small car. With a larger one you park on the street for free, and there’s almost always a spot.', 'letto e soggiorno sono nello stesso ambiente. Il garage è stretto, rampa compresa: va bene per un’auto piccola. Con una più grande si parcheggia gratis in strada, e il posto si trova quasi sempre.'],
     tabella: {
       terrazza: ['Over the marina and the bay', 'Sul porto turistico e sul golfo'],
       letti: ['One double, folds into the wall', 'Un matrimoniale a scomparsa'],
@@ -277,11 +282,14 @@ export const case_ = [
     via: 'Via degli Orti 36',
     lat: 40.56481, lon: 8.31856, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2000U1818',
+    annuncio: '1656592735040943896',
+    voto: 5, recensioni: 13,
+    animali: 'piccoli', // nelle altre case tutti, qui solo quelli di piccola taglia
     letti: [['Double', 1]],
     apertura: 'terrazza-vista-mare',
     og: 'sea-suite',
     sotto: ['Three floors up, the sea between the palms.', 'Tre piani su, il mare tra le palme.'],
-    piani: ['Three floors up', 'Terzo piano'],
+    piani: ['Three floors up with an elevator', 'Terzo piano con ascensore'],
     sintesi: [
       'Sea Suite is a light sea-view studio for two in Alghero, Sardinia, at Via degli Orti 36, between Lido beach, five minutes away on foot, and the old town, about ten. It has a double bed that folds into the wall, one bathroom, a full kitchen, air conditioning and a terrace with the sea between the palms. A garage is available on request. Minimum stay three nights; shorter stays on request.',
       'Sea Suite è un monolocale luminoso per due, con la terrazza e il mare tra le palme, ad Alghero, in Sardegna. È in Via degli Orti 36, fra la spiaggia del Lido, a cinque minuti a piedi, e il centro storico, a una decina. Ha un letto matrimoniale a scomparsa, un bagno, la cucina completa e l’aria condizionata. Il garage c’è su richiesta. Soggiorno minimo tre notti, meno su richiesta.',
@@ -337,11 +345,13 @@ export const case_ = [
     via: 'Via Kennedy 76',
     lat: 40.55239, lon: 8.32046, // il punto del numero civico, con cinque decimali: lo chiede Google per le case vacanza
     cin: 'IT090003C2SYQH3ADR',
-    letti: null, // da confermare con Federico
+    annuncio: '1386775523850087391',
+    voto: 4.93, recensioni: 30,
+    letti: [['Double', 2], ['Single', 2]],
     apertura: 'terrazza-lettini',
     og: 'attico',
     sotto: ['Six floors up, with a terrace the size of a home.', 'Sei piani su, con una terrazza grande come una casa.'],
-    piani: ['Six floors up', 'Sesto piano'],
+    piani: ['Six floors up, elevator to the fifth', 'Sesto piano, ascensore fino al quinto'],
     sintesi: [
       'Attico Vista Mare is a sea-view penthouse for six in Alghero, Sardinia, at Via Kennedy 76, in town: the seafront is four minutes away on foot, the old town seven. It has three bedrooms, two bathrooms, a full kitchen, air conditioning and a 100 m² (1,080 sq ft) terrace with loungers, an outdoor table and the sea over the rooftops. Minimum stay three nights; shorter stays on request.',
       'Attico Vista Mare è un attico per sei persone ad Alghero, in Sardegna, in Via Kennedy 76. È in città: il lungomare è a quattro minuti a piedi, il centro storico a sette. Ha tre camere, due bagni, la cucina completa, l’aria condizionata e una terrazza di 100 m² con lettini, tavolo e vista sul mare sopra i tetti. Soggiorno minimo tre notti, meno su richiesta.',
@@ -351,10 +361,10 @@ export const case_ = [
       'Tre camere, due bagni e una terrazza dove la giornata segue il sole: il caffè da una parte, i lettini dall’altra, un tavolo lungo per la sera.',
     ],
     scegli: ['there are five or six of you, or you live outdoors when you travel.', 'siete in cinque o sei, o in vacanza vivete all’aperto.'],
-    sappi: ['it’s in town rather than on the beach. Parking is on the street, free, nearby.', 'è in città, non sulla spiaggia. Si parcheggia in strada, gratis, nelle vie intorno.'],
+    sappi: ['it’s in town rather than on the beach, and you climb the last flight of stairs on foot. Parking is on the street, free, nearby.', 'è in città, non sulla spiaggia, e l’ultima rampa di scale si fa a piedi. Si parcheggia in strada, gratis, nelle vie intorno.'],
     tabella: {
       terrazza: ['100 m² (1,080 sq ft), loungers and table', '100 m², lettini e tavolo'],
-      letti: ['Three bedrooms for six', 'Tre camere per sei'],
+      letti: ['Two doubles, two singles', 'Due matrimoniali, due singoli'],
     },
     spazi: [
       {
@@ -377,7 +387,7 @@ export const case_ = [
       },
       {
         nome: ['Three bedrooms', 'Tre camere'],
-        testo: ['White rooms under a sloping ceiling, all air-conditioned. One opens onto the terrace.', 'Stanze bianche sotto il tetto, tutte con aria condizionata. Una si apre sulla terrazza.'],
+        testo: ['Two doubles and one with two single beds. White rooms under a sloping ceiling, all air-conditioned; one opens onto the terrace.', 'Due matrimoniali e una con due letti singoli. Stanze bianche sotto il tetto, tutte con aria condizionata: una si apre sulla terrazza.'],
         foto: [
           ['camera-matrimoniale', ['Bedroom with a blue iron bed and a terracotta floor', 'Camera con letto in ferro blu e pavimento in cotto']],
           ['camera-terrazza', ['Bedroom that opens onto the terrace and the sea', 'Camera che si apre sulla terrazza e sul mare']],
@@ -409,16 +419,20 @@ export const compreso = {
     ['Fast Wi-Fi', 'Wi-Fi veloce'],
     ['Washing machine', 'Lavatrice'],
     ['Fully equipped kitchen', 'Cucina attrezzata'],
+    ['Crib, on request', 'Culla, su richiesta'],
   ],
   /** Solo dove la macchina ha un posto suo */
   auto: {
     posto: ['Private parking space in the building', 'Posto auto privato nel palazzo'],
-    garage: ['Garage for your car', 'Garage per la macchina'],
+    garage: ['Garage, for a small car', 'Garage, per un’auto piccola'],
   },
   dotazioni: {
     // la tenda di Sopra il Mare manca: quando c'è quella nuova, questa riga torna in «lido» e se ne riparla nel testo della sua terrazza
     fronte: [['Awning on the terrace', 'Tenda da sole in terrazza']],
+    sky: [['Dishwasher', 'Lavastoviglie']],
+    sea: [['Dishwasher', 'Lavastoviglie']],
     lido: [
+      ['Dishwasher', 'Lavastoviglie'],
       ['Moka and capsule coffee', 'Moka e caffè in capsule'],
       ['Smart TV', 'Smart TV'],
       ['Hair dryer', 'Asciugacapelli'],
@@ -431,7 +445,7 @@ export const compreso = {
 /** La stessa cosa in poche parole, per la tabella che confronta le case */
 export const parcheggi = {
   posto: ['Your own space', 'Posto tuo'],
-  garage: ['Garage', 'Garage'],
+  garage: ['Garage, for a small car', 'Garage, per un’auto piccola'],
   richiesta: ['Garage on request, or free on the street', 'Garage su richiesta, o gratis in strada'],
   strada: ['Free, on the street', 'Gratis, in strada'],
 };
@@ -589,7 +603,8 @@ export const domande = [
     voci: [
       { id: 'quanti', d: ['How many people can you host?', 'In quanti si può dormire?'], r: ['Two in the Sky and Sea Suites, four in Fronte Mare and in Sopra il Mare, six in Attico Vista Mare. Fronte Mare and Sopra il Mare are in the same building: together they sleep eight, which works well for two families.', 'In due nelle Suite Sky e Sea, in quattro a Fronte Mare e a Sopra il Mare, in sei all’Attico Vista Mare. Fronte Mare e Sopra il Mare sono nello stesso palazzo: insieme fanno otto posti letto, comodi per due famiglie.'] },
       { id: 'bambini', d: ['Which home is best with small children?', 'Quale casa va meglio con bambini piccoli?'], r: ['Fronte Mare. It has two separate bedrooms, everything on one level, and the sand ten meters away. In Sopra il Mare the loft is reached by a steep ladder, so I suggest it from about six years old.', 'Fronte Mare. Ha due camere separate, tutto su un piano, e la sabbia è a dieci metri. A Sopra il Mare si sale al soppalco con una scala ripida: la consiglio dai sei anni circa.'] },
-      { id: 'animali', d: ['Can I bring my dog?', 'Posso portare il cane?'], r: ['Yes, pets are welcome in all five homes. Tell me when you book.', 'Sì, gli animali sono benvenuti in tutte e cinque le case. Dimmelo quando prenoti.'] },
+      { id: 'animali', d: ['Can I bring my dog?', 'Posso portare il cane?'], r: ['Yes, pets are welcome in all five homes. At Sea Suite, only small ones. Tell me when you book.', 'Sì, gli animali sono benvenuti in tutte e cinque le case. Alla Sea Suite solo se sono di piccola taglia. Dimmelo quando prenoti.'] },
+      { id: 'ascensore', d: ['Is there an elevator?', 'C’è l’ascensore?'], r: ['Yes, in every building. At Attico Vista Mare it stops one floor below: you climb the last flight of stairs on foot.', 'Sì, in tutti i palazzi. All’Attico Vista Mare si ferma un piano sotto: l’ultima rampa di scale si fa a piedi.'] },
       { id: 'clima', d: ['Is there air conditioning?', 'C’è l’aria condizionata?'], r: ['Yes, in every room of every home.', 'Sì, in tutte le stanze di tutte le case.'] },
       { id: 'wifi', d: ['Is there Wi-Fi?', 'C’è il Wi-Fi?'], r: ['Yes, fast and included.', 'Sì, veloce e compreso.'] },
       { id: 'portare', d: ['Do I need to bring towels or linen?', 'Devo portare lenzuola o asciugamani?'], r: ['No. Bed linen, bath towels, beach towels and a beach umbrella are waiting for you in every home.', 'No. Lenzuola, asciugamani, teli mare e ombrellone li trovi in ogni casa.'] },
@@ -601,7 +616,7 @@ export const domande = [
     id: 'posizione', gruppo: ['Location and getting here', 'Dove siamo e come si arriva'], altro: ['zone', ['Which area to choose', 'Quale zona scegliere']],
     voci: [
       { id: 'spiaggia', d: ['How far is the beach?', 'Quanto dista la spiaggia?'], r: ['From Fronte Mare and Sopra il Mare, ten meters (33 feet): you cross Via Lido at the crosswalk and you’re on the sand. From the Sky and Sea Suites it’s about five minutes on foot. From Attico Vista Mare it’s about twenty to the Lido, and four to the seafront.', 'Da Fronte Mare e Sopra il Mare dieci metri: attraversi Via Lido sulle strisce e sei sulla sabbia. Dalle Suite Sky e Sea circa cinque minuti a piedi. Dall’Attico Vista Mare una ventina fino al Lido, e quattro fino al lungomare.'] },
-      { id: 'parcheggio', d: ['Is there parking?', 'C’è il parcheggio?'], r: ['At Via Lido 113 you have your own space in the building’s private lot, free of charge. Sky Suite has a garage, and at Sea Suite there’s one on request: tell me when you book. Otherwise you park for free on the streets nearby, and the same goes for Attico Vista Mare.', 'In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare.'] },
+      { id: 'parcheggio', d: ['Is there parking?', 'C’è il parcheggio?'], r: ['At Via Lido 113 you have your own space in the building’s private lot, free of charge. Sky Suite has a garage, narrow and best for a small car; at Sea Suite there’s one on request: tell me when you book. Otherwise you park for free on the streets nearby, and the same goes for Attico Vista Mare. If you’re coming with a large car, write to me first: I’ll tell you where to leave it.', 'In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, stretto e adatto a un’auto piccola; alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare. Se arrivi con un’auto grande scrivimi prima: ti dico dove lasciarla.'] },
       { id: 'auto', d: ['Do I need a car?', 'Serve la macchina?'], r: ['Not for the beach, groceries, restaurants or the old town: you walk. For Le Bombarde, Capo Caccia or Stintino a car is the easiest way.', 'Per la spiaggia, la spesa, i ristoranti e il centro storico no: si va a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo.'] },
       { id: 'aeroporto', d: ['How do I get there from the airport?', 'Come si arriva dall’aeroporto?'], r: ['Alghero airport (AHO) is 12 km (7.5 miles) away, 15 minutes by taxi or rental car. From Olbia (OLB), where the New York flights land, it’s about two hours by car across the island.', 'L’aeroporto di Alghero (AHO) è a 12 km, 15 minuti in taxi o in auto. Da Olbia (OLB) sono circa due ore di macchina.', 'For German, French and Spanish translate the Italian version (no New York flights)'] },
       { id: 'centro', d: ['How far is the old town?', 'Quanto dista il centro storico?'], r: ['Two kilometers (1.2 miles) from Via Lido 113: 25 minutes on foot, all of it along the sea. From the Sky and Sea Suites it’s about ten minutes, from Attico Vista Mare seven.', 'Due chilometri da Via Lido 113: 25 minuti a piedi, tutti sul lungomare. Dalle Suite Sky e Sea una decina di minuti, dall’Attico Vista Mare sette.'] },
@@ -850,7 +865,8 @@ export const famiglie = {
     ['Beach towels and a beach umbrella, in every home', 'Teli mare e ombrellone, in tutte le case'],
     ['Half of the clothes: there’s a washing machine', 'Metà dei vestiti: c’è la lavatrice'],
     ['Baby food for the whole week: the kitchen is complete, and there’s a supermarket 200 meters (650 feet) from Via Lido 113', 'Le pappe per tutta la settimana: la cucina è completa e c’è un supermercato a 200 metri da Via Lido 113'],
-    ['The stroller, the car seat or the travel crib: you can rent them in Alghero. Tell Federico before you leave', 'Passeggino, seggiolino e lettino da viaggio: ad Alghero si noleggiano. Dillo a Federico prima di partire'],
+    ['The travel crib: there’s a crib already, just tell Federico when you book', 'Il lettino da viaggio: la culla c’è, basta dirlo a Federico quando prenoti'],
+    ['The stroller and the car seat: you can rent them in Alghero', 'Passeggino e seggiolino: ad Alghero si noleggiano'],
   ],
   spiagge: [
     ['Spiaggia del Lido', ['Shallow for tens of meters, with lifeguards and loungers to rent in season. When someone gets tired, home is across the street.', 'Fondale basso per decine di metri, bagnini e lettini a noleggio in stagione. Quando qualcuno è stanco, casa è dall’altra parte della strada.']],
@@ -866,7 +882,7 @@ export const famiglie = {
     { d: ['Do children pay the tourist tax?', 'I bambini pagano l’imposta di soggiorno?'], r: ['Not under 12. Everyone else pays €2 per night, for the first seven nights ({anno} rate).', 'Sotto i 12 anni no. Gli altri pagano 2 € a notte, per le prime sette notti (tariffa {anno}).'] },
     { d: ['Do we need a car seat?', 'Serve il seggiolino in macchina?'], r: ['Yes. In Italy it’s compulsory for children shorter than 150 cm (4 ft 11 in). Ask the rental company for one when you book the car.', 'Sì, è obbligatorio per chi è più basso di 150 cm. Chiedilo al noleggio quando prenoti la macchina.'] },
     { d: ['When is the sea warm enough for children?', 'Quando il mare è abbastanza caldo per i bambini?'], r: ['From June to September. The average is between 73 and 79°F (23 to 26°C).', 'Da giugno a settembre. In media sta tra 23 e 26 gradi.'] },
-    { d: ['Do the homes have a crib or a high chair?', 'In casa ci sono un lettino o un seggiolone?'], r: ['Write to me before you book, with the children’s ages. I’ll tell you what’s already there and what we need to rent.', 'Scrivimi prima di prenotare, con l’età dei bambini. Ti dico che cosa c’è già e che cosa conviene noleggiare.'] },
+    { d: ['Do the homes have a crib or a high chair?', 'In casa ci sono la culla e il seggiolone?'], r: ['Yes. There’s a crib for all five homes, and a high chair at Fronte Mare, Sopra il Mare, Sky Suite and Sea Suite. Write to me before you book, with the children’s ages, and I’ll have everything ready.', 'Sì. La culla c’è per tutte e cinque le case, il seggiolone a Fronte Mare, Sopra il Mare, Sky Suite e Sea Suite. Scrivimi prima di prenotare, con l’età dei bambini: ti faccio trovare tutto pronto.'] },
   ],
 };
 

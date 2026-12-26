@@ -264,7 +264,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .casa-testa{display: grid;grid-template-columns: 1fr auto;align-items: center;gap: 20px var(--gap);padding-block: clamp(30px,3.4vw,58px)}
 .dati{display: flex;flex-wrap: wrap;margin-left: -1.15em;font-size: clamp(19px,1.6vw,24px);line-height: 1.5;font-weight: 700;clip-path: inset(0 0 0 1.1em)}
 .dati li::before{content: '·';display: inline-block;width: 1.15em;text-align: center}
-.casa-testa .da{display: block;margin-top: 4px;font-size: clamp(19px,1.6vw,24px)}
+.casa-testa .voto-casa,.casa-testa .da{display: block;margin-top: 4px;font-size: clamp(19px,1.6vw,24px);line-height: 1.5}
 .casa-testa .azioni{margin: 0;flex-wrap: nowrap}
 .casa-intro{padding-block: clamp(40px,5vw,88px) var(--sez)}
 .casa-intro p:first-child{max-width: 21em;font: 700 clamp(29px,3.5vw,62px)/1.22 var(--titoli);letter-spacing: -.014em}
@@ -348,7 +348,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .altre > .testo{align-items: center;padding-bottom: clamp(30px,3.4vw,56px)}
 .altre .azioni{margin: 0}
 .confronto{padding-top: clamp(44px,4.6vw,84px)}
-.confronto ul{display: grid;grid-template-columns: repeat(var(--quante,5),minmax(0,1fr));grid-template-rows: auto repeat(10,auto);column-gap: 8px}
+.confronto ul{display: grid;grid-template-columns: repeat(var(--quante,5),minmax(0,1fr));grid-template-rows: auto repeat(11,auto);column-gap: 8px}
 .confronto li{display: grid;grid-row: 1 / -1;grid-template-rows: subgrid;min-width: 0}
 .confronto .grande{height: min(74vh,34.3vw)}
 .confronto .velo{--sopra: 80px;padding-inline: clamp(16px,1.7vw,32px);padding-bottom: 22px}
@@ -886,6 +886,6 @@ body:has(.eroe-mare) .proposta span{display: none}
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Cancella le date</button><a class="btn" href="/prenota" data-vedi>Vedi le case libere</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Foto"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Chiudi</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Foto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Foto successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-it.js?v=61be5189ad" defer></script>
+<script src="/script/sito-it.js?v=5f9032b936" defer></script>
 </body>
 </html>
