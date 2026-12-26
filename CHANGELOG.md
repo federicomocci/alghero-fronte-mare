@@ -4,6 +4,17 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ---
 
+## 26 Dicembre 2026
+
+### Lo stile caldo, su tutte le pagine (ramo di prova `claude/stile-caldo`)
+- Titoli in Fraunces 700, testi e pulsanti in Figtree 500 e 700, ospitati nel sito. Corpo 18px al telefono, niente sotto 16px
+- Tre colori: blu notte, sabbia, acqua chiara. Via le righe, i riquadri e la linea che attraversava il nome
+- Foto grandi da bordo a bordo, con il titolo sopra. La home apre con «Svegliati davanti al mare.» e il pulsante «Quando vieni?»; ogni casa è una foto grande, tutta da toccare
+- Pagine delle case: foto e nome, dati essenziali, terrazza, soggiorno, camere e bagno, «Fa per te se…» e «Da sapere», calendario e prezzi, dove si trova, contatto
+- WhatsApp e «Scegli le date» stanno in una barra in basso al telefono e nel menu dal computer: non coprono i testi
+- Nuove l'icona del sito e l'immagine dei link condivisi
+- Restano com'erano prezzi, sconti, calendario, caparra, modulo delle richieste, indirizzi, sitemap e dati per Google
+
 ## 25 Dicembre 2026
 
 ### Caparra con la carta

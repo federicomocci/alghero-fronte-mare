@@ -107,7 +107,8 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
 
 /* sulle foto la scritta è bianca, in basso, con dietro una sfumatura blu alta quanto lei. Dal computer sta solo a sinistra: il resto della foto resta pulito */
 .velo { position: absolute; inset: auto 0 0; z-index: 1; isolation: isolate; padding: var(--sopra) var(--m) clamp(28px, 3.4vw, 60px); color: #fff; text-shadow: 0 1px 24px rgb(6 50 74 / .42); --sopra: clamp(92px, 9vw, 150px); }
-.velo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(6 50 74 / 0), rgb(6 50 74 / .3) calc(var(--sopra) * .5), rgb(6 50 74 / .62) var(--sopra), rgb(6 50 74 / .84)); -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 94%); mask-image: linear-gradient(to right, #000 46%, transparent 94%); }
+/* il velo comincia piano, un po' sopra il testo: con uno scatto, sulle pareti chiare si vedeva una riga */
+.velo::before { content: ''; position: absolute; inset: calc(var(--sopra) * -.5) 0 0; z-index: -1; background: linear-gradient(to bottom, rgb(6 50 74 / 0), rgb(6 50 74 / .017) calc(var(--sopra) * 0.25), rgb(6 50 74 / .069) calc(var(--sopra) * 0.5), rgb(6 50 74 / .155) calc(var(--sopra) * 0.75), rgb(6 50 74 / .276) var(--sopra), rgb(6 50 74 / .431) calc(var(--sopra) * 1.25), rgb(6 50 74 / .62) calc(var(--sopra) * 1.5), rgb(6 50 74 / .84)); -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 94%); mask-image: linear-gradient(to right, #000 46%, transparent 94%); }
 .grandi li:not(.intera) .velo::before { -webkit-mask-image: linear-gradient(to right, #000 86%, rgb(0 0 0 / .6)); mask-image: linear-gradient(to right, #000 86%, rgb(0 0 0 / .6)); }
 .eroe-velo .velo::before { -webkit-mask-image: linear-gradient(to right, #000 76%, transparent); mask-image: linear-gradient(to right, #000 76%, transparent); }   /* i titoli delle pagine arrivano più in là */
 .velo a:focus-visible { outline-color: #fff; }
