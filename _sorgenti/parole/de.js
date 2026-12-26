@@ -12,7 +12,6 @@ T.de = {
   richiesta: 'Preis auf Anfrage',
   passato: 'vorbei', occupata: 'nicht frei', chiedi: 'Preis auf Anfrage', corta: 'weniger als drei freie Nächte', aNotte: (p) => `${p} pro Nacht`,
   tuoArrivo: 'Ihre Anreise', tuaPartenza: 'Ihre Abreise', dentro: 'Teil Ihres Aufenthalts',
-  aggiungi: 'Datum wählen',
   guida0: 'Wählen Sie den Anreisetag.',
   guida1: (g) => `Anreise: ${g}. Wählen Sie jetzt den Abreisetag.`,
   minimo: 'Der Mindestaufenthalt beträgt drei Nächte, deshalb hat sich der Abreisetag verschoben. Möchten Sie kürzer bleiben?',

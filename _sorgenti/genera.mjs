@@ -14,8 +14,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sito, case_, casa, mesi, consigliMese, regolePrezzo, temi, gite, famiglie } from './dati.mjs';
-import { icone, simbolo, firma } from './disegni.mjs';
+import { sito, case_, casa, mesi, consigliMese, regolePrezzo, temi, gite, famiglie, aperture } from './dati.mjs';
+import { icone } from './disegni.mjs';
 import { LINGUE, LOCALE, MESI, NOMI, PAGINE, doppi, fileDi, inPiu, incontrati, mancano, percorso, voce } from './lingue.mjs';
 import { crea } from './pagine.mjs';
 import { datiStrutturati } from './schema.mjs';
@@ -52,7 +52,7 @@ const nonTrovata = (l) => {
   const { vai, wa } = S[l];
   return {
     titolo: _('This page isn’t here', 'Questa pagina non c’è'),
-    corpo: `<h1>${_('This page isn’t here', 'Questa pagina non c’è')}</h1><p class="guida-testo">${_('It may have a new address, or the link has a typo. These work:', 'Forse ha cambiato indirizzo, o nel link c’è un errore. Questi funzionano:')}</p><ul class="temi-riga">${[
+    corpo: `<h1>${_('This page isn’t here', 'Questa pagina non c’è')}</h1><p class="guida">${_('It may have a new address, or the link has a typo. These work:', 'Forse ha cambiato indirizzo, o nel link c’è un errore. Questi funzionano:')}</p><ul class="temi-riga">${[
       ['home', _('Home page', 'Pagina iniziale')], ['case', _('The homes', 'Le case')], ['prenota', _('Dates and prices', 'Date e prezzi')], ['guida', _('Alghero guide', 'Guida di Alghero')], ['info', _('Questions', 'Domande')],
     ].map(([k, n]) => `<li><a href="${vai(k)}">${n}</a></li>`).join('')}<li>${wa('WhatsApp')}</li></ul>`,
   };
@@ -61,7 +61,7 @@ const perse = art ? null : Object.fromEntries(LINGUE.map((l) => [l, nonTrovata(l
 
 // testate e dati per Google si scrivono più avanti, insieme alle pagine: si chiamano già qui, così i loro testi entrano nel conto
 for (const l of LINGUE) {
-  for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].barra(k); S[l].piedePagina(k); datiStrutturati(k, p, l, base); }
+  for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].barra(k); S[l].piedePagina(); datiStrutturati(k, p, l, base); }
   for (const k of Object.keys(S[l].nascoste)) S[l].testata(k);
 }
 
@@ -135,7 +135,7 @@ const stretto = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/
 const faccia = (nome, peso, src) => `@font-face{font-family:${nome};font-style:normal;font-weight:${peso};font-display:swap;src:url(${src}) format('woff2')}`;
 const riserva = (nome, peso, locali, larghezza, su, giu) => `@font-face{font-family:'${nome}';font-weight:${peso};src:${locali.map((x) => `local('${x}')`).join()};size-adjust:${larghezza}%;ascent-override:${su}%;descent-override:${giu}%;line-gap-override:0%}`;
 
-const NUOVO = {
+const ASPETTO = {
   tinta: '#f7f3ec',
   file: ['fraunces-700', 'figtree-500', 'figtree-700'],
   css: stretto(leggi('stile.css')),
@@ -149,25 +149,13 @@ const NUOVO = {
     riserva('Figtree ripiego Android', 700, ['Roboto Bold', 'Roboto-Bold'], 101.7, 93.4, 24.6),
   ].join('\n') + '\n',
 };
-/** Le pagine che aspettano ancora l'ok sullo stile nuovo */
-const PRIMA = {
-  tinta: '#ffffff',
-  file: ['ysabeau'],
-  css: stretto(leggi('stile-di-prima.css')),
-  caratteri: (src) => [
-    faccia('Ysabeau', '250 600', src('ysabeau')),
-    riserva('Ysabeau ripiego', 400, ['Arial', 'ArialMT', 'Liberation Sans'], 93.2, 113.1, 31),
-    riserva('Ysabeau ripiego Android', 400, ['Roboto', 'Roboto Regular', 'Roboto-Regular'], 93.5, 112.7, 30.9),
-  ].join('\n') + '\n',
-};
-const aspetto = (k) => (S.it.nuova(k) ? NUOVO : PRIMA);
 
 /* ------------------------------------------------------------------ pagine */
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /** Nei testi che si leggono: «8 km», «Wi-Fi», «E-Mail» e i francesi «aimeriez-vous» e «mi-août» non si spezzano a fine riga */
-const COL_TRATTINO = /(?<![\p{L}-])(?:Wi-Fi|e-mail|mi-\p{L}+|\p{L}+-(?:t-)?(?:vous|nous|moi|ils?|elles?|on|y|en|ce|ci|là|le|la|les|le-moi))(?![\p{L}-])/giu;
-const unito = (s) => s.replace(/(\d) (?=(?:km|m²|m|cm|mi|ft|sq ft|AM|PM)(?![\p{L}\d]))/gu, '$1\u00a0').replace(COL_TRATTINO, '<span class="unito">$&</span>');
+const COL_TRATTINO = /(?<![\p{L}-])(?:Wi-Fi|e-mail(?:-adresse)?|mi-\p{L}+|\p{L}+-(?:t-)?(?:vous|nous|moi|ils?|elles?|on|y|en|ce|ci|là|le|la|les|le-moi))(?![\p{L}-])/giu;
+const unito = (s) => s.replace(/(\d) (?=(?:km|m²|m|cm|mi|ft|sq ft|AM|PM)(?![\p{L}\d]))/gu, '$1\u00a0').replace(/Via Lido 113/g, 'Via\u00a0Lido\u00a0113').replace(COL_TRATTINO, '<span class="unito">$&</span>');
 /** Via le righe vuote, e le «&» dei testi scritte come vuole l'HTML; script, stile e disegni restano come sono */
 const pulisci = (h) => h.replace(/\n\s*\n/g, '\n').split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[^<]*<\/title>|<svg[\s\S]*?<\/svg>)/)
   .map((x, n) => (n % 2 ? x : x.replace(/&(?!(?:[a-z][a-z0-9]*|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/>[^<]+</g, unito)
@@ -177,30 +165,21 @@ const pulisci = (h) => h.replace(/\n\s*\n/g, '\n').split(/(<script[\s\S]*?<\/scr
 if (art) fileUnico();
 else sitoIntero();
 
-/** Nel prototipo, al posto di una pagina che ha ancora lo stile di prima: la sua foto e due righe per chi sta guardando */
-function inArrivo(l, k, p) {
-  const { FOTO, vai } = S[l];
-  const c = casa[k];
-  const via = c ? `${c.cartella}/${c.apertura}` : 'alghero/lido';
-  return `<section class="eroe eroe-casa"><picture><source media="(orientation:portrait)" srcset="${FOTO}/grandi/${c ? c.cartella : 'lido'}-854.webp"><img src="${FOTO}/${via}-1600.webp" alt="" loading="lazy"></picture><div class="velo"><h1>${c ? c.nome : esc(p.titolo.split(/ \| |, |: /)[0])}</h1></div></section>
-<section class="testo chiudi" lang="it" id="${l}-${k}-case"><p class="guida">Prototipo: qui sono pronte la prima pagina e Fronte Mare. Questa prende lo stesso stile dopo il tuo ok.</p><p class="azioni"><a class="btn" href="${vai('home')}">Torna alla prima pagina</a><a class="btn btn-2" href="${vai('fronte')}">Guarda Fronte Mare</a></p></section>`;
-}
-
 function fileUnico() {
   const js = scriptPer(LINGUE);
   const b64 = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(QUI, `caratteri/${f}.woff2`)).toString('base64')}`;
   // l'italiano per primo: è la pagina che si apre
   const corpo = ['it', ...LINGUE.filter((l) => l !== 'it')].map((l) => `<div data-l="${l}" lang="${l}"${l === 'it' ? '' : ' hidden'}>
 ${S[l].testata('home')}
-<main id="${l}-contenuto" tabindex="-1">${Object.entries(S[l].pagine).map(([k, p]) => `<div id="${l}-${k}" data-pagina="${k}" data-titolo="${esc(p.titolo)}"${k === 'home' ? '' : ' hidden'}>${S[l].nuova(k) ? p.corpo : inArrivo(l, k, p)}</div>`).join('\n')}</main>
-${S[l].piedePagina('home')}
+<main id="${l}-contenuto" tabindex="-1">${Object.entries(S[l].pagine).map(([k, p]) => `<div id="${l}-${k}" data-pagina="${k}" data-titolo="${esc(p.titolo)}"${k === 'home' ? '' : ' hidden'}>${p.corpo}</div>`).join('\n')}</main>
+${S[l].piedePagina()}
 ${S[l].barra('home')}
 ${S[l].foglio}
 </div>`).join('\n');
   const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, prototipo dello stile nuovo</title><meta name="claude:search" content="Prototype of the new look of algherofrontemare.it, five sea-view homes in Alghero, Sardinia: home page and the Fronte Mare apartment page, with large photos, the live-style booking calendar, prices, reviews and contacts. English, Italian, German, French and Spanish.">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${NUOVO.tinta}"><meta name="color-scheme" content="light">
-<style>${NUOVO.caratteri(b64)}${NUOVO.css}</style></head>
+<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il sito con lo stile nuovo</title><meta name="claude:search" content="The whole algherofrontemare.it website in its new look, before it goes live: five sea-view homes in Alghero, Sardinia, with large photos, comparison, booking calendar and prices, questions, the host, and a local guide to beaches, restaurants, aperitivo, gelato and day trips. English, Italian, German, French and Spanish.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${ASPETTO.tinta}"><meta name="color-scheme" content="light">
+<style>${ASPETTO.caratteri(b64)}${ASPETTO.css}</style></head>
 <body>${corpo}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
   scrivi('index.html', conImpronta(pulisci(html)));
   // solo le foto usate
@@ -219,7 +198,7 @@ ${S[l].foglio}
 function sitoIntero() {
   if (FUORI !== RADICE) for (const d of ['foto', 'logo', 'icone', 'api', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'vercel.json', 'package.json']) fs.cpSync(path.join(RADICE, d), path.join(FUORI, d), { recursive: true });
   fs.mkdirSync(path.join(FUORI, 'caratteri'), { recursive: true });
-  for (const f of [...NUOVO.file, ...PRIMA.file]) fs.copyFileSync(path.join(QUI, `caratteri/${f}.woff2`), path.join(FUORI, `caratteri/${f}.woff2`));
+  for (const f of ASPETTO.file) fs.copyFileSync(path.join(QUI, `caratteri/${f}.woff2`), path.join(FUORI, `caratteri/${f}.woff2`));
 
   const script = {};
   let pesoScript = 0;
@@ -232,20 +211,25 @@ function sitoIntero() {
 
   const U = (k, l) => sito.url + percorso(k, l);
   const dove = (f) => `/caratteri/${f}.woff2`;
-  const stilePagina = (a) => a.caratteri(dove) + a.css;
-  const testaComune = (a) => `<meta name="theme-color" content="${a.tinta}"><meta name="color-scheme" content="light">
+  const stilePagina = ASPETTO.caratteri(dove) + ASPETTO.css;
+  const testaComune = `<meta name="theme-color" content="${ASPETTO.tinta}"><meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${a.file.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${dove(f)}" crossorigin>`).join('')}`;
+${ASPETTO.file.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${dove(f)}" crossorigin>`).join('')}`;
   /** La foto d'apertura si comincia a scaricare subito: in piedi sugli schermi alti, distesa sugli altri */
-  const primaFoto = (alta, distesa) => [['portrait', alta], ['landscape', distesa]].map(([verso, v]) => `<link rel="preload" as="image" media="(orientation:${verso})" href="${v[0][0]}" imagesrcset="${v.map((x) => x.join(' ')).join(', ')}" imagesizes="100vw" fetchpriority="high">`).join('\n');
+  const primaFoto = (k) => {
+    if (k !== 'home' && !casa[k] && !aperture[k]) return '';
+    const [cartella, nome] = casa[k] ? [casa[k].cartella, casa[k].apertura] : k === 'home' ? [] : aperture[k].foto;
+    const alta = casa[k] ? cartella : k === 'home' ? '' : aperture[k].alta || k;
+    const [inPiedi, distesa] = k === 'home'
+      ? [[['/foto/eroe-tel-560.webp', '560w'], ['/foto/eroe-tel-840.webp', '840w'], ['/foto/eroe-tel-1120.webp', '1120w']], [['/foto/eroe-pc-1126.webp', '1126w'], ['/foto/eroe-pc-2026.webp', '2027w']]]
+      : [['560', '854'].map((n) => [`/foto/grandi/${alta}-${n}.webp`, `${n}w`]), ['800', '1600'].map((n) => [`/foto/${cartella}/${nome}-${n}.webp`, `${n}w`])];
+    return [['portrait', inPiedi], ['landscape', distesa]].map(([verso, v]) => `<link rel="preload" as="image" media="(orientation:${verso})" href="${v[0][0]}" imagesrcset="${v.map((x) => x.join(' ')).join(', ')}" imagesizes="100vw" fetchpriority="high">`).join('\n');
+  };
   const scritte = new Set();
   for (const l of LINGUE) {
     for (const [k, p] of [...Object.entries(S[l].pagine), ...Object.entries(S[l].nascoste)]) {
       // una pagina nascosta non si fa trovare e non si fa contare, ma il link mandato su WhatsApp mostra lo stesso titolo e foto
       const nascosta = k in S[l].nascoste;
-      const eroe = !S[l].nuova(k) ? '' : k === 'home'
-        ? primaFoto([['/foto/eroe-tel-560.webp', '560w'], ['/foto/eroe-tel-840.webp', '840w'], ['/foto/eroe-tel-1120.webp', '1120w']], [['/foto/eroe-pc-1126.webp', '1126w'], ['/foto/eroe-pc-2026.webp', '2027w']])
-        : primaFoto(['560', '854'].map((n) => [`/foto/grandi/${casa[k].cartella}-${n}.webp`, `${n}w`]), ['800', '1600'].map((n) => [`/foto/${casa[k].cartella}/${casa[k].apertura}-${n}.webp`, `${n}w`]));
       const og = `${sito.url}/icone/og-${p.og}.jpg`;
       const html = `<!DOCTYPE html>
 <html lang="${l}">
@@ -260,9 +244,9 @@ ${LINGUE.map((x) => `<link rel="alternate" hreflang="${x}" href="${U(k, x)}">`).
 <meta property="og:type" content="website"><meta property="og:locale" content="${LOCALE[l]}">${LINGUE.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${LOCALE[x]}">`).join('')}<meta property="og:site_name" content="${sito.nome}">
 <meta property="og:title" content="${esc(p.titolo)}"><meta property="og:description" content="${esc(p.descrizione)}"><meta property="og:url" content="${U(k, l)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-${testaComune(aspetto(k))}
-${eroe}
-<style>${stilePagina(aspetto(k))}</style>
+${testaComune}
+${primaFoto(k)}
+<style>${stilePagina}</style>
 ${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base)).replace(/</g, '\\u003c')}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -270,7 +254,7 @@ ${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrut
 <body data-l="${l}">
 ${S[l].testata(k)}
 <main id="contenuto" tabindex="-1">${p.corpo}</main>
-${S[l].piedePagina(k)}
+${S[l].piedePagina()}
 ${nascosta ? '' : S[l].barra(k)}
 ${S[l].consenso}
 ${nascosta ? '' : S[l].foglio}
@@ -284,19 +268,20 @@ ${nascosta ? '' : S[l].foglio}
   }
 
   // la pagina «non trovata»: è una sola per tutto il sito, e mostra la lingua dell'indirizzo sbagliato (o del browser)
-  scrivi('404.html', pulisci(`<!DOCTYPE html>
+  scrivi('404.html', conImpronta(pulisci(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(perse.en.titolo)} | ${sito.nome}</title>
 <meta name="robots" content="noindex">
-${testaComune(PRIMA)}
-<style>${stilePagina(PRIMA)}</style>
+${testaComune}
+<style>${stilePagina}</style>
 </head>
 <body class="persa">
-<header><a class="firma-persa" href="/" aria-label="${sito.nome}">${simbolo()}${firma().nome}</a></header>
-<main>${LINGUE.map((l) => `<section class="griglia" lang="${l}" data-titolo="${esc(perse[l].titolo)}"${l === 'en' ? '' : ' hidden'}>${perse[l].corpo}</section>`).join('\n')}</main>
+<header class="testa"><a class="firma" href="/">${sito.nome}</a></header>
+<main>${LINGUE.map((l) => `<section class="testo apertura" lang="${l}" data-titolo="${esc(perse[l].titolo)}"${l === 'en' ? '' : ' hidden'}>${perse[l].corpo}</section>`).join('\n')}
+<figure><img src="/foto/alghero/lido-800.webp" srcset="/foto/alghero/lido-800.webp 800w, /foto/alghero/lido-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt=""></figure></main>
 <script>(() => {
 const L = ${JSON.stringify(LINGUE)};
 const strada = (location.pathname.match(/^\\/(${LINGUE.filter((l) => l !== 'it').join('|')})(\\/|$)/) || [])[1];
@@ -307,7 +292,7 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
 })();</script>
 </body>
 </html>
-`));
+`)));
   scritte.add('404.html');
 
   // mappa del sito, con le cinque lingue di ogni pagina e le foto delle case
@@ -324,5 +309,5 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
     .flatMap((d) => (fs.existsSync(path.join(FUORI, d)) ? fs.readdirSync(path.join(FUORI, d)).filter((f) => f.endsWith('.html')).map((f) => (d ? `${d}/${f}` : f)) : []))
     .filter((f) => !scritte.has(f));
   if (vecchie.length) console.warn(`Attenzione, ${vecchie.length} pagine non vengono da qui: ${vecchie.join(', ')}`);
-  console.log(`${scritte.size} pagine in ${path.relative(process.cwd(), FUORI) || '.'}, script ${(pesoScript / 1024).toFixed(0)} KB, stile ${(NUOVO.css.length / 1024).toFixed(0)} KB`);
+  console.log(`${scritte.size} pagine in ${path.relative(process.cwd(), FUORI) || '.'}, script ${(pesoScript / 1024).toFixed(0)} KB, stile ${(ASPETTO.css.length / 1024).toFixed(0)} KB`);
 }

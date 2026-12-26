@@ -613,7 +613,6 @@ export const domande = [
 export const temi = [
   {
     id: 'spiagge', nome: ['Beaches', 'Spiagge'],
-    foto: ['alghero', 'lido', ['Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto']],
     intro: ['The first one is across the street. For the others take the car: the beach towels are already in the home.', 'La prima è sotto casa. Per le altre prendi la macchina: i teli mare sono già in casa.'],
     titolo: ['Alghero’s beaches, nearest first', 'Le spiagge di Alghero, dalla più vicina'],
     apre: ['They’re in order of distance from Via Lido 113, each with the thing I’d tell a friend. My favorite is the wildest one, and it isn’t the most famous.', 'Sono in ordine di distanza da Via Lido 113, ognuna con quello che direi a un amico. La mia preferita è la più selvaggia, e non è la più famosa.'],
@@ -760,7 +759,6 @@ export const gite = {
 
 export const famiglie = {
   id: 'famiglie', nome: ['With children', 'Con i bambini'],
-  foto: ['attico', 'cameretta', ['Bedroom with two single beds', 'Camera con due letti singoli']],
   intro: ['Which home, which beach, and what you can leave out of the suitcase.', 'Quale casa, quale spiaggia e che cosa puoi non mettere in valigia.'],
   titolo: ['Alghero with children', 'Alghero con i bambini'],
   apre: ['Shallow water across the street, an old town made for walking, gelato on the ramparts. It’s an easy place to be small.', 'Il mare basso di fronte a casa, un centro storico da girare a piedi, il gelato sui bastioni. Per chi è piccolo è un posto facile.'],
@@ -793,4 +791,28 @@ export const famiglie = {
     { d: ['When is the sea warm enough for children?', 'Quando il mare è abbastanza caldo per i bambini?'], r: ['From June to September. The average is between 73 and 79°F (23 to 26°C).', 'Da giugno a settembre. In media sta tra 23 e 26 gradi.'] },
     { d: ['Do the homes have a crib or a high chair?', 'In casa ci sono un lettino o un seggiolone?'], r: ['Write to me before you book, with the children’s ages. I’ll tell you what’s already there and what we need to rent.', 'Scrivimi prima di prenotare, con l’età dei bambini. Ti dico che cosa c’è già e che cosa conviene noleggiare.'] },
   ],
+};
+
+/* -------------------------------------------------------------- aperture */
+
+const dallaCasa = (id, nome) => [casa[id].cartella, nome, casa[id].spazi.flatMap((s) => s.foto).find(([n]) => n === nome)[1]];
+
+/**
+ * La foto con cui si apre ogni pagina: cartella, nome, che cosa si vede. Sono tutte fotografie vere delle case e di Alghero.
+ * Al telefono se ne usa un ritaglio in piedi, foto/grandi/<pagina>, o quello scritto in «alta»: li prepara foto.py.
+ * chiara: il cielo è quasi bianco, e il titolo ci sta sopra in blu. Nelle altre il titolo è bianco, in basso.
+ */
+export const aperture = {
+  prenota: { foto: dallaCasa('fronte', 'terrazza-mare-2') },
+  info: { foto: dallaCasa('fronte', 'soggiorno-vista-mare') },
+  chi: { foto: ['loft', 'terrazza-tenda', ['A table laid on the terrace of Sopra il Mare, with the bay of Alghero behind it', 'La tavola apparecchiata sulla terrazza di Sopra il Mare, con il golfo di Alghero dietro']] },
+  guida: { foto: ['fronte-mare', 'vista-alghero', ['The old town of Alghero across the water, with the bell tower of the cathedral', 'La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale']], chiara: true },
+  spiagge: { foto: ['alghero', 'lido', ['Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto']], alta: 'lido' },
+  mangiare: { foto: dallaCasa('sky', 'tavolo-dettaglio') },
+  bere: { foto: dallaCasa('sea', 'terrazza') },
+  gelato: { foto: ['alghero', 'palme', ['Palms by the sea in Alghero, with the town across the water', 'Le palme sul mare di Alghero, con la città dall’altra parte dell’acqua']], chiara: true },
+  esperienze: { foto: ['alghero', 'citta-vecchia', ['The old town of Alghero across the water, with the bell tower of the cathedral', 'La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale']], chiara: true },
+  nascosti: { foto: ['alghero', 'acqua', ['The water off the Lido in Alghero, seen from above', 'L’acqua davanti al Lido di Alghero, vista dall’alto']] },
+  gite: { foto: dallaCasa('attico', 'terrazza-sedie') },
+  famiglie: { foto: ['fronte-mare', 'cameretta-2', ['The bunk bed in the second bedroom of Fronte Mare', 'Il letto a castello nella seconda camera di Fronte Mare']] },
 };

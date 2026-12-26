@@ -12,7 +12,6 @@ T.it = {
   richiesta: 'Prezzo su richiesta',
   passato: 'passato', occupata: 'non libera', chiedi: 'prezzo su richiesta', corta: 'meno di tre notti libere', aNotte: (p) => `${p} a notte`,
   tuoArrivo: 'il tuo arrivo', tuaPartenza: 'la tua partenza', dentro: 'nel tuo soggiorno',
-  aggiungi: 'Scegli',
   guida0: 'Scegli il giorno di arrivo.',
   guida1: (g) => `Arrivi ${g}. Ora scegli il giorno di partenza.`,
   minimo: 'Il soggiorno minimo è di tre notti: la partenza si è spostata. Ne vuoi meno?',

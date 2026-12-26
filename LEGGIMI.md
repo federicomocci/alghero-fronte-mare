@@ -163,23 +163,22 @@ Serve solo Node 18 o più recente, senza installare niente.
 | tedesco, francese, spagnolo | `_sorgenti/lingue/de.json`, `fr.json`, `es.json` |
 | parole del calendario e messaggio per Federico | `_sorgenti/parole/` |
 | indirizzi delle pagine | `_sorgenti/lingue.mjs` e, per i rimandi dai vecchi, `vercel.json` |
-| aspetto | `_sorgenti/stile.css` (stile nuovo), `_sorgenti/stile-di-prima.css` (pagine non ancora rifatte) |
+| aspetto | `_sorgenti/stile.css` |
+| la foto con cui si apre ogni pagina | `aperture` in `_sorgenti/dati.mjs`; i ritagli in `_sorgenti/foto.py` |
 | caratteri | `_sorgenti/caratteri/riduci.py` |
 | calendario e modulo | `_sorgenti/sito.js`, `_sorgenti/calcoli.mjs` |
 | quello che il server fa con una richiesta | `api/richiesta.mjs` |
 | la pagina della caparra e quello che si legge su Stripe | `paginaCaparra` in `_sorgenti/pagine.mjs`, `caparra` in `_sorgenti/sito.js`, `api/_caparra.mjs` |
 | dati per Google e per gli assistenti AI | `_sorgenti/schema.mjs`, `_sorgenti/testi-ai.mjs` |
-| logo, foto, icone | `_sorgenti/logo/logo.py`, `_sorgenti/foto.py`, `_sorgenti/icone.mjs` |
+| logo, foto, icone e immagini dei link condivisi | `_sorgenti/logo/logo.py`, `_sorgenti/foto.py`, `_sorgenti/icone.mjs` |
 
-### Lo stile nuovo, in prova
+### Lo stile
 
-Sul ramo `claude/stile-caldo` la prima pagina e Fronte Mare hanno lo stile nuovo: titoli in Fraunces 700, testi in Figtree 500 e 700, tre colori (blu notte `#06324A`, sabbia `#F7F3EC`, acqua chiara `#E4F0F2`), foto da bordo a bordo, niente righe e niente riquadri. Le altre pagine tengono lo stile di prima finché il prototipo non è approvato. L'elenco delle pagine già rifatte è `NUOVE`, in cima a `_sorgenti/pagine.mjs`.
-
-I ritagli grandi delle foto stanno in `foto/grandi/` e, per l'apertura, in `foto/eroe-*`. Si rifanno così, senza toccare le altre foto:
-
-```bash
-python3 -B _sorgenti/foto.py ritagli
-```
+- **Caratteri**: titoli in Fraunces 700, tutto il resto in Figtree 500 e 700. Stanno nel sito, in `_sorgenti/caratteri/`, e non arrivano da Google. Niente pesi più leggeri, niente testo sotto i 16 pixel.
+- **Colori**: blu notte `#06324A` per testi, pulsanti e fasce scure, sabbia `#F7F3EC` per il fondo, acqua chiara `#E4F0F2` per la parte dei prezzi. Sono in cima a `_sorgenti/stile.css`.
+- **Foto**: da bordo a bordo. Dove c'è una scritta sopra, sotto la scritta la foto si scurisce verso il blu notte.
+- **Niente righe divisorie e niente riquadri**: le parti si separano con lo spazio.
+- **Un solo pulsante pieno per schermata**, quello delle date. WhatsApp sul telefono sta nella barra in basso, sul computer nel menu: non copre mai i testi.
 
 ### Le lingue
 
@@ -187,7 +186,15 @@ Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace
 
 ### Le foto
 
-Gli originali stanno in `images/`, quelle del sito in `foto/`. `_sorgenti/foto.py` dà a tutte la luce di una giornata limpida: cambia solo luce e colore, non aggiunge e non toglie niente. Dopo averlo rilanciato servono anche questi due, nell'ordine:
+Gli originali stanno in `images/`, quelle del sito in `foto/`. `_sorgenti/foto.py` dà a tutte la luce di una giornata limpida: cambia solo luce e colore, non aggiunge e non toglie niente. I ritagli grandi stanno in `foto/grandi/` (in piedi, per il telefono), in `foto/alghero/` (distesi, per il computer) e in `foto/eroe-*` (la prima pagina). Per rifare solo quelli, senza toccare le altre foto:
+
+```bash
+python3 -B _sorgenti/foto.py ritagli
+```
+
+Gli originali sono larghi 1600 pixel, 1920 quello dall'alto: su uno schermo grande si vedono un po' morbidi. Se arrivano file più grandi dal fotografo, si mettono in `images/` con lo stesso nome.
+
+Dopo aver rifatto le foto servono anche questi due, nell'ordine:
 
 ```bash
 node _sorgenti/icone.mjs

@@ -12,7 +12,6 @@ T.en = {
   richiesta: 'Price on request',
   passato: 'past', occupata: 'not free', chiedi: 'price on request', corta: 'fewer than three nights free', aNotte: (p) => `${p} a night`,
   tuoArrivo: 'your arrival', tuaPartenza: 'your departure', dentro: 'part of your stay',
-  aggiungi: 'Add a date',
   guida0: 'Choose the day you arrive.',
   guida1: (g) => `Arriving ${g}. Now choose the day you leave.`,
   minimo: 'The minimum stay is three nights, so the day you leave moved. Would you like fewer?',

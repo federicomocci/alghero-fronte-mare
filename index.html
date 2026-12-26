@@ -62,9 +62,9 @@ th{font-weight: 700;text-align: left}
 h1,h2,h3{font-family: var(--titoli);font-weight: 700;letter-spacing: -.016em;text-wrap: balance}
 h2{font-size: clamp(37px,4.7vw,84px);line-height: 1.07}
 h3{font-size: clamp(27px,2vw,34px);line-height: 1.18;letter-spacing: -.01em}
-p{text-wrap: pretty}
+p,li,dd{text-wrap: pretty}
 small,.piccolo{font-size: 17px;line-height: 1.5}
-.unito{white-space: nowrap}
+.unito,a[href^='tel:']{white-space: nowrap}
 .solo-voce{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap}
 .guida{font-size: clamp(19px,1.55vw,24px);line-height: 1.55;max-width: 33em}
 .testo{padding-inline: var(--m)}
@@ -84,9 +84,8 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .testuale{min-width: 44px;min-height: 44px;font-weight: 700;text-align: left;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
 .testuale:hover{text-decoration-thickness: 3px}
 .azioni{display: flex;flex-wrap: wrap;align-items: center;gap: 14px;margin-top: 34px}
-.testa{position: sticky;top: 0;z-index: 30;display: flex;align-items: center;gap: clamp(16px,2.1vw,38px);height: var(--testa);padding-inline: var(--m);background: var(--sabbia)}
-.testa.su-foto{position: absolute;inset: 0 0 auto;background: none}
-.testa.su-foto.scorsa,.testa.menu-aperto{position: fixed;inset: 0 0 auto;background: var(--sabbia)}
+.testa{position: absolute;inset: 0 0 auto;z-index: 30;display: flex;align-items: center;gap: clamp(16px,2.1vw,38px);height: var(--testa);padding-inline: var(--m)}
+.testa:is(.scorsa,.ferma,.menu-aperto){position: fixed;background: var(--sabbia)}
 .salta{position: absolute;left: var(--m);top: -90px;z-index: 5;border-radius: 999px;background: var(--notte);color: #fff;padding: 12px 22px;font-weight: 700}
 .salta:focus{top: 12px}
 .firma{margin-right: auto;font: 700 28px/1.1 var(--titoli);letter-spacing: -.015em;text-decoration: none;white-space: nowrap}
@@ -117,15 +116,25 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .eroe .tondo{width: 66px;height: 66px;background: var(--sabbia)}
 .velo{position: absolute;inset: auto 0 0;z-index: 1;isolation: isolate;padding: var(--sopra) var(--m) clamp(28px,3.4vw,60px);color: #fff;text-shadow: 0 1px 24px rgb(6 50 74 / .42);--sopra: clamp(92px,9vw,150px)}
 .velo::before{content: '';position: absolute;inset: 0;z-index: -1;background: linear-gradient(to bottom,rgb(6 50 74 / 0),rgb(6 50 74 / .3) calc(var(--sopra) * .5),rgb(6 50 74 / .62) var(--sopra),rgb(6 50 74 / .84));-webkit-mask-image: linear-gradient(to right,#000 46%,transparent 94%);mask-image: linear-gradient(to right,#000 46%,transparent 94%)}
-.grandi li:not(.intera) .velo::before{-webkit-mask-image: linear-gradient(to right,#000 78%,rgb(0 0 0 / .45));mask-image: linear-gradient(to right,#000 78%,rgb(0 0 0 / .45))}
+.grandi li:not(.intera) .velo::before{-webkit-mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6));mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6))}
+.eroe-velo .velo::before{-webkit-mask-image: linear-gradient(to right,#000 76%,transparent);mask-image: linear-gradient(to right,#000 76%,transparent)}
 .velo a:focus-visible{outline-color: #fff}
 .lido-foto a{white-space: nowrap}
-.eroe-casa{height: 82vh;height: 82svh}
-.eroe-casa img{object-position: 50% 62%}
-.eroe-casa::before{content: '';position: absolute;inset: 0 0 auto;z-index: 1;height: 160px;background: linear-gradient(to bottom,rgb(247 243 236 / .84),rgb(247 243 236 / .5) 62px,rgb(247 243 236 / 0))}
+.eroe-velo{height: 82vh;height: 82svh}
+.eroe-velo img{object-position: 50% 62%}
+.eroe-velo::before{content: '';position: absolute;inset: 0 0 auto;z-index: 1;height: 160px;background: linear-gradient(to bottom,rgb(247 243 236 / .84),rgb(247 243 236 / .5) 62px,rgb(247 243 236 / 0))}
+.eroe-velo h1,.eroe-chiara h1,.apertura h1{max-width: 11.5em;font-size: clamp(56px,6.9vw,128px);line-height: 1;letter-spacing: -.024em}
 .eroe-casa h1{font-size: clamp(56px,9vw,164px);line-height: .98}
+.eroe-velo.bassa{height: 56vh;height: 56svh;min-height: 400px}
+.eroe-velo.bassa img{object-position: 50% 56%}
+.eroe-chiara{height: 86vh;height: 86svh;background: var(--sabbia)}
+.eroe-chiara picture{inset: 24% 0 0;height: 76%;-webkit-mask-image: linear-gradient(to bottom,transparent,#000 34%);mask-image: linear-gradient(to bottom,transparent,#000 34%)}
+.eroe-chiara img{object-position: 50% 34%}
+.eroe-chiara .briciole{margin-top: -10px}
 .eroe-riga{margin-top: .5em;font-size: clamp(21px,2vw,32px);line-height: 1.3;font-weight: 700}
 .briciole a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 700}
+.apertura{padding-top: calc(var(--testa) + clamp(52px,6vw,112px))}
+.apertura .guida{margin-top: clamp(20px,2vw,34px)}
 .frase{padding-block: var(--sez) calc(var(--sez) * .8)}
 .frase-grande{max-width: 15.5em;font: 700 clamp(37px,5.6vw,104px)/1.1 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
 .frase-grande a{text-decoration-thickness: .06em;text-underline-offset: .12em}
@@ -137,25 +146,29 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .grande{position: relative;display: block;overflow: hidden;height: 50vw;background: #8fb3cf;color: #fff;text-decoration: none}
 .intera .grande{height: min(92vh,60vw)}
 .grande img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s cubic-bezier(.2,.6,.2,1)}
-.grande h3{font-size: clamp(38px,4vw,72px);line-height: 1.02;letter-spacing: -.02em}
+.grande :is(h2,h3){font-size: clamp(38px,4vw,72px);line-height: 1.02;letter-spacing: -.02em}
 .intera h3{font-size: clamp(42px,5vw,92px)}
 .grande-riga,.grande .da{display: block;font-size: clamp(19px,1.6vw,25px);line-height: 1.4}
 .grande-riga{margin-top: .45em}
 .grande .da{font-weight: 700}
-.grande:hover h3{text-decoration: underline;text-decoration-thickness: .05em;text-underline-offset: .12em}
+.grande:hover :is(h2,h3){text-decoration: underline;text-decoration-thickness: .05em;text-underline-offset: .12em}
 .grande:focus-visible{outline-color: #fff;outline-offset: -8px}
 .quattro .grande{height: 36vw}
 .quattro h3{font-size: clamp(34px,3.4vw,62px)}
 .dopo-foto{padding-top: clamp(34px,3.6vw,60px);align-items: center}
 .dopo-foto .azioni{margin: 0}
 .lido{margin-top: var(--sez)}
+.tre + .lido{margin-top: 0}
 .lido-foto{position: relative;height: min(94vh,62vw);overflow: hidden;background: #8fb3cf}
 .lido-foto img{width: 100%;height: 100%;object-fit: cover}
 .lido-foto h2{max-width: 11em}
 .lido-foto p{margin-top: 16px}
 .tre{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 44px var(--gap)}
 .lido .tre{padding-top: clamp(48px,5vw,88px)}
-.tre h3{margin-bottom: 12px}
+.tre :is(h2,h3){margin-bottom: 12px}
+.tre h2{font-size: clamp(31px,2.6vw,44px);line-height: 1.12}
+.come{padding-bottom: var(--sez)}
+.acqua + .come{padding-top: var(--sez)}
 .temi-riga{display: flex;flex-wrap: wrap;gap: 0 clamp(22px,2.4vw,42px);padding: clamp(28px,3vw,48px) var(--m) 0;font-weight: 700}
 .temi-riga a{display: inline-flex;align-items: center;min-height: 50px}
 .voci{padding-top: var(--sez)}
@@ -164,6 +177,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .voce-grande p{max-width: 14em;font: 700 clamp(37px,5.2vw,96px)/1.08 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
 .voce-grande footer{margin-top: 18px;font-weight: 700}
 .recensioni{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr));gap: 44px var(--gap);margin-top: clamp(48px,5.5vw,96px)}
+@media (min-width: 900px){.recensioni:has(> :nth-child(4):last-child){grid-template-columns: 1fr 1fr} }
 .recensione figcaption{margin-top: 14px;font-weight: 700}
 .recensione small{display: block;font-weight: 500}
 .federico{display: grid;grid-template-columns: 1fr 1fr;margin-top: var(--sez)}
@@ -172,7 +186,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .federico-testo h2{font-size: clamp(35px,3.6vw,66px)}
 .federico-testo p{margin-top: 24px;max-width: 32em}
 .acqua{--rilievo: #fff;margin-top: var(--sez);padding-block: var(--sez);background: var(--acqua)}
-.federico + .acqua,.stanze + .acqua{margin-top: 0}
+.eroe + .acqua,.federico + .acqua,.stanze + .acqua{margin-top: 0}
 .acqua .btn-2:hover,.acqua .tondo:hover{background: #f1f8f9}
 .acqua h2 + .guida{margin-top: 26px}
 .a-fianco > h2 + .guida{margin-top: 0}
@@ -224,7 +238,9 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .casa-testa .da{display: block;margin-top: 4px;font-size: clamp(19px,1.6vw,24px)}
 .casa-testa .azioni{margin: 0;flex-wrap: nowrap}
 .casa-intro{padding-block: clamp(40px,5vw,88px) var(--sez)}
-.casa-intro p{max-width: 21em;font: 700 clamp(29px,3.5vw,62px)/1.22 var(--titoli);letter-spacing: -.014em}
+.casa-intro p:first-child{max-width: 21em;font: 700 clamp(29px,3.5vw,62px)/1.22 var(--titoli);letter-spacing: -.014em}
+.casa-intro p:has(+ .guida){text-wrap: balance}
+.casa-intro .guida{margin-top: clamp(22px,2.4vw,40px)}
 .stanza{padding-bottom: var(--sez)}
 .stanza-foto{display: grid;gap: 8px}
 .stanza-testo{padding-top: clamp(26px,3vw,52px);align-items: baseline}
@@ -238,15 +254,18 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .stanza:nth-child(even) .quante-2{grid-template-columns: 1fr 1.55fr}
 .quante-3{grid-template-columns: 1.9fr 1fr;grid-template-rows: minmax(0,1fr) minmax(0,1fr);height: min(94vh,56vw)}
 .quante-3 .apri-foto:first-child{grid-row: 1 / -1}
+.quante-4{grid-template-columns: repeat(5,minmax(0,1fr));grid-auto-rows: min(84vh,41vw)}
+.quante-4 .apri-foto{grid-column: span 2}
+.quante-4 .apri-foto:is(:first-child,:last-child){grid-column: span 3}
 .per-te{row-gap: 52px;padding-bottom: var(--sez)}
 .per-te h2{font-size: clamp(33px,3.2vw,56px)}
 .per-te p{margin-top: 16px}
-.mesi-prezzi{display: block;margin: clamp(56px,6vw,104px) var(--m) 0}
-.mesi-prezzi caption{display: block;margin-bottom: 22px;font: 700 clamp(27px,2vw,34px)/1.18 var(--titoli);letter-spacing: -.01em;text-align: left;text-wrap: balance}
-.mesi-prezzi tbody{display: grid;grid-template-columns: repeat(auto-fill,minmax(100px,1fr));gap: 24px 12px}
-.mesi-prezzi :is(tr,th,td){display: block;padding: 0;line-height: 1.35}
-.mesi-prezzi th{font-weight: 500}
-.mesi-prezzi td{font-size: 23px;font-weight: 700}
+.mesi-in-fila{display: block;margin: clamp(56px,6vw,104px) var(--m) 0}
+.mesi-in-fila caption{display: block;margin-bottom: 22px;font: 700 clamp(27px,2vw,34px)/1.18 var(--titoli);letter-spacing: -.01em;text-align: left;text-wrap: balance}
+.mesi-in-fila tbody{display: grid;grid-template-columns: repeat(auto-fill,minmax(112px,1fr));gap: 24px 12px}
+.mesi-in-fila :is(tr,th,td){display: block;padding: 0;line-height: 1.35}
+.mesi-in-fila th{font-weight: 500}
+.mesi-in-fila td{font-size: 23px;font-weight: 700}
 .compreso{padding-top: var(--sez)}
 .compreso-liste{display: grid;grid-template-columns: 1fr 1fr;column-gap: var(--gap);align-content: start}
 .compreso .piccolo{grid-column: 1 / -1}
@@ -254,6 +273,25 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .dove-foto img{width: 100%;height: min(86vh,54vw);object-fit: cover}
 .dove figcaption{padding: 14px var(--m) 0;font-size: 17px;line-height: 1.5}
 .dove-testo{padding-top: clamp(40px,4.4vw,76px)}
+.dove-mappa{display: grid;grid-template-columns: minmax(0,6fr) minmax(0,5fr);align-items: center}
+.dove-mappa .dove-testo{grid-template-columns: minmax(0,1fr);padding-left: var(--gap);padding-top: 0;row-gap: 44px}
+.mappa{position: relative}
+.mappa > svg{width: 100%}
+.mappa ul{position: absolute;inset: 0 0 auto;aspect-ratio: 24 / 28}
+.mappa li{position: absolute;width: 0;height: 0}
+.mappa li::before{content: '';position: absolute;left: -5px;top: -5px;width: 10px;height: 10px;border-radius: 50%;background: var(--notte);box-shadow: 0 0 0 2.5px var(--sabbia)}
+.mappa li.m::before{background: var(--sabbia);box-shadow: 0 0 0 2.5px var(--notte)}
+.mappa li :is(a,span){position: absolute;top: calc(-.7em - 9px + var(--y,0px));left: var(--x,0);padding-block: 9px;white-space: nowrap;font-size: 17px;line-height: 1.4;font-weight: 700;text-decoration: none}
+.mappa li a:hover{text-decoration: underline;text-decoration-thickness: 2px}
+.mappa li.s :is(a,span){left: auto;right: calc(var(--x,0px) * -1)}
+.mappa li.c :is(a,span){transform: translateX(-50%)}
+.mappa li.m{color: #fff}
+.mappa li.m a:focus-visible{outline-color: #fff}
+.mappa li.vuoto::before{background: var(--sabbia);box-shadow: 0 0 0 2.5px var(--notte)}
+.mappa .qui::before{left: -13px;top: -13px;width: 26px;height: 26px;box-shadow: 0 0 0 5px var(--sabbia)}
+.mappa .qui::after{content: '';position: absolute;left: -4px;top: -4px;width: 8px;height: 8px;border-radius: 50%;background: var(--sabbia)}
+.mappa .qui span{left: 25px;font-size: 19px}
+.mappa figcaption{padding: 14px var(--m) 0;font-size: 17px;line-height: 1.5}
 .dove-testo p{margin-top: 20px}
 .dove-testo .cin{margin-top: 26px;font-size: 17px;line-height: 1.5}
 .distanze{width: 100%}
@@ -261,8 +299,65 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .distanze th{width: 48%;padding-right: 20px}
 .voci-casa h2{max-width: 14em}
 .altre{padding-top: var(--sez)}
+.chiudi + .altre{padding-top: 0}
 .altre > .testo{align-items: center;padding-bottom: clamp(30px,3.4vw,56px)}
 .altre .azioni{margin: 0}
+.confronto{padding-top: clamp(44px,4.6vw,84px)}
+.confronto ul{display: grid;grid-template-columns: repeat(5,minmax(0,1fr));grid-template-rows: auto repeat(9,auto);column-gap: 8px}
+.confronto li{display: grid;grid-row: 1 / -1;grid-template-rows: subgrid;min-width: 0}
+.confronto .grande{height: min(74vh,34.3vw)}
+.confronto .velo{--sopra: 80px;padding-inline: clamp(16px,1.7vw,32px);padding-bottom: 22px}
+.confronto .velo::before{-webkit-mask-image: none;mask-image: none}
+.confronto h2{font-size: clamp(27px,2.35vw,44px);line-height: 1.06}
+.confronto .grande .da{margin-top: 8px;font-size: 17px}
+.confronto dl{display: grid;grid-row: 2 / -1;grid-template-rows: subgrid;padding: 26px clamp(16px,1.7vw,32px) 0;font-size: 18px;line-height: 1.45}
+.confronto dl > div{padding-top: 20px}
+.confronto dt{font-weight: 700;white-space: nowrap}
+.confronto li:not(:first-child) dt{opacity: 0}
+.gruppo{padding-bottom: clamp(72px,7.6vw,128px)}
+.gruppo > h2{font-size: clamp(33px,3.2vw,56px)}
+.gruppo .apribili{margin-top: -8px}
+.legale > div > p{max-width: 38em}
+.legale > div > p + p{margin-top: 18px}
+.legale + .aggiornata{padding-bottom: var(--sez)}
+.apertura + .legale{padding-top: var(--sez)}
+.tabella-cookie{width: 100%;margin-bottom: 26px;line-height: 1.45}
+.tabella-cookie :is(th,td){padding: 0 24px 20px 0;vertical-align: top}
+.tabella-cookie tbody th{width: 24%}
+.tabella-cookie td:last-child{width: 26%;padding-right: 0}
+code{font: inherit}
+.temi li > p{padding-block: 18px clamp(40px,4vw,68px);font-size: 17px;line-height: 1.5}
+.con-mappa{display: grid;grid-template-columns: minmax(0,47vw) minmax(0,1fr);column-gap: var(--gap);align-items: center}
+.con-mappa > .mappa{order: -1}
+.con-mappa > .testo{padding-left: 0}
+.tre-giorni{padding-top: var(--sez)}
+.tre-giorni ol li{margin-top: clamp(34px,3.4vw,58px)}
+.tre-giorni ol p{margin-top: 12px;max-width: 32em}
+.scelte{padding-bottom: var(--sez)}
+.scelte dl{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr));gap: 44px var(--gap)}
+.scelte.con-mappa dl{grid-template-columns: minmax(0,1fr);gap: 34px}
+.scelte dt,.coppie dt{font-size: clamp(21px,1.7vw,26px);line-height: 1.3;font-weight: 700;text-wrap: balance}
+.scelte dd,.coppie dd{margin-top: 8px;max-width: 34em}
+.posti li + li{margin-top: clamp(64px,6.6vw,116px)}
+.posti h2{font-size: clamp(35px,3.7vw,66px)}
+.posto-dove{margin-top: 12px;font-size: 17px;line-height: 1.5}
+.posto-via{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 10px;font-weight: 700}
+.posto-via a{display: inline-flex;align-items: center;min-height: 48px}
+.pratica,.terzetto,.quale-casa{padding-top: var(--sez)}
+.casa-intro + .quale-casa{padding-top: 0}
+.coppie > div + div{margin-top: 30px}
+.pratica dl + p{margin-top: 34px}
+.pratica div > p + p{margin-top: 20px}
+.tramonti{margin-top: var(--sez);padding-block: var(--sez);background: var(--notte);color: #fff}
+.tramonti .mesi-in-fila tbody{grid-template-columns: repeat(6,minmax(0,1fr));gap: 30px 12px}
+.tramonti .mesi-in-fila td{font: 700 clamp(29px,2.6vw,44px)/1.25 var(--titoli);letter-spacing: -.015em}
+.terzetto .tre{padding-top: clamp(36px,3.6vw,60px)}
+.terzetto .azioni{margin: 0;align-items: flex-start}
+.quale-casa .grandi{margin-top: clamp(32px,3.4vw,56px)}
+.in-tre{grid-template-columns: repeat(3,minmax(0,1fr))}
+.in-tre .grande{height: 40vw}
+.in-tre .velo{padding-inline: clamp(20px,2.2vw,42px)}
+.in-tre li > p{padding: 20px clamp(20px,2.2vw,42px) 0}
 .pr{display: grid;grid-template-columns: minmax(0,1fr) minmax(340px,31%);column-gap: var(--gap);padding: clamp(40px,4.4vw,76px) var(--m) 0;align-items: start}
 .pr-sx{min-width: 0}
 .pr-dx,.pr-sx{position: sticky;top: calc(var(--testa) + 26px)}
@@ -270,11 +365,33 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .pr-guida p{font-size: clamp(21px,1.7vw,25px);line-height: 1.35;font-weight: 700;text-wrap: balance}
 .pr-guida .testuale{flex: none}
 .pr-avviso:not(:empty){margin-top: 20px;font-weight: 700}
+.pr-tutte .pr-sx{position: static}
+.pr-tutte .pr-dx{grid-column: 2;grid-row: 1 / span 2}
+.pr-ospiti{margin-bottom: 18px}
+.pr-ospiti .passo{justify-content: flex-start;gap: 24px;font-size: clamp(21px,1.7vw,25px)}
+.pr-lista{grid-column: 1;margin-top: clamp(64px,6vw,104px);scroll-margin-top: calc(var(--testa) + 20px)}
+.pr-lista h2{font-size: clamp(33px,3vw,52px)}
+.pr-lista li{margin-top: clamp(34px,3.4vw,56px)}
+.scelta{display: grid;grid-template-columns: minmax(0,11fr) minmax(0,9fr);gap: 0 clamp(20px,2.4vw,40px);align-items: center}
+.scelta img{grid-row: 1 / 3;width: 100%;aspect-ratio: 3 / 2;object-fit: cover}
+.scelta > div:not(.sc-prezzo){align-self: end}
+.scelta .sc-prezzo{align-self: start}
+.scelta b{display: block;font: 700 clamp(28px,2.3vw,38px)/1.12 var(--titoli);letter-spacing: -.012em}
+.sc-dati{display: block;margin-top: 6px;font-size: 18px;line-height: 1.45}
+.sc-via{display: flex;flex-wrap: wrap;gap: 0 22px;font-size: 18px}
+.sc-via a{display: inline-flex;align-items: center;min-height: 46px;font-weight: 700}
+.sc-prezzo strong{display: block;font: 700 clamp(30px,2.4vw,40px)/1.2 var(--titoli)}
+.sc-prezzo small{display: block}
+.sc-prezzo .da{display: block;font-size: 18px}
+.sc-prezzo .btn{margin-top: 14px}
+.scelta.via img{opacity: .5}
+.pr-lista ul + .piccolo{margin-top: 34px}
 .pr-nota{margin-top: 22px;font-size: 17px;line-height: 1.5}
 .pr-nota .testuale,.pr-nota .avviso,.prova{display: block}
 .prova{margin-top: 8px}
 .cal{display: grid;grid-template-columns: 1fr 1fr;column-gap: clamp(30px,3.6vw,64px)}
 .cal[data-uno]{grid-template-columns: 1fr}
+@media (min-width: 1100px) and (max-width: 1259px){.pr{grid-template-columns: minmax(0,1fr) 310px;column-gap: 28px} .cal{column-gap: 22px} }
 .mese-testa{display: flex;align-items: center;justify-content: space-between;min-height: 56px}
 .mese-testa :is(h2,h3){flex: 1;font-size: 27px;line-height: 1.2;letter-spacing: -.01em}
 .mese-testa small{margin-left: 12px;font: 500 16px/1.2 var(--testi);letter-spacing: 0}
@@ -355,12 +472,34 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .altrove li{display: flex;justify-content: space-between;gap: 16px;padding: 7px 0}
 .altrove a{font-weight: 700}
 .vicine{display: flex;flex-wrap: wrap;gap: 0 24px}
+.caparra{--rilievo: #fff;display: grid;grid-template-columns: minmax(0,6fr) minmax(0,5fr);column-gap: var(--gap)}
+.caparra-testo{min-height: min(100vh,900px);padding: calc(var(--testa) + clamp(44px,5vw,92px)) 0 var(--sez) var(--m)}
+.caparra-testo > *{max-width: 700px}
+.caparra h1{font-size: clamp(40px,4.4vw,78px);line-height: 1.05}
+.caparra h1 + .guida{margin-top: 22px}
+.caparra .conto{margin-top: 34px}
+.caparra .conto-voci{margin-top: 0}
+.caparra .conto-voci dd{text-align: right;white-space: normal}
+.caparra .conto-voci .tot small{display: block;font-weight: 500}
+.caparra .btn-2{background: var(--acqua)}
+.caparra .btn-2:hover{background: #cfe3e7}
+.caparra [data-paga]{width: 100%;margin-top: 28px}
+.caparra .azioni{margin-top: 28px}
+.caparra .piccolo{margin-top: 18px}
+.caparra .avviso{margin: 24px 0 0}
+.caparra h2{margin-top: 46px;font-size: clamp(30px,2.4vw,40px)}
+.testo .temi-riga,.caparra .temi-riga{padding: 14px 0 0}
+.caparra-foto{position: sticky;top: 0;align-self: start;height: 100vh;background: #8fb3cf}
+.caparra-foto img{width: 100%;height: 100%;object-fit: cover}
+.persa main{overflow: hidden}
+.persa figure{margin-top: clamp(56px,6vw,104px)}
+.persa img{width: 100%;height: 60vw;object-fit: cover}
 .piede{padding: clamp(64px,7vw,120px) var(--m) 44px;background: var(--notte);color: #fff}
-.piede :focus-visible,.persa :focus-visible{outline-color: #fff}
+.piede :focus-visible{outline-color: #fff}
 .piede-nome{display: block;font: 700 clamp(47px,9.4vw,176px)/.98 var(--titoli);letter-spacing: -.03em;text-decoration: none}
 .piede-colonne{display: grid;grid-template-columns: repeat(3,minmax(0,1fr)) max-content;gap: 44px var(--gap);margin-top: clamp(48px,5.6vw,96px)}
 .piede h2{margin-bottom: 8px;font: 700 19px/1.4 var(--testi);letter-spacing: 0}
-.piede li a{display: inline-flex;align-items: center;min-height: 44px;line-height: 1.35;text-decoration: none}
+.piede li a{display: inline-flex;align-items: center;min-height: 44px;padding-block: 3px;line-height: 1.35;text-decoration: none}
 .piede li a:hover,.piede-lingue a[aria-current]{text-decoration: underline;text-decoration-thickness: 2px}
 .piede-lingue{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 52px;font-weight: 700}
 .piede-legale{display: grid;gap: 12px;margin-top: 30px;font-size: 16px;line-height: 1.55}
@@ -402,7 +541,7 @@ html.fermo{overflow: hidden}
 .menu a,.lingue summary{font-size: 17px}
 }
 @media (max-width: 1099px) {
-.velo::before{-webkit-mask-image: none;mask-image: none}
+.velo::before,.eroe-velo .velo::before{-webkit-mask-image: none;mask-image: none}
 .menu{position: fixed;inset: var(--testa) 0 0;z-index: 1;flex-direction: column;align-items: flex-start;gap: 0;padding: 12px var(--m) 40px;background: var(--sabbia);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
 .menu-aperto .menu{visibility: visible;opacity: 1}
 .menu a{min-height: 66px;font: 700 36px/1.15 var(--titoli);letter-spacing: -.015em;white-space: normal}
@@ -415,12 +554,40 @@ html.fermo{overflow: hidden}
 .pr{grid-template-columns: minmax(0,1fr)}
 .pr-dx,.pr-sx{position: static}
 .pr-dx{margin-top: 56px}
+.pr-tutte .pr-dx{grid-column: 1;grid-row: auto;order: 3}
+.pr-lista{margin-top: 56px}
+.confronto ul{display: block}
+.confronto li{grid-template-columns: minmax(0,1fr) minmax(0,1fr);grid-template-rows: none;align-items: center}
+.confronto li + li{margin-top: 8px}
+.confronto .grande{height: 60vw}
+.confronto .velo{padding-inline: var(--m)}
+.confronto h2{font-size: clamp(38px,5vw,54px)}
+.confronto dl{display: block;grid-row: auto;padding: 20px var(--m)}
+.confronto dl > div{display: grid;grid-template-columns: minmax(0,4fr) minmax(0,6fr);gap: 16px;padding-block: 7px}
+.confronto dt{white-space: normal}
+.confronto li:not(:first-child) dt{opacity: 1}
 }
 @media (max-width: 899px) {
 .a-fianco,.casa-testa,.federico{grid-template-columns: minmax(0,1fr)}
 .tre{grid-template-columns: minmax(0,1fr)}
 .federico img{min-height: 0;height: auto;aspect-ratio: 4 / 3;object-position: 50% 50%}
 .federico-testo{padding: 44px var(--m) var(--sez)}
+.dove-mappa,.con-mappa,.caparra{grid-template-columns: minmax(0,1fr)}
+.con-mappa{row-gap: 56px}
+.con-mappa > .testo{padding-left: var(--m)}
+.con-mappa > .mappa{order: 0}
+.dove-mappa .dove-testo{padding: 44px var(--m) 0}
+.mappa li:not(.t){display: none}
+.mappa :is(svg,ul){width: 80%}
+.mappa ul{right: auto}
+.mappa li :is(a,span){font-size: 16px}
+.mappa .qui span{font-size: 17px}
+.in-tre{grid-template-columns: minmax(0,1fr);row-gap: 44px}
+.in-tre .grande{height: 66vw}
+.in-tre .velo,.in-tre li > p{padding-inline: var(--m)}
+.terzetto .azioni{margin-top: 6px}
+.caparra-foto{position: static;order: -1;height: 46vh;min-height: 280px}
+.caparra-testo{min-height: 0;padding: 40px var(--m) var(--sez)}
 .piede-colonne{grid-template-columns: 1fr 1fr}
 .mare{padding-top: var(--sez);background: var(--notte);color: #fff}
 .mesi-mare{height: auto;margin-top: 34px;padding-inline: calc(var(--m) - 8px)}
@@ -439,7 +606,7 @@ small,.piccolo{font-size: 16px}
 .firma{font-size: 23px}
 .btn-testa{display: none}
 .proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
-body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
+body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
 .eroe h1{font-size: clamp(40px,13vw,62px);line-height: 1.02}
 .eroe-sotto{margin-top: .7em;font-size: 19px}
@@ -447,13 +614,27 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,540px) - clamp(28p
 .eroe .azioni{flex-wrap: nowrap;gap: 12px}
 .eroe .azioni .btn{flex: 1;min-height: 62px;padding-inline: 20px;font-size: 20px}
 .eroe .tondo{width: 62px;height: 62px}
-.eroe-casa{height: 68vh;height: 68svh;min-height: 440px}
-.eroe-casa img{object-position: 50% 70%}
-.eroe-casa h1{font-size: clamp(46px,14.4vw,68px)}
+.eroe-velo{height: 68vh;height: 68svh;min-height: 440px}
+.eroe-velo img{object-position: 50% 70%}
+.eroe-velo h1,.eroe-chiara h1,.apertura h1{font-size: clamp(38px,11.6vw,56px);line-height: 1.04}
+.eroe-casa h1{font-size: clamp(46px,14.4vw,68px);line-height: .98}
+.eroe-velo.bassa{height: 48vh;height: 48svh;min-height: 330px}
+.eroe-chiara{height: 78vh;height: 78svh}
+.eroe-chiara picture{top: 30%;height: 70%}
+.eroe-chiara img{object-position: 50% 100%}
+.apertura{padding-top: calc(var(--testa) + 62px)}
 .grandi{grid-template-columns: minmax(0,1fr)}
 .grandi li .grande{height: auto;aspect-ratio: 4 / 5}
-.grandi h3{font-size: 46px}
-.velo::before,.grandi li:not(.intera) .velo::before{-webkit-mask-image: none;mask-image: none}
+.grandi :is(h2,h3){font-size: 46px}
+.temi .grandi li .grande{aspect-ratio: 1}
+.temi li > p{padding-block: 14px 40px;font-size: 16px}
+.confronto li{grid-template-columns: minmax(0,1fr)}
+.confronto li + li{margin-top: 40px}
+.confronto .grande{height: auto;aspect-ratio: 1}
+.confronto h2{font-size: 46px}
+.confronto .grande .da{font-size: 19px}
+.confronto dl{padding-block: 18px 0}
+.grandi li:not(.intera) .velo::before{-webkit-mask-image: none;mask-image: none}
 .quattro{grid-template-columns: 1fr 1fr;gap: 6px}
 .grandi.quattro li .grande{aspect-ratio: 2 / 3}
 .grandi.quattro h3{font-size: 29px}
@@ -461,22 +642,36 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,540px) - clamp(28p
 .quattro .grande-riga{display: none}
 .quattro .grande .da{margin-top: 6px;font-size: 16px}
 .lido-foto{height: auto;aspect-ratio: 4 / 5}
+.lido:is(.fronte-mare,.due-insieme) .lido-foto{aspect-ratio: 2 / 3}
 .sfuma{margin-top: calc(var(--sez) * -.9)}
 .sfuma img{height: auto;aspect-ratio: 4 / 5;margin-bottom: -26vw;object-position: 76% 50%}
 .acqua .azioni.solo-largo{display: none}
 .voli th,.voli td{padding-bottom: 24px}
+.voli th{width: 56%;padding-right: 16px}
 .apribili summary{padding-left: 52px}
 .apribili p,.brevi .azioni{padding-left: 52px}
 .casa-testa .azioni .btn{flex: 1}
-.quante-1,.quante-2,.stanza:nth-child(even) .quante-2,.quante-3{height: auto;grid-template-columns: 1fr 1fr;grid-template-rows: none;gap: 6px}
-.quante-1 .apri-foto,.quante-2 .apri-foto,.quante-3 .apri-foto:first-child{grid-column: 1 / -1}
+.quante-1,.quante-2,.stanza:nth-child(even) .quante-2,.quante-3,.quante-4{height: auto;grid-template-columns: 1fr 1fr;grid-template-rows: none;grid-auto-rows: auto;gap: 6px}
+.quante-1 .apri-foto,.quante-2 .apri-foto,.quante-3 .apri-foto:first-child,.quante-4 .apri-foto:is(:first-child,:last-child){grid-column: 1 / -1}
+.quante-4 .apri-foto{grid-column: auto}
 .quante-3 .apri-foto:first-child{grid-row: auto}
 .apri-foto{aspect-ratio: 5 / 4}
-.quante-3 .apri-foto:not(:first-child){aspect-ratio: 1}
+.quante-3 .apri-foto:not(:first-child),.quante-4 .apri-foto:not(:first-child,:last-child){aspect-ratio: 1}
+.in-tre li .grande{height: auto;aspect-ratio: 5 / 4}
+.tabella-cookie thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
+.tabella-cookie :is(tbody,tr,th,td){display: block;width: auto !important;padding: 0}
+.tabella-cookie tr{padding-bottom: 26px}
+.pr-ospiti .passo{gap: 12px}
+.scelta{grid-template-columns: minmax(0,1fr) auto;gap: 0 16px}
+.scelta img{grid-column: 1 / -1;grid-row: auto;width: 100vw;max-width: none;margin: 0 calc(var(--m) * -1) 16px}
+.scelta > div:not(.sc-prezzo){align-self: start}
+.sc-prezzo{text-align: right}
+.sc-prezzo small{max-width: 9em;margin-left: auto}
+.persa img{height: 90vw}
 .cal{grid-template-columns: 1fr}
 .date-prezzi .cal{margin-inline: calc(var(--m) * -.5)}
 .date-prezzi .mese-testa{padding-inline: calc(var(--m) * .5)}
-.mesi-prezzi dl{grid-template-columns: repeat(3,minmax(0,1fr))}
+.mesi-in-fila tbody,.tramonti .mesi-in-fila tbody{grid-template-columns: repeat(3,minmax(0,1fr))}
 .compreso-liste{grid-template-columns: minmax(0,1fr)}
 .dove-foto img{height: auto;aspect-ratio: 5 / 4}
 .distanze th{width: 46%}
@@ -501,9 +696,10 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,540px) - clamp(28p
 .lente-testo{min-height: 150px;padding: 14px var(--m) 86px}
 .lente :is(.lente-prec,.lente-succ){top: auto;bottom: 18px;width: 56px;height: 56px}
 }
+@media (max-width: 359px){.mm-nome{font-size: 17px} }
 @media (prefers-reduced-motion: no-preference) {
 html{scroll-behavior: smooth}
-.testa.su-foto.scorsa:not(.menu-aperto){animation: scende .35s cubic-bezier(.2,.7,.2,1)}
+.testa.scorsa:not(.menu-aperto){animation: scende .35s cubic-bezier(.2,.7,.2,1)}
 .eroe img{animation: respira 2.4s cubic-bezier(.2,.6,.2,1)}
 .grande:hover img,.apri-foto:hover img{transform: scale(1.035)}
 }
@@ -511,7 +707,7 @@ html{scroll-behavior: smooth}
 @keyframes respira{from{transform: scale(1.045)} }
 @media (max-width: 719px) and (max-height: 620px) {
 .eroe{min-height: 500px}
-body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
+body:has(.eroe:not(.eroe-velo,.eroe-chiara)) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
 .eroe-testo{padding-top: calc(var(--testa) + 14px);padding-bottom: 24px}
 .eroe h1{font-size: clamp(36px,11.4vw,46px)}
 .eroe img{object-position: 50% 14%}
@@ -523,7 +719,8 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);to
 .eroe img{object-position: 50% 24%}
 .eroe .btn{min-height: 54px;font-size: 19px}
 .eroe .tondo{width: 54px;height: 54px}
-.eroe-casa{height: 100vh;height: 100svh;min-height: 330px}
+.eroe-velo,.eroe-velo.bassa,.eroe-chiara{height: 100vh;height: 100svh;min-height: 330px}
+.eroe-velo h1,.eroe-chiara h1{font-size: clamp(40px,6.4vw,60px)}
 }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
@@ -532,7 +729,7 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);to
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-l="it">
-<header class="testa su-foto" data-testa>
+<header class="testa" data-testa>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <a class="firma" href="/" aria-label="Alghero Fronte Mare, pagina iniziale">Alghero Fronte Mare</a>
 <button class="apri-menu" type="button" aria-expanded="false" aria-controls="it-menu" data-menu data-altro="Chiudi">Menu</button>
@@ -546,25 +743,25 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);to
 <div class="eroe-testo"><h1>Svegliati davanti al mare. <span class="eroe-sotto">Cinque case sul mare di Alghero</span></h1>
 <p class="azioni"><button type="button" class="btn" data-apri>Quando vieni?</button><a class="tondo" href="https://wa.me/393293370792?text=Ciao%20Federico!%20Ti%20scrivo%20dal%20sito.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: scrivi a Federico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a></p></div></section>
 <section class="testo frase"><p class="frase-grande">Dieci metri di sabbia. Il caffè in terrazza. E per tutto il resto c’è <a href="/chi-sono">Federico</a>, che qui ci vive.</p>
-<p class="guida">I dieci metri valgono per <a href="/lido-113-fronte-mare">Fronte Mare</a> e <a href="/lido-113-loft">Sopra il Mare</a>, in Via Lido 113. <a href="/orti-36-sky-suite">Sky Suite</a>, <a href="/orti-36-sea-suite">Sea Suite</a> e <a href="/attico-vista-mare">Attico Vista Mare</a> guardano lo stesso mare sopra i tetti della città. Tutte e cinque hanno una terrazza e una cucina completa.</p></section>
+<p class="guida">I dieci metri valgono per <a href="/lido-113-fronte-mare">Fronte Mare</a> e <a href="/lido-113-loft">Sopra il Mare</a>, in Via Lido 113. <a href="/orti-36-sky-suite">Sky Suite</a>, <a href="/orti-36-sea-suite">Sea Suite</a> e <a href="/attico-vista-mare">Attico Vista Mare</a> guardano lo stesso mare sopra i tetti della città. Tutte e cinque hanno una terrazza e una cucina completa.</p></section>
 <section class="case-grandi" aria-labelledby="case"><div class="testo"><h2 id="case">Cinque terrazze, un orizzonte</h2></div>
 <ul class="grandi"><li class="intera"><a class="grande" href="/lido-113-fronte-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/fronte-mare-560.webp?v=9895d7 560w, /foto/grandi/fronte-mare-854.webp?v=9b2a7a 854w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="100vw" width="1600" height="1067" alt="La terrazza di Fronte Mare, davanti al mare" loading="lazy" decoding="async"></picture><div class="velo"><h3>Fronte Mare</h3><span class="grande-riga">Due piani sopra la sabbia.</span><span class="da" data-da="fronte">Da <b>194 €</b> a notte</span></div></a></li><li class="intera"><a class="grande" href="/lido-113-loft"><picture><source media="(max-width:719px)" srcset="/foto/grandi/loft-560.webp?v=268e1e 560w, /foto/grandi/loft-854.webp?v=54e642 854w" sizes="100vw" width="854" height="1067"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af 800w, /foto/loft/terrazza-vista-mare-1600.webp?v=efceac 1600w" sizes="100vw" width="1600" height="1067" alt="La terrazza di Sopra il Mare, davanti al mare" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sopra il Mare</h3><span class="grande-riga">Un piano più su, e il golfo si apre tutto.</span><span class="da" data-da="sopra">Da <b>167 €</b> a notte</span></div></a></li><li><a class="grande" href="/orti-36-sky-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sky-suite-560.webp?v=324891 560w, /foto/grandi/sky-suite-854.webp?v=19d3fe 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c 800w, /foto/sky-suite/hero-terrazza-1600.webp?v=a2bcc3 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="La terrazza di Sky Suite, davanti al mare" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sky Suite</h3><span class="grande-riga">Quattro piani sopra il porto turistico.</span><span class="da" data-da="sky">Da <b>99 €</b> a notte</span></div></a></li><li><a class="grande" href="/orti-36-sea-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sea-suite-560.webp?v=b745c5 560w, /foto/grandi/sea-suite-854.webp?v=45dd7e 854w" sizes="100vw" width="854" height="1067"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b 800w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=d3760f 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="La terrazza di Sea Suite, davanti al mare" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sea Suite</h3><span class="grande-riga">Tre piani su, il mare tra le palme.</span><span class="da" data-da="sea">Da <b>86 €</b> a notte</span></div></a></li><li class="intera"><a class="grande" href="/attico-vista-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/attico-560.webp?v=ac9701 560w, /foto/grandi/attico-854.webp?v=c4d170 854w" sizes="100vw" width="854" height="1067"><img src="/foto/attico/terrazza-lettini-800.webp?v=62fb7c" srcset="/foto/attico/terrazza-lettini-800.webp?v=62fb7c 800w, /foto/attico/terrazza-lettini-1600.webp?v=c56715 1600w" sizes="100vw" width="1600" height="1067" alt="La terrazza di Attico Vista Mare, davanti al mare" loading="lazy" decoding="async"></picture><div class="velo"><h3>Attico Vista Mare</h3><span class="grande-riga">Sei piani su, con una terrazza grande come una casa.</span><span class="da" data-da="attico">Da <b>194 €</b> a notte</span></div></a></li></ul>
 <div class="testo a-fianco dopo-foto"><p class="guida">Davanti a ogni tavolo c’è lo stesso mare. Scegli da che altezza guardarlo, e in quanti siete.</p><p class="azioni"><a class="btn btn-2" href="/case-vacanze-alghero">Confronta le case</a></p></div></section>
-<section class="lido"><div class="lido-foto"><picture><source media="(max-width:719px)" srcset="/foto/grandi/lido-560.webp?v=61485f 560w, /foto/grandi/lido-854.webp?v=70e2c1 854w" sizes="100vw" width="854" height="1066"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="100vw" width="1600" height="1067" alt="La spiaggia del Lido e il golfo di Alghero dall’alto" loading="lazy" decoding="async"></picture><div class="velo"><h2>Alghero, da chi ci vive</h2><p class="guida">I 36 posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche. <a href="/guida-alghero">Leggi la guida</a></p></div></div>
+<section class="lido"><div class="lido-foto"><picture><source media="(max-width:719px)" srcset="/foto/grandi/lido-560.webp?v=61485f 560w, /foto/grandi/lido-854.webp?v=70e2c1 854w" sizes="100vw" width="854" height="1066"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="100vw" width="1600" height="1067" alt="La spiaggia del Lido e il golfo di Alghero dall’alto" loading="lazy" decoding="async"></picture><div class="velo"><h2>Alghero, da chi ci vive</h2><p class="guida">I 36 posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche. <a href="/guida-alghero">Leggi la guida</a></p></div></div>
 <div class="testo tre"><div><h3>Porto Ferro</h3><p>La mia preferita. Grande, selvaggia, dorata, spesso ventosa, con i surfisti. Qui il posto lo trovi anche a Ferragosto.</p></div><div><h3>Trattoria Lo Romanì</h3><p>La mia preferita. Cucina sarda vera, porzioni abbondanti, sempre la stessa qualità.</p></div><div><h3>Un giorno in barca</h3><p>Probabilmente la cosa più bella che puoi fare qui: grotte, calette, soste per il bagno. Se riesci scegli la giornata intera.</p></div></div>
 <ul class="temi-riga"><li><a href="/spiagge">Spiagge</a></li><li><a href="/dove-mangiare">Mangiare</a></li><li><a href="/bar-e-aperitivi">Aperitivi</a></li><li><a href="/gelaterie">Gelato</a></li><li><a href="/esperienze">Cose da fare</a></li><li><a href="/luoghi-segreti">Luoghi segreti</a></li><li><a href="/gite-da-alghero">Gite di un giorno</a></li><li><a href="/vacanze-alghero-bambini-famiglia">Con i bambini</a></li></ul></section>
 <section class="testo voci"><h2 class="voto">4,94 su 5, in 218 recensioni di ospiti</h2><blockquote class="voce-grande"><p>«Federico potrebbe essere la persona più gentile del pianeta.»</p><footer>Matt, dal Texas</footer></blockquote>
-<div class="recensioni"><figure class="recensione"><blockquote><p>Siamo una famiglia di quattro persone e siamo stati benissimo. L’appartamento aveva davvero tutto quello che serve. Federico è stato un padrone di casa fantastico: gentile, disponibile, facile da contattare. Lo consigliamo!</p></blockquote><figcaption>Marlén, una famiglia di quattro<small>Tradotta dall’inglese</small></figcaption></figure><figure class="recensione"><blockquote><p>Appartamento bellissimo, la vista dal balcone è molto bella. Tutto è pulito. Il padrone di casa è gentilissimo e disponibile, risponde subito.</p></blockquote><figcaption>Ramune, ospite in Via Lido 113<small>Tradotta dall’inglese</small></figcaption></figure><figure class="recensione"><blockquote><p>Una vacanza bellissima! Federico è una persona fuori dal comune, si occupa di ogni richiesta. L’appartamento è pulito e attrezzato benissimo. Grazie Federico!</p></blockquote><figcaption>Phil, Germania<small>Tradotta dal tedesco</small></figcaption></figure></div></section>
+<div class="recensioni"><figure class="recensione"><blockquote><p>Siamo una famiglia di quattro persone e siamo stati benissimo. L’appartamento aveva davvero tutto quello che serve. Federico è stato un padrone di casa fantastico: gentile, disponibile, facile da contattare. Lo consigliamo!</p></blockquote><figcaption>Marlén, una famiglia di quattro<small>Tradotta dall’inglese</small></figcaption></figure><figure class="recensione"><blockquote><p>Appartamento bellissimo, la vista dal balcone è molto bella. Tutto è pulito. Il padrone di casa è gentilissimo e disponibile, risponde subito.</p></blockquote><figcaption>Ramune, ospite in Via Lido 113<small>Tradotta dall’inglese</small></figcaption></figure><figure class="recensione"><blockquote><p>Una vacanza bellissima! Federico è una persona fuori dal comune, si occupa di ogni richiesta. L’appartamento è pulito e attrezzato benissimo. Grazie Federico!</p></blockquote><figcaption>Phil, Germania<small>Tradotta dal tedesco</small></figcaption></figure></div></section>
 <section class="federico"><figure><img src="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7" srcset="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7 800w, /foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9 1600w" sizes="(min-width:900px) 70vw, 100vw" width="1600" height="1067" alt="Uno specchio rotondo a Fronte Mare che riflette la terrazza e il mare" loading="lazy" decoding="async"></figure>
 <div class="federico-testo"><h2>Una persona, dal primo messaggio all’ultima mattina</h2>
 <p>Sono Federico. Sono sardo e vivo ad Alghero da sette anni. Ai messaggi rispondo io. Il giorno che arrivi scegli tu: ti aspetto alla porta, oppure entri per conto tuo con un codice. Se qualcosa si rompe vengo a sistemarla. Per il resto, la terrazza è tua.</p><p><a href="/chi-sono">Chi ti ospita</a></p></div></section>
 <section class="acqua prezzo"><div class="testo a-fianco"><div><h2>Il prezzo che vedi è il prezzo che paghi</h2><p class="guida">Apri il calendario e ogni notte ha il suo prezzo: il 10% in meno della stessa notte su Airbnb. Da sette notti scende di un altro 10%. Niente costi di servizio, niente pulizie da aggiungere alla fine.</p><p class="azioni solo-largo"><a class="btn" href="/prenota">Vedi date e prezzi</a></p></div>
-<div><h3>Già nel prezzo</h3><ul class="righe"><li><span>Pulizia finale</span></li><li><span>Lenzuola e asciugamani</span></li><li><span>Teli mare e ombrellone</span></li><li><span>Aria condizionata</span></li><li><span><span class="unito">Wi-Fi</span> veloce</span></li><li><span>Lavatrice</span></li><li><span>Cucina attrezzata</span></li><li><span>Posto auto privato nel palazzo</span><small>in Via Lido 113</small></li><li><span>Garage per la macchina</span><small>Sky Suite</small></li></ul><p class="piccolo">Da aggiungere c’è solo l’imposta di soggiorno di Alghero: nel 2026, 2 € a persona a notte per le prime sette notti. Sotto i 12 anni non si paga.</p></div></div></section>
+<div><h3>Già nel prezzo</h3><ul class="righe"><li><span>Pulizia finale</span></li><li><span>Lenzuola e asciugamani</span></li><li><span>Teli mare e ombrellone</span></li><li><span>Aria condizionata</span></li><li><span><span class="unito">Wi-Fi</span> veloce</span></li><li><span>Lavatrice</span></li><li><span>Cucina attrezzata</span></li><li><span>Posto auto privato nel palazzo</span><small>in Via Lido 113</small></li><li><span>Garage per la macchina</span><small>Sky Suite</small></li></ul><p class="piccolo">Da aggiungere c’è solo l’imposta di soggiorno di Alghero: nel 2026, 2 € a persona a notte per le prime sette notti. Sotto i 12 anni non si paga.</p></div></div></section>
 <section class="mare" aria-labelledby="mare"><div class="testo"><h2 id="mare">Il mare, mese per mese</h2><p class="guida">Giugno e settembre sono i mesi che sceglierebbe Federico: acqua calda, spiagge più tranquille, prezzi più bassi di agosto.</p></div>
-<div class="mesi-mare"><svg class="onda" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 53.5C-33.33 54.67 16.67 58.75 50 60.5C83.33 62.25 116.67 64 150 64C183.33 64 216.67 61.67 250 60.5C283.33 59.33 316.67 59.33 350 57C383.33 54.67 416.67 50.58 450 46.5C483.33 42.42 516.67 36 550 32.5C583.33 29 616.67 27.25 650 25.5C683.33 23.75 716.67 22 750 22C783.33 22 816.67 23.75 850 25.5C883.33 27.25 916.67 29.58 950 32.5C983.33 35.42 1016.67 39.5 1050 43C1083.33 46.5 1116.67 50.58 1150 53.5C1183.33 56.42 1233.33 59.33 1250 60.5V100H-50Z" fill="var(--ink)"/></svg><ol><li style="--f:0.395;--s:0.11"><a href="/prenota" data-mese="1"><span class="mm-mare"><span class="mm-eti">Mare </span>15°</span><span class="mm-nome">Gennaio</span><span class="mm-aria">Massime 15°</span><span class="mm-prezzo" data-da-tutte="1">su richiesta</span></a></li><li style="--f:0.36;--s:0"><a href="/prenota" data-mese="2"><span class="mm-mare"><span class="mm-eti">Mare </span>14°</span><span class="mm-nome">Febbraio</span><span class="mm-aria">Massime 16°</span><span class="mm-prezzo" data-da-tutte="2">su richiesta</span></a></li><li style="--f:0.395;--s:0.07"><a href="/prenota" data-mese="3"><span class="mm-mare"><span class="mm-eti">Mare </span>15°</span><span class="mm-nome">Marzo</span><span class="mm-aria">Massime 18°</span><span class="mm-prezzo" data-da-tutte="3">da 86 €</span></a></li><li style="--f:0.43;--s:0.14"><a href="/prenota" data-mese="4"><span class="mm-mare"><span class="mm-eti">Mare </span>16°</span><span class="mm-nome">Aprile</span><span class="mm-aria">Massime 20°</span><span class="mm-prezzo" data-da-tutte="4">da 99 €</span></a></li><li style="--f:0.535;--s:0.25"><a href="/prenota" data-mese="5"><span class="mm-mare"><span class="mm-eti">Mare </span>19°</span><span class="mm-nome">Maggio</span><span class="mm-aria">Massime 24°</span><span class="mm-prezzo" data-da-tutte="5">da 122 €</span></a></li><li style="--f:0.675;--s:0.21"><a href="/prenota" data-mese="6"><span class="mm-mare"><span class="mm-eti">Mare </span>23°</span><span class="mm-nome">Giugno</span><span class="mm-aria">Massime 30°</span><span class="mm-prezzo" data-da-tutte="6">da 180 €</span></a></li><li style="--f:0.745;--s:0.1"><a href="/prenota" data-mese="7"><span class="mm-mare"><span class="mm-eti">Mare </span>25°</span><span class="mm-nome">Luglio</span><span class="mm-aria">Massime 33°</span><span class="mm-prezzo" data-da-tutte="7">da 239 €</span></a></li><li style="--f:0.78;--s:0"><a href="/prenota" data-mese="8"><span class="mm-mare"><span class="mm-eti">Mare </span>26°</span><span class="mm-nome">Agosto</span><span class="mm-aria">Massime 32°</span><span class="mm-prezzo" data-da-tutte="8">da 248 €</span></a></li><li style="--f:0.745;--s:0.1"><a href="/prenota" data-mese="9"><span class="mm-mare"><span class="mm-eti">Mare </span>25°</span><span class="mm-nome">Settembre</span><span class="mm-aria">Massime 29°</span><span class="mm-prezzo" data-da-tutte="9">da 203 €</span></a></li><li style="--f:0.675;--s:0.18"><a href="/prenota" data-mese="10"><span class="mm-mare"><span class="mm-eti">Mare </span>23°</span><span class="mm-nome">Ottobre</span><span class="mm-aria">Massime 25°</span><span class="mm-prezzo" data-da-tutte="10">da 135 €</span></a></li><li style="--f:0.57;--s:0.21"><a href="/prenota" data-mese="11"><span class="mm-mare"><span class="mm-eti">Mare </span>20°</span><span class="mm-nome">Novembre</span><span class="mm-aria">Massime 20°</span><span class="mm-prezzo" data-da-tutte="11">da 167 €</span></a></li><li style="--f:0.465;--s:0.17"><a href="/prenota" data-mese="12"><span class="mm-mare"><span class="mm-eti">Mare </span>17°</span><span class="mm-nome">Dicembre</span><span class="mm-aria">Massime 16°</span><span class="mm-prezzo" data-da-tutte="12">su richiesta</span></a></li></ol></div>
+<div class="mesi-mare"><svg class="onda" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 53.5C-33.33 54.67 16.67 58.75 50 60.5C83.33 62.25 116.67 64 150 64C183.33 64 216.67 61.67 250 60.5C283.33 59.33 316.67 59.33 350 57C383.33 54.67 416.67 50.58 450 46.5C483.33 42.42 516.67 36 550 32.5C583.33 29 616.67 27.25 650 25.5C683.33 23.75 716.67 22 750 22C783.33 22 816.67 23.75 850 25.5C883.33 27.25 916.67 29.58 950 32.5C983.33 35.42 1016.67 39.5 1050 43C1083.33 46.5 1116.67 50.58 1150 53.5C1183.33 56.42 1233.33 59.33 1250 60.5V100H-50Z"/></svg><ol><li style="--f:0.395;--s:0.11"><a href="/prenota" data-mese="1"><span class="mm-mare"><span class="mm-eti">Mare </span>15°</span><span class="mm-nome">Gennaio</span><span class="mm-aria">Massime 15°</span><span class="mm-prezzo" data-da-tutte="1">su richiesta</span></a></li><li style="--f:0.36;--s:0"><a href="/prenota" data-mese="2"><span class="mm-mare"><span class="mm-eti">Mare </span>14°</span><span class="mm-nome">Febbraio</span><span class="mm-aria">Massime 16°</span><span class="mm-prezzo" data-da-tutte="2">su richiesta</span></a></li><li style="--f:0.395;--s:0.07"><a href="/prenota" data-mese="3"><span class="mm-mare"><span class="mm-eti">Mare </span>15°</span><span class="mm-nome">Marzo</span><span class="mm-aria">Massime 18°</span><span class="mm-prezzo" data-da-tutte="3">da 86 €</span></a></li><li style="--f:0.43;--s:0.14"><a href="/prenota" data-mese="4"><span class="mm-mare"><span class="mm-eti">Mare </span>16°</span><span class="mm-nome">Aprile</span><span class="mm-aria">Massime 20°</span><span class="mm-prezzo" data-da-tutte="4">da 99 €</span></a></li><li style="--f:0.535;--s:0.25"><a href="/prenota" data-mese="5"><span class="mm-mare"><span class="mm-eti">Mare </span>19°</span><span class="mm-nome">Maggio</span><span class="mm-aria">Massime 24°</span><span class="mm-prezzo" data-da-tutte="5">da 122 €</span></a></li><li style="--f:0.675;--s:0.21"><a href="/prenota" data-mese="6"><span class="mm-mare"><span class="mm-eti">Mare </span>23°</span><span class="mm-nome">Giugno</span><span class="mm-aria">Massime 30°</span><span class="mm-prezzo" data-da-tutte="6">da 180 €</span></a></li><li style="--f:0.745;--s:0.1"><a href="/prenota" data-mese="7"><span class="mm-mare"><span class="mm-eti">Mare </span>25°</span><span class="mm-nome">Luglio</span><span class="mm-aria">Massime 33°</span><span class="mm-prezzo" data-da-tutte="7">da 239 €</span></a></li><li style="--f:0.78;--s:0"><a href="/prenota" data-mese="8"><span class="mm-mare"><span class="mm-eti">Mare </span>26°</span><span class="mm-nome">Agosto</span><span class="mm-aria">Massime 32°</span><span class="mm-prezzo" data-da-tutte="8">da 248 €</span></a></li><li style="--f:0.745;--s:0.1"><a href="/prenota" data-mese="9"><span class="mm-mare"><span class="mm-eti">Mare </span>25°</span><span class="mm-nome">Settembre</span><span class="mm-aria">Massime 29°</span><span class="mm-prezzo" data-da-tutte="9">da 203 €</span></a></li><li style="--f:0.675;--s:0.18"><a href="/prenota" data-mese="10"><span class="mm-mare"><span class="mm-eti">Mare </span>23°</span><span class="mm-nome">Ottobre</span><span class="mm-aria">Massime 25°</span><span class="mm-prezzo" data-da-tutte="10">da 135 €</span></a></li><li style="--f:0.57;--s:0.21"><a href="/prenota" data-mese="11"><span class="mm-mare"><span class="mm-eti">Mare </span>20°</span><span class="mm-nome">Novembre</span><span class="mm-aria">Massime 20°</span><span class="mm-prezzo" data-da-tutte="11">da 167 €</span></a></li><li style="--f:0.465;--s:0.17"><a href="/prenota" data-mese="12"><span class="mm-mare"><span class="mm-eti">Mare </span>17°</span><span class="mm-nome">Dicembre</span><span class="mm-aria">Massime 16°</span><span class="mm-prezzo" data-da-tutte="12">su richiesta</span></a></li></ol></div>
 <p class="mare-nota"><span>Medie di cinque anni recenti: il mare misurato dal satellite davanti ad Alghero, le massime dell’aria all’aeroporto. Vicino a riva, nei pomeriggi d’estate, l’acqua è spesso più calda. Il prezzo è il più basso fra le cinque case.</span></p></section>
 <section class="testo a-fianco arrivare"><div><h2>Quindici minuti dall’aeroporto</h2><p class="guida">Da Roma si vola diretto tutto l’anno. Nell’estate 2027 ci sono voli diretti anche da Milano, Bologna, Venezia, Napoli, Firenze, Torino e Verona. Dall’aeroporto di Alghero alla porta sono quindici minuti di macchina.</p></div><div><table class="voli"><caption class="solo-voce">Voli diretti</caption><tbody><tr><th scope="row">Roma Fiumicino<small>per Alghero</small></th><td>Aeroitalia<small>Diretto, tutto l’anno</small></td></tr><tr><th scope="row">Milano Malpensa e Bergamo<small>per Alghero</small></th><td>Ryanair<small>Diretto, estate 2027</small></td></tr><tr><th scope="row">Bologna, Venezia e Napoli<small>per Alghero</small></th><td>Ryanair<small>Diretto, estate 2027</small></td></tr><tr><th scope="row">Firenze, Torino e Verona<small>per Alghero</small></th><td>Volotea<small>Diretto, estate 2027</small></td></tr></tbody></table><p class="piccolo">Verificati il 24 dicembre 2026. Gli orari cambiano: controlla con la compagnia prima di prenotare.</p></div></section>
-<section class="testo a-fianco brevi"><h2>Prima di prenotare</h2><div><div class="apribili"><details><summary>Come si paga?</summary><p>Quando confermo ti mando il link per pagare la caparra del 30% con la carta, sulla pagina sicura di Stripe. Va bene anche il bonifico. Il saldo lo paghi quando arrivi.</p></details><details><summary>Che cosa è compreso nel prezzo?</summary><p>In tutte le case: pulizia finale, lenzuola, asciugamani, teli mare, ombrellone, aria condizionata e <span class="unito">Wi-Fi</span>. In Via Lido 113 anche il posto auto privato, alla Sky Suite il garage.</p></details><details><summary>E se devo cancellare?</summary><p>Fino a 30 giorni prima dell’arrivo ti rimborso tutto, basta scrivermi. Dopo, la caparra del 30% non si rimborsa.</p></details><details><summary>Come funziona il check-in?</summary><p>Scegli tu. Se ti fa piacere, ti aspetto alla porta, ti mostro la casa e ti lascio i miei consigli su Alghero. Se preferisci entrare per conto tuo, ti mando un codice. Dimmi che cosa scegli quando prenoti.</p></details><details><summary>Quale casa va meglio con bambini piccoli?</summary><p>Fronte Mare. Ha due camere separate, tutto su un piano, e la sabbia è a dieci metri. A Sopra il Mare si sale al soppalco con una scala ripida: la consiglio dai sei anni circa.</p></details><details><summary>C’è il parcheggio?</summary><p>In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare.</p></details><details><summary>Serve la macchina?</summary><p>Per la spiaggia, la spesa, i ristoranti e il centro storico no: si va a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo.</p></details></div><p class="azioni"><a href="/info-utili">Tutte le domande e risposte</a></p></div></section>
+<section class="testo a-fianco brevi"><h2>Prima di prenotare</h2><div><div class="apribili"><details><summary><span>Come si paga?</span></summary><p>Quando confermo ti mando il link per pagare la caparra del 30% con la carta, sulla pagina sicura di Stripe. Va bene anche il bonifico. Il saldo lo paghi quando arrivi.</p></details><details><summary><span>Che cosa è compreso nel prezzo?</span></summary><p>In tutte le case: pulizia finale, lenzuola, asciugamani, teli mare, ombrellone, aria condizionata e <span class="unito">Wi-Fi</span>. In Via Lido 113 anche il posto auto privato, alla Sky Suite il garage.</p></details><details><summary><span>E se devo cancellare?</span></summary><p>Fino a 30 giorni prima dell’arrivo ti rimborso tutto, basta scrivermi. Dopo, la caparra del 30% non si rimborsa.</p></details><details><summary><span>Come funziona il check-in?</span></summary><p>Scegli tu. Se ti fa piacere, ti aspetto alla porta, ti mostro la casa e ti lascio i miei consigli su Alghero. Se preferisci entrare per conto tuo, ti mando un codice. Dimmi che cosa scegli quando prenoti.</p></details><details><summary><span>Quale casa va meglio con bambini piccoli?</span></summary><p>Fronte Mare. Ha due camere separate, tutto su un piano, e la sabbia è a dieci metri. A Sopra il Mare si sale al soppalco con una scala ripida: la consiglio dai sei anni circa.</p></details><details><summary><span>C’è il parcheggio?</span></summary><p>In Via Lido 113 hai un posto tuo nel parcheggio privato del palazzo, gratis. La Sky Suite ha il garage, alla Sea Suite c’è su richiesta: dimmelo quando prenoti. Altrimenti si parcheggia gratis nelle vie intorno, e così anche all’Attico Vista Mare.</p></details><details><summary><span>Serve la macchina?</span></summary><p>Per la spiaggia, la spesa, i ristoranti e il centro storico no: si va a piedi. Per Le Bombarde, Capo Caccia o Stintino l’auto è il modo più comodo.</p></details></div><p class="azioni"><a href="/info-utili">Tutte le domande e risposte</a></p></div></section>
 <section class="testo chiudi"><h2>Quando vorresti venire?</h2><p class="guida">Scegli le date e vedi subito il prezzo completo. Oppure scrivi a Federico su WhatsApp: di solito risponde in pochi minuti.</p><p class="azioni"><a class="btn" href="/prenota">Scegli le date</a><a class="btn btn-2" href="https://wa.me/393293370792?text=Ciao%20Federico!%20Ti%20scrivo%20dal%20sito.%20" target="_blank" rel="noopener" data-saluto><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Scrivi su WhatsApp</a></p><ul class="contatti"><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></section>
 <figure class="sfuma"><img src="/foto/fronte-mare/vista-alghero-800.webp?v=544828" srcset="/foto/fronte-mare/vista-alghero-800.webp?v=544828 800w, /foto/fronte-mare/vista-alghero-1600.webp?v=d35ecf 1600w" sizes="(min-width:720px) 100vw, 190vw" width="1600" height="1067" alt="La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale" loading="lazy" decoding="async"></figure></main>
 <footer class="piede" data-piede><a class="piede-nome" href="/">Alghero Fronte Mare</a>
@@ -575,7 +772,7 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);to
 <div><h2>Contatti</h2><ul><li><a href="https://wa.me/393293370792?text=Ciao%20Federico!%20Ti%20scrivo%20dal%20sito.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></div>
 </div>
 <ul class="piede-lingue" aria-label="Lingua"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it" aria-current="true">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
-<div class="piede-legale"><p>Codici identificativi nazionali (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardegna. Partita IVA 02821390909.</p><p><a href="/privacy-policy">Privacy e cookie</a> <button type="button" data-consenso>Cambia la risposta sulle statistiche</button></p></div></footer>
+<div class="piede-legale"><p>Codici identificativi nazionali (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardegna. Partita IVA 02821390909.</p><p><a href="/privacy-policy">Privacy e cookie</a> <button type="button" data-consenso>Cambia la risposta sulle statistiche</button></p></div></footer>
 <aside class="barra" data-barra aria-label="La tua prenotazione" hidden><p data-barra-testo></p><a class="wa tondo" href="https://wa.me/393293370792?text=Ciao%20Federico!%20Ti%20scrivo%20dal%20sito.%20" target="_blank" rel="noopener" data-saluto data-wa-veloce data-ciao="Ciao Federico! Ti scrivo dal sito. " data-ciao-casa="Ciao Federico! Ti scrivo dal sito, sto guardando {casa}. " aria-label="WhatsApp: scrivi a Federico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a><a class="btn" href="/prenota" data-barra-via>Scegli le date</a></aside>
 <section class="consenso" data-domanda aria-label="Statistiche" hidden><p>Posso contare le visite con i cookie di Google Analytics? Mi dicono quali pagine servono davvero. Il sito funziona uguale anche senza. <a href="/privacy-policy#statistiche">Privacy e cookie</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">No, grazie</button><button type="button" class="btn btn-2" data-risposta="accepted">Sì, va bene</button></div></section>
 <dialog class="foglio" data-foglio aria-labelledby="it-foglio-t"><div class="foglio-testa"><h2 id="it-foglio-t">Le tue date</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Chiudi</button></div>
@@ -583,6 +780,6 @@ body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);to
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Cancella le date</button><a class="btn" href="/prenota" data-vedi>Vedi le case libere</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Foto"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Chiudi</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Foto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Foto successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-it.js?v=eb369a5777" defer></script>
+<script src="/script/sito-it.js?v=b14065ca70" defer></script>
 </body>
 </html>

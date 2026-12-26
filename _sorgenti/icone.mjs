@@ -3,14 +3,13 @@
  *
  *   node _sorgenti/icone.mjs
  *
- * Serve Playwright con Chromium. Si rilancia solo se cambiano il logo o le foto di apertura.
+ * Serve Playwright con Chromium. Si rilancia solo se cambiano il logo (_sorgenti/logo/logo.py) o le foto di apertura.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { case_ } from './dati.mjs';
-import { eroe, firma } from './disegni.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const QUI = path.dirname(fileURLToPath(import.meta.url));
@@ -49,27 +48,19 @@ misure.forEach((lato, i) => {
 });
 fs.writeFileSync(path.join(RADICE, 'favicon.ico'), Buffer.concat([testa, ...png]));
 
-// immagini di anteprima, 1200 × 630
+// immagini di anteprima, 1200 × 630: la foto, e sopra il nome come in apertura di pagina
 await p.setViewportSize({ width: 1200, height: 630 });
-const carattere = `@font-face{font-family:Ysabeau;font-weight:250 600;src:url(${uri('_sorgenti/caratteri/ysabeau.woff2', 'font/woff2')})}`;
-const scatta = async (nome, corpo) => {
-  await p.setContent(`<style>${carattere}:root{--ink:#13252f}*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:Ysabeau;color:#13252f;background:#fff;position:relative}img,svg{display:block}</style>${corpo}`);
-  await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: path.join(FUORI, `og-${nome}.jpg`), type: 'jpeg', quality: 86 });
+const carattere = `@font-face{font-family:Fraunces;font-weight:700;src:url(${uri('_sorgenti/caratteri/fraunces-700.woff2', 'font/woff2')})}`;
+const scatta = async (nome, foto, dove, grande, piccolo = '') => {
+  await p.setContent(`<style>${carattere}*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;font:700 1px Fraunces;color:#fff;background:#06324a}
+img{display:block;width:1200px;height:630px;object-fit:cover;object-position:${dove}}
+i{position:absolute;inset:0;background:linear-gradient(to top,rgb(4 32 48/.86),rgb(4 32 48/.62) 26%,rgb(4 32 48/.18) 52%,rgb(4 32 48/0) 72%)}
+div{position:absolute;left:60px;right:60px;bottom:50px;letter-spacing:-.012em}b,span{display:block}b{font-size:108px;line-height:1}span{font-size:38px;line-height:1;margin-bottom:22px;letter-spacing:0}</style>
+<img src="${uri(foto, 'image/webp')}"><i></i><div>${piccolo ? `<span>${piccolo}</span>` : ''}<b>${grande}</b></div>`);
+  await p.evaluate(() => Promise.all([document.fonts.load('700 20px Fraunces'), ...[...document.images].map((x) => x.decode())]));
+  await p.screenshot({ path: path.join(FUORI, `og-${nome}.jpg`), type: 'jpeg', quality: 84 });
 };
-
-// la prima: il nome sull'orizzonte vero, come in apertura
-await scatta('alghero', `<style>.solo-stretto{display:none}.eroe-nome{position:absolute;inset:0;width:100%;height:100%}</style>
-<img src="${uri('foto/eroe-pc-2000.webp', 'image/webp')}" style="width:1200px;height:630px;object-fit:cover">${eroe('en')}`);
-
-// una per casa: la foto, e sotto il nome del sito sulla linea dell'orizzonte
-const F = firma();
-for (const c of case_) {
-  await scatta(c.og, `<style>.firma-nome{height:23px;width:${23 * 16.9558}px;overflow:visible}</style>
-<img src="${uri(`foto/${c.cartella}/${c.apertura}-1600.webp`, 'image/webp')}" style="width:1200px;height:516px;object-fit:cover">
-<i style="position:absolute;left:0;right:0;top:581px;height:1px;background:#13252f"></i>
-<span style="position:absolute;left:56px;top:${581.5 - 23 * 0.64}px;background:#fff;padding-inline:3px 1px;margin-left:-3px">${F.nome}</span>
-<b style="position:absolute;right:52px;top:548px;background:#fff;padding:0 4px 0 20px;font-size:46px;line-height:62px;font-weight:330">${c.nome}</b>`);
-}
+await scatta('alghero', 'foto/alghero/lido-1600.webp', '50% 60%', 'Alghero Fronte Mare');   // dall'alto: la spiaggia del Lido e la città
+for (const c of case_) await scatta(c.og, `foto/${c.cartella}/${c.apertura}-1600.webp`, '50% 50%', c.nome, 'Alghero Fronte Mare');
 await b.close();
 console.log(fs.readdirSync(FUORI).map((f) => `${f} ${(fs.statSync(path.join(FUORI, f)).size / 1024).toFixed(0)} KB`).join('\n'));

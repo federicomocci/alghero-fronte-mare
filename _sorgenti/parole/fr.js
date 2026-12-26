@@ -12,7 +12,6 @@ T.fr = {
   richiesta: 'Prix sur demande',
   passato: 'passé', occupata: 'indisponible', chiedi: 'prix sur demande', corta: 'moins de trois nuits libres', aNotte: (p) => `${p} la nuit`,
   tuoArrivo: 'votre arrivée', tuaPartenza: 'votre départ', dentro: 'pendant votre séjour',
-  aggiungi: 'Choisir',
   guida0: 'Choisissez le jour d’arrivée.',
   guida1: (g) => `Arrivée le ${g}. Choisissez maintenant le jour de départ.`,
   minimo: 'Le séjour minimum est de trois nuits\u00a0: le jour de départ a été décalé. Vous souhaitez moins de nuits\u00a0?',

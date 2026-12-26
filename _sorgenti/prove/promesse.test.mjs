@@ -118,7 +118,7 @@ test('chi disdice riceve tutto fino a 30 giorni prima, poi perde la caparra: lo 
     assert.match(T[l].disdettaTardi, /30.*30/, l);
     const scritta = (l === 'en' ? regola[0] : l === 'it' ? regola[1] : traduzioni[['de', 'fr', 'es'].indexOf(l)][regola[0]]).replace(/\{\w+\}/g, '30');
     for (const k of ['info', 'home']) assert.ok(leggi(fileDi(k, l)).includes(scritta), `${l}: nella pagina «${k}» manca la regola`);
-    assert.match(leggi(fileDi('prenota', l)).match(/<section class="griglia tre come">[\s\S]*?<\/section>/)[0], /30[\s\S]*30/, `${l}: fra i passi per prenotare manca la regola`);
+    assert.match(leggi(fileDi('prenota', l)).match(/<section class="testo tre come">[\s\S]*?<\/section>/)[0], /30[\s\S]*30/, `${l}: fra i passi per prenotare manca la regola`);
   }
   assert.deepEqual(['1º', '8', '10', '11'].map((n) => T.it.disdetta(`${n} maggio`).split(',')[0]), ['Se disdici entro il 1º maggio', 'Se disdici entro l’8 maggio', 'Se disdici entro il 10 maggio', 'Se disdici entro l’11 maggio']);
   assert.match(leggi('llms.txt'), /Cancellation: full refund up to 30 days before arrival; after that the 30% deposit/);

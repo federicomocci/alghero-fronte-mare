@@ -109,7 +109,6 @@ daCorto: (p) => `ab ${p}`,
 richiesta: 'Preis auf Anfrage',
 passato: 'vorbei', occupata: 'nicht frei', chiedi: 'Preis auf Anfrage', corta: 'weniger als drei freie Nächte', aNotte: (p) => `${p} pro Nacht`,
 tuoArrivo: 'Ihre Anreise', tuaPartenza: 'Ihre Abreise', dentro: 'Teil Ihres Aufenthalts',
-aggiungi: 'Datum wählen',
 guida0: 'Wählen Sie den Anreisetag.',
 guida1: (g) => `Anreise: ${g}. Wählen Sie jetzt den Abreisetag.`,
 minimo: 'Der Mindestaufenthalt beträgt drei Nächte, deshalb hat sich der Abreisetag verschoben. Möchten Sie kürzer bleiben?',
@@ -702,18 +701,14 @@ istanze.push(I);
 return I;
 }
 const istanzaDi = (x) => istanze.find((i) => i.el.contains(x));
-function ridisegna() { arretrato = false; istanze.forEach((i) => i.disegna()); fascia(); barra(); saluti(); mostraWa(); }
+function ridisegna() { arretrato = false; istanze.forEach((i) => i.disegna()); contaOspiti(); barra(); saluti(); }
 function cambiato() { salva(); ridisegna(); }
 let dito = 0;
 let arretrato = false;
 const aspetta = (ms) => { clearTimeout(dito); dito = setTimeout(() => { dito = 0; if (arretrato) ridisegna(); }, ms); };
 for (const [evento, ms] of [['pointerdown', 4000], ['pointerup', 350], ['pointercancel', 0], ['click', 0]]) addEventListener(evento, () => aspetta(ms), true);
 function ridisegnaAppena() { if (dito) arretrato = true; else ridisegna(); }
-function fascia() {
-$$('[data-fascia]').forEach((f) => {
-const l = linguaDi(f);
-for (const k of ['da', 'a']) $(`[data-testo="${k}"]`, f).textContent = S[k] === null ? T[l].aggiungi : giorno(S[k], l, D.mesi[l]);
-});
+function contaOspiti() {
 const q = S.da !== null && S.a !== null ? `?arrivo=${aIso(S.da)}&partenza=${aIso(S.a)}&ospiti=${persone()}` : '';
 $$('[data-vedi], [data-vai]').forEach((x) => { const p = D.link[linguaDi(x)].prenota; x.href = !q ? p : art ? `${p}-case` : `${p}${q}#case`; });
 $$('[data-n="ospiti"]').forEach((x) => { x.textContent = persone(); });
@@ -745,12 +740,12 @@ meta.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
 }
 const visti = new Set();
 const domanda = $('[data-domanda]');
-function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); mostraWa(); }
+function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); }
 const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
 voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
 mostraBarra();
 }, { threshold: 0.02 });
-if (oss) $$('.eroe, .fascia, .casa-testa, .testa-pagina, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
+if (oss) $$('.eroe, .casa-testa, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
 function viaSaluto(l) {
 const b = $$('[data-wa-veloce]').find((x) => linguaDi(x) === l);
 const qui = istanze.find((i) => i.casa && i.l === l && i.visibile());
@@ -765,22 +760,11 @@ const via = viaSaluto(linguaDi(b));
 $$('[data-saluto]', b.closest('[data-l]')).forEach((a) => { a.href = via; });
 });
 }
-function mostraWa() {
-const b = $$('[data-wa-veloce]').find((x) => x.offsetWidth);
-if (!b) return;
-const q = b.getBoundingClientRect();
-const uno = (quali, come) => $$(quali).some((x) => { const z = x.getBoundingClientRect(); return z.width && !x.closest('dialog') && come(z); });
-b.classList.toggle('via', uno('.fascia-wa, .pr a[href^="https://wa.me/"]:not([data-breve]), .chiudi .btn[data-saluto], .piede a[data-saluto]', (z) => z.top > 40 && z.bottom < innerHeight)
-|| uno('.fascia, .cal, .pr-avviso, .pr-dx', (z) => z.right > q.left && z.left < q.right && z.bottom > q.top && z.top < q.bottom));
-}
-let inFila = false;
-const riguardaWa = () => { if (!inFila) { inFila = true; requestAnimationFrame(() => { inFila = false; mostraWa(); }); } };
-addEventListener('scroll', riguardaWa, { passive: true });
-addEventListener('resize', riguardaWa);
 function testate() {
 $$('[data-testa]').forEach((t) => {
 const e = $$('.eroe', t.parentElement).find((x) => x.offsetParent !== null);
-t.classList.toggle('scorsa', !e || e.getBoundingClientRect().bottom < t.offsetHeight + e.offsetHeight * 0.3);
+t.classList.toggle('ferma', !e); // senza la foto in cima è piena da subito
+t.classList.toggle('scorsa', Boolean(e) && e.getBoundingClientRect().bottom < t.offsetHeight + e.offsetHeight * 0.3);
 });
 }
 addEventListener('scroll', testate, { passive: true });
@@ -828,12 +812,8 @@ document.head.append(s);
 function chiediStatistiche(mostra) {
 if (!domanda) return;
 domanda.hidden = !mostra;
-document.documentElement.classList.toggle('con-domanda', mostra);
-altezzaDomanda();
 mostraBarra();
 }
-function altezzaDomanda() { if (domanda && !domanda.hidden) document.documentElement.style.setProperty('--domanda', `${domanda.offsetHeight}px`); }
-addEventListener('resize', altezzaDomanda);
 function rispondi(r) {
 try { localStorage.setItem(CONSENSO, r); } catch { /* niente */ }
 chiediStatistiche(false);
@@ -1020,7 +1000,7 @@ if (d.sposta) { const n = S.a - S.da; S.da = +d.sposta; S.a = S.da + n; I.breve 
 if (d.scegli) {
 S.casa = d.scegli;
 cambiato();
-if (matchMedia('(max-width: 1079px)').matches) I.nodi.conto.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+if (matchMedia('(max-width: 1099px)').matches) I.nodi.conto.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
 return;
 }
 if (d.sposta) { cambiato(); return; }
@@ -1062,7 +1042,6 @@ pagine.forEach((p) => { p.hidden = p !== pag; });
 document.documentElement.lang = l;
 document.title = pag.dataset.titolo;
 const t = $(`[data-l="${l}"] [data-testa]`);
-t.classList.toggle('testa-casa', k === 'home');
 menu(t, false);
 $$('[data-voce]', t).forEach((a) => { if (a.dataset.voce === sopra(k)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 $$('[data-lingua]', t).forEach((a) => { a.href = `#${a.dataset.lingua}-${k}`; });

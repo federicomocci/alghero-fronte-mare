@@ -12,7 +12,6 @@ T.es = {
   richiesta: 'Precio a consultar',
   passato: 'pasado', occupata: 'no libre', chiedi: 'precio a consultar', corta: 'menos de tres noches libres', aNotte: (p) => `${p} la noche`,
   tuoArrivo: 'tu llegada', tuaPartenza: 'tu salida', dentro: 'durante tu estancia',
-  aggiungi: 'Elige',
   guida0: 'Elige el día de llegada.',
   guida1: (g) => `Llegas el ${g}. Ahora elige el día de salida.`,
   minimo: 'La estancia mínima es de tres noches: el día de salida se ha movido. ¿Quieres menos noches?',

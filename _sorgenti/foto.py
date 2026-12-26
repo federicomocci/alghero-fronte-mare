@@ -9,7 +9,7 @@ niente viene aggiunto o tolto.
   ombra()   le stesse foto: bianchi e grigi in ombra tornano neutri, senza il marrone
 
 Uso:  python3 foto.py            legge ../images, scrive in ../foto (800 e 1600 px) e i ritagli speciali
-      python3 foto.py ritagli    solo i ritagli: apertura, foto grandi della prima pagina, striscia
+      python3 foto.py ritagli    solo i ritagli: aperture delle pagine, foto grandi della prima pagina, striscia
 Poi:  node icone.mjs         rifà le immagini per i link condivisi, che usano le stesse copertine
 Serve solo per rifare le foto: pip install pillow numpy
 """
@@ -148,7 +148,30 @@ def fai(cn):
 GRANDI = [('fronte-mare', 'hero-terrazza', 490), ('loft', 'terrazza-vista-mare', 410), ('sky-suite', 'hero-terrazza', 372),
           ('sea-suite', 'terrazza-vista-mare', 430), ('attico', 'terrazza-lettini', 400)]
 
+# Le foto con cui si aprono le altre pagine, in piedi per il telefono: (pagina, casa, foto, x, y, larghezza del ritaglio 4 a 5).
+# Senza casa è la foto aerea, larga 1920. Da distese si usano le foto intere, o i tre ritagli qui sotto
+APERTURE = [('prenota', 'fronte-mare', 'terrazza-mare-2', 430, 0, 854), ('info', 'fronte-mare', 'soggiorno-vista-mare', 130, 0, 854), ('chi', 'loft', 'terrazza-tenda', 420, 0, 854),
+            ('guida', 'fronte-mare', 'vista-alghero', 713, 0, 854), ('mangiare', 'sky-suite', 'tavolo-dettaglio', 240, 167, 720), ('bere', 'sea-suite', 'terrazza', 230, 0, 854),
+            ('gelato', 'fronte-mare', 'vista-alghero', 0, 0, 854), ('esperienze', 'fronte-mare', 'vista-alghero', 900, 120, 700), ('nascosti', None, 'hero-alghero', 330, 400, 700),
+            ('gite', 'attico', 'terrazza-sedie', 160, 0, 854), ('famiglie', 'fronte-mare', 'cameretta-2', 430, 0, 854)]
+DISTESE = [('palme', 'fronte-mare', 'vista-alghero', 0, 133, 960), ('citta-vecchia', 'fronte-mare', 'vista-alghero', 640, 133, 960), ('acqua', None, 'hero-alghero', 0, 440, 1200)]
+
 def ingrandisci(im, k): return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2))
+
+def liscio(im, fino=7, passo=70):
+    """Il cielo quasi bianco sopra la città vecchia: la compressione dell'originale lo divide in riquadri, che a tutto
+    schermo si vedono. Dove la foto si allontana di pochi livelli dalla sua sfumatura tiene la sfumatura; tetti, palme,
+    erba e mare restano com'erano."""
+    a = np.asarray(im).astype('float32'); h, w = a.shape[:2]
+    def sfuma(x, p): return np.asarray(Image.fromarray(x.astype('float32')).resize((max(2, w // p), max(2, h // p)), Image.BOX).resize((w, h), Image.BICUBIC))
+    m = (a.min(2) > 225).astype('float32'); b = a
+    for _ in range(4):      # la sfumatura si calcola solo sul cielo: vicino ai tetti non si sporca
+        p = sfuma(m, passo).clip(1e-3); b = np.dstack([sfuma(a[..., k] * m, passo) for k in range(3)]) / p[..., None]
+        m = ((np.abs(a - b).max(2) < fino) & (a.min(2) > 215)).astype('float32')
+    # si tocca solo il cielo aperto: undici pixel intorno a campanili, alberi delle barche e palme restano fuori
+    q = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MinFilter(23)).filter(ImageFilter.GaussianBlur(4))).astype('float32') / 255
+    q = (q * ((h * .6 - np.arange(h)) / (h * .06)).clip(0, 1)[:, None])[..., None]
+    return Image.fromarray((a * (1 - q) + b * q).round().clip(0, 255).astype('uint8'))
 
 def ritagli():
     # l'apertura a tutto schermo: cielo, mare e tavola, senza i bordi scuri della porta finestra
@@ -162,6 +185,14 @@ def ritagli():
     lido = viva(apri(None, 'hero-alghero'), cielo=.1); grande = lido.resize((1600, 1066), Image.LANCZOS)
     salva(grande, 'alghero/lido-1600', 78); salva(lido.resize((800, 533), Image.LANCZOS), 'alghero/lido-800', 78)
     r = grande.crop((560, 0, 1414, 1066)); salva(r, 'grandi/lido-854', 74); salva(r.resize((560, 699), Image.LANCZOS), 'grandi/lido-560', 76)
+    citta = liscio(pronta('fronte-mare', 'vista-alghero'))
+    intera = lambda casa, nome: citta if nome == 'vista-alghero' else pronta(casa, nome) if casa else lido
+    for pagina, casa, nome, x, y, w in APERTURE:
+        r = intera(casa, nome).crop((x, y, x + w, y + round(w * 1067 / 854)))
+        salva(r if w == 854 else ingrandisci(r, 854 / w), f'grandi/{pagina}-854', 74); salva(r.resize((560, 700), Image.LANCZOS), f'grandi/{pagina}-560', 76)
+    for nome, casa, da, x, y, w in DISTESE:
+        r = intera(casa, da).crop((x, y, x + w, y + round(w * 1067 / 1600)))
+        salva(ingrandisci(r, 1600 / w), f'alghero/{nome}-1600', 70); salva(r.resize((800, 534), Image.LANCZOS), f'alghero/{nome}-800', 78)
     for casa, nome, oy, x in STRISCIA:
         alto = round(oy - QUOTA * ALTA); r = pronta(casa, nome).crop((x, alto, x + LARGA, alto + ALTA))
         assert alto >= 0 and alto + ALTA <= 1067, (casa, alto)
