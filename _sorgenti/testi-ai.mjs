@@ -16,7 +16,7 @@ export function testiAi(base) {
   const R = regolePrezzo;
   const breve = `# ${sito.nome}
 
-> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at ${sito.via}, ten meters (33 feet) from Lido beach; three look over the town to the same sea. Average guest rating ${sito.voto} out of 5 across ${sito.recensioni} reviews. The website is in ${LINGUE.map((l) => ({ en: 'English', it: 'Italian', de: 'German', fr: 'French', es: 'Spanish' })[l]).join(', ').replace(/, ([^,]+)$/, ' and $1')}.
+> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at ${sito.via}, ten meters (33 feet) from Lido beach; three look over the town to the same sea. On Airbnb Federico is a Superhost, has been hosting for ${sito.anniHost} years and is rated ${sito.voto} out of 5 across ${sito.recensioni} reviews. The website is in ${LINGUE.map((l) => ({ en: 'English', it: 'Italian', de: 'German', fr: 'French', es: 'Spanish' })[l]).join(', ').replace(/, ([^,]+)$/, ' and $1')}.
 
 ## The homes
 

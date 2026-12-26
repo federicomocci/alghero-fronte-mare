@@ -20,8 +20,10 @@ export const sito = {
   provincia: 'SS',
   lat: 40.57744,
   lon: 8.31382,
-  voto: 4.94,
-  recensioni: 218,
+  // dal profilo Airbnb di Federico, letti il 26 dicembre 2026
+  voto: 4.95,
+  recensioni: 268,
+  anniHost: 8,
   titolare: 'Federico Mocci',
   piva: '02821390909',
   ga: 'G-SWY4HV4168', // Google Analytics: parte solo se chi visita dice di sì

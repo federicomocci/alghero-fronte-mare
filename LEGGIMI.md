@@ -282,7 +282,8 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 | acquario del corallo: chiuso per tutto il 2026 | in primavera: se ha riaperto, togliere l'avviso | `luoghi` in `_sorgenti/dati.mjs` |
 | Grotta Verde: da maggio a ottobre, su prenotazione | in primavera | `luoghi` in `_sorgenti/dati.mjs` |
 | guide dei ristoranti: La Saletta e Musciora Bottega nelle edizioni 2027, Musciora nella Michelin | a fine anno, quando escono le nuove | `luoghi` in `_sorgenti/dati.mjs` |
-| voto e numero di recensioni | ogni tanto | `_sorgenti/dati.mjs` |
+| voto, recensioni e anni da host, dal profilo Airbnb | ogni tanto; letti il 26 dicembre 2026 | `voto`, `recensioni` e `anniHost` di `sito`, in `_sorgenti/dati.mjs` |
+| voto e recensioni di Fronte Mare, dal suo annuncio | ogni tanto; quelli scritti (4,99 e 108) sono di prima | `voto` e `recensioni` della casa, in `_sorgenti/dati.mjs` |
 | gradi del mare e dell'aria | ogni due o tre anni | `mesi` in `_sorgenti/dati.mjs` |
 | data di Pasqua, mese del Carnevale, date di Cap d'Any | a ogni inizio d'anno | `quando.mesi` in `_sorgenti/dati.mjs` |
 | volo da Roma tutto l'anno | da metà gennaio 2027: la compagnia ha chiesto di lasciare la rotta | `voli` e le domande in `_sorgenti/dati.mjs` |
@@ -295,6 +296,7 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 
 ## Ancora da decidere
 
+- «Chi ti ospita» dice che Federico vive ad Alghero da sette anni: è un testo di prima, va confermato.
 - La guida: il 26 dicembre 2026 chi ospita ha scelto i posti nuovi, che si sono aggiunti a quelli di prima. La sta rifacendo anche nell'app: quando è pronta le due si riallineano.
 - Slow Bakery: le fonti danno due indirizzi, via Eleonora d'Arborea 26 e via Cagliari 30. Nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
