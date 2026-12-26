@@ -206,6 +206,10 @@ python3 -B _sorgenti/foto.py sky-suite
 python3 -B _sorgenti/foto.py ritagli
 ```
 
+**La tenda di Sopra il Mare.** Per ora non c'è, e ne arriverà una nuova. Per questo in tre foto la struttura bianca è stata tolta con il fotoritocco: `terrazza-vista-mare`, `soggiorno-terrazza` e `tavolo-colazione`, in `_sorgenti/originali/loft/`. Sono le uniche foto ritoccate: se le rifai dai file del fotografo, la struttura torna. Quando c'è la tenda nuova servono foto nuove, e in `_sorgenti/dati.mjs` la riga «Tenda da sole in terrazza» torna in `dotazioni.lido`.
+
+**Fronte Mare e Sopra il Mare nella prima pagina.** Stanno una accanto all'altra perché sono nello stesso palazzo e hanno la stessa vista. I due ritagli sono gemelli (`GEMELLE` in `_sorgenti/foto.py`): orizzonte, isolotto e Capo Caccia cadono nello stesso punto. Se cambi una delle due foto, rimisura anche il suo ritaglio.
+
 Quali misure esistono lo legge `_sorgenti/misure.mjs` dalla cartella `foto/`: se ne aggiungi o ne togli una, le pagine si adeguano da sole. La vecchia cartella `images/` resta perché qualcuno può avere ancora quegli indirizzi.
 
 Dopo aver rifatto le foto servono anche questi due, nell'ordine:
@@ -267,4 +271,5 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Letti dell'Attico; metri quadri di Attico, Sky Suite e Sea Suite. Sky Suite: dalle foto è un monolocale con il letto matrimoniale a scomparsa, e così è scritto.
 - Punto esatto su Google Maps di Via degli Orti 36 e Via Kennedy 76: va in `lat` e `lon` in `_sorgenti/dati.mjs`, lo chiede Google per le case vacanza.
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
+- Tenda di Sopra il Mare: quando c'è quella nuova, foto e testi vanno aggiornati (vedi «Le foto»).
 - Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico e qualche foto dei posti della guida.

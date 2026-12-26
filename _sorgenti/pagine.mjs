@@ -139,7 +139,7 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 
   const elencoCompreso = (c) => {
     const auto = compreso.auto[c.parcheggio];
-    const v = [...(auto ? [auto] : []), ...compreso.tutte, ...(c.lido ? compreso.dotazioni.lido : [])];
+    const v = [...(auto ? [auto] : []), ...compreso.tutte, ...(compreso.dotazioni[c.id] ?? []), ...(c.lido ? compreso.dotazioni.lido : [])];
     const meta = Math.ceil(v.length / 2);
     return [v.slice(0, meta), v.slice(meta)].map((x) => `<ul class="righe">${x.map((y) => `<li><span>${t(y)}</span></li>`).join('')}</ul>`).join('');
   };
@@ -154,8 +154,14 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
   const votoTutte = _('{voto} out of 5, across {n} guest reviews', '{voto} su 5, in {n} recensioni di ospiti', { voto: decimale(sito.voto, l), n: sito.recensioni });
 
   /** Una foto grande per casa, con il nome, una riga e il prezzo sopra. Si tocca tutta. intere: quali occupano tutta la riga.
-      altra: per una casa, una foto diversa dalla sua copertina, come [ritaglio in piedi, foto distesa] */
-  const grandi = (elenco, { intere = [], classe = '', altra = {} } = {}) => `<ul class="grandi${classe}">${elenco.map((c) => `<li${intere.includes(c.id) ? ' class="intera"' : ''}><a class="grande" href="${vai(c.id)}"><picture>${inPiedi(altra[c.id] ? altra[c.id][0] : c.cartella, classe ? '52vw' : '100vw')}${foto(c.cartella, altra[c.id] ? altra[c.id][1] : c.apertura, _('The terrace of {casa}, facing the sea', 'La terrazza di {casa}, davanti al mare', { casa: c.nome }), intere.includes(c.id) ? '100vw' : '(min-width:720px) 52vw, 100vw')}</picture><div class="velo"><h3>${c.nome}</h3><span class="grande-riga">${t(c.sotto)}</span>${daPrezzo(c.id)}</div></a></li>`).join('')}</ul>`;
+      gemelle: le case che si guardano insieme, { casa: ritaglio }. Stanno affiancate anche sul computer, con l'orizzonte alla stessa altezza */
+  const grandi = (elenco, { intere = [], gemelle = {}, classe = '', da = '' } = {}) => `<ul class="grandi${classe}">${elenco.map((c, n) => {
+    const riga = c.gemella && [da, elenco[n - 1]?.id].includes(c.gemella.di) ? c.gemella.riga : c.sotto;
+    const alt = _('The terrace of {casa}, facing the sea', 'La terrazza di {casa}, davanti al mare', { casa: c.nome }), g = gemelle[c.id], intera = intere.includes(c.id);
+    const img = g ? `<img src="${FOTO}/grandi/${g}-${art ? 1320 : 854}.webp" srcset="${srcset(`grandi/${g}`)}" sizes="(min-width:720px) 50vw, 100vw" width="854" height="1067" alt="${esc(alt)}" loading="lazy" decoding="async">`
+      : `<picture>${inPiedi(c.cartella, classe ? '52vw' : '100vw')}${foto(c.cartella, c.apertura, alt, intera ? '100vw' : '(min-width:720px) 52vw, 100vw')}</picture>`;
+    return `<li${g ? ' class="gemella"' : intera ? ' class="intera"' : ''}><a class="grande" href="${vai(c.id)}">${img}<div class="velo"><h3>${c.nome}</h3><span class="grande-riga">${t(riga)}</span>${daPrezzo(c.id)}</div></a></li>`;
+  }).join('')}</ul>`;
 
   /** «Quanti siete?»: otto numeri da toccare. Nella home portano al confronto (via); nel confronto tolgono dall'elenco le case troppo piccole */
   const numeri = (k, via) => `<ul class="numeri" aria-labelledby="${id(k, 'quanti')}">${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => { const nome = n === 1 ? _('1 guest', '1 ospite') : _('{n} guests', '{n} ospiti', { n }); return `<li>${via ? `<a href="${via}" data-per="${n}" aria-label="${nome}">${n}</a>` : `<button type="button" data-per="${n}" aria-pressed="false" aria-label="${nome}">${n}</button>`}</li>`; }).join('')}</ul>`;
@@ -201,8 +207,8 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 <p class="azioni"><button type="button" class="btn" data-apri>${_('When are you coming?', 'Quando vieni?', null, 'Main button of the home page: opens the calendar')}</button>${waBreve('tondo')}</p></div></section>
 <section class="testo frase"><p class="frase-grande">${_('Ten meters from the sand. Coffee on the terrace. And for everything else there’s {federico}, who lives here in Alghero.', 'A dieci metri dalla sabbia. Il caffè in terrazza. E per tutto il resto c’è {federico}, che vive qui ad Alghero.', { federico: `<a href="${vai('chi')}">Federico</a>` }, 'The big sentence under the opening photo. No gendered words for Federico. It must be clear that Federico lives in the town, not in the homes')}</p>
 <p class="guida">${_('The ten meters (33 feet) are for {fronte} and {sopra}, at Via Lido 113. {sky}, {sea} and {attico} look over the rooftops to the same water. All five have a terrace and a full kitchen.', 'I dieci metri valgono per {fronte} e {sopra}, in Via Lido 113. {sky}, {sea} e {attico} guardano lo stesso mare sopra i tetti della città. Tutte e cinque hanno una terrazza e una cucina completa.', nomi)}</p></section>
-<section class="case-grandi" aria-labelledby="${id('home', 'case')}"><div class="testo"><h2 id="${id('home', 'case')}">${_('Five terraces, one horizon', 'Cinque terrazze, un orizzonte')}</h2><p><a href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div>
-${grandi(case_, { intere: ['fronte', 'sopra', 'attico'], altra: { fronte: ['fronte-mare-prima', 'terrazza-capo-caccia'] } })}</section>
+<section class="case-grandi" aria-labelledby="${id('home', 'case')}"><div class="testo"><h2 id="${id('home', 'case')}">${_('Five terraces, one horizon', 'Cinque terrazze, un orizzonte')}</h2><p class="guida">${_('The first two are in the same building, at Via Lido 113, and share the same view: Fronte Mare is two floors up, Sopra il Mare three.', 'Le prime due sono nello stesso palazzo, in Via Lido 113, e hanno la stessa vista: Fronte Mare al secondo piano, Sopra il Mare al terzo.')}</p><p><a href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div>
+${grandi(case_, { intere: ['attico'], gemelle: { fronte: 'insieme-fronte', sopra: 'insieme-sopra' } })}</section>
 <section class="scegli" aria-labelledby="${id('home', 'quale')}"><div class="testo a-fianco"><div><h2 id="${id('home', 'quale')}">${_('Which one is yours?', 'Qual è la tua?')}</h2><p class="guida">${_('The same sea in front of every table. Choose how high you want to sit, and how many of you there are.', 'Davanti a ogni tavolo c’è lo stesso mare. Scegli da che altezza guardarlo, e in quanti siete.')}</p></div>
 <div class="quanti"><h3 id="${id('home', 'quanti')}">${_('How many of you?', 'Quanti siete?')}</h3>${numeri('home', vai('case'))}<p class="azioni"><a class="btn" href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div></div></section>
 <section class="lido"><div class="lido-foto">${fotoLido(_('Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto'))}<div class="velo"><h2>${_('Alghero, from someone who lives here', 'Alghero, da\u00a0chi ci\u00a0vive')}</h2><p class="guida">${_('Federico’s {n} places to eat, swim and watch the sun go down. No tourist traps.', 'I {n} posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche.', { n: luoghi.length })} <a href="${vai('guida')}">${_('Read the guide', 'Leggi la guida')}</a></p></div></div>
@@ -245,7 +251,7 @@ ${mesiSuoi.length ? tabellaMesi(_('Lowest price per night, by month', 'Prezzo pi
 <div class="testo a-fianco dove-testo"><div><h2>${_('Where it is', 'Dov’è')}</h2><p>${c.via}, ${sito.cap} Alghero. <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${c.via}, Alghero, Italy`)}" ${fuori}>${_('Open in Google Maps', 'Apri in Google Maps')}</a></p><p class="cin">${_('National registration code (CIN)', 'Codice identificativo nazionale (CIN)')}${duePunti} ${c.cin}</p></div><table class="distanze"><caption class="solo-voce">${_('Distances', 'Distanze')}</caption><tbody>${dist.map((d) => `<tr><th scope="row">${t(d.cosa)}</th><td>${t(d.quanto)}</td></tr>`).join('')}</tbody></table></div></section>
 ${recensioniCasa.length ? `<section class="testo voci voci-casa"><h2>${c.voto ? _('{voto} out of 5, across {n} reviews of this home', '{voto} su 5, in {n} recensioni di questa casa', { voto: decimale(c.voto, l), n: c.recensioni }) : _('What guests say', 'Cosa dicono gli ospiti')}</h2><div class="recensioni">${recensioniCasa.map(recensione).join('')}</div></section>` : ''}
 ${contatto(c)}
-<section class="altre"><div class="testo a-fianco"><h2>${_('The other four', 'Le altre quattro')}</h2><p class="azioni"><a class="btn btn-2" href="${vai('case')}">${_('Compare all five', 'Confronta tutte e cinque')}</a></p></div>${grandi(altreCase, { classe: ' quattro' })}</section>`;
+<section class="altre"><div class="testo a-fianco"><h2>${_('The other four', 'Le altre quattro')}</h2><p class="azioni"><a class="btn btn-2" href="${vai('case')}">${_('Compare all five', 'Confronta tutte e cinque')}</a></p></div>${grandi(altreCase, { classe: ' quattro', da: c.id })}</section>`;
   };
 
   /* ------------------------------------------------------------ confronto */

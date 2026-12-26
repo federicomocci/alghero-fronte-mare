@@ -6,6 +6,11 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ## 26 Dicembre 2026
 
+### Fronte Mare e Sopra il Mare, una accanto all'altra
+- Nella home le due case di Via Lido stanno affiancate, con lo stesso orizzonte, lo stesso isolotto e lo stesso Capo Caccia: si vede che hanno la stessa vista. Sotto il titolo c'è scritto che sono nello stesso palazzo, al secondo e al terzo piano
+- Fronte Mare ha la foto della copertina del sito
+- La tenda di Sopra il Mare per ora non c'è: la sua struttura bianca non si vede più nelle foto, e i testi di quella casa non la promettono. La seconda foto della terrazza è un'inquadratura più vicina, senza tenda
+
 ### Foto in alta definizione
 - Tutte le foto delle case sono rifatte dai file del fotografo: arrivano a 2400 pixel, 3200 le copertine. Prima si fermavano a 1600
 - Sette foto (la copertina di Fronte Mare e sei di Sky) avevano perso un quinto del colore in una vecchia conversione: ora hanno quello originale

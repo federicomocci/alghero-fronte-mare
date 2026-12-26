@@ -136,16 +136,18 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .frase .guida{margin-top: clamp(28px,3.2vw,52px)}
 .case-grandi > .testo{display: flex;flex-wrap: wrap;justify-content: space-between;align-items: baseline;gap: 6px var(--gap);padding-bottom: clamp(30px,3.4vw,56px)}
 .case-grandi > .testo a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 700}
+.case-grandi > .testo .guida{order: 1;flex-basis: 100%;margin-top: 0}
 .grandi{display: grid;grid-template-columns: 1fr 1fr;gap: 8px}
 .grandi li{min-width: 0}
 .grandi .intera{grid-column: 1 / -1}
 .grande{position: relative;display: block;overflow: hidden;height: 50vw;background: #8fb3cf;color: #fff;text-decoration: none}
 .intera .grande{height: min(92vh,60vw)}
+.gemella .grande{height: min(92vh,60vw)}
 .grande img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s cubic-bezier(.2,.6,.2,1)}
 .grande :is(h2,h3){font-size: clamp(38px,4vw,72px);line-height: 1.02;letter-spacing: -.02em}
 .intera h3{font-size: clamp(42px,5vw,92px)}
 .grande-riga,.grande .da{display: block;font-size: clamp(19px,1.6vw,25px);line-height: 1.4}
-.grande-riga{margin-top: .45em}
+.grande-riga{margin-top: .45em;text-wrap: balance}
 .grande .da{font-weight: 700}
 .grande:hover :is(h2,h3){text-decoration: underline;text-decoration-thickness: .05em;text-underline-offset: .12em}
 .grande:focus-visible{outline-color: #fff;outline-offset: -8px}
@@ -651,6 +653,7 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .quanti-esito{min-height: 4.8em}
 .apertura .a-fianco{row-gap: 38px}
 .scegli .quanti{margin-top: 14px}
+.case-grandi > .testo .guida{order: 0;margin-block: 12px 4px}
 .grandi{grid-template-columns: minmax(0,1fr)}
 .grandi li .grande{height: auto;aspect-ratio: 4 / 5}
 .grandi :is(h2,h3){font-size: 46px}

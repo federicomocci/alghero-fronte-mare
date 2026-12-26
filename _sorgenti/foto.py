@@ -114,11 +114,11 @@ SERENE = {('fronte-mare', 'terrazza-mare-1'): dict(oy=531, riva=792, vetri=[(91,
 
 FOTO = {
     'fronte-mare': {
-        'terrazza-mare-1': FUORI(), 'terrazza-mare-2': FUORI(), 'hero-terrazza': FUORI(), 'terrazza-capo-caccia': FUORI(), 'vista-alghero': FUORI(),
+        'terrazza-mare-1': FUORI(), 'terrazza-mare-2': FUORI(), 'hero-terrazza': FUORI(), 'vista-alghero': FUORI(),
         'soggiorno-vista-mare': DENTRO, 'soggiorno-cucina': DENTRO, 'dettaglio-specchio': DENTRO, 'cucina': DENTRO,
         'camera-matrimoniale-1': DENTRO, 'camera-matrimoniale-2': DENTRO, 'cameretta-1': DENTRO, 'cameretta-2': DENTRO, 'bagno-1': DENTRO, 'bagno-2': DENTRO},
     'loft': {
-        'terrazza-vista-mare': FUORI(.12), 'terrazza-tenda': FUORI(.12), 'soggiorno-terrazza': DENTRO, 'tavolo-colazione': DENTRO, 'open-space-soppalco': DENTRO,
+        'terrazza-vista-mare': FUORI(.12), 'bancone-mare': FUORI(.12), 'soggiorno-terrazza': DENTRO, 'tavolo-colazione': DENTRO, 'open-space-soppalco': DENTRO,
         'vista-dal-soppalco': DENTRO, 'cucina': DENTRO, 'camera-matrimoniale': DENTRO, 'camera-matrimoniale-2': DENTRO, 'soppalco-letti': DENTRO, 'soppalco-scala': DENTRO, 'bagno-doccia': DENTRO},
     'sky-suite': {
         'hero-terrazza': FUORI(.2, azzurro=True, blu=.145), 'cucina-vista': FINESTRA, 'tavolo-dettaglio': FINESTRA, 'interno-esterno': FINESTRA, 'cucina-dettaglio': FINESTRA, 'soggiorno': FINESTRA, 'letto-aperto': DENTRO, 'letto-chiuso': DENTRO,
@@ -162,13 +162,16 @@ def fai(cn):
     salva(pronta(casa, nome), f'{casa}/{nome}', INTERA if cn in INTERE else DISTESA)
 
 # Le cinque case in piedi, 4 a 5, alte quanto l'originale: per il telefono. (nome, casa, foto, x del ritaglio)
-# «prima» è la foto di Fronte Mare fra le cinque della prima pagina, che si apre già con la sua copertina
-GRANDI = [('fronte-mare', 'fronte-mare', 'hero-terrazza', 490), ('fronte-mare-prima', 'fronte-mare', 'terrazza-capo-caccia', 175), ('loft', 'loft', 'terrazza-vista-mare', 410),
+GRANDI = [('fronte-mare', 'fronte-mare', 'hero-terrazza', 490), ('loft', 'loft', 'terrazza-vista-mare', 410),
           ('sky-suite', 'sky-suite', 'hero-terrazza', 372), ('sea-suite', 'sea-suite', 'terrazza-vista-mare', 430), ('attico', 'attico', 'terrazza-lettini', 400)]
+
+# Le due case di Via Lido nella prima pagina: stesso palazzo e stessa vista, una sopra l'altra. I ritagli sono gemelli, così si vede: orizzonte al 42%
+# dell'altezza, l'isolotto a sinistra e Capo Caccia che comincia al 73% della larghezza. (nome, casa, foto, x, y, larghezza del ritaglio 4 a 5)
+GEMELLE = [('insieme-fronte', 'fronte-mare', 'hero-terrazza', 626, 180, 624), ('insieme-sopra', 'loft', 'terrazza-vista-mare', 621, 168, 717)]
 
 # Le foto con cui si aprono le altre pagine, in piedi per il telefono: (pagina, casa, foto, x, y, larghezza del ritaglio 4 a 5).
 # Senza casa è la foto aerea, che è larga 1920 e basta: non c'è un originale più grande. Da distese si usano le foto intere, o i tre ritagli qui sotto
-APERTURE = [('prenota', 'fronte-mare', 'terrazza-mare-2', 430, 0, 854), ('info', 'fronte-mare', 'soggiorno-vista-mare', 130, 0, 854), ('chi', 'loft', 'terrazza-tenda', 420, 0, 854),
+APERTURE = [('prenota', 'fronte-mare', 'terrazza-mare-2', 430, 0, 854), ('info', 'fronte-mare', 'soggiorno-vista-mare', 130, 0, 854), ('chi', 'loft', 'bancone-mare', 378, 0, 854),
             ('guida', 'fronte-mare', 'vista-alghero', 713, 0, 854), ('mangiare', 'sky-suite', 'tavolo-dettaglio', 240, 167, 720), ('bere', 'sea-suite', 'spumante', 290, 0, 854),
             ('gelato', 'fronte-mare', 'vista-alghero', 0, 0, 854), ('esperienze', 'fronte-mare', 'vista-alghero', 900, 120, 700), ('nascosti', None, 'hero-alghero', 275, 333, 583),
             ('gite', 'attico', 'terrazza-sedie', 160, 0, 854), ('famiglie', 'fronte-mare', 'cameretta-2', 430, 0, 854)]
@@ -204,6 +207,8 @@ def ritaglio(x):
     if nome == 'vista-alghero': g = liscio(g)
     for n, c, f, da in GRANDI:
         if (c, f) == x: salva(taglia(g, da, 0, da + 854, 1067), f'grandi/{n}', IN_PIEDI, telefono)
+    for n, c, f, da, su, w in GEMELLE:      # si vedono anche sul computer, a mezzo schermo: meno compresse di quelle solo per il telefono
+        if (c, f) == x: salva(taglia(g, da, su, da + w, su + round(w * 1067 / 854)), f'grandi/{n}', IN_PIEDI, lambda k: 76 if k <= 600 else 70 if k <= 1100 else 52)
     # la foto aerea è l'unica che si ingrandisce, e poco: più grande non esiste
     grande = lambda r, w: ingrandisci(r, w / r.width) if lido and r.width < w else r
     for pagina, c, f, da, su, w in APERTURE:

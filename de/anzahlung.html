@@ -140,16 +140,18 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .frase .guida{margin-top: clamp(28px,3.2vw,52px)}
 .case-grandi > .testo{display: flex;flex-wrap: wrap;justify-content: space-between;align-items: baseline;gap: 6px var(--gap);padding-bottom: clamp(30px,3.4vw,56px)}
 .case-grandi > .testo a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 700}
+.case-grandi > .testo .guida{order: 1;flex-basis: 100%;margin-top: 0}
 .grandi{display: grid;grid-template-columns: 1fr 1fr;gap: 8px}
 .grandi li{min-width: 0}
 .grandi .intera{grid-column: 1 / -1}
 .grande{position: relative;display: block;overflow: hidden;height: 50vw;background: #8fb3cf;color: #fff;text-decoration: none}
 .intera .grande{height: min(92vh,60vw)}
+.gemella .grande{height: min(92vh,60vw)}
 .grande img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s cubic-bezier(.2,.6,.2,1)}
 .grande :is(h2,h3){font-size: clamp(38px,4vw,72px);line-height: 1.02;letter-spacing: -.02em}
 .intera h3{font-size: clamp(42px,5vw,92px)}
 .grande-riga,.grande .da{display: block;font-size: clamp(19px,1.6vw,25px);line-height: 1.4}
-.grande-riga{margin-top: .45em}
+.grande-riga{margin-top: .45em;text-wrap: balance}
 .grande .da{font-weight: 700}
 .grande:hover :is(h2,h3){text-decoration: underline;text-decoration-thickness: .05em;text-underline-offset: .12em}
 .grande:focus-visible{outline-color: #fff;outline-offset: -8px}
@@ -655,6 +657,7 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .quanti-esito{min-height: 4.8em}
 .apertura .a-fianco{row-gap: 38px}
 .scegli .quanti{margin-top: 14px}
+.case-grandi > .testo .guida{order: 0;margin-block: 12px 4px}
 .grandi{grid-template-columns: minmax(0,1fr)}
 .grandi li .grande{height: auto;aspect-ratio: 4 / 5}
 .grandi :is(h2,h3){font-size: 46px}
@@ -808,7 +811,7 @@ body:has(.eroe-mare) .proposta span{display: none}
 <p class="piccolo caparra-contatti" data-quando="niente errore verifica persa spento" hidden><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a>, <a href="tel:+393293370792">+39 329 337 0792</a></p></div>
 <figure class="caparra-foto" data-qui-foto></figure>
 <template data-foto-di="fronte"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d 800w, /foto/fronte-mare/hero-terrazza-1200.webp?v=1ddf77 1200w, /foto/fronte-mare/hero-terrazza-1600.webp?v=8199d1 1600w, /foto/fronte-mare/hero-terrazza-2400.webp?v=b585cc 2400w, /foto/fronte-mare/hero-terrazza-3200.webp?v=bb23b0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Im zweiten Stock, direkt über dem Sand." loading="lazy" decoding="async"></template>
-<template data-foto-di="sopra"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=b8cb20" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=b8cb20 800w, /foto/loft/terrazza-vista-mare-1200.webp?v=e1dc61 1200w, /foto/loft/terrazza-vista-mare-1600.webp?v=74d014 1600w, /foto/loft/terrazza-vista-mare-2400.webp?v=d5493b 2400w, /foto/loft/terrazza-vista-mare-3200.webp?v=1ed860 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Einen Stock höher öffnet sich die ganze Bucht." loading="lazy" decoding="async"></template>
+<template data-foto-di="sopra"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=d2eaf4" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=d2eaf4 800w, /foto/loft/terrazza-vista-mare-1200.webp?v=2df2b9 1200w, /foto/loft/terrazza-vista-mare-1600.webp?v=c44ed1 1600w, /foto/loft/terrazza-vista-mare-2400.webp?v=e7a85b 2400w, /foto/loft/terrazza-vista-mare-3200.webp?v=dfafaa 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Einen Stock höher öffnet sich die ganze Bucht." loading="lazy" decoding="async"></template>
 <template data-foto-di="sky"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=942029" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=942029 800w, /foto/sky-suite/hero-terrazza-1200.webp?v=bf90fc 1200w, /foto/sky-suite/hero-terrazza-1600.webp?v=fb8bb2 1600w, /foto/sky-suite/hero-terrazza-2400.webp?v=fce1eb 2400w, /foto/sky-suite/hero-terrazza-3200.webp?v=738d13 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Im vierten Stock, über dem Yachthafen." loading="lazy" decoding="async"></template>
 <template data-foto-di="sea"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff 800w, /foto/sea-suite/terrazza-vista-mare-1200.webp?v=b6ad45 1200w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=e06525 1600w, /foto/sea-suite/terrazza-vista-mare-2400.webp?v=701fc4 2400w, /foto/sea-suite/terrazza-vista-mare-3200.webp?v=1729f0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Im dritten Stock, das Meer zwischen den Palmen." loading="lazy" decoding="async"></template>
 <template data-foto-di="attico"><img src="/foto/attico/terrazza-lettini-800.webp?v=f1a9c6" srcset="/foto/attico/terrazza-lettini-800.webp?v=f1a9c6 800w, /foto/attico/terrazza-lettini-1200.webp?v=a275c6 1200w, /foto/attico/terrazza-lettini-1600.webp?v=d3c480 1600w, /foto/attico/terrazza-lettini-2400.webp?v=33e8e3 2400w, /foto/attico/terrazza-lettini-3200.webp?v=4b3bb0 3200w" sizes="(min-width:900px) 80vw, 100vw" width="1600" height="1067" alt="Im sechsten Stock, mit einer Terrasse, so groß wie eine Wohnung." loading="lazy" decoding="async"></template>
@@ -823,6 +826,6 @@ body:has(.eroe-mare) .proposta span{display: none}
 <ul class="piede-lingue" aria-label="Sprache"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
 <div class="piede-legale"><p>Nationale Registrierungsnummern (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardinien, Italien. USt-IdNr. 02821390909.</p><p><a href="/de/datenschutz">Datenschutz und Cookies</a> <button type="button" data-consenso>Meine Antwort zur Statistik ändern</button></p></div></footer>
 <section class="consenso" data-domanda aria-label="Statistik" hidden><p>Darf ich die Besuche mit Cookies von Google Analytics zählen? So sehe ich, welche Seiten nützlich sind. Ohne diese Cookies funktioniert die Website genauso gut. <a href="/de/datenschutz#statistiche">Datenschutz und Cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Nein, danke</button><button type="button" class="btn btn-2" data-risposta="accepted">Ja, gern</button></div></section>
-<script src="/script/sito-de.js?v=12047a96b6" defer></script>
+<script src="/script/sito-de.js?v=f43d324e9c" defer></script>
 </body>
 </html>

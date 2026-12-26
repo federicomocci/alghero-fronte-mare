@@ -57,6 +57,8 @@ export const case_ = [
     apertura: 'hero-terrazza',
     og: 'fronte-mare',
     sotto: ['Two floors up, straight over the sand.', 'Due piani sopra la sabbia.'],
+    // le due case di Via Lido si presentano una con l'altra: questa riga prende il posto di «sotto» sulla foto che viene dopo la gemella, o nella sua pagina
+    gemella: { di: 'sopra', riga: ['Same building, same view, one floor lower.', 'Stesso palazzo e stessa vista, un piano più giù.'] },
     piani: ['Two floors up', 'Secondo piano'],
     sintesi: [
       'Fronte Mare is a two-bedroom apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has a 12 m² (130 sq ft) sea-facing terrace, one bathroom, 65 m² (700 sq ft) of space and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
@@ -130,6 +132,7 @@ export const case_ = [
     apertura: 'terrazza-vista-mare',
     og: 'loft',
     sotto: ['One floor higher, and the whole bay opens.', 'Un piano più su, e il golfo si apre tutto.'],
+    gemella: { di: 'fronte', riga: ['Same building, same view, one floor higher.', 'Stesso palazzo e stessa vista, un piano più su.'] },
     piani: ['Three floors up', 'Terzo piano'],
     sintesi: [
       'Sopra il Mare is a top-floor apartment for four at Via Lido 113 in Alghero, Sardinia, ten meters (33 feet) from the beach. It has one bedroom, two single beds on an open loft, one bathroom, 60 m² (650 sq ft) of space, a terrace over the bay and a private parking space in the building. Minimum stay three nights; shorter stays on request.',
@@ -149,11 +152,11 @@ export const case_ = [
       {
         nome: ['The terrace', 'La terrazza'],
         testo: [
-          'A counter as long as the terrace, with the stools turned to the sea, and an awning for the middle of the day. From this height you look over the trees, all the way to Capo Caccia.',
-          'Un bancone lungo quanto la terrazza, con gli sgabelli rivolti al mare e la tenda per le ore calde. Da quassù lo sguardo passa sopra gli alberi e arriva fino a Capo Caccia.',
+          'A counter as long as the terrace, with the stools turned to the sea. From this height you look over the trees, all the way to Capo Caccia.',
+          'Un bancone lungo quanto la terrazza, con gli sgabelli rivolti al mare. Da quassù lo sguardo passa sopra gli alberi e arriva fino a Capo Caccia.',
         ],
         foto: [
-          ['terrazza-tenda', ['The Sopra il Mare terrace with the awning open, over the bay of Alghero', 'La terrazza di Sopra il Mare con la tenda aperta sul golfo di Alghero']],
+          ['bancone-mare', ['The counter on the Sopra il Mare terrace set for lunch, with the beach, the islet and Capo Caccia beyond', 'Il bancone della terrazza di Sopra il Mare apparecchiato, con la spiaggia, l’isolotto e Capo Caccia sullo sfondo']],
           ['tavolo-colazione', ['Breakfast table with the terrace and the sea beyond', 'Tavolo della colazione, sul fondo la terrazza e il mare']],
         ],
       },
@@ -407,8 +410,9 @@ export const compreso = {
     garage: ['Garage for your car', 'Garage per la macchina'],
   },
   dotazioni: {
+    // la tenda di Sopra il Mare manca: quando c'è quella nuova, questa riga torna in «lido» e se ne riparla nel testo della sua terrazza
+    fronte: [['Awning on the terrace', 'Tenda da sole in terrazza']],
     lido: [
-      ['Awning on the terrace', 'Tenda da sole in terrazza'],
       ['Moka and capsule coffee', 'Moka e caffè in capsule'],
       ['Smart TV', 'Smart TV'],
       ['Hair dryer', 'Asciugacapelli'],
@@ -814,7 +818,7 @@ const dallaCasa = (id, nome) => [casa[id].cartella, nome, casa[id].spazi.flatMap
 export const aperture = {
   prenota: { foto: dallaCasa('fronte', 'terrazza-mare-2') },
   info: { foto: dallaCasa('fronte', 'soggiorno-vista-mare') },
-  chi: { foto: ['loft', 'terrazza-tenda', ['A table laid on the terrace of Sopra il Mare, with the bay of Alghero behind it', 'La tavola apparecchiata sulla terrazza di Sopra il Mare, con il golfo di Alghero dietro']] },
+  chi: { foto: ['loft', 'bancone-mare', ['A table laid on the terrace of Sopra il Mare, with the bay of Alghero behind it', 'La tavola apparecchiata sulla terrazza di Sopra il Mare, con il golfo di Alghero dietro']] },
   guida: { foto: ['fronte-mare', 'vista-alghero', ['The old town of Alghero across the water, with the bell tower of the cathedral', 'La città vecchia di Alghero oltre l’acqua, con il campanile della cattedrale']], chiara: true },
   spiagge: { foto: ['alghero', 'lido', ['Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto']], alta: 'lido' },
   mangiare: { foto: dallaCasa('sky', 'tavolo-dettaglio') },
