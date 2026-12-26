@@ -682,13 +682,16 @@ function confronta() {
   });
 }
 
-/** Dopo un tocco: il numero va nell'indirizzo, così il link si può mandare a chi viene con te, e le case rimaste riappaiono piano */
+/** Nel confronto il numero va nell'indirizzo, così il link si può mandare a chi viene con te */
+function inIndirizzo() {
+  if (art || !$('[data-confronto]')) return;
+  const q = new URLSearchParams(location.search);
+  if (S.detto) q.set('ospiti', persone()); else q.delete('ospiti');
+  history.replaceState(null, '', location.pathname + (`${q}` ? `?${q}` : '') + location.hash);
+}
+/** Dopo un tocco le case rimaste riappaiono piano */
 function risposto() {
-  if (!art) {
-    const q = new URLSearchParams(location.search);
-    if (S.detto) q.set('ospiti', persone()); else q.delete('ospiti');
-    history.replaceState(null, '', location.pathname + (`${q}` ? `?${q}` : '') + location.hash);
-  }
+  inIndirizzo();
   if (!calmo()) $$('[data-confronto] [data-di]:not([hidden])').forEach((c) => { if (c.animate) c.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); });
 }
 
@@ -1098,6 +1101,7 @@ if (art) {
   if (sostituita && sostituita.ready) sostituita.ready((v) => { riprendi(v); ridisegna(); });
 } else {
   ridisegna();
+  if (S.detto) inIndirizzo(); // il numero toccato nella home, o una visita fa
   testate();
   if (cap) { caparra(); addEventListener('hashchange', caparra); }
   proponi(document.body.dataset.l);

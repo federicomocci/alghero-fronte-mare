@@ -14,8 +14,10 @@ vanno sul sito solo dopo essere state preparate.
 | [`sky-suite/`](sky-suite/) | Orti 36 · Sky Suite |
 | [`attico/`](attico/) | Attico Vista Mare |
 
-Vanno benissimo i JPG del fotografo così come sono (se ti dà una
-versione "web" più leggera, meglio quella). Non serve rinominarle.
+Servono gli **originali del fotografo**, i JPG più grandi che hai: larghi
+almeno 2500 pixel, perché sul sito le foto vanno a tutto schermo. Non la
+versione "web" e non quelle passate da WhatsApp, che le rimpicciolisce.
+Non serve rinominarle.
 Se vuoi scegliere tu la foto di copertina, chiamala `copertina.jpg`.
 
 ### Dal sito di GitHub (senza Terminale)
@@ -49,13 +51,19 @@ cloud (Edit → Network access) devono essere consentiti `drive.google.com` e
 ## 2. Avvisa Claude
 
 Scrivi in chat qualcosa come "ho caricato le foto nuove del Loft".
-Claude le converte in WebP nelle misure giuste (1600, 1200 e 800 px),
+Claude le prepara nelle misure giuste, per telefono e computer,
 dà nomi descrittivi, le mette in `images/<casa>/`, aggiorna galleria,
 copertina e anteprima WhatsApp in tutte le lingue e poi svuota questa
 cartella.
 
-## Cosa servirebbe (aggiornato all'11 ottobre 2026)
+## Cosa servirebbe (aggiornato al 26 dicembre 2026)
 
+- **Per prime, in alta definizione**: le copertine delle cinque case, la
+  colazione in terrazza che apre la prima pagina e la foto dall'alto del
+  Lido. Sono quelle a tutto schermo, e oggi sono larghe 1600 pixel (1920
+  quella dall'alto).
+- **Alghero**: qualche foto tua di gelato, bastioni, porto e una cala, per
+  la guida.
 - **Loft** e **Sea Suite**: fatte (servizio fotografico nuovo, 12 e 10 foto).
 - **Sky Suite**: manca la camera da letto; il soggiorno con meno oggetti
   in giro.

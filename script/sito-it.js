@@ -753,12 +753,14 @@ if (esito.textContent !== testo) esito.textContent = testo; // chi ascolta la pa
 esito.nextElementSibling.hidden = v.length === CASE.length;
 });
 }
-function risposto() {
-if (!art) {
+function inIndirizzo() {
+if (art || !$('[data-confronto]')) return;
 const q = new URLSearchParams(location.search);
 if (S.detto) q.set('ospiti', persone()); else q.delete('ospiti');
 history.replaceState(null, '', location.pathname + (`${q}` ? `?${q}` : '') + location.hash);
 }
+function risposto() {
+inIndirizzo();
 if (!calmo()) $$('[data-confronto] [data-di]:not([hidden])').forEach((c) => { if (c.animate) c.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); });
 }
 function barra() {
@@ -1118,6 +1120,7 @@ if (sostituita && sostituita.snapshot) sostituita.snapshot(fermo);
 if (sostituita && sostituita.ready) sostituita.ready((v) => { riprendi(v); ridisegna(); });
 } else {
 ridisegna();
+if (S.detto) inIndirizzo(); // il numero toccato nella home, o una visita fa
 testate();
 if (cap) { caparra(); addEventListener('hashchange', caparra); }
 proponi(document.body.dataset.l);
