@@ -217,8 +217,8 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
 
 .chiudi { padding-block: var(--sez); }
 /* la città vecchia di là dal golfo: il suo cielo è quasi il colore della sabbia, e la foto esce dal fondo della pagina */
-.sfuma { margin-top: calc(var(--sez) * -.75); }
-.sfuma img { width: 100%; height: min(96vh, 62vw); object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%); mask-image: linear-gradient(to bottom, transparent, #000 34%); }
+.sfuma { margin-top: calc(var(--sez) * -.75); overflow: hidden; }   /* l'erba sfocata in primo piano resta quasi tutta fuori: conta la città */
+.sfuma img { width: 100%; height: min(96vh, 62vw); margin-bottom: -13vw; object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%); mask-image: linear-gradient(to bottom, transparent, #000 34%); }
 .chiudi h2 { font-size: clamp(44px, 6.4vw, 118px); line-height: 1.02; letter-spacing: -.022em; }
 .chiudi .guida { margin-top: 26px; }
 .contatti { display: flex; flex-wrap: wrap; gap: 0 34px; margin-top: 26px; font-weight: 700; }
@@ -390,7 +390,7 @@ small, .piccolo { font-size: 17px; line-height: 1.5; }
 /* ------------------------------------------------------------ in basso, al telefono: prezzo o date, WhatsApp e un pulsante. È piena, e in fondo alla pagina si toglie */
 
 .barra { position: fixed; inset: auto 0 0; z-index: 25; display: none; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) 22px; background: var(--sabbia); box-shadow: 0 -10px 34px rgb(6 50 74 / .13); }
-.barra p { flex: 1; min-width: 0; font-size: 17px; line-height: 1.25; }
+.barra p { flex: 1; min-width: 0; font-size: 17px; line-height: 1.25; text-wrap: balance; }
 .barra b { white-space: nowrap; }
 .barra .btn { min-height: 52px; padding: 4px 20px; font-size: 18px; }
 .barra .tondo { width: 52px; height: 52px; }
@@ -496,7 +496,7 @@ html.fermo { overflow: hidden; }
   .quattro .grande .da { margin-top: 6px; font-size: 16px; }
   .lido-foto { height: auto; aspect-ratio: 4 / 5; }
   .sfuma { margin-top: calc(var(--sez) * -.9); }
-  .sfuma img { height: auto; aspect-ratio: 4 / 5; object-position: 76% 50%; }
+  .sfuma img { height: auto; aspect-ratio: 4 / 5; margin-bottom: -26vw; object-position: 76% 50%; }
   .acqua .azioni.solo-largo { display: none; }   /* qui lo stesso pulsante è già nella barra in basso */
   .voli th, .voli td { padding-bottom: 24px; }
   .apribili summary { padding-left: 52px; }
@@ -561,4 +561,7 @@ html.fermo { overflow: hidden; }
   .eroe .tondo { width: 54px; height: 54px; }
   .eroe-casa { height: 100vh; height: 100svh; min-height: 330px; }
 }
+/* telefoni stretti: il prezzo nella barra resta su due righe anche in francese */
+@media (max-width: 374px) { .barra { gap: 9px; padding-left: 16px; padding-right: 12px; } .barra .btn { padding-inline: 15px; } }
+
 @media print { .testa, .barra, .pr, .consenso, .proposta { display: none; } }
