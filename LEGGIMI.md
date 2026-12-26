@@ -280,6 +280,8 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 
 - La guida (spiagge, esperienze, dove mangiare, consigli mese per mese, programma di tre giorni): chi ospita la sta rifacendo nell'app. Quando è pronta si riallinea; fino ad allora resta com'è.
 - Gli altri testi in prima persona: li rilegge chi ospita.
+- Ricci di mare: la pagina «Dove mangiare» li consiglia, ma i giornali dicono che in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Decide chi ospita se toglierli.
+- «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
 - Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
 - Cauzione, ascensore, culla, riscaldamento, orario del silenzio.
