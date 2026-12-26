@@ -7,9 +7,7 @@
  * Ogni testo passa da _('inglese', 'italiano') o da t(coppia): così il generatore sa che cosa manca da tradurre.
  * Le pagine della guida stanno in pagine-guida.mjs, il testo sulla privacy in privacy.mjs.
  */
-import {
-  sito, regolePrezzo, case_, casa, compreso, parcheggi, mesi, distanze, distanzeOrti, distanzeAttico, arrivare, voli, recensioni, domande, luoghi, temi, gite, famiglie, zone, quando, guida, aperture,
-} from './dati.mjs';
+import { sito, regolePrezzo, case_, casa, compreso, parcheggi, mesi, distanze, distanzeOrti, distanzeAttico, arrivare, voli, recensioni, domande, luoghi, quantiPosti, temi, gite, famiglie, zone, quando, guida, aperture,  } from './dati.mjs';
 import { LINGUE, NOMI, MESI, PAGINE, VIRGOLETTE, ancora, percorso, voce } from './lingue.mjs';
 import { decimale, euro, giorno, daIso, parti } from './calcoli.mjs';
 import { onda, quota, temperatura, mappa, mappaCitta, icone } from './disegni.mjs';
@@ -190,16 +188,18 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
    * Ogni pagina si apre così: una foto da bordo a bordo, e il titolo sopra. x viene da «aperture» (dati.mjs) o dai dati di una casa.
    * sopra: il collegamento alla pagina che sta sopra a questa. sotto: una riga in più. classe: per farla più bassa.
    */
+  /** Una parola lunghissima, come «Sonnenuntergang», al telefono non sta in una riga: quel titolo si scrive un po' più piccolo */
+  const lunga = (titolo) => (/\p{L}{14}/u.test(titolo) ? ' class="lunga"' : '');
   const apre = (x, titolo, { sopra = '', sotto = '', classe = '' } = {}) => {
     // nel file unico le pagine stanno tutte insieme: si scaricano solo le foto di quella che si guarda
     const img = `<picture>${inPiedi(x.alta, '100vw', '(orientation:portrait)')}${foto(x.foto[0], x.foto[1], t(x.foto[2]), '100vw', (art ? ' loading="lazy"' : ' fetchpriority="high"') + (x.dove ? ` style="object-position:${x.dove}"` : ''))}</picture>`;
     return `<section class="eroe ${x.chiara ? 'eroe-chiara' : 'eroe-velo'}${classe}">${img}
-<div class="${x.chiara ? 'eroe-testo' : 'velo'}">${sopra}<h1>${titolo}</h1>${sotto}</div></section>`;
+<div class="${x.chiara ? 'eroe-testo' : 'velo'}">${sopra}<h1${lunga(titolo)}>${titolo}</h1>${sotto}</div></section>`;
   };
   const apertura = (k) => ({ alta: k, ...aperture[k] });
 
   const X = {
-    l, art, _, t, M, vai, id, foto, inPiedi, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, minoreMese, tabellaMesi, mesiMare, grandi, maiuscola, dataScritta, fuori,
+    l, art, _, t, M, vai, id, foto, inPiedi, lunga, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, minoreMese, tabellaMesi, mesiMare, grandi, maiuscola, dataScritta, fuori,
     mappa: (qui) => mappa({ t, _, vai }, qui), mappaCitta: (qui) => mappaCitta({ t, _, vai }, qui),
   };
   const G = pagineGuida(X);
@@ -221,7 +221,7 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 ${grandi(case_, { intere: ['attico'], gemelle: { fronte: 'insieme-fronte', sopra: 'insieme-sopra' } })}</section>
 <section class="scegli" aria-labelledby="${id('home', 'quale')}"><div class="testo a-fianco"><div><h2 id="${id('home', 'quale')}">${_('Which one is yours?', 'Qual è la tua?')}</h2><p class="guida">${_('The same sea in front of every table. Choose how high you want to sit, and how many of you there are.', 'Davanti a ogni tavolo c’è lo stesso mare. Scegli da che altezza guardarlo, e in quanti siete.')}</p></div>
 <div class="quanti"><h3 id="${id('home', 'quanti')}">${_('How many of you?', 'Quanti siete?')}</h3>${numeri('home', vai('case'))}<p class="azioni"><a class="btn" href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div></div></section>
-<section class="lido"><div class="lido-foto">${fotoLido(_('Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto'))}<div class="velo"><h2>${_('Alghero, from someone who lives here', 'Alghero, da\u00a0chi ci\u00a0vive')}</h2><p class="guida">${_('Federico’s {n} places to eat, swim and watch the sun go down. No tourist traps.', 'I {n} posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche.', { n: luoghi.length })} <a href="${vai('guida')}">${_('Read the guide', 'Leggi la guida')}</a></p></div></div>
+<section class="lido"><div class="lido-foto">${fotoLido(_('Lido beach and the bay of Alghero from above', 'La spiaggia del Lido e il golfo di Alghero dall’alto'))}<div class="velo"><h2>${_('Alghero, from someone who lives here', 'Alghero, da\u00a0chi ci\u00a0vive')}</h2><p class="guida">${_('Federico’s {n} places to eat, swim and watch the sun go down. No tourist traps.', 'I {n} posti dove Federico mangia, fa il bagno e guarda il sole che scende. Niente trappole turistiche.', { n: quantiPosti })} <a href="${vai('guida')}">${_('Read the guide', 'Leggi la guida')}</a></p></div></div>
 <div class="testo tre">${['Porto Ferro', 'Trattoria Lo Romanì', 'A day on a boat'].map((n) => luoghi.find((x) => inglese(x.nome) === n)).map((x) => `<div><h3>${t(x.nome)}</h3><p>${t(x.testo)}</p></div>`).join('')}</div>
 ${G.riga()}</section>
 <section class="testo voci"><h2 class="voto">${votoTutte}</h2><blockquote class="voce-grande"><p>${VIRGOLETTE[l][0]}${t(recensioni[0].breve)}${VIRGOLETTE[l][1]}</p><footer>${_('Matt, from Texas', 'Matt, dal Texas')}</footer></blockquote>

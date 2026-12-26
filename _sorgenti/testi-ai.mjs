@@ -2,7 +2,7 @@
  * llms.txt e llms-full.txt: lo stesso contenuto del sito in testo semplice, in inglese,
  * per gli assistenti che preferiscono leggerlo così. Nasce dagli stessi dati delle pagine.
  */
-import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanzeAttico, compreso, voli, domande, temi, gite, famiglie, zone, quando, consigliMese, guida, piatti, luoghi, treGiorni } from './dati.mjs';
+import { sito, regolePrezzo, case_, casa, mesi, distanze, distanzeOrti, distanzeAttico, compreso, voli, domande, temi, gite, famiglie, zone, quando, consigliMese, guida, piatti, luoghi, quantiPosti, treGiorni } from './dati.mjs';
 import { LINGUE, MESI, NOMI, percorso, voce } from './lingue.mjs';
 import { daIso, euro, gradi, ora, tramonto } from './calcoli.mjs';
 
@@ -44,7 +44,7 @@ ${case_.map(riga).join('\n')}
 
 ## Alghero guide
 
-${luoghi.length} places chosen by Federico, plus day trips, where to stay and when to come.
+${quantiPosti} places chosen by Federico, plus day trips, where to stay and when to come.
 
 - [Three days in Alghero, and an index](${u('guida')})
 ${guida.map((x) => `- [${e(x.titolo)}](${u(x.id)}): ${e(x.intro)}`).join('\n')}

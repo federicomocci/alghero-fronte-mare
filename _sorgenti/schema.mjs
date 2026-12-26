@@ -61,7 +61,7 @@ export function datiStrutturati(k, p, l, base, cambiata) {
   const elenco = (name, voci, tipo, punto = (x) => ancora(x.nome)) => ({ '@type': 'ItemList', name, numberOfItems: voci.length, itemListElement: voci.map((x, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': tipo, name: t(x.nome), description: t(x.testo), url: `${url(k)}#${punto(x)}` } })) });
   const LE_CASE = [_('The homes', 'Le case'), url('case')];
   const GUIDA = [_('Alghero guide', 'Guida di Alghero'), url('guida')];
-  const TIPI = { spiagge: 'Beach', mangiare: 'Restaurant', bere: 'BarOrPub', gelato: 'IceCreamShop', nascosti: 'TouristAttraction', esperienze: 'TouristAttraction', gite: 'TouristAttraction' };
+  const TIPI = { spiagge: 'Beach', mangiare: 'Restaurant', colazione: 'CafeOrCoffeeShop', bere: 'BarOrPub', tramonti: 'TouristAttraction', gelato: 'IceCreamShop', nascosti: 'TouristAttraction', esperienze: 'TouristAttraction', gite: 'TouristAttraction' };
 
   const pagina = {
     '@type': { info: 'FAQPage', chi: 'ProfilePage', case: 'CollectionPage', guida: 'CollectionPage' }[k] || 'WebPage',

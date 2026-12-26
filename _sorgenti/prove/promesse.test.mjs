@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { case_, domande, famiglie, mesi, parcheggi, quando, regolePrezzo, sito } from '../dati.mjs';
+import { case_, conPosti, domande, famiglie, luoghi, mesi, parcheggi, quando, quantiPosti, regolePrezzo, sito } from '../dati.mjs';
 import { aIso, daIso, giorno, ultimoRimborso } from '../calcoli.mjs';
 import { LINGUE, MESI, NASCOSTE, PAGINE, fileDi, percorso } from '../lingue.mjs';
 
@@ -176,6 +176,30 @@ test('la frase grande della home: a dieci metri dalla sabbia, e Federico vive ad
     assert.match(frase, />Federico<\/a>[^<]*Alghero[^<]*\.$/, l);
   }
   assert.match(leggi(fileDi('home', 'it')), />A dieci metri dalla sabbia\. Il caffè in terrazza\. E per tutto il resto c’è <a [^>]*>Federico<\/a>, che vive qui ad Alghero\.</);
+});
+
+test('la guida dice quanti posti ci sono, e sono quelli', () => {
+  const PAROLE = { en: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen'.split(' '), it: 'uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto'.split(' ') };
+  const COSE = { en: 'tables|places|quiet places|shops|trips|restaurants', it: 'tavoli|posti|gelaterie|gite|ristoranti' };
+  const detti = (l, frase) => [...frase.toLowerCase().matchAll(new RegExp(`(?<![\\p{L}\\d])(${PAROLE[l].join('|')}|\\d+) (?:${COSE[l]})(?!\\p{L})`, 'gu'))].map((m) => PAROLE[l].indexOf(m[1]) + 1 || +m[1]);
+  const conto = {};
+  for (const x of conPosti) {
+    const n = (x.luoghi || luoghi.filter((p) => p.c === x.id)).length;
+    assert.ok(n > 0, x.id);
+    ['en', 'it'].forEach((l, i) => {
+      const [, titolo] = leggi(fileDi(x.id, l)).match(/<title>([^<]+)</), [, descrizione] = leggi(fileDi(x.id, l)).match(/<meta name="description" content="([^"]+)"/);
+      for (const frase of [x.intro[i], x.apre[i], titolo, descrizione]) for (const q of detti(l, frase)) { assert.equal(q, n, `${x.id}, ${l}: «${frase}» ma i posti sono ${n}`); (conto[x.id] ||= new Set()).add(l); }
+    });
+  }
+  for (const id of ['mangiare', 'colazione', 'tramonti', 'gelato', 'nascosti', 'gite']) assert.equal(conto[id]?.size, 2, `${id}: nessun numero trovato`);
+  for (const l of LINGUE) assert.match(leggi(fileDi('guida', l)), new RegExp(`<meta name="description" content="${quantiPosti} `));
+  // chi sta in più di un tema si conta una volta sola, dappertutto: anche nella home
+  assert.ok(luoghi.length > quantiPosti);
+  for (const l of LINGUE) for (const k of ['home', 'guida']) {
+    const h = leggi(fileDi(k, l)).replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.match(h, new RegExp(`(?<!\\d)${quantiPosti} `), `${k}, ${l}`);
+    assert.doesNotMatch(h, new RegExp(`(?<!\\d)${luoghi.length} (?:posti|places|Orte|lieux|adresses|sitios|lugares)`), `${k}, ${l}`);
+  }
 });
 
 test('la privacy racconta il modulo e la caparra come sono', () => {

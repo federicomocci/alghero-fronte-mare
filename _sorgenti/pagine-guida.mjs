@@ -1,9 +1,9 @@
 /**
- * Le pagine della guida: l'indice, i sei temi, le gite, «con i bambini», «dove dormire» e «quando venire».
+ * Le pagine della guida: l'indice, gli otto temi, le gite, «con i bambini», «dove dormire» e «quando venire».
  * I posti, i testi e le foto d'apertura stanno in dati.mjs; qui ci sono la forma e le cose pratiche.
  * X è quello che pagine.mjs mette a disposizione: _ e t per i testi, vai per i collegamenti, apre per la foto grande, mappa e così via.
  */
-import { luoghi, guida, conPosti, famiglie, zone, quando, mesi, consigliMese, treGiorni, piatti, case_, casa } from './dati.mjs';
+import { luoghi, quantiPosti, guida, conPosti, famiglie, zone, quando, mesi, consigliMese, treGiorni, piatti, case_, casa } from './dati.mjs';
 import { MESI, ancora } from './lingue.mjs';
 import { temperatura } from './disegni.mjs';
 import { daIso, euro, ora, tramonto } from './calcoli.mjs';
@@ -12,7 +12,7 @@ const TEMI = guida;
 const postiDi = (x) => x.luoghi || luoghi.filter((p) => p.c === x.id);
 
 export function pagineGuida(X) {
-  const { l, art, _, t, M, vai, id, foto, inPiedi, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, minoreMese, tabellaMesi, mesiMare, grandi, maiuscola, dataScritta, fuori, mappa, mappaCitta } = X;
+  const { l, art, _, t, M, vai, id, foto, inPiedi, lunga, apre, apertura, apribili, presenta, contatto, briciole, daPrezzo, minoreMese, tabellaMesi, mesiMare, grandi, maiuscola, dataScritta, fuori, mappa, mappaCitta } = X;
 
   const maps = (q) => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(q)}`;
   const link = (u, nome) => `<a href="${u}" ${fuori}>${nome}</a>`;
@@ -21,17 +21,19 @@ export function pagineGuida(X) {
   /** I temi in una riga sola, in prima pagina sotto la foto del Lido */
   const riga = () => `<ul class="temi-riga">${TEMI.map((x) => `<li><a href="${vai(x.id)}">${t(x.nome)}</a></li>`).join('')}</ul>`;
 
+  /** Nelle schede piccole due nomi tedeschi al telefono non stanno in una riga: qui si dice dove vanno a capo */
+  const SILLABE = { Sonnenuntergang: 'Sonnen&shy;untergang', Unternehmungen: 'Unter&shy;nehmungen' };
   /** Un tema è una fotografia da toccare, con il nome sopra. largo: quanto è larga la foto dal computer; stretto: al telefono */
   const quadro = (x, tag, dentro, largo, stretto) => {
     const a = apertura(x.id);
-    return `<a class="grande" href="${vai(x.id)}"><picture>${a.scheda ? '' : inPiedi(a.alta, stretto)}${foto(a.foto[0], a.scheda || a.foto[1], t(a.foto[2]), a.scheda ? `(min-width:720px) 80vw, ${2 * parseInt(stretto)}vw` : largo)}</picture><div class="velo"><${tag}>${t(x.nome)}</${tag}>${dentro}</div></a>`;
+    return `<a class="grande" href="${vai(x.id)}"><picture>${a.scheda ? '' : inPiedi(a.alta, stretto)}${foto(a.foto[0], a.scheda || a.foto[1], t(a.foto[2]), a.scheda ? `(min-width:720px) 80vw, ${2 * parseInt(stretto)}vw` : largo)}</picture><div class="velo"><${tag}${tag === 'h3' ? '' : lunga(t(x.nome))}>${tag === 'h3' ? SILLABE[t(x.nome)] || t(x.nome) : t(x.nome)}</${tag}>${dentro}</div></a>`;
   };
 
   /** In fondo a ogni tema, i quattro che vengono dopo */
   const altriTemi = (k) => {
     const n = TEMI.findIndex((x) => x.id === k);
     const dopo = Array.from({ length: 4 }, (x, i) => TEMI[(n + 1 + i) % TEMI.length]);
-    return `<section class="altre"><div class="testo a-fianco"><h2>${_('More of Alghero', 'Ancora Alghero')}</h2><p class="azioni"><a class="btn btn-2" href="${vai('guida')}">${_('Alghero guide', 'Guida di Alghero')}</a></p></div><ul class="grandi quattro">${dopo.map((x) => `<li>${quadro(x, 'h3', '', '(min-width:720px) 54vw, 100vw', '58vw')}</li>`).join('')}</ul></section>`;
+    return `<section class="altre"><div class="testo a-fianco"><h2>${_('More of Alghero', 'Ancora Alghero')}</h2><p class="azioni"><a class="btn btn-2" href="${vai('guida')}">${_('Alghero guide', 'Guida di Alghero')}</a></p></div><ul class="grandi quattro voci">${dopo.map((x) => `<li>${quadro(x, 'h3', '', '(min-width:720px) 54vw, 100vw', '58vw')}</li>`).join('')}</ul></section>`;
   };
 
   /** Come si apre ogni tema: la foto con il titolo, poi due righe grandi */
@@ -58,7 +60,8 @@ ${presenta(t(x.apre))}`;
 
   /** L'ora del tramonto a metà di un mese, calcolata per Alghero */
   const tramontoDi = (n) => ora(tramonto(daIso(`2027-${String(n).padStart(2, '0')}-15`)), l);
-  const tramonti = () => `<section class="tramonti" id="${id('bere', 'tramonto')}"><div class="testo a-fianco"><h2>${_('What time the sun sets', 'A che ora tramonta il sole')}</h2><p class="guida">${_('Be seated half an hour earlier: the best light comes before the sun touches the sea, and stays a while after.', 'Siediti mezz’ora prima: la luce migliore arriva prima che il sole tocchi l’acqua, e resta ancora un po’ dopo.')}</p></div>${tabellaMesi(_('In Alghero, on the 15th of each month', 'Ad Alghero, il 15 di ogni mese'), Array.from({ length: 12 }, (x, k) => [k + 1, tramontoDi(k + 1)]))}</section>`;
+  /** La tabella sta in due pagine: con gli aperitivi e con i tramonti */
+  const tramonti = (k) => () => `<section class="tramonti" id="${id(k, 'tramonto')}"><div class="testo a-fianco"><h2>${_('What time the sun sets', 'A che ora tramonta il sole')}</h2><p class="guida">${_('Be seated half an hour earlier: the best light comes before the sun touches the sea, and stays a while after.', 'Siediti mezz’ora prima: la luce migliore arriva prima che il sole tocchi l’acqua, e resta ancora un po’ dopo.')}</p></div>${tabellaMesi(_('In Alghero, on the 15th of each month', 'Ad Alghero, il 15 di ogni mese'), Array.from({ length: 12 }, (x, k) => [k + 1, tramontoDi(k + 1)]))}</section>`;
 
   const nettuno = () => pratica(id('esperienze', 'grotte-di-nettuno'), _('Neptune’s Grotto: by boat or on foot', 'Grotte di Nettuno: in barca o a piedi'), `${coppie([
     [_('By boat', 'In barca'), _('From the port of Alghero, about forty minutes each way along the cliffs: count two and a half hours in all. Boats run in season and when the sea allows. The boat ticket and the cave ticket are separate.', 'Dal porto di Alghero, circa quaranta minuti all’andata e quaranta al ritorno lungo la falesia: in tutto due ore e mezza. Le barche partono in stagione e quando il mare lo permette. Il biglietto della barca e quello della grotta sono separati.')],
@@ -66,11 +69,11 @@ ${presenta(t(x.apre))}`;
     [_('When it’s closed', 'Quando è chiusa'), _('On December 24 and 25, and whenever the sea is rough. From November to March the last entry is at 3 PM. On a windy day, call the cave before you set out: the number is on the official site.', 'Il 24 e il 25 dicembre, e ogni volta che il mare è mosso. Da novembre a marzo l’ultimo ingresso è alle 15:00. Se c’è vento chiama la grotta prima di partire: il numero è sul sito ufficiale.')],
   ])}<p>${link('https://grottadinettuno.it', _('Official times and booking', 'Orari ufficiali e prenotazione'))}</p>`);
 
-  const cittaVecchia = () => pratica(id('esperienze', 'centro-storico'), _('The old town, slowly', 'Il centro storico, con calma'), `<p>${_('In 1354 the Crown of Aragon took the city, and the Catalans stayed. You can still tell: in the lanes the street names are written twice, in Italian and in Catalan.', 'Nel 1354 la Corona d’Aragona prese la città, e i catalani sono rimasti. Si vede ancora: nei vicoli i nomi delle strade sono scritti due volte, in italiano e in catalano.')}</p><p>${_('Start from the Porta Terra tower and get a little lost. On the way there are the tiled dome of San Michele, the bell tower of the cathedral and the coral shops of Via Carlo Alberto. Come out on the ramparts half an hour before sunset.', 'Parti dalla torre di Porta Terra e perditi un po’. Strada facendo trovi la cupola di maioliche di San Michele, il campanile della cattedrale e i negozi di corallo di via Carlo Alberto. Esci sui bastioni mezz’ora prima del tramonto.')}</p><p><a href="${vai('bere', 'tramonto')}">${_('What time the sun sets, month by month', 'A che ora tramonta il sole, mese per mese')}</a></p>`);
+  const cittaVecchia = () => pratica(id('esperienze', 'centro-storico'), _('The old town, slowly', 'Il centro storico, con calma'), `<p>${_('In 1354 the Crown of Aragon took the city, and the Catalans stayed. You can still tell: in the lanes the street names are written twice, in Italian and in Catalan.', 'Nel 1354 la Corona d’Aragona prese la città, e i catalani sono rimasti. Si vede ancora: nei vicoli i nomi delle strade sono scritti due volte, in italiano e in catalano.')}</p><p>${_('Start from the Porta Terra tower and get a little lost. On the way there are the tiled dome of San Michele, the bell tower of the cathedral and the coral shops of Via Carlo Alberto. Come out on the ramparts half an hour before sunset.', 'Parti dalla torre di Porta Terra e perditi un po’. Strada facendo trovi la cupola di maioliche di San Michele, il campanile della cattedrale e i negozi di corallo di via Carlo Alberto. Esci sui bastioni mezz’ora prima del tramonto.')}</p><p><a href="${vai('tramonti', 'tramonto')}">${_('What time the sun sets, month by month', 'A che ora tramonta il sole, mese per mese')}</a></p>`);
 
   const giglio = () => pratica(id('esperienze', 'a-piedi'), _('Punta Giglio on foot', 'Punta Giglio a piedi'), `<p>${_('The loop from Maristella is about 7 km (4.5 mi): two hours, with 160 meters (525 feet) of climbing in all. At the end there are the bunkers of a wartime battery and the whole bay of Alghero. There’s a small fee to enter the park. Take water: there’s little shade.', 'Il giro da Maristella è di circa 7 km: due ore, con 160 metri di salita in tutto. In fondo ci sono i bunker di una batteria della guerra e tutto il golfo di Alghero. Per entrare nel parco si paga un piccolo biglietto. Porta l’acqua: di ombra ce n’è poca.')}</p>`);
 
-  const dopo = { spiagge: pelosa, mangiare: ordinare, bere: tramonti, esperienze: () => nettuno() + cittaVecchia() + giglio() };
+  const dopo = { spiagge: pelosa, mangiare: ordinare, bere: tramonti('bere'), tramonti: tramonti('tramonti'), esperienze: () => nettuno() + cittaVecchia() + giglio() };
 
   /** Le scelte in breve: «se hai un giorno solo…». Accanto alle spiagge c'è la mappa della costa, accanto alle zone quella della città */
   const MAPPE = { spiagge: mappa, zone: mappaCitta };
@@ -185,13 +188,15 @@ ${altriTemi('quando')}`;
 
   const quanti = (k) => ({ n: luoghi.filter((x) => x.c === k).length });
   const titoli = ({ T, DD }) => ({
-    guida: [_('Alghero guide by a local: beaches, food, boats', 'Guida di Alghero: spiagge, ristoranti, cosa fare', null, T), _('{n} places in and around Alghero chosen by someone who lives here: beaches, restaurants, aperitivo, gelato, day trips and a three-day plan.', '{n} posti ad Alghero e dintorni scelti da chi ci vive: spiagge, ristoranti, aperitivi, gelato, gite e un programma di tre giorni.', { n: luoghi.length }, DD)],
+    guida: [_('Alghero guide by a local: beaches, food, boats', 'Guida di Alghero: spiagge, ristoranti, cosa fare', null, T), _('{n} places in and around Alghero chosen by someone who lives here: beaches, restaurants, aperitivo, sunsets, gelato, day trips and a three-day plan.', '{n} posti ad Alghero e dintorni scelti da chi ci vive: spiagge, ristoranti, aperitivi, tramonti, gelato, gite e un programma di tre giorni.', { n: quantiPosti }, DD)],
     spiagge: [_('The best beaches in Alghero, nearest first', 'Le spiagge più belle di Alghero, dalla più vicina', null, T), _('{n} beaches in and around Alghero in order of distance, with a map, tips from someone who lives here and how to book La Pelosa.', '{n} spiagge di Alghero e dintorni in ordine di distanza, con la mappa, i consigli di chi ci vive e come si prenota La Pelosa.', quanti('spiagge'), DD)],
-    mangiare: [_('Where to eat in Alghero: restaurants by a local', 'Dove mangiare ad Alghero: i ristoranti di chi ci vive', null, T), _('{n} restaurants in Alghero where Federico goes back: old town, beach and marina, plus what to order, from Catalan-style lobster to seadas.', '{n} ristoranti di Alghero dove Federico torna sempre: centro storico, spiaggia e porto. E che cosa ordinare, dall’aragosta alla catalana alle seadas.', quanti('mangiare'), DD)],
+    mangiare: [_('Where to eat in Alghero: restaurants by a local', 'Dove mangiare ad Alghero: i ristoranti di chi ci vive', null, T), _('{n} restaurants in and around Alghero that Federico likes: old town, beach and countryside, plus what to order, from Catalan-style lobster to seadas.', '{n} ristoranti di Alghero che piacciono a Federico: centro storico, spiaggia e campagna. E che cosa ordinare, dall’aragosta alla catalana alle seadas.', quanti('mangiare'), DD)],
+    colazione: [_('Breakfast in Alghero: four places to try', 'Dove fare colazione ad Alghero: quattro posti', null, T), _('Where to have breakfast in Alghero: coffee on the beach, a croissant on the seafront, a pastry shop near the Lido, and a slow brunch near the old town.', 'Dove fare colazione ad Alghero: il caffè in spiaggia, il cornetto sul lungomare, una pasticceria in zona Lido e un brunch lento e buono vicino al centro.', null, DD)],
     bere: [_('Aperitivo in Alghero: bars for the sunset', 'Aperitivo ad Alghero: i posti per il tramonto', null, T), _('Where to have an aperitivo in Alghero, from the seafront at sunset to a wine bar in the old town, and what time the sun sets each month.', 'Dove fare l’aperitivo ad Alghero, dal lungomare al tramonto all’enoteca in centro, e a che ora tramonta il sole mese per mese.', null, DD)],
+    tramonti: [_('Sunset in Alghero: where to watch it, and when', 'Tramonto ad Alghero: dove vederlo e a che ora', null, T), _('Where to watch the sunset in Alghero: the Foradada cliffs, a sail on the bay, the Porticciolo tower, La Speranza beach. And what time the sun sets.', 'Dove vedere il tramonto ad Alghero: la falesia della Foradada, la barca a vela, la torre del Porticciolo, la Speranza. E a che ora scende il sole.', null, DD)],
     gelato: [_('The best gelato in Alghero: three shops', 'Gelaterie ad Alghero: le tre da provare', null, T), _('Three gelato shops in Alghero, one clear favorite, which flavors to ask for and where to walk with the cone.', 'Tre gelaterie ad Alghero, un preferito netto, i gusti da chiedere e dove passeggiare con il cono.', null, DD)],
-    esperienze: [_('What to do in Alghero: boats, caves, old town', 'Cosa fare ad Alghero: barca, grotte, centro storico', null, T), _('What to do in Alghero: a day on a boat, Neptune’s Grotto by sea or on foot, the old town, Punta Giglio, a Bronze Age village.', 'Cosa fare ad Alghero: un giorno in barca, le Grotte di Nettuno dal mare o a piedi, il centro storico, Punta Giglio, il nuraghe Palmavera.', null, DD)],
-    nascosti: [_('Quiet corners and small coves near Alghero', 'Luoghi segreti e calette vicino ad Alghero', null, T), _('Three quiet places near Alghero: quarry pools at the water’s edge, small coves and the far end of a pine-shaded beach.', 'Tre posti tranquilli vicino ad Alghero: vasche scavate nella roccia a filo d’acqua, calette e la fine di una spiaggia tra i pini.', null, DD)],
+    esperienze: [_('What to do in Alghero: boats, caves, old town', 'Cosa fare ad Alghero: barca, grotte, centro storico', null, T), _('What to do in Alghero: a day on a boat, Neptune’s Grotto by sea or on foot, the old town, the museums, Punta Giglio, a Bronze Age village.', 'Cosa fare ad Alghero: un giorno in barca, le Grotte di Nettuno dal mare o a piedi, il centro storico, i musei, Punta Giglio, il nuraghe Palmavera.', null, DD)],
+    nascosti: [_('Quiet corners and small coves near Alghero', 'Luoghi segreti e calette vicino ad Alghero', null, T), _('Five quiet places near Alghero: a cave above the sea, quarry pools at the water’s edge, small coves and the far end of a pine-shaded beach.', 'Cinque posti tranquilli vicino ad Alghero: una grotta a picco sul mare, vasche scavate a filo d’acqua, calette e la fine di una spiaggia tra i pini.', null, DD)],
     gite: [_('Day trips from Alghero: Bosa, Stintino, Asinara', 'Gite da Alghero: Bosa, Stintino, Asinara', null, T), _('Seven day trips from Alghero with distances and what to see: Bosa, Stintino and La Pelosa, Asinara, Castelsardo, Saccargia, Argentiera.', 'Sette gite da Alghero con le distanze e che cosa vedere: Bosa, Stintino e La Pelosa, Asinara, Castelsardo, Saccargia, Argentiera.', null, DD)],
     famiglie: [_('Alghero with children: homes, beaches, tips', 'Vacanze ad Alghero con i bambini: case e spiagge', null, T), _('Alghero with children: which home to choose, three easy beaches, what you can leave out of the suitcase and what to do away from the sea.', 'Alghero con i bambini: quale casa scegliere, tre spiagge facili, che cosa non mettere in valigia e che cosa fare lontano dal mare.', null, DD)],
     zone: [_('Where to stay in Alghero: the areas compared', 'Dove dormire ad Alghero: quale zona scegliere', null, T), _('Lido, marina, old town, southern seafront, Fertilia or Porto Conte: what each area of Alghero is like, how far the beach is and whether you need a car.', 'Lido, porto, centro storico, lungomare, Fertilia o Porto Conte: com’è ogni zona di Alghero, quanto dista la spiaggia e se serve la macchina.', null, DD)],

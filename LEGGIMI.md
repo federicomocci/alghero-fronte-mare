@@ -1,6 +1,6 @@
 # Il sito di Alghero Fronte Mare
 
-Ventidue pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
+Ventiquattro pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
 
 ## In linea
 
@@ -15,7 +15,7 @@ Per tornare indietro: su Vercel, nella pagina del progetto, «Instant Rollback»
 
 ## Google, Bing e gli assistenti AI
 
-`sitemap.xml` elenca le 110 pagine con le loro traduzioni e si aggiorna da sola. Di ogni pagina dice anche quando è cambiata, e la data è vera: vedi «Le date delle pagine». Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
+`sitemap.xml` elenca le 120 pagine con le loro traduzioni e si aggiorna da sola. Di ogni pagina dice anche quando è cambiata, e la data è vera: vedi «Le date delle pagine». Quando le pagine in linea cambiano, GitHub avvisa anche Bing e gli altri motori che usano IndexNow (`.github/workflows/avviso-motori.yml`). Il file `e39795136ea7c36a1e2bdf2065c4e94f.txt` serve a loro per riconoscere il sito: non va tolto.
 
 Google non usa IndexNow: per lui c'è [Google Search Console](https://search.google.com/search-console). Nel DNS di `algherofrontemare.it` c'è già un codice di verifica di Google (il record TXT `google-site-verification`, visto il 25 dicembre 2026): non va tolto, e quasi sempre vuol dire che qualcuno ha già aggiunto il dominio a Search Console. Una volta sola e a mano:
 
@@ -230,6 +230,15 @@ La copertina di ogni casa è `apertura` in `_sorgenti/dati.mjs`.
 
 Stanno in `mesi`, in `_sorgenti/dati.mjs`, con le fonti: il mare dal satellite davanti ad Alghero (2022-2026), l'aria dalle massime dell'aeroporto (2021-2025). Se li cambi, una prova dice quali risposte vanno riscritte.
 
+### La guida
+
+I temi (spiagge, mangiare, colazione, aperitivi, tramonti, gelato, cose da fare, luoghi segreti) sono `temi` in `_sorgenti/dati.mjs`, i posti sono `luoghi`: `c` dice in quale tema stanno. Le gite sono `gite`, lì accanto.
+
+- **Un posto in due temi** si scrive due volte, con una frase diversa: Rafel è un ristorante, un bar e un posto per la colazione. Quando il sito conta i posti (`quantiPosti`) lo conta una volta sola.
+- **I numeri scritti nelle frasi** («Quattordici tavoli…») devono essere quelli veri: una prova li confronta con l'elenco.
+- **Le frasi sono di chi ospita**, o fatti controllati. Se un posto ha giorni o stagioni incerte lo si dice, e si mette il collegamento al sito ufficiale.
+- **I nomi lunghi in tedesco** sul telefono non stanno in una riga: il titolo si rimpicciolisce da solo (`lunga`), e nelle schede piccole `SILLABE`, in `_sorgenti/pagine-guida.mjs`, dice dove andare a capo.
+
 ### «Dove dormire» e «Quando andare»
 
 Rispondono alle due domande che si fanno prima di scegliere la casa. Testi e numeri sono `zone` e `quando` in `_sorgenti/dati.mjs`, la struttura è in `_sorgenti/pagine-guida.mjs`.
@@ -261,7 +270,7 @@ npm install
 node --test "_sorgenti/prove/*.test.mjs"
 ```
 
-Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, le date delle pagine, il punto di ogni casa sulla mappa, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file. Dove c'è [Playwright](https://playwright.dev) aprono anche la pagina della caparra in un browser vero, dal link della conferma al pagamento; altrove quella prova si salta.
+Controllano il server dei prezzi, quello delle richieste e quello della caparra con un'app e uno Stripe finti, le traduzioni (complete, senza numeri o segnaposto persi), i titoli, i collegamenti, i vecchi indirizzi, i gradi scritti nelle risposte, quanti posti ha ogni tema della guida, le date delle pagine, il punto di ogni casa sulla mappa, WhatsApp su ogni pagina, le dotazioni di ogni casa, la chiave per Bing, e che nessun link segreto sia finito in un file. Dove c'è [Playwright](https://playwright.dev) aprono anche la pagina della caparra in un browser vero, dal link della conferma al pagamento; altrove quella prova si salta.
 
 ## Da tenere aggiornato
 
@@ -270,17 +279,25 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 | voli diretti | a inizio stagione | `voli` in `_sorgenti/dati.mjs` |
 | imposta di soggiorno | quando esce la tariffa del nuovo anno | `regolePrezzo.imposta` |
 | prenotazione della Pelosa | in primavera | `_sorgenti/pagine-guida.mjs` |
+| acquario del corallo: chiuso per tutto il 2026 | in primavera: se ha riaperto, togliere l'avviso | `luoghi` in `_sorgenti/dati.mjs` |
+| Grotta Verde: da maggio a ottobre, su prenotazione | in primavera | `luoghi` in `_sorgenti/dati.mjs` |
+| guide dei ristoranti: La Saletta e Musciora Bottega nelle edizioni 2027, Musciora nella Michelin | a fine anno, quando escono le nuove | `luoghi` in `_sorgenti/dati.mjs` |
 | voto e numero di recensioni | ogni tanto | `_sorgenti/dati.mjs` |
 | gradi del mare e dell'aria | ogni due o tre anni | `mesi` in `_sorgenti/dati.mjs` |
 | data di Pasqua, mese del Carnevale, date di Cap d'Any | a ogni inizio d'anno | `quando.mesi` in `_sorgenti/dati.mjs` |
 | volo da Roma tutto l'anno | da metà gennaio 2027: la compagnia ha chiesto di lasciare la rotta | `voli` e le domande in `_sorgenti/dati.mjs` |
 | «Aggiornata il …» in «Dove dormire» e «Quando andare» | quando si rileggono i loro contenuti | `aggiornata` di `zone` e `quando`, in `_sorgenti/dati.mjs` |
 
+## Deciso
+
+- Ricci di mare: restano in «Dove mangiare», anche se in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Lo ha deciso chi ospita, il 26 dicembre 2026.
+
 ## Ancora da decidere
 
-- La guida (spiagge, esperienze, dove mangiare, consigli mese per mese, programma di tre giorni): chi ospita la sta rifacendo nell'app. Quando è pronta si riallinea; fino ad allora resta com'è.
+- La guida: il 26 dicembre 2026 chi ospita ha scelto i posti nuovi, che si sono aggiunti a quelli di prima. La sta rifacendo anche nell'app: quando è pronta le due si riallineano.
+- Bar Sport: chi ospita lo ha messo fra i bar che preferisce, ma con quel nome non si trova. Forse è lo Sport Bar di via Pasquale Paoli. Finché non lo conferma, nella guida non c'è.
+- Slow Bakery: le fonti danno due indirizzi, via Eleonora d'Arborea 26 e via Cagliari 30. Nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
-- Ricci di mare: la pagina «Dove mangiare» li consiglia, ma i giornali dicono che in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Decide chi ospita se toglierli.
 - «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
 - Entrata da soli: il sito parla di «un codice», senza dire se è una serratura o una cassetta con le chiavi.
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
@@ -289,4 +306,4 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Via degli Orti 36 e Via Kennedy 76: i punti sulla mappa vengono da OpenStreetMap, li deve confermare chi ospita. Se cambiano, vanno rimisurati anche i minuti a piedi (`lat`, `lon`, `distanzeOrti` e `distanzeAttico` in `_sorgenti/dati.mjs`).
 - Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
 - Tenda di Sopra il Mare: quando c'è quella nuova, foto e testi vanno aggiornati (vedi «Le foto»).
-- Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico e qualche foto dei posti della guida.
+- Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico, un tramonto vero per la pagina «Tramonti», che ora si apre con la terrazza che guarda Capo Caccia di giorno, e qualche foto dei posti della guida: «Gelato» e «Cose da fare» mostrano la stessa veduta.
