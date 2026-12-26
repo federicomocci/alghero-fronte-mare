@@ -295,6 +295,7 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 
 - Ricci di mare: restano in «Dove mangiare», anche se in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Lo ha deciso chi ospita, il 26 dicembre 2026.
 - Annunci Airbnb: il numero di ogni casa (`annuncio`, in `_sorgenti/dati.mjs`) va solo nei dati per Google, nella voce `sameAs`. Nelle pagine non c'è nessun link ad Airbnb, altrimenti gli ospiti prenotano là; lo controllano le prove.
+- Arrivo: in tutte e cinque le case, Attico compreso, l'ospite sceglie fra accoglienza di persona e ingresso con un codice. Lo ha confermato chi ospita, il 26 dicembre 2026.
 - Mappa: i punti di Via degli Orti 36 e Via Kennedy 76 vengono da OpenStreetMap e vanno d'accordo, entro una cinquantina di metri, con quelli degli annunci Airbnb. Se cambiano, vanno rimisurati anche i minuti a piedi (`lat`, `lon`, `distanzeOrti` e `distanzeAttico` in `_sorgenti/dati.mjs`).
 - Bar Sport: resta fuori dalla guida. Con quel nome non si trova, e chi ospita ha deciso di lasciar perdere, il 26 dicembre 2026.
 
@@ -304,7 +305,6 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Slow Bakery: le fonti più recenti (maggio 2026) danno via Eleonora d'Arborea 26, prima era in via Cagliari 30. Da confermare; nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
 - «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
-- Entrata da soli all'Attico: il sito la offre in tutte le case, l'annuncio Airbnb dell'Attico dice che si accoglie di persona. Lo deve dire chi ospita (`selfCheckinCheckout` in `_sorgenti/schema.mjs`, e i testi sull'arrivo).
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
 - Cauzione, riscaldamento, orario del silenzio.
 - Metri quadri di Attico, Sky Suite e Sea Suite.
