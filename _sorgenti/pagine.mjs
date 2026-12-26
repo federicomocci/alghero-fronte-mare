@@ -47,7 +47,7 @@ export function crea(modo, l, base) {
 
   /** sizes, al telefono, non supera 100vw nemmeno se la foto è più larga dello schermo: 1200 pixel bastano, e pesano la metà di 1600 */
   const foto = (c, n, alt, sizes, extra = '') =>
-    `<img src="${FOTO}/${c}/${n}-${art ? 1600 : 800}.webp" srcset="${srcset(`${c}/${n}`)}" sizes="${sizes}" width="1600" height="1067" alt="${esc(alt)}"${extra || ' loading="lazy" decoding="async"'}>`;
+    `<img src="${FOTO}/${c}/${n}-${misure(`${c}/${n}`).findLast((w) => w <= (art ? 1600 : 800))}.webp" srcset="${srcset(`${c}/${n}`)}" sizes="${sizes}" width="1600" height="1067" alt="${esc(alt)}"${extra || ' loading="lazy" decoding="async"'}>`;
   /** La stessa foto in piedi, 4 a 5, per gli schermi alti e stretti */
   const inPiedi = (nome, sizes, media = '(max-width:719px)') => `<source media="${media}" srcset="${srcset(`grandi/${nome}`)}" sizes="${sizes}" width="854" height="1067">`;
 
