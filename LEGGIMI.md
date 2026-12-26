@@ -291,11 +291,11 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 ## Deciso
 
 - Ricci di mare: restano in «Dove mangiare», anche se in Sardegna la pesca si ferma per tre anni dal 1° gennaio 2027 (L'Unione Sarda, Dire, dicembre 2026). Lo ha deciso chi ospita, il 26 dicembre 2026.
+- Bar Sport: resta fuori dalla guida. Con quel nome non si trova, e chi ospita ha deciso di lasciar perdere, il 26 dicembre 2026.
 
 ## Ancora da decidere
 
 - La guida: il 26 dicembre 2026 chi ospita ha scelto i posti nuovi, che si sono aggiunti a quelli di prima. La sta rifacendo anche nell'app: quando è pronta le due si riallineano.
-- Bar Sport: chi ospita lo ha messo fra i bar che preferisce, ma con quel nome non si trova. Forse è lo Sport Bar di via Pasquale Paoli. Finché non lo conferma, nella guida non c'è.
 - Slow Bakery: le fonti danno due indirizzi, via Eleonora d'Arborea 26 e via Cagliari 30. Nella guida c'è solo il collegamento alla mappa.
 - Gli altri testi in prima persona: li rilegge chi ospita.
 - «Dove dormire» e «Quando andare»: oltre alle frasi mese per mese contengono solo fatti controllati. I consigli personali di chi ospita vanno aggiunti quando ci sono.
