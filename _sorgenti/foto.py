@@ -8,11 +8,13 @@ niente viene aggiunto o tolto.
             scattate dallo stesso palazzo in un giorno senza velature
   ombra()   le stesse foto: bianchi e grigi in ombra tornano neutri, senza il marrone
 
-Uso:  python3 foto.py        legge ../images, scrive in ../foto (800 e 1600 px) e i ritagli speciali
+Uso:  python3 foto.py            legge ../images, scrive in ../foto (800 e 1600 px) e i ritagli speciali
+      python3 foto.py ritagli    solo i ritagli: apertura, foto grandi della prima pagina, striscia
 Poi:  node icone.mjs         rifà le immagini per i link condivisi, che usano le stesse copertine
 Serve solo per rifare le foto: pip install pillow numpy
 """
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageFilter
@@ -142,18 +144,32 @@ def fai(cn):
     casa, nome = cn; g = pronta(casa, nome)
     salva(g, f'{casa}/{nome}-1600', 78); salva(g.resize((800, 534), Image.LANCZOS), f'{casa}/{nome}-800', 78)
 
-if __name__ == '__main__':
-    with ProcessPoolExecutor() as ex: list(ex.map(fai, [(c, n) for c, v in FOTO.items() for n in v]))
-    # l'apertura: il nome del sito sta in piedi su questo orizzonte (y 531)
+# Cinque foto grandi in prima pagina: al telefono sono in piedi, 4 a 5, alte quanto l'originale. (casa, foto, x del ritaglio)
+GRANDI = [('fronte-mare', 'hero-terrazza', 490), ('loft', 'terrazza-vista-mare', 410), ('sky-suite', 'hero-terrazza', 372),
+          ('sea-suite', 'terrazza-vista-mare', 430), ('attico', 'terrazza-lettini', 400)]
+
+def ingrandisci(im, k): return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2))
+
+def ritagli():
+    # l'apertura a tutto schermo: cielo, mare e tavola, senza i bordi scuri della porta finestra
     g = pronta('fronte-mare', 'terrazza-mare-1')
-    pc = g.crop((0, 197, 1352, 840)); tel = g.crop((112, 0, 1132, 1067))
-    grande = pc.resize((2028, round(643 * 1.5)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 55, 2))
-    salva(grande, 'eroe-pc-2000', 76); salva(pc, 'eroe-pc-1352', 80); salva(tel, 'eroe-tel-1020', 74); salva(tel.resize((820, 858), Image.LANCZOS), 'eroe-tel-820', 74); salva(tel.resize((680, 711), Image.LANCZOS), 'eroe-tel-680', 76)
+    pc = g.crop((92, 190, 1218, 830)); tel = g.crop((476, 0, 1036, 1067))
+    salva(pc, 'eroe-pc-1126', 80); salva(ingrandisci(pc, 1.8), 'eroe-pc-2026', 70)
+    salva(tel, 'eroe-tel-560', 80); salva(ingrandisci(tel, 1.5), 'eroe-tel-840', 70); salva(ingrandisci(tel, 2), 'eroe-tel-1120', 64)
+    for casa, nome, x in GRANDI:
+        r = pronta(casa, nome).crop((x, 0, x + 854, 1067))
+        salva(r, f'grandi/{casa}-854', 74); salva(r.resize((560, 700), Image.LANCZOS), f'grandi/{casa}-560', 76)
+    lido = viva(apri(None, 'hero-alghero'), cielo=.1); grande = lido.resize((1600, 1066), Image.LANCZOS)
+    salva(grande, 'alghero/lido-1600', 78); salva(lido.resize((800, 533), Image.LANCZOS), 'alghero/lido-800', 78)
+    r = grande.crop((560, 0, 1414, 1066)); salva(r, 'grandi/lido-854', 74); salva(r.resize((560, 699), Image.LANCZOS), 'grandi/lido-560', 76)
     for casa, nome, oy, x in STRISCIA:
         alto = round(oy - QUOTA * ALTA); r = pronta(casa, nome).crop((x, alto, x + LARGA, alto + ALTA))
         assert alto >= 0 and alto + ALTA <= 1067, (casa, alto)
         salva(r, f'striscia/{casa}-560', 80)
-    lido = viva(apri(None, 'hero-alghero'), cielo=.1)
-    salva(lido.resize((1600, 1066), Image.LANCZOS), 'alghero/lido-1600', 78); salva(lido.resize((800, 533), Image.LANCZOS), 'alghero/lido-800', 78)
+
+if __name__ == '__main__':
+    if sys.argv[1:] != ['ritagli']:
+        with ProcessPoolExecutor() as ex: list(ex.map(fai, [(c, n) for c, v in FOTO.items() for n in v]))
+    ritagli()
     tot = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(A) for f in fs)
     print('foto scritte:', sum(len(fs) for _, _, fs in os.walk(A)), 'peso totale MB', round(tot / 1e6, 1))

@@ -61,7 +61,7 @@ const perse = art ? null : Object.fromEntries(LINGUE.map((l) => [l, nonTrovata(l
 
 // testate e dati per Google si scrivono più avanti, insieme alle pagine: si chiamano già qui, così i loro testi entrano nel conto
 for (const l of LINGUE) {
-  for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].waVeloce(k); datiStrutturati(k, p, l, base); }
+  for (const [k, p] of Object.entries(S[l].pagine)) { S[l].testata(k); S[l].barra(k); S[l].piedePagina(k); datiStrutturati(k, p, l, base); }
   for (const k of Object.keys(S[l].nascoste)) S[l].testata(k);
 }
 
@@ -130,12 +130,37 @@ ${asciutto(leggi('sito.js'))}
 
 /* ------------------------------------------------------------------- stile */
 
-// I caratteri di riserva hanno le stesse misure di quello vero: quando arriva, il testo non si sposta.
-const caratteri = (src) => `@font-face{font-family:Ysabeau;font-style:normal;font-weight:250 600;font-display:swap;src:url(${src}) format('woff2')}
-@font-face{font-family:'Ysabeau ripiego';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:93.2%;ascent-override:113.1%;descent-override:31%;line-gap-override:0%}
-@font-face{font-family:'Ysabeau ripiego Android';src:local('Roboto'),local('Roboto Regular'),local('Roboto-Regular');size-adjust:93.5%;ascent-override:112.7%;descent-override:30.9%;line-gap-override:0%}
-`;
-const stile = leggi('stile.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/ ?([{;,]) /g, '$1').replace(/;}/g, '}').trim();
+const stretto = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/ ?([{;,]) /g, '$1').replace(/;}/g, '}').trim();
+// I caratteri di riserva hanno le stesse misure di quelli veri: quando arrivano, il testo non si sposta.
+const faccia = (nome, peso, src) => `@font-face{font-family:${nome};font-style:normal;font-weight:${peso};font-display:swap;src:url(${src}) format('woff2')}`;
+const riserva = (nome, peso, locali, larghezza, su, giu) => `@font-face{font-family:'${nome}';font-weight:${peso};src:${locali.map((x) => `local('${x}')`).join()};size-adjust:${larghezza}%;ascent-override:${su}%;descent-override:${giu}%;line-gap-override:0%}`;
+
+const NUOVO = {
+  tinta: '#f7f3ec',
+  file: ['fraunces-700', 'figtree-500', 'figtree-700'],
+  css: stretto(leggi('stile.css')),
+  caratteri: (src) => [
+    faccia('Fraunces', 700, src('fraunces-700')), faccia('Figtree', 500, src('figtree-500')), faccia('Figtree', 700, src('figtree-700')),
+    riserva('Fraunces ripiego', 700, ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT', 'Liberation Serif Bold'], 107, 91.4, 23.8),
+    riserva('Fraunces ripiego Android', 700, ['Noto Serif Bold', 'NotoSerif-Bold'], 90.7, 107.8, 28.1),
+    riserva('Figtree ripiego', 500, ['Arial', 'ArialMT', 'Liberation Sans'], 100.3, 94.7, 24.9),
+    riserva('Figtree ripiego', 700, ['Arial Bold', 'Arial-BoldMT', 'Liberation Sans Bold'], 95.7, 99.3, 26.1),
+    riserva('Figtree ripiego Android', 500, ['Roboto', 'Roboto Regular', 'Roboto-Regular'], 101.3, 93.8, 24.7),
+    riserva('Figtree ripiego Android', 700, ['Roboto Bold', 'Roboto-Bold'], 101.7, 93.4, 24.6),
+  ].join('\n') + '\n',
+};
+/** Le pagine che aspettano ancora l'ok sullo stile nuovo */
+const PRIMA = {
+  tinta: '#ffffff',
+  file: ['ysabeau'],
+  css: stretto(leggi('stile-di-prima.css')),
+  caratteri: (src) => [
+    faccia('Ysabeau', '250 600', src('ysabeau')),
+    riserva('Ysabeau ripiego', 400, ['Arial', 'ArialMT', 'Liberation Sans'], 93.2, 113.1, 31),
+    riserva('Ysabeau ripiego Android', 400, ['Roboto', 'Roboto Regular', 'Roboto-Regular'], 93.5, 112.7, 30.9),
+  ].join('\n') + '\n',
+};
+const aspetto = (k) => (S.it.nuova(k) ? NUOVO : PRIMA);
 
 /* ------------------------------------------------------------------ pagine */
 
@@ -145,26 +170,37 @@ const COL_TRATTINO = /(?<![\p{L}-])(?:Wi-Fi|e-mail|mi-\p{L}+|\p{L}+-(?:t-)?(?:vo
 const unito = (s) => s.replace(/(\d) (?=(?:km|m²|m|cm|mi|ft|sq ft|AM|PM)(?![\p{L}\d]))/gu, '$1\u00a0').replace(COL_TRATTINO, '<span class="unito">$&</span>');
 /** Via le righe vuote, e le «&» dei testi scritte come vuole l'HTML; script, stile e disegni restano come sono */
 const pulisci = (h) => h.replace(/\n\s*\n/g, '\n').split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[^<]*<\/title>|<svg[\s\S]*?<\/svg>)/)
-  .map((x, n) => (n % 2 ? x : x.replace(/&(?!(?:[a-z][a-z0-9]*|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/>[^<]+</g, unito))).join('');
+  .map((x, n) => (n % 2 ? x : x.replace(/&(?!(?:[a-z][a-z0-9]*|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/>[^<]+</g, unito)
+    // un pulsante allinea i suoi pezzi: con una parola «unita» il testo va tenuto insieme, o gli spazi si allargano
+    .replace(/(<(a|button)\b[^>]*class="btn[^>]*>)([^<]*(?:<span class="unito">[^<]*<\/span>[^<]*)+)(?=<\/\2>)/g, '$1<span>$3</span>'))).join('');
 
 if (art) fileUnico();
 else sitoIntero();
 
+/** Nel prototipo, al posto di una pagina che ha ancora lo stile di prima: la sua foto e due righe per chi sta guardando */
+function inArrivo(l, k, p) {
+  const { FOTO, vai } = S[l];
+  const c = casa[k];
+  const via = c ? `${c.cartella}/${c.apertura}` : 'alghero/lido';
+  return `<section class="eroe eroe-casa"><picture><source media="(orientation:portrait)" srcset="${FOTO}/grandi/${c ? c.cartella : 'lido'}-854.webp"><img src="${FOTO}/${via}-1600.webp" alt="" loading="lazy"></picture><div class="velo"><h1>${c ? c.nome : esc(p.titolo.split(/ \| |, |: /)[0])}</h1></div></section>
+<section class="testo chiudi" lang="it" id="${l}-${k}-case"><p class="guida">Prototipo: qui sono pronte la prima pagina e Fronte Mare. Questa prende lo stesso stile dopo il tuo ok.</p><p class="azioni"><a class="btn" href="${vai('home')}">Torna alla prima pagina</a><a class="btn btn-2" href="${vai('fronte')}">Guarda Fronte Mare</a></p></section>`;
+}
+
 function fileUnico() {
   const js = scriptPer(LINGUE);
-  const b64 = `data:font/woff2;base64,${fs.readFileSync(path.join(QUI, 'caratteri/ysabeau.woff2')).toString('base64')}`;
-  const corpo = LINGUE.map((l) => `<div data-l="${l}" lang="${l}"${l === 'en' ? '' : ' hidden'}>
+  const b64 = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(QUI, `caratteri/${f}.woff2`)).toString('base64')}`;
+  // l'italiano per primo: è la pagina che si apre
+  const corpo = ['it', ...LINGUE.filter((l) => l !== 'it')].map((l) => `<div data-l="${l}" lang="${l}"${l === 'it' ? '' : ' hidden'}>
 ${S[l].testata('home')}
-<main id="${l}-contenuto" tabindex="-1">${Object.entries(S[l].pagine).map(([k, p]) => `<div id="${l}-${k}" data-pagina="${k}" data-titolo="${esc(p.titolo)}"${k === 'home' ? '' : ' hidden'}>${p.corpo}</div>`).join('\n')}</main>
-${S[l].piedePagina}
-${S[l].barra}
-${S[l].waVeloce('home')}
+<main id="${l}-contenuto" tabindex="-1">${Object.entries(S[l].pagine).map(([k, p]) => `<div id="${l}-${k}" data-pagina="${k}" data-titolo="${esc(p.titolo)}"${k === 'home' ? '' : ' hidden'}>${S[l].nuova(k) ? p.corpo : inArrivo(l, k, p)}</div>`).join('\n')}</main>
+${S[l].piedePagina('home')}
+${S[l].barra('home')}
 ${S[l].foglio}
 </div>`).join('\n');
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il nuovo sito</title><meta name="claude:search" content="The new direct booking website of Alghero Fronte Mare: five sea-view homes in Alghero, Sardinia. Every night shows its price; guests choose dates, compare the free homes, see the full total and write to the host. Also a local guide (beaches, restaurants, aperitivo, gelato, day trips, children) with a map, sea temperatures month by month, flights, questions and answers. English, Italian, German, French and Spanish.">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
-<style>${caratteri(b64)}${stile}</style></head>
+<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, prototipo dello stile nuovo</title><meta name="claude:search" content="Prototype of the new look of algherofrontemare.it, five sea-view homes in Alghero, Sardinia: home page and the Fronte Mare apartment page, with large photos, the live-style booking calendar, prices, reviews and contacts. English, Italian, German, French and Spanish.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${NUOVO.tinta}"><meta name="color-scheme" content="light">
+<style>${NUOVO.caratteri(b64)}${NUOVO.css}</style></head>
 <body>${corpo}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
   scrivi('index.html', conImpronta(pulisci(html)));
   // solo le foto usate
@@ -183,7 +219,7 @@ ${S[l].foglio}
 function sitoIntero() {
   if (FUORI !== RADICE) for (const d of ['foto', 'logo', 'icone', 'api', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'vercel.json', 'package.json']) fs.cpSync(path.join(RADICE, d), path.join(FUORI, d), { recursive: true });
   fs.mkdirSync(path.join(FUORI, 'caratteri'), { recursive: true });
-  fs.copyFileSync(path.join(QUI, 'caratteri/ysabeau.woff2'), path.join(FUORI, 'caratteri/ysabeau.woff2'));
+  for (const f of [...NUOVO.file, ...PRIMA.file]) fs.copyFileSync(path.join(QUI, `caratteri/${f}.woff2`), path.join(FUORI, `caratteri/${f}.woff2`));
 
   const script = {};
   let pesoScript = 0;
@@ -195,18 +231,21 @@ function sitoIntero() {
   }
 
   const U = (k, l) => sito.url + percorso(k, l);
-  const stilePagina = caratteri('/caratteri/ysabeau.woff2') + stile;
-  const testaComune = `<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+  const dove = (f) => `/caratteri/${f}.woff2`;
+  const stilePagina = (a) => a.caratteri(dove) + a.css;
+  const testaComune = (a) => `<meta name="theme-color" content="${a.tinta}"><meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/caratteri/ysabeau.woff2" crossorigin>`;
+${a.file.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${dove(f)}" crossorigin>`).join('')}`;
+  /** La foto d'apertura si comincia a scaricare subito: in piedi sugli schermi alti, distesa sugli altri */
+  const primaFoto = (alta, distesa) => [['portrait', alta], ['landscape', distesa]].map(([verso, v]) => `<link rel="preload" as="image" media="(orientation:${verso})" href="${v[0][0]}" imagesrcset="${v.map((x) => x.join(' ')).join(', ')}" imagesizes="100vw" fetchpriority="high">`).join('\n');
   const scritte = new Set();
   for (const l of LINGUE) {
     for (const [k, p] of [...Object.entries(S[l].pagine), ...Object.entries(S[l].nascoste)]) {
       // una pagina nascosta non si fa trovare e non si fa contare, ma il link mandato su WhatsApp mostra lo stesso titolo e foto
       const nascosta = k in S[l].nascoste;
-      const eroe = k === 'home'
-        ? `<link rel="preload" as="image" media="(max-width:719px)" href="/foto/eroe-tel-680.webp" imagesrcset="/foto/eroe-tel-680.webp 680w, /foto/eroe-tel-820.webp 820w, /foto/eroe-tel-1020.webp 1020w" imagesizes="100vw" fetchpriority="high">\n<link rel="preload" as="image" media="(min-width:720px)" href="/foto/eroe-pc-1352.webp" imagesrcset="/foto/eroe-pc-1352.webp 1352w, /foto/eroe-pc-2000.webp 2028w" imagesizes="100vw" fetchpriority="high">`
-        : '';
+      const eroe = !S[l].nuova(k) ? '' : k === 'home'
+        ? primaFoto([['/foto/eroe-tel-560.webp', '560w'], ['/foto/eroe-tel-840.webp', '840w'], ['/foto/eroe-tel-1120.webp', '1120w']], [['/foto/eroe-pc-1126.webp', '1126w'], ['/foto/eroe-pc-2026.webp', '2027w']])
+        : primaFoto(['560', '854'].map((n) => [`/foto/grandi/${casa[k].cartella}-${n}.webp`, `${n}w`]), ['800', '1600'].map((n) => [`/foto/${casa[k].cartella}/${casa[k].apertura}-${n}.webp`, `${n}w`]));
       const og = `${sito.url}/icone/og-${p.og}.jpg`;
       const html = `<!DOCTYPE html>
 <html lang="${l}">
@@ -221,9 +260,9 @@ ${LINGUE.map((x) => `<link rel="alternate" hreflang="${x}" href="${U(k, x)}">`).
 <meta property="og:type" content="website"><meta property="og:locale" content="${LOCALE[l]}">${LINGUE.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${LOCALE[x]}">`).join('')}<meta property="og:site_name" content="${sito.nome}">
 <meta property="og:title" content="${esc(p.titolo)}"><meta property="og:description" content="${esc(p.descrizione)}"><meta property="og:url" content="${U(k, l)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-${testaComune}
+${testaComune(aspetto(k))}
 ${eroe}
-<style>${stilePagina}</style>
+<style>${stilePagina(aspetto(k))}</style>
 ${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrutturati(k, p, l, base)).replace(/</g, '\\u003c')}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -231,8 +270,8 @@ ${nascosta ? '' : `<script type="application/ld+json">${JSON.stringify(datiStrut
 <body data-l="${l}">
 ${S[l].testata(k)}
 <main id="contenuto" tabindex="-1">${p.corpo}</main>
-${S[l].piedePagina}
-${nascosta ? '' : `${S[l].barra}\n${S[l].waVeloce(k)}`}
+${S[l].piedePagina(k)}
+${nascosta ? '' : S[l].barra(k)}
 ${S[l].consenso}
 ${nascosta ? '' : S[l].foglio}
 <script src="${script[l]}" defer></script>
@@ -252,8 +291,8 @@ ${nascosta ? '' : S[l].foglio}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(perse.en.titolo)} | ${sito.nome}</title>
 <meta name="robots" content="noindex">
-${testaComune}
-<style>${stilePagina}</style>
+${testaComune(PRIMA)}
+<style>${stilePagina(PRIMA)}</style>
 </head>
 <body class="persa">
 <header><a class="firma-persa" href="/" aria-label="${sito.nome}">${simbolo()}${firma().nome}</a></header>
@@ -285,5 +324,5 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
     .flatMap((d) => (fs.existsSync(path.join(FUORI, d)) ? fs.readdirSync(path.join(FUORI, d)).filter((f) => f.endsWith('.html')).map((f) => (d ? `${d}/${f}` : f)) : []))
     .filter((f) => !scritte.has(f));
   if (vecchie.length) console.warn(`Attenzione, ${vecchie.length} pagine non vengono da qui: ${vecchie.join(', ')}`);
-  console.log(`${scritte.size} pagine in ${path.relative(process.cwd(), FUORI) || '.'}, script ${(pesoScript / 1024).toFixed(0)} KB, stile ${(stile.length / 1024).toFixed(0)} KB`);
+  console.log(`${scritte.size} pagine in ${path.relative(process.cwd(), FUORI) || '.'}, script ${(pesoScript / 1024).toFixed(0)} KB, stile ${(NUOVO.css.length / 1024).toFixed(0)} KB`);
 }

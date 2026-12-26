@@ -11,738 +11,572 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:site_name" content="Alghero Fronte Mare">
 <meta property="og:title" content="Fronte Mare, Ferienwohnung am Strand von Alghero"><meta property="og:description" content="Zwei Schlafzimmer, eine Terrasse über dem Sand, 10 Meter zum Lido-Strand. Eigener Parkplatz inklusive. Freie Termine und Preise pro Nacht."><meta property="og:url" content="https://www.algherofrontemare.it/de/lido-113-fronte-mare"><meta property="og:image" content="https://www.algherofrontemare.it/icone/og-fronte-mare.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f3ec"><meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/caratteri/ysabeau.woff2" crossorigin>
-<style>@font-face{font-family:Ysabeau;font-style:normal;font-weight:250 600;font-display:swap;src:url(/caratteri/ysabeau.woff2) format('woff2')}
-@font-face{font-family:'Ysabeau ripiego';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:93.2%;ascent-override:113.1%;descent-override:31%;line-gap-override:0%}
-@font-face{font-family:'Ysabeau ripiego Android';src:local('Roboto'),local('Roboto Regular'),local('Roboto-Regular');size-adjust:93.5%;ascent-override:112.7%;descent-override:30.9%;line-gap-override:0%}
+<link rel="preload" as="font" type="font/woff2" href="/caratteri/fraunces-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/caratteri/figtree-500.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/caratteri/figtree-700.woff2" crossorigin>
+<link rel="preload" as="image" media="(orientation:portrait)" href="/foto/grandi/fronte-mare-560.webp?v=9895d7" imagesrcset="/foto/grandi/fronte-mare-560.webp?v=9895d7 560w, /foto/grandi/fronte-mare-854.webp?v=9b2a7a 854w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation:landscape)" href="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" imagesrcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" imagesizes="100vw" fetchpriority="high">
+<style>@font-face{font-family:Fraunces;font-style:normal;font-weight:700;font-display:swap;src:url(/caratteri/fraunces-700.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:swap;src:url(/caratteri/figtree-500.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:swap;src:url(/caratteri/figtree-700.woff2) format('woff2')}
+@font-face{font-family:'Fraunces ripiego';font-weight:700;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold');size-adjust:107%;ascent-override:91.4%;descent-override:23.8%;line-gap-override:0%}
+@font-face{font-family:'Fraunces ripiego Android';font-weight:700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:90.7%;ascent-override:107.8%;descent-override:28.1%;line-gap-override:0%}
+@font-face{font-family:'Figtree ripiego';font-weight:500;src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.3%;ascent-override:94.7%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:'Figtree ripiego';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:95.7%;ascent-override:99.3%;descent-override:26.1%;line-gap-override:0%}
+@font-face{font-family:'Figtree ripiego Android';font-weight:500;src:local('Roboto'),local('Roboto Regular'),local('Roboto-Regular');size-adjust:101.3%;ascent-override:93.8%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:'Figtree ripiego Android';font-weight:700;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:101.7%;ascent-override:93.4%;descent-override:24.6%;line-gap-override:0%}
 :root {
---ink: #13252f;
---ink2: #526068;
---spento: #76828a;
---filo: #d3d8db;
---velo: #eef1f2;
---m: clamp(20px,5vw,88px);
---gap: clamp(16px,2.2vw,36px);
---sez: clamp(84px,11vw,176px);
---testa: 72px;
+--notte: #06324a;
+--sabbia: #f7f3ec;
+--acqua: #e4f0f2;
+--tenue: #45606f;
+--rilievo: var(--acqua);
+--m: clamp(22px,5.6vw,104px);
+--gap: clamp(24px,4vw,80px);
+--sez: clamp(92px,11vw,184px);
+--testa: 84px;
+--titoli: Fraunces,'Fraunces ripiego','Fraunces ripiego Android',serif;
+--testi: Figtree,'Figtree ripiego','Figtree ripiego Android',sans-serif;
 }
 *,*::before,*::after{box-sizing: border-box}
-html{-webkit-text-size-adjust: 100%;text-size-adjust: 100%;scroll-padding-top: calc(var(--testa) + 24px)}
+html{-webkit-text-size-adjust: 100%;text-size-adjust: 100%;scroll-padding-top: calc(var(--testa) + 20px)}
 body {
-margin: 0;background: #fff;color: var(--ink);
-font: 420 20px/1.52 Ysabeau,'Ysabeau ripiego',sans-serif;
-font-variant-numeric: lining-nums proportional-nums;font-synthesis: none;
+margin: 0;background: var(--sabbia);color: var(--notte);
+font: 500 20px/1.6 var(--testi);font-variant-numeric: lining-nums proportional-nums;font-synthesis: none;
 -webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overflow-wrap: break-word;
 }
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin: 0;padding: 0}
 ul,ol{list-style: none}
 img,svg{display: block}
-img{max-width: 100%;height: auto;background: var(--velo)}
-a{color: inherit;text-decoration-line: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-a:hover{text-decoration-thickness: 2px}
-button,input,select,textarea{font: inherit;color: inherit;border-radius: 0}
+img{max-width: 100%;height: auto}
+b,strong{font-weight: 700}
+a{color: inherit;text-decoration-line: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+a:hover{text-decoration-thickness: 3px}
+button,input,select,textarea{font: inherit;color: inherit}
 button{background: none;border: 0;padding: 0;cursor: pointer}
 table{border-collapse: collapse}
-th{font-weight: inherit;text-align: left}
-address{font-style: normal}
+th{font-weight: 700;text-align: left}
 [hidden]{display: none !important}
-:focus-visible{outline: 2px solid var(--ink);outline-offset: 3px}
-::selection{background: var(--ink);color: #fff}
-h1{font-size: clamp(42px,5.3vw,88px);line-height: 1;font-weight: 290;letter-spacing: -.014em;text-wrap: balance}
-h2{font-size: clamp(33px,3.9vw,62px);line-height: 1.06;font-weight: 300;letter-spacing: -.01em;text-wrap: balance}
-h3{font-size: 25px;line-height: 1.25;font-weight: 420}
+:focus-visible{outline: 3px solid var(--notte);outline-offset: 4px}
+::selection{background: var(--notte);color: #fff}
+h1,h2,h3{font-family: var(--titoli);font-weight: 700;letter-spacing: -.016em;text-wrap: balance}
+h2{font-size: clamp(37px,4.7vw,84px);line-height: 1.07}
+h3{font-size: clamp(27px,2vw,34px);line-height: 1.18;letter-spacing: -.01em}
 p{text-wrap: pretty}
-small,.piccolo{font-size: 17px;line-height: 1.45;color: var(--ink2);font-weight: 430}
+small,.piccolo{font-size: 17px;line-height: 1.5}
 .unito{white-space: nowrap}
 .solo-voce{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap}
-.griglia{display: grid;grid-template-columns: repeat(12,minmax(0,1fr));column-gap: var(--gap);padding-inline: var(--m)}
-.griglia > *{grid-column: 1 / -1}
-.guida-testo{font-size: clamp(21px,1.75vw,27px);line-height: 1.42;font-weight: 400}
+.guida{font-size: clamp(19px,1.55vw,24px);line-height: 1.55;max-width: 33em}
+.testo{padding-inline: var(--m)}
+.a-fianco{display: grid;grid-template-columns: minmax(0,5fr) minmax(0,6fr);column-gap: var(--gap);row-gap: 24px}
 .btn {
-display: inline-flex;align-items: center;justify-content: center;min-height: 54px;padding: 4px 30px;
-background: var(--ink);color: #fff;box-shadow: inset 0 0 0 1px var(--ink);font-size: 19px;line-height: 1.2;font-weight: 480;text-align: center;text-decoration: none;
-transition: background-color .18s,color .18s;
+display: inline-flex;align-items: center;justify-content: center;gap: 12px;min-height: 60px;padding: 8px 34px;border-radius: 999px;
+background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weight: 700;text-align: center;text-decoration: none;transition: background-color .2s,color .2s;
 }
-.btn:hover{background: #fff;color: var(--ink)}
-.btn-2{background: #fff;color: var(--ink)}
-.btn-2:hover{background: var(--ink);color: #fff}
-.btn svg{flex: none;width: 21px;height: 21px;margin-right: 11px}
-.testuale{min-height: 44px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.testuale:hover{text-decoration-thickness: 2px}
-.azioni{display: flex;flex-wrap: wrap;gap: 14px;margin-top: 34px}
-.testa{--h: 18.75px;--oy: 53px;position: sticky;top: 0;z-index: 30;height: var(--testa);background: #fff}
-.salta{position: absolute;left: var(--m);top: -80px;z-index: 5;background: var(--ink);color: #fff;padding: 12px 18px}
-.salta:focus{top: 6px}
-.orizzonte{position: absolute;inset: 0;overflow: hidden;pointer-events: none}
-.or-sx{position: absolute;left: 0;top: var(--oy);height: 1px;width: calc(var(--m) + var(--h) * .19);background: var(--ink)}
-.or-dx{position: absolute;left: calc(var(--m) + var(--h) * 16.898);right: 0;top: calc(var(--oy) - 17.5px);height: 19px;display: flex;align-items: flex-end}
-.or-dx i{height: 1px;background: var(--ink);width: clamp(24px,calc((100vw - 1340px) * .5 + 24px),150px);margin-bottom: .5px}
-.or-dx i:last-child{flex: 1;width: auto}
-.firma-costa{flex: none;overflow: visible}
-.firma{position: absolute;left: var(--m);top: calc(var(--oy) + .5px - var(--h) * .64);color: var(--ink);transition: opacity .3s}
-.firma::after{content: '';position: absolute;inset: -20px -12px -14px}
-.firma-nome{height: var(--h);width: calc(var(--h) * 16.9558);overflow: visible}
-.simbolo{width: 46px;height: 46px}
-.firma .simbolo{display: none}
-.menu{position: absolute;right: calc(var(--m) + 196px);top: 0;height: var(--oy);display: flex;gap: clamp(18px,2.2vw,38px)}
-.menu a{display: flex;align-items: flex-end;padding: 0 2px 9px;font-size: 19px;line-height: 1.2;text-decoration: none;white-space: nowrap}
-.menu a:hover,.menu a[aria-current]{text-decoration: underline}
-.btn-testa{position: absolute;right: var(--m);top: 9px;min-height: 45px;width: 176px;padding: 2px 12px;font-size: 18px}
+.btn:hover{background: #0b4b6d}
+.btn-2{background: var(--rilievo);color: var(--notte)}
+.btn-2:hover{background: #cfe3e7}
+.btn svg{flex: none;width: 24px;height: 24px}
+.tondo{display: inline-grid;place-items: center;flex: none;width: 60px;height: 60px;border-radius: 50%;background: var(--rilievo);color: var(--notte);transition: background-color .2s}
+.tondo:hover{background: #cfe3e7}
+.tondo svg{width: 29px;height: 29px}
+.tondo span{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
+.testuale{min-width: 44px;min-height: 44px;font-weight: 700;text-align: left;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+.testuale:hover{text-decoration-thickness: 3px}
+.azioni{display: flex;flex-wrap: wrap;align-items: center;gap: 14px;margin-top: 34px}
+.testa{position: sticky;top: 0;z-index: 30;display: flex;align-items: center;gap: clamp(16px,2.1vw,38px);height: var(--testa);padding-inline: var(--m);background: var(--sabbia)}
+.testa.su-foto{position: absolute;inset: 0 0 auto;background: none}
+.testa.su-foto.scorsa,.testa.menu-aperto{position: fixed;inset: 0 0 auto;background: var(--sabbia)}
+.salta{position: absolute;left: var(--m);top: -90px;z-index: 5;border-radius: 999px;background: var(--notte);color: #fff;padding: 12px 22px;font-weight: 700}
+.salta:focus{top: 12px}
+.firma{margin-right: auto;font: 700 28px/1.1 var(--titoli);letter-spacing: -.015em;text-decoration: none;white-space: nowrap}
+.menu{display: flex;align-items: center;gap: clamp(16px,2.1vw,38px)}
+.menu a,.testa-wa,.lingue summary{display: flex;align-items: center;min-height: 48px;font-size: 18px;line-height: 1.2;font-weight: 700;text-decoration: none;white-space: nowrap}
+.menu a:hover,.menu a[aria-current],.testa-wa:hover,.lingue summary:hover{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .35em}
+.testa-wa{gap: 9px}
+.testa-wa svg{width: 24px;height: 24px}
+.btn-testa{min-height: 50px;padding: 6px 24px;font-size: 18px}
 .apri-menu,.menu .solo-menu{display: none}
-.lingue{position: relative;display: flex}
-.lingue summary{display: flex;align-items: flex-end;height: 100%;padding: 0 2px 9px;font-size: 19px;line-height: 1.2;cursor: pointer;list-style: none}
+.lingue{position: relative}
+.lingue summary{cursor: pointer;list-style: none}
 .lingue summary::-webkit-details-marker{display: none}
-.lingue summary::after{content: '';width: 7px;height: 7px;margin: 0 2px 7px 8px;border: solid var(--ink);border-width: 0 1px 1px 0;transform: rotate(45deg)}
-.lingue[open] summary::after{margin-bottom: 3px;transform: rotate(225deg)}
-.lingue summary:hover{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.lingue ul{position: absolute;top: calc(100% + 1px);right: -18px;z-index: 2;min-width: 172px;background: #fff;border: 1px solid var(--ink);padding: 8px 0}
-.lingue ul a{align-items: center;min-height: 44px;padding: 4px 20px}
-.proposta{position: absolute;top: var(--testa);left: 0;right: 0;z-index: 20;display: flex;justify-content: center;align-items: center;gap: 6px 28px;min-height: 44px;padding: 0 var(--m);background: var(--velo);font-size: 17px;line-height: 1.3}
-.proposta a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 480}
-.testa-casa:not(.scorsa) .firma-nome{opacity: 0}
-.testa-casa:not(.scorsa) .firma{top: calc(var(--oy) + .5px - 46px * .6);height: 46px}
-.testa-casa:not(.scorsa) .firma .simbolo{display: block}
-.testa-casa:not(.scorsa) .firma-nome{position: absolute}
-.testa-casa:not(.scorsa) .or-sx{width: var(--m)}
-.testa-casa:not(.scorsa) .or-dx{left: calc(var(--m) + 46px)}
-.eroe{position: relative;overflow: hidden;aspect-ratio: 1352 / 643;width: 100%;max-height: max(360px,calc(100vh - var(--testa) - 100px));max-height: max(360px,calc(100svh - var(--testa) - 100px));background: #dcdddc}
-.eroe picture,.eroe img{width: 100%;height: 100%;object-fit: cover;background: none}
-.eroe-nome{position: absolute;inset: 0;width: 100%;height: 100%}
-.solo-stretto{display: none}
-.fascia{position: relative;display: grid;grid-template-columns: 1fr 1fr 1.1fr minmax(210px,.9fr) 132px;border-bottom: 1px solid var(--filo);padding-left: calc(var(--m) - 24px)}
-.fascia > *{min-height: 100px}
-.fascia button[data-apri],.fascia .passo{display: flex;flex-direction: column;justify-content: center;align-items: flex-start;text-align: left;padding: 10px 24px;border-right: 1px solid var(--filo)}
-.fascia button[data-apri]:hover{background: var(--velo)}
-.fascia button[data-apri] span,.fascia .passo > span:first-child{font-size: 17px;line-height: 1.3;color: var(--ink2)}
-.fascia b{font-size: 25px;line-height: 1.3;font-weight: 400}
-.fascia .passo{flex-direction: column;border-right: 0;gap: 0}
-.fascia .passo-tasti output{font-size: 25px}
-.fascia .btn{font-size: 20px}
-.fascia-wa{display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 7px;font-size: 17px;line-height: 1.2;text-decoration: none}
-.fascia-wa svg{width: 32px;height: 32px}
-.fascia-wa:hover{background: var(--velo)}
-.passo{display: flex;align-items: center;justify-content: space-between;gap: 16px}
-.passo small{display: block}
-.passo-tasti{display: inline-flex;align-items: center;margin-left: -14px}
-.passo-tasti button{width: 44px;height: 44px;font-size: 26px;line-height: 1;font-weight: 300}
-.passo-tasti button:hover{background: var(--velo)}
-.passo-tasti button:disabled{color: var(--filo);cursor: default;background: none}
-.passo-tasti output{min-width: 28px;text-align: center;font-variant-numeric: lining-nums tabular-nums}
-.apertura{padding-block: clamp(72px,9.5vw,160px) clamp(64px,8vw,130px);align-items: end;row-gap: 32px}
-.apertura h1{grid-column: 1 / 8}
-.apertura .guida-testo{grid-column: 8 / -1}
-.briciole{font-size: 18px;line-height: 1.3;align-self: start}
-.briciole a{display: inline-flex;align-items: center;min-height: 40px}
-.apertura.tema{padding-block: clamp(48px,5vw,84px) clamp(48px,5.5vw,92px)}
-.fatti{display: grid;grid-template-columns: repeat(3,1fr);column-gap: var(--gap);margin-top: clamp(40px,5vw,84px)}
-.fatti li{border-top: 1px solid var(--ink);padding-top: 18px}
-.fatti b{display: block;font-size: clamp(36px,3.6vw,58px);line-height: 1.1;font-weight: 290;letter-spacing: -.01em}
-.fatti span{display: block;max-width: 24em;color: var(--ink2);margin-top: 6px}
-.testa-sezione{align-items: end;row-gap: 20px;padding-bottom: clamp(36px,4vw,64px)}
-.testa-sezione > :first-child{grid-column: 1 / 8}
-.testa-sezione > :nth-child(2){grid-column: 8 / -1}
-.striscia{display: grid;grid-template-columns: repeat(var(--quante),minmax(0,1fr))}
-.striscia a{display: block;text-decoration: none}
-.striscia img{width: 100%;aspect-ratio: 560 / 960;object-fit: cover;transition: opacity .35s}
-.altre .striscia img{aspect-ratio: 560 / 760;object-position: 50% 32%}
-.striscia:has(a:hover) a:not(:hover) img{opacity: .55}
-.st-testo{display: block;padding: 20px 10px 0 22px}
-.st-testo b{display: block;font-size: 25px;line-height: 1.25;font-weight: 420}
-.st-testo a:hover b,.striscia a:hover b{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .2em}
-.st-testo > span{display: block;font-size: 18px;line-height: 1.4;color: var(--ink2)}
-.da b{font-weight: 480;font-size: inherit;display: inline;color: var(--ink)}
-.ospite{padding-block: var(--sez) 0;align-items: center;row-gap: 48px}
-.ospite-foto{grid-column: 1 / 6}
-.ospite-foto img{width: 100%;aspect-ratio: 4 / 5;object-fit: cover;object-position: 8% 50%}
-.ospite-testo{grid-column: 7 / -1}
-.ospite-testo blockquote p{font-size: clamp(34px,4.1vw,66px);line-height: 1.06;font-weight: 290;letter-spacing: -.012em;text-wrap: balance}
-.ospite-testo blockquote footer{margin: 22px 0 clamp(40px,5vw,84px);color: var(--ink2)}
-.ospite-testo > p{max-width: 33em;margin-top: 18px}
-.prezzo{padding-block: var(--sez) 0;row-gap: 48px}
-.prezzo > :first-child{grid-column: 1 / 7}
-.prezzo > :last-child{grid-column: 8 / -1}
-.prezzo > :first-child > p:first-of-type{margin-top: 26px;max-width: 32em}
-.righe li{border-top: 1px solid var(--filo);padding: 12px 0;display: flex;justify-content: space-between;gap: 20px;align-items: baseline}
-.righe li:last-child{border-bottom: 1px solid var(--filo)}
-.righe small{text-align: right;white-space: nowrap}
-.prezzo h3{margin-bottom: 18px}
-.righe + .piccolo,.compreso .piccolo{margin-top: 18px}
+.lingue summary::after{content: '';width: 8px;height: 8px;margin: -4px 2px 0 9px;border: solid currentColor;border-width: 0 2.5px 2.5px 0;transform: rotate(45deg)}
+.lingue[open] summary::after{margin-top: 5px;transform: rotate(225deg)}
+.lingue ul{position: absolute;top: calc(100% + 8px);right: -20px;z-index: 2;min-width: 190px;padding: 12px 0;border-radius: 22px;background: #fff;box-shadow: 0 18px 50px rgb(6 50 74 / .22)}
+.lingue ul a{min-height: 46px;padding: 4px 26px}
+.proposta{position: absolute;top: calc(var(--testa) - 2px);right: var(--m);z-index: 20;display: flex;align-items: center;gap: 4px 20px;width: fit-content;max-width: calc(100% - 2 * var(--m));min-height: 48px;padding: 0 22px;border-radius: 24px;background: var(--sabbia);font-size: 17px;line-height: 1.3}
+.proposta a{display: inline-flex;align-items: center;min-height: 46px;font-weight: 700}
+.eroe{position: relative;display: flex;width: 100%;height: 100vh;height: 100svh;min-height: 540px;max-height: 1300px;overflow: hidden;background: #b5d0ea}
+.eroe picture,.eroe img{position: absolute;inset: 0;width: 100%;height: 100%;object-fit: cover}
+.eroe img{object-position: 50% 36%}
+.eroe-testo{position: relative;display: flex;flex-direction: column;width: 100%;padding: calc(var(--testa) + clamp(26px,5.4vh,64px)) var(--m) clamp(28px,6vh,72px)}
+.eroe h1{font-size: clamp(60px,min(7.4vw,14.2vh),136px);line-height: .99;letter-spacing: -.025em}
+.eroe-sotto{display: block;margin-top: .75em;font: 700 clamp(20px,1.75vw,29px)/1.3 var(--testi);letter-spacing: 0}
+.eroe .azioni{margin-top: auto}
+.eroe .btn{min-height: 66px;padding-inline: 44px;font-size: 21px}
+.eroe .tondo{width: 66px;height: 66px;background: var(--sabbia)}
+.velo{position: absolute;inset: auto 0 0;z-index: 1;isolation: isolate;padding: var(--sopra) var(--m) clamp(28px,3.4vw,60px);color: #fff;text-shadow: 0 1px 24px rgb(6 50 74 / .42);--sopra: clamp(92px,9vw,150px)}
+.velo::before{content: '';position: absolute;inset: 0;z-index: -1;background: linear-gradient(to bottom,rgb(6 50 74 / 0),rgb(6 50 74 / .3) calc(var(--sopra) * .5),rgb(6 50 74 / .62) var(--sopra),rgb(6 50 74 / .84));-webkit-mask-image: linear-gradient(to right,#000 46%,transparent 94%);mask-image: linear-gradient(to right,#000 46%,transparent 94%)}
+.grandi li:not(.intera) .velo::before{-webkit-mask-image: linear-gradient(to right,#000 78%,rgb(0 0 0 / .45));mask-image: linear-gradient(to right,#000 78%,rgb(0 0 0 / .45))}
+.velo a:focus-visible{outline-color: #fff}
+.lido-foto a{white-space: nowrap}
+.eroe-casa{height: 82vh;height: 82svh}
+.eroe-casa img{object-position: 50% 62%}
+.eroe-casa::before{content: '';position: absolute;inset: 0 0 auto;z-index: 1;height: 160px;background: linear-gradient(to bottom,rgb(247 243 236 / .84),rgb(247 243 236 / .5) 62px,rgb(247 243 236 / 0))}
+.eroe-casa h1{font-size: clamp(56px,9vw,164px);line-height: .98}
+.eroe-riga{margin-top: .5em;font-size: clamp(21px,2vw,32px);line-height: 1.3;font-weight: 700}
+.briciole a{display: inline-flex;align-items: center;min-height: 44px;font-weight: 700}
+.frase{padding-block: var(--sez) calc(var(--sez) * .8)}
+.frase-grande{max-width: 15.5em;font: 700 clamp(37px,5.6vw,104px)/1.1 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
+.frase-grande a{text-decoration-thickness: .06em;text-underline-offset: .12em}
+.frase .guida{margin-top: clamp(28px,3.2vw,52px)}
+.case-grandi > .testo{padding-bottom: clamp(30px,3.4vw,56px)}
+.grandi{display: grid;grid-template-columns: 1fr 1fr;gap: 8px}
+.grandi li{min-width: 0}
+.grandi .intera{grid-column: 1 / -1}
+.grande{position: relative;display: block;overflow: hidden;height: 50vw;background: #8fb3cf;color: #fff;text-decoration: none}
+.intera .grande{height: min(92vh,60vw)}
+.grande img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s cubic-bezier(.2,.6,.2,1)}
+.grande h3{font-size: clamp(38px,4vw,72px);line-height: 1.02;letter-spacing: -.02em}
+.intera h3{font-size: clamp(42px,5vw,92px)}
+.grande-riga,.grande .da{display: block;font-size: clamp(19px,1.6vw,25px);line-height: 1.4}
+.grande-riga{margin-top: .45em}
+.grande .da{font-weight: 700}
+.grande:hover h3{text-decoration: underline;text-decoration-thickness: .05em;text-underline-offset: .12em}
+.grande:focus-visible{outline-color: #fff;outline-offset: -8px}
+.quattro .grande{height: 36vw}
+.quattro h3{font-size: clamp(34px,3.4vw,62px)}
+.dopo-foto{padding-top: clamp(34px,3.6vw,60px);align-items: center}
+.dopo-foto .azioni{margin: 0}
+.lido{margin-top: var(--sez)}
+.lido-foto{position: relative;height: min(94vh,62vw);overflow: hidden;background: #8fb3cf}
+.lido-foto img{width: 100%;height: 100%;object-fit: cover}
+.lido-foto h2{max-width: 11em}
+.lido-foto p{margin-top: 16px}
+.tre{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 44px var(--gap)}
+.lido .tre{padding-top: clamp(48px,5vw,88px)}
+.tre h3{margin-bottom: 12px}
+.temi-riga{display: flex;flex-wrap: wrap;gap: 0 clamp(22px,2.4vw,42px);padding: clamp(28px,3vw,48px) var(--m) 0;font-weight: 700}
+.temi-riga a{display: inline-flex;align-items: center;min-height: 50px}
+.voci{padding-top: var(--sez)}
+.voto{font: 700 clamp(20px,1.7vw,27px)/1.4 var(--testi);letter-spacing: 0}
+.voce-grande{margin-top: clamp(20px,2vw,34px)}
+.voce-grande p{max-width: 14em;font: 700 clamp(37px,5.2vw,96px)/1.08 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
+.voce-grande footer{margin-top: 18px;font-weight: 700}
+.recensioni{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr));gap: 44px var(--gap);margin-top: clamp(48px,5.5vw,96px)}
+.recensione figcaption{margin-top: 14px;font-weight: 700}
+.recensione small{display: block;font-weight: 500}
+.federico{display: grid;grid-template-columns: 1fr 1fr;margin-top: var(--sez)}
+.federico img{width: 100%;height: 100%;min-height: 46vw;object-fit: cover;object-position: 30% 50%}
+.federico-testo{align-self: center;padding: clamp(40px,5vw,96px) var(--m) clamp(40px,5vw,96px) var(--gap)}
+.federico-testo h2{font-size: clamp(35px,3.6vw,66px)}
+.federico-testo p{margin-top: 24px;max-width: 32em}
+.acqua{--rilievo: #fff;margin-top: var(--sez);padding-block: var(--sez);background: var(--acqua)}
+.federico + .acqua,.stanze + .acqua{margin-top: 0}
+.acqua .btn-2:hover,.acqua .tondo:hover{background: #f1f8f9}
+.acqua h2 + .guida{margin-top: 26px}
+.a-fianco > h2 + .guida{margin-top: 0}
+.righe li{position: relative;padding: 8px 0 8px 38px;line-height: 1.45}
+.righe li::before{content: '';position: absolute;left: 3px;top: 15px;width: 17px;height: 9px;border: solid var(--notte);border-width: 0 0 3px 3px;border-radius: 1px;transform: rotate(-45deg)}
+.righe small{display: block}
+.righe + .piccolo,.compreso .piccolo{margin-top: 26px;max-width: 38em}
+.prezzo h3{margin-bottom: 16px}
 .mare{padding-top: var(--sez)}
-.mare .testa-sezione{padding-bottom: 0}
-.mesi-mare{position: relative;height: clamp(420px,38vw,560px)}
+.mare .guida{margin-top: 22px}
+.mesi-mare{position: relative;height: clamp(430px,38vw,580px)}
 .onda{position: absolute;inset: 0;width: 100%;height: 100%}
-.mesi-mare ol{position: relative;display: grid;grid-template-columns: repeat(12,1fr);height: 100%}
+.onda path{fill: var(--notte)}
+.mesi-mare ol{position: relative;display: grid;grid-template-columns: repeat(12,1fr);height: 100%;padding-inline: calc(var(--m) * .3)}
 .mesi-mare li{position: relative}
-.mesi-mare a{position: absolute;inset: 0;display: flex;flex-direction: column;justify-content: flex-end;align-items: center;padding: 0 2px 26px;text-align: center;text-decoration: none;color: #fff;line-height: 1.35}
-.mesi-mare a:hover .mm-nome,.mesi-mare a:focus-visible .mm-nome{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.mesi-mare a:focus-visible{outline-color: #fff;outline-offset: -5px}
-.mm-mare{position: absolute;left: 0;right: 0;bottom: calc(var(--f) * 100% + 10px + var(--s) * 70px);color: var(--ink);font-size: clamp(22px,2vw,32px);line-height: 1.1;font-weight: 320}
-.mesi-mare i{display: none}
-.mm-nome{font-size: 20px;font-weight: 450}
-.mm-aria{font-size: 17px;color: #c3ccd1}
-.mm-prezzo{font-size: 17px}
-.mare-nota{background: var(--ink);color: #c3ccd1;padding: 0 var(--m) 40px;text-align: center}
-.arrivare{padding-block: var(--sez) 0;row-gap: 40px}
-.arrivare > :first-child{grid-column: 1 / 7}
-.arrivare > :last-child{grid-column: 8 / -1}
-.arrivare > :first-child p{margin-top: 26px;max-width: 32em}
+.mesi-mare a{position: absolute;inset: 0;display: flex;flex-direction: column;justify-content: flex-end;align-items: center;padding: 0 2px 30px;text-align: center;text-decoration: none;color: #fff;font-size: 17px;line-height: 1.4}
+.mesi-mare a:hover .mm-nome{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+.mesi-mare a:focus-visible{outline-color: #fff;outline-offset: -6px}
+.mm-mare{position: absolute;left: 0;right: 0;bottom: calc(var(--f) * 100% + 12px + var(--s) * 70px);color: var(--notte);font: 700 clamp(25px,2.3vw,40px)/1.1 var(--titoli)}
+.mm-eti{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
+.mm-nome{font-size: 19px;font-weight: 700}
+.mare-nota{background: var(--notte);color: #fff;padding: 0 var(--m) clamp(56px,6vw,96px);font-size: 17px;line-height: 1.5}
+.mare-nota span{display: block;max-width: 46em}
+.arrivare{padding-top: var(--sez)}
+.arrivare h2 + p{margin-top: 26px}
 .voli{width: 100%}
-.voli th,.voli td{border-top: 1px solid var(--filo);padding: 13px 0;vertical-align: top}
-.voli tr:last-child > *{border-bottom: 1px solid var(--filo)}
-.voli th{width: 42%;padding-right: 16px}
-.voli small{display: block}
-.voli + .piccolo{margin-top: 18px}
-.citta{padding-top: var(--sez)}
-.piena img{width: 100%;aspect-ratio: 21 / 10;object-fit: cover}
-.piena.bassa img{aspect-ratio: 21 / 8;object-position: 50% 42%}
-.citta .testa-sezione{padding-top: clamp(40px,5vw,80px)}
-.tre{row-gap: 32px}
-.tre > *{grid-column: span 4;border-top: 1px solid var(--ink);padding-top: 18px}
-.tre h3{margin-bottom: 8px}
-.tre h2{font-size: 30px;font-weight: 380;margin-bottom: 10px;letter-spacing: 0}
-.temi-riga{display: flex;flex-wrap: wrap;gap: 0 clamp(22px,2.4vw,40px);padding-inline: var(--m);font-size: clamp(23px,1.9vw,30px);line-height: 1.3;font-weight: 360}
-.temi-riga a{display: inline-flex;align-items: center;min-height: 52px}
-.citta .temi-riga{margin-top: clamp(36px,4vw,60px)}
-.brevi{padding-block: var(--sez) 0;row-gap: 40px}
-.brevi > h2{grid-column: 1 / 5}
-.brevi > div{grid-column: 6 / -1}
-.brevi > div > p{margin-top: 26px}
-.brevi > div > p:first-child{margin-top: 0}
-.domande > div{border-top: 1px solid var(--filo);padding: 22px 0 24px}
-.domande > div:last-child{border-bottom: 1px solid var(--filo)}
-.domande dt{font-size: 24px;line-height: 1.28;font-weight: 420}
-.domande dd{margin-top: 8px;max-width: 38em;color: var(--ink2)}
-.chiudi{padding-block: var(--sez) clamp(70px,8vw,130px);row-gap: 32px;align-items: start}
-.chiudi h2{grid-column: 1 / 8;font-size: clamp(38px,5.4vw,86px);line-height: 1;font-weight: 290}
-.chiudi > div{grid-column: 8 / -1}
-.contatti{margin-top: 26px}
-.contatti a{display: inline-flex;align-items: center;min-height: 40px}
-.casa-testa{padding-block: clamp(48px,5vw,84px) clamp(30px,3vw,48px);align-items: end;row-gap: 26px}
-.casa-testa > :nth-child(2){grid-column: 1 / 8}
-.casa-testa > :nth-child(3){grid-column: 8 / -1}
-.sotto{font-size: clamp(22px,2vw,31px);line-height: 1.3;font-weight: 340;margin-top: 14px}
-.dati{display: flex;flex-wrap: wrap;gap: 2px 24px;margin-bottom: 8px}
-.casa-testa .da b{font-size: 25px;font-weight: 420}
-.casa-foto img{aspect-ratio: 1352 / 643;max-height: calc(100vh - var(--testa) - 40px);max-height: calc(100svh - var(--testa) - 40px)}
-.casa-intro{padding-block: clamp(64px,8vw,130px);row-gap: 36px}
-.grande{grid-column: 1 / 8 !important;font-size: clamp(25px,2.7vw,42px);line-height: 1.24;font-weight: 320;letter-spacing: -.005em}
-.casa-intro dl{grid-column: 9 / -1}
-.casa-intro dl > div{border-top: 1px solid var(--ink);padding: 14px 0 26px}
-.casa-intro dt{font-weight: 480}
-.casa-intro dd{color: var(--ink2)}
-.stanza{padding-bottom: clamp(48px,5.5vw,92px);row-gap: 22px}
-.stanza-testo{grid-column: 1 / 5;position: sticky;top: calc(var(--testa) + 30px);align-self: start}
-.stanza-testo h2{font-size: clamp(27px,2.3vw,36px);font-weight: 360;margin-bottom: 12px}
-.stanza-testo p{max-width: 24em;color: var(--ink2)}
-.stanza-foto{grid-column: 5 / -1;display: grid;grid-template-columns: 1fr 1fr;gap: 10px;margin-right: calc(var(--m) * -1)}
-.apri-foto{display: block;width: 100%;overflow: hidden;cursor: zoom-in}
-.apri-foto img{width: 100%;aspect-ratio: 3 / 2;object-fit: cover;transition: opacity .25s}
-.apri-foto:hover img{opacity: .88}
-.apri-foto:focus-visible{outline-offset: -4px;outline-color: #fff;box-shadow: 0 0 0 3px var(--ink)}
-.quante-1 .apri-foto,.quante-3 .apri-foto:first-child{grid-column: 1 / -1}
-.date-prezzi{padding-top: clamp(40px,5vw,80px);border-top: 1px solid var(--filo);margin-top: 24px}
-.tabella-mesi{width: calc(100% - var(--m) * 2);margin: clamp(48px,5vw,80px) var(--m) 0;table-layout: fixed}
-.tabella-mesi caption{text-align: left;padding-bottom: 12px;color: var(--ink2)}
-.tabella-mesi th,.tabella-mesi td{border-top: 1px solid var(--filo);padding: 10px 0}
-.tabella-mesi td{border-bottom: 1px solid var(--filo);font-size: 22px}
-.tabella-mesi abbr{text-decoration: none}
-.compreso{padding-top: var(--sez);row-gap: 30px}
-.compreso > h2{grid-column: 1 / 5}
-.compreso > .due{grid-column: 6 / -1;display: grid;grid-template-columns: 1fr 1fr;gap: 0 var(--gap)}
+.voli th,.voli td{padding: 0 0 26px;vertical-align: top;line-height: 1.4}
+.voli th{width: 45%;padding-right: 20px}
+.voli small{display: block;font-weight: 500}
+.brevi{padding-top: var(--sez)}
+.apribili summary{position: relative;display: flex;align-items: center;min-height: 60px;padding: 8px 0 8px 58px;cursor: pointer;list-style: none;font-size: clamp(20px,1.6vw,24px);line-height: 1.3;font-weight: 700}
+.apribili summary::-webkit-details-marker{display: none}
+.apribili summary::before{content: '';position: absolute;left: 0;top: calc(50% - 20px);width: 40px;height: 40px;border-radius: 50%;background: var(--acqua)}
+.apribili summary::after{content: '';position: absolute;left: 13px;top: calc(50% - 7px);width: 14px;height: 14px;background: linear-gradient(var(--notte) 0 0) 50% 50% / 14px 3px no-repeat,linear-gradient(var(--notte) 0 0) 50% 50% / 3px 14px no-repeat}
+.apribili [open] summary::after{background-size: 14px 3px,0 0}
+.apribili summary:hover::before{background: #cfe3e7}
+.apribili p{max-width: 38em;padding: 2px 0 26px 58px}
+.brevi .azioni{margin-top: 26px;padding-left: 58px;font-weight: 700}
+.chiudi{padding-block: var(--sez)}
+.sfuma{margin-top: calc(var(--sez) * -.75)}
+.sfuma img{width: 100%;height: min(96vh,62vw);object-fit: cover;object-position: 60% 50%;-webkit-mask-image: linear-gradient(to bottom,transparent,#000 34%);mask-image: linear-gradient(to bottom,transparent,#000 34%)}
+.chiudi h2{font-size: clamp(44px,6.4vw,118px);line-height: 1.02;letter-spacing: -.022em}
+.chiudi .guida{margin-top: 26px}
+.contatti{display: flex;flex-wrap: wrap;gap: 0 34px;margin-top: 26px;font-weight: 700}
+.contatti a{display: inline-flex;align-items: center;min-height: 48px}
+.casa-testa{display: grid;grid-template-columns: 1fr auto;align-items: center;gap: 20px var(--gap);padding-block: clamp(30px,3.4vw,58px)}
+.dati{display: flex;flex-wrap: wrap;margin-left: -1.15em;font-size: clamp(19px,1.6vw,24px);line-height: 1.5;font-weight: 700;clip-path: inset(0 0 0 1.1em)}
+.dati li::before{content: '·';display: inline-block;width: 1.15em;text-align: center}
+.casa-testa .da{display: block;margin-top: 4px;font-size: clamp(19px,1.6vw,24px)}
+.casa-testa .azioni{margin: 0;flex-wrap: nowrap}
+.casa-intro{padding-block: clamp(40px,5vw,88px) var(--sez)}
+.casa-intro p{max-width: 21em;font: 700 clamp(29px,3.5vw,62px)/1.22 var(--titoli);letter-spacing: -.014em}
+.stanza{padding-bottom: var(--sez)}
+.stanza-foto{display: grid;gap: 8px}
+.stanza-testo{padding-top: clamp(26px,3vw,52px);align-items: baseline}
+.stanza-testo h2{font-size: clamp(35px,3.7vw,66px)}
+.stanza-testo p{max-width: 32em}
+.apri-foto{display: block;width: 100%;height: 100%;min-height: 0;overflow: hidden;cursor: zoom-in;background: #dfe3df}
+.apri-foto img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.apri-foto:focus-visible{outline-color: #fff;outline-offset: -8px}
+.quante-1{height: min(92vh,58vw)}
+.quante-2{grid-template-columns: 1.55fr 1fr;height: min(88vh,46vw)}
+.stanza:nth-child(even) .quante-2{grid-template-columns: 1fr 1.55fr}
+.quante-3{grid-template-columns: 1.9fr 1fr;grid-template-rows: minmax(0,1fr) minmax(0,1fr);height: min(94vh,56vw)}
+.quante-3 .apri-foto:first-child{grid-row: 1 / -1}
+.per-te{row-gap: 52px;padding-bottom: var(--sez)}
+.per-te h2{font-size: clamp(33px,3.2vw,56px)}
+.per-te p{margin-top: 16px}
+.mesi-prezzi{display: block;margin: clamp(56px,6vw,104px) var(--m) 0}
+.mesi-prezzi caption{display: block;margin-bottom: 22px;font: 700 clamp(27px,2vw,34px)/1.18 var(--titoli);letter-spacing: -.01em;text-align: left;text-wrap: balance}
+.mesi-prezzi tbody{display: grid;grid-template-columns: repeat(auto-fill,minmax(100px,1fr));gap: 24px 12px}
+.mesi-prezzi :is(tr,th,td){display: block;padding: 0;line-height: 1.35}
+.mesi-prezzi th{font-weight: 500}
+.mesi-prezzi td{font-size: 23px;font-weight: 700}
+.compreso{padding-top: var(--sez)}
+.compreso-liste{display: grid;grid-template-columns: 1fr 1fr;column-gap: var(--gap);align-content: start}
 .compreso .piccolo{grid-column: 1 / -1}
-.dove{padding-top: var(--sez);row-gap: 40px;align-items: start}
-.dove > :first-child{grid-column: 1 / 6}
-.dove > figure{grid-column: 7 / -1;margin-right: calc(var(--m) * -1)}
-.dove > figure img{width: 100%}
-.dove p{margin-top: 18px}
-.dove figcaption,.mappa figcaption{font-size: 17px;color: var(--ink2);padding-top: 10px}
-.distanze{width: 100%;margin-top: 30px}
-.distanze th,.distanze td{border-top: 1px solid var(--filo);padding: 11px 0;vertical-align: top}
-.distanze tr:last-child > *{border-bottom: 1px solid var(--filo)}
-.distanze th{width: 44%;padding-right: 16px}
-.distanze td{color: var(--ink2)}
-.voci-ospiti{padding-top: var(--sez);row-gap: 40px}
-.voci-ospiti > h2{grid-column: 1 / 6}
-.voci-ospiti > div{grid-column: 7 / -1;display: grid;gap: 44px}
-.recensione blockquote{font-size: clamp(22px,1.9vw,28px);line-height: 1.38;font-weight: 340}
-.recensione figcaption{margin-top: 12px;color: var(--ink2)}
-.recensione small{display: block}
+.dove{padding-top: 0}
+.dove-foto img{width: 100%;height: min(86vh,54vw);object-fit: cover}
+.dove figcaption{padding: 14px var(--m) 0;font-size: 17px;line-height: 1.5}
+.dove-testo{padding-top: clamp(40px,4.4vw,76px)}
+.dove-testo p{margin-top: 20px}
+.dove-testo .cin{margin-top: 26px;font-size: 17px;line-height: 1.5}
+.distanze{width: 100%}
+.distanze th,.distanze td{padding: 0 0 18px;vertical-align: top;line-height: 1.4}
+.distanze th{width: 48%;padding-right: 20px}
+.voci-casa h2{max-width: 14em}
 .altre{padding-top: var(--sez)}
-.cin{padding: 60px var(--m) 90px;font-size: 17px;color: var(--ink2)}
-.confronto-scorri{overflow-x: auto;padding-left: var(--m)}
-.confronto{width: 100%;min-width: 960px;table-layout: fixed}
-@media (max-width: 1009px){.confronto{min-width: max(960px,125vw)} }
-.confronto thead td{width: 11%}
-.confronto thead th{padding: 0 0 26px;vertical-align: top;font-size: 18px;color: var(--ink2)}
-.confronto thead img{width: 100%;aspect-ratio: 560 / 640;object-fit: cover;object-position: 50% 30%}
-.confronto thead a b{display: block;font-size: 24px;font-weight: 420;color: var(--ink);padding: 16px 14px 0 0}
-.confronto thead a{text-decoration: none}
-.confronto thead .da{padding-right: 10px;display: block}
-.confronto thead a:hover b{text-decoration: underline;text-decoration-thickness: 1px}
-.confronto tbody th,.confronto tbody td{border-top: 1px solid var(--filo);padding: 14px 18px 16px 0;vertical-align: top;font-size: 18px;line-height: 1.4}
-.confronto tbody tr:last-child > *{border-bottom: 1px solid var(--filo)}
-.confronto tbody th{color: var(--ink2)}
-.due-insieme{padding-top: var(--sez);align-items: start}
-.testa-pagina{padding-block: clamp(48px,5.5vw,92px) clamp(36px,4vw,60px);align-items: end;row-gap: 22px}
-.testa-pagina h1{grid-column: 1 / 8}
-.testa-pagina .guida-testo{grid-column: 8 / -1}
-.pr{display: grid;grid-template-columns: minmax(0,1fr) minmax(330px,31%);column-gap: clamp(36px,5vw,88px);padding-inline: var(--m);align-items: start}
+.altre > .testo{align-items: center;padding-bottom: clamp(30px,3.4vw,56px)}
+.altre .azioni{margin: 0}
+.pr{display: grid;grid-template-columns: minmax(0,1fr) minmax(340px,31%);column-gap: var(--gap);padding: clamp(40px,4.4vw,76px) var(--m) 0;align-items: start}
 .pr-sx{min-width: 0}
-.pr-dx{grid-column: 2;grid-row: 1 / span 2;position: sticky;top: calc(var(--testa) + 20px)}
-.pr-lista{grid-column: 1;margin-top: 56px}
-.pr-guida{display: flex;justify-content: space-between;align-items: baseline;gap: 20px;min-height: 62px;border-top: 1px solid var(--ink);padding-top: 14px;margin-bottom: 10px}
-.pr-guida p{font-size: 23px;line-height: 1.3}
+.pr-dx,.pr-sx{position: sticky;top: calc(var(--testa) + 26px)}
+.pr-guida{display: flex;justify-content: space-between;align-items: baseline;gap: 20px;min-height: 58px;margin-bottom: 14px;scroll-margin-top: calc(var(--testa) + 20px)}
+.pr-guida p{font-size: clamp(21px,1.7vw,25px);line-height: 1.35;font-weight: 700;text-wrap: balance}
 .pr-guida .testuale{flex: none}
-.pr-ospiti{margin-bottom: 14px}
-.pr-ospiti .passo{justify-content: flex-start;gap: 26px}
-.pr-ospiti .passo > span:first-child{font-size: 23px}
-.pr-ospiti output{font-size: 23px}
-.pr-avviso{font-size: 20px;line-height: 1.4}
-.pr-avviso:not(:empty){margin-top: 18px}
-.pr-nota{margin-top: 18px;font-size: 17px;line-height: 1.45;color: var(--ink2)}
-.pr-nota .testuale{display: block;color: var(--ink)}
-.cal{display: grid;grid-template-columns: 1fr 1fr;column-gap: clamp(28px,3.4vw,60px)}
+.pr-avviso:not(:empty){margin-top: 20px;font-weight: 700}
+.pr-nota{margin-top: 22px;font-size: 17px;line-height: 1.5}
+.pr-nota .testuale,.pr-nota .avviso,.prova{display: block}
+.prova{margin-top: 8px}
+.cal{display: grid;grid-template-columns: 1fr 1fr;column-gap: clamp(30px,3.6vw,64px)}
 .cal[data-uno]{grid-template-columns: 1fr}
-.mese-testa{display: flex;align-items: center;justify-content: space-between;min-height: 48px}
-.mese-testa :is(h2,h3){font-size: 23px;font-weight: 420;line-height: 1.25;letter-spacing: 0;flex: 1}
-.freccia{width: 44px;height: 44px;display: grid;place-items: center}
-.freccia svg{width: 22px;height: 22px;fill: none;stroke: currentColor;stroke-width: 1.4}
-.freccia:hover{background: var(--velo)}
-.freccia:disabled{color: var(--filo);background: none;cursor: default}
-.freccia[data-passo='-1']{margin-left: -14px}
-.freccia[data-passo='1']{margin-right: -14px}
-.mese-testa small{margin-left: 12px;font-size: 16px}
+.mese-testa{display: flex;align-items: center;justify-content: space-between;min-height: 56px}
+.mese-testa :is(h2,h3){flex: 1;font-size: 27px;line-height: 1.2;letter-spacing: -.01em}
+.mese-testa small{margin-left: 12px;font: 500 16px/1.2 var(--testi);letter-spacing: 0}
+.freccia{display: grid;place-items: center;flex: none;width: 48px;height: 48px;border-radius: 50%;background: var(--rilievo)}
+.freccia svg{width: 22px;height: 22px;fill: none;stroke: currentColor;stroke-width: 2.6;stroke-linecap: round;stroke-linejoin: round}
+.freccia:hover{background: var(--notte);color: #fff}
+.freccia:disabled{background: none;color: var(--tenue);cursor: default;opacity: .5}
+.freccia[data-passo='-1']{margin-right: 14px}
+.freccia[data-passo='1']{margin-left: 14px}
 .mese table{width: 100%;table-layout: fixed}
-.mese th{font-size: 16px;line-height: 1;color: var(--ink2);text-align: center;padding: 10px 0}
-.mese td{padding: 0}
-.g{width: 100%;height: 62px;display: flex;flex-direction: column;align-items: center;justify-content: center;line-height: 1.15;font-variant-numeric: lining-nums tabular-nums}
-.g b{font-size: 20px;font-weight: 440}
-.g span{font-size: 14.5px;font-weight: 450;color: var(--ink2);min-height: 17px;letter-spacing: -.01em}
-@media (hover: hover){.g:hover:not(:disabled,[aria-disabled]){box-shadow: inset 0 0 0 1px var(--ink)} }
+.mese th{padding: 14px 0 8px;font-size: 16px;line-height: 1;text-align: center}
+.mese td{padding: 2px 0}
+.g{display: flex;flex-direction: column;align-items: center;justify-content: center;width: 100%;height: 64px;border-radius: 18px;line-height: 1.2;font-variant-numeric: lining-nums tabular-nums}
+.g b{font-size: 20px;font-weight: 700}
+.g span{min-height: 19px;font-size: 16px;letter-spacing: -.025em;white-space: nowrap}
+.g span::after{content: attr(data-p)}
+@media (hover: hover){.g:hover:not(:disabled,[aria-disabled]){box-shadow: inset 0 0 0 2.5px var(--notte)} }
 .g:focus-visible{outline-offset: -3px}
 .g:disabled,.g[aria-disabled]{cursor: default}
-.g span::after{content: attr(data-p)}
-.g.passato b{color: #b9c0c4}
-.g.pieno b{color: var(--spento);font-weight: 400;text-decoration: line-through;text-decoration-thickness: 1px}
-.g.no-qui b{color: var(--ink2)}
-.g.no-qui[aria-disabled] b{color: var(--spento)}
-.g.dentro{background: var(--velo)}
-.g.capo{background: var(--ink);color: #fff}
-.g.capo b{color: #fff;font-weight: 480;text-decoration: none}
-.g.capo span{color: #fff}
-.conto{border-top: 1px solid var(--ink);padding-top: 14px}
-.conto h3{font-size: 27px;font-weight: 380}
-.conto h3 + p{margin-top: 6px}
-.conto-quando{color: var(--ink2)}
-.conto-voci{margin-top: 18px}
-.conto-voci div{display: flex;justify-content: space-between;gap: 18px;padding: 9px 0;border-top: 1px solid var(--filo)}
-.conto-voci dd{font-variant-numeric: lining-nums tabular-nums;white-space: nowrap}
-.conto-voci .tot{border-top-color: var(--ink);align-items: baseline;padding: 12px 0 4px}
-.conto-voci .tot dd{font-size: 40px;line-height: 1.1;font-weight: 340;letter-spacing: -.01em}
-.conto-cambio{display: flex;justify-content: space-between;align-items: center;gap: 12px;font-size: 17px;color: var(--ink2);min-height: 44px}
-.conto select{font-size: 17px;background: #fff;border: 0;border-bottom: 1px solid var(--filo);padding: 8px 2px;min-height: 44px;max-width: 60%}
-.conto-giorni{margin-top: 18px;padding: 16px 0;border-top: 1px solid var(--filo);font-size: 18px;color: var(--ink2)}
-.conto-giorni b{color: var(--ink);font-weight: 480}
-.conto-giorni p + p{margin-top: 8px}
-.conto-imposta,.conto-disdetta{padding-bottom: 14px}
-.conto-ospiti{border-top: 1px solid var(--filo);padding: 6px 0}
-.conto-ospiti .passo{min-height: 50px}
-.conto-ospiti .passo-tasti{margin: 0 -14px 0 0}
-.spunta{display: flex;align-items: center;gap: 12px;min-height: 48px;cursor: pointer}
-.spunta input{appearance: none;width: 22px;height: 22px;border: 1px solid var(--ink);margin: 0;display: grid;place-content: center;background: #fff}
-.spunta input:checked{background: var(--ink)}
-.spunta input:checked::after{content: '';width: 11px;height: 6px;border: solid #fff;border-width: 0 0 2px 2px;transform: translateY(-2px) rotate(-45deg)}
-.campo{display: block;margin-top: 14px;font-size: 17px;color: var(--ink2)}
-.campo :is(input,textarea){display: block;width: 100%;min-height: 50px;border: 0;border-bottom: 1px solid var(--ink);padding: 6px 0;font-size: 21px;color: var(--ink);background: none}
-.campo textarea{padding-block: 10px;line-height: 1.4;resize: vertical}
-.campo :is(input,textarea):focus{outline: 0;box-shadow: inset 0 -1px 0 var(--ink)}
-.campo-errore{margin-top: 7px;font-size: 17px;line-height: 1.4;font-weight: 520}
-.conto-invio{display: grid;gap: 10px;margin-top: 24px}
-.conto-invio .btn{padding-inline: 12px}
-.conto-invio + .piccolo{margin-top: 14px}
-.conto-chiedi{display: grid;gap: 14px;margin-top: 24px}
-.conto-modulo{margin-top: 28px;padding-top: 20px;border-top: 1px solid var(--filo)}
-.conto-modulo h4{font-size: 23px;line-height: 1.3;font-weight: 420}
-.conto-modulo > .btn{width: 100%;margin: 22px 0 14px}
+.g:is(.passato,.pieno) b{color: var(--tenue);font-weight: 500}
+.g.pieno b{text-decoration: line-through;text-decoration-thickness: 2px}
+.g.no-qui b{font-weight: 500}
+.g.no-qui[aria-disabled] b{color: var(--tenue)}
+.g.dentro{background: var(--rilievo);border-radius: 0}
+.g.dentro b{color: var(--notte)}
+.g.capo{background: var(--notte);color: #fff}
+.g.capo b{color: #fff;font-weight: 700;text-decoration: none}
+.conto h3{font-size: clamp(30px,2.2vw,38px)}
+.conto h3 + p{margin-top: 10px}
+.conto-quando{font-weight: 700}
+.conto-voci{margin-top: 22px}
+.conto-voci div{display: flex;justify-content: space-between;gap: 18px;padding: 5px 0}
+.conto-voci dd{font-variant-numeric: lining-nums tabular-nums;font-weight: 700;white-space: nowrap}
+.conto-voci .tot{align-items: baseline;padding: 16px 0 2px;font-weight: 700}
+.conto-voci .tot dd{font: 700 46px/1.1 var(--titoli);letter-spacing: -.02em}
+.conto-cambio{display: flex;justify-content: space-between;align-items: center;gap: 12px;min-height: 48px;font-size: 17px;line-height: 1.4}
+.conto select{max-width: 62%;min-height: 48px;padding: 8px 14px;border: 0;border-radius: 16px;background: #fff;font-size: 17px;font-weight: 700}
+.conto-rate{margin-top: 12px}
+.conto-imposta{margin-top: 16px}
+.conto-disdetta{margin-top: 12px}
+.conto-dubbio{margin-top: 18px;font-weight: 700}
+.conto-ospiti{margin-top: 26px}
+.passo{display: flex;align-items: center;justify-content: space-between;gap: 16px;min-height: 58px;font-weight: 700}
+.passo-tasti{display: inline-flex;align-items: center;gap: 4px}
+.passo-tasti button{width: 46px;height: 46px;border-radius: 50%;background: var(--rilievo);font-size: 24px;line-height: 1;font-weight: 700}
+.passo-tasti button:hover{background: var(--notte);color: #fff}
+.passo-tasti button:disabled{background: none;color: var(--tenue);opacity: .5;cursor: default}
+.passo-tasti output{min-width: 34px;text-align: center;font-size: 21px;font-variant-numeric: lining-nums tabular-nums}
+.spunta{display: flex;align-items: center;gap: 14px;min-height: 54px;cursor: pointer;font-weight: 700}
+.spunta input{display: grid;place-content: center;appearance: none;flex: none;width: 28px;height: 28px;margin: 0;border: 2.5px solid var(--notte);border-radius: 9px;background: #fff}
+.spunta input:checked{background: var(--notte)}
+.spunta input:checked::after{content: '';width: 13px;height: 7px;border: solid #fff;border-width: 0 0 3px 3px;transform: translateY(-2px) rotate(-45deg)}
+.campo{display: block;margin-top: 18px;font-size: 17px;font-weight: 700}
+.campo :is(input,textarea){display: block;width: 100%;min-height: 58px;margin-top: 7px;padding: 10px 18px;border: 2px solid #6b8697;border-radius: 18px;background: #fff;font-size: 19px;line-height: 1.4;font-weight: 500}
+.campo textarea{padding-block: 14px;resize: vertical}
+.campo :is(input,textarea):focus{outline: 0;border-color: var(--notte);box-shadow: 0 0 0 1px var(--notte)}
+.campo-errore{margin-top: 9px;font-size: 17px;line-height: 1.4;font-weight: 700}
+.conto-invio{display: grid;gap: 12px;margin-top: 26px}
+.conto-invio .btn,.conto-chiedi .btn{padding-inline: 18px}
+.conto-invio + .piccolo{margin-top: 16px}
+.conto-chiedi{display: grid;gap: 16px;margin-top: 26px}
+.conto-modulo{margin-top: 44px}
+.conto-modulo h4{font-size: 23px;line-height: 1.3;font-weight: 700}
+.conto-modulo > .btn{width: 100%;margin: 26px 0 16px}
 .btn[aria-disabled]{cursor: progress}
-.conto-altro{margin-top: 10px}
-.conto-altro .campo{margin-top: 6px}
-.conto-esito{margin-top: 22px;padding-top: 14px;border-top: 1px solid var(--ink)}
-.conto-esito .conto-invio{margin-top: 14px}
-.conto-testo{margin-top: 16px}
-:is(.conto-testo,.conto-altro) summary{cursor: pointer;min-height: 44px;display: flex;align-items: center;font-size: 18px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.conto-testo p{font-size: 18px;line-height: 1.45}
-.conto-testo [data-testo-msg]{border-left: 1px solid var(--ink);padding: 2px 0 2px 16px;white-space: pre-line}
-.avviso{border-top: 1px solid var(--ink);border-bottom: 1px solid var(--ink);padding: 14px 0;margin-bottom: 22px;font-size: 18px;line-height: 1.45}
-.prova{display: block;margin-top: 8px;color: var(--ink)}
-.pr-nota .avviso{display: block;margin: 0;color: var(--ink)}
-.conto-dubbio{margin-top: 18px;padding-top: 14px;border-top: 1px solid var(--filo)}
-.conto-dubbio + .conto-disdetta{margin-top: 12px}
-.conto-rate{margin-top: 8px;font-size: 18px;color: var(--ink2)}
-.conto-recapiti{margin-top: 6px}
-.altrove{margin-top: 6px}
-.altrove li{display: flex;justify-content: space-between;gap: 16px;border-top: 1px solid var(--filo);padding: 11px 0}
-.vicine{display: flex;flex-wrap: wrap;gap: 0 22px}
-:is(.vicine,.sc-via) button{text-align: left}
-.pr-lista h2{font-size: clamp(28px,2.5vw,38px);font-weight: 340;margin-bottom: 20px}
-.scelta{display: grid;grid-template-columns: 190px minmax(0,1fr) auto;gap: 0 26px;align-items: center;border-top: 1px solid var(--filo);padding: 18px 0;width: 100%;text-align: left}
-.pr-lista li:last-child .scelta{border-bottom: 1px solid var(--filo)}
-.scelta img{width: 190px;aspect-ratio: 3 / 2;object-fit: cover}
-.scelta b{display: block;font-size: 25px;line-height: 1.25;font-weight: 420}
-.scelta .sc-dati{color: var(--ink2);font-size: 18px;line-height: 1.4;display: block}
-.scelta .sc-via{display: flex;flex-wrap: wrap;gap: 0 22px;margin-top: 4px}
-.sc-prezzo{text-align: right}
-.sc-prezzo strong{display: block;font-size: 30px;line-height: 1.15;font-weight: 360}
-.sc-prezzo small{display: block}
-.sc-prezzo .da b{display: inline;font-size: 23px}
-.sc-prezzo .btn{margin-top: 10px;min-height: 46px;padding: 2px 22px;font-size: 18px}
-.scelta.via img{opacity: .45}
-.scelta.via b{color: var(--ink2)}
-.scelta.presa{border-top-color: var(--ink);box-shadow: inset 0 1px 0 var(--ink)}
-.come{padding-block: var(--sez) clamp(80px,9vw,150px)}
-.tre-giorni{padding-top: var(--sez);align-items: start;row-gap: 48px}
-.tre-giorni > :first-child{grid-column: 1 / 7}
-.tre-giorni ol{margin-top: 34px}
-.tre-giorni li{border-top: 1px solid var(--filo);padding: 20px 0 24px}
-.tre-giorni li p{color: var(--ink2);margin-top: 6px;max-width: 34em}
-.mappa{position: relative;grid-column: 8 / -1}
-.dove > .mappa{margin-right: 0}
-.mappa > svg{width: 100%}
-.mappa ul{position: absolute;inset: 0 0 auto;aspect-ratio: 24 / 28}
-.mappa li{position: absolute;width: 0;height: 0;color: var(--ink)}
-.mappa li::before{content: '';position: absolute;left: -4px;top: -4px;width: 8px;height: 8px;background: var(--ink);border-radius: 50%;box-shadow: 0 0 0 2px #fff}
-.mappa li :is(a,span){position: absolute;top: calc(-.7em - 5px + var(--y,0px));left: var(--x,0);padding-block: 5px;white-space: nowrap;font-size: 17px;line-height: 1.4;font-weight: 460;text-decoration: none}
-.mappa li a:hover{text-decoration: underline;text-decoration-thickness: 1px}
-.mappa li.m a:focus-visible{outline-color: #fff}
-.mappa li.s :is(a,span){left: auto;right: calc(var(--x,0px) * -1)}
-.mappa li.c :is(a,span){transform: translateX(-50%)}
-.mappa li.m{color: #fff}
-.mappa li.vuoto::before{background: #fff;box-shadow: 0 0 0 1.5px var(--ink)}
-.mappa .qui::before{content: none}
-.mappa .qui .simbolo{position: absolute;left: -15px;top: -18px;width: 30px;height: 30px;max-width: none}
-.mappa .qui span{left: 21px;font-weight: 560}
-.indice-guida{padding-top: clamp(20px,2.5vw,44px)}
-.indice li{padding-block: clamp(24px,2.4vw,40px);border-bottom: 1px solid var(--filo);row-gap: 12px;align-items: baseline}
-.indice h2{grid-column: 1 / 8;font-size: clamp(38px,4.8vw,78px);line-height: 1.04;font-weight: 290}
-.indice h2 a{display: block;text-decoration: none}
-.indice h2 a:hover{text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .12em}
-.indice li > div{grid-column: 8 / -1}
-.indice .piccolo{margin-top: 6px}
-.scelte{row-gap: 40px;align-items: start}
-.scelte dl{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr));gap: 30px var(--gap)}
-.scelte dl > div{border-top: 1px solid var(--ink);padding-top: 14px}
-.scelte dt{font-size: 24px;line-height: 1.28;font-weight: 420}
-.scelte dd{margin-top: 6px;color: var(--ink2)}
-.tema-foto + .scelte{padding-top: clamp(48px,5.5vw,92px)}
-.con-mappa dl{grid-column: 1 / 7;grid-template-columns: 1fr;gap: 0}
-.con-mappa dl > div{border-top-color: var(--filo);padding: 20px 0 24px}
-.con-mappa dl > div:last-child{border-bottom: 1px solid var(--filo)}
-.elenco{padding-top: clamp(64px,7vw,116px)}
-.posti li{display: grid;grid-template-columns: repeat(12,minmax(0,1fr));column-gap: var(--gap);border-top: 1px solid var(--filo);padding: 24px 0 30px}
-.posti li:last-child{border-bottom: 1px solid var(--filo)}
-.posti li:target{border-top-color: var(--ink);box-shadow: inset 0 1px 0 var(--ink)}
-.posti li > :first-child{grid-column: 1 / 8}
-.posti li > :last-child{grid-column: 8 / -1}
-.posti h2{font-size: clamp(27px,2.5vw,40px);line-height: 1.12;font-weight: 340}
-.posto-dove{font-size: 17px;line-height: 1.4;color: var(--ink2);margin-top: 6px}
-.posto-via{display: flex;flex-wrap: wrap;gap: 0 24px;margin-top: 4px;font-size: 18px}
-.posto-via a{min-height: 44px;display: inline-flex;align-items: center}
-.tramonti{padding-top: var(--sez)}
-.tramonti .testa-sezione{padding-bottom: 0}
-.tramonti .tabella-mesi{margin-top: clamp(30px,3vw,48px)}
-.tabella-ore td{font-size: 19px}
-.altri-temi{padding-top: var(--sez)}
-.altri-temi h2{font-size: clamp(27px,2.4vw,38px);font-weight: 340;margin-bottom: 10px}
-.tre-case{padding-top: var(--sez)}
-.tre-case h3 a{text-decoration: none}
-.tre-case h3 a:hover{text-decoration: underline;text-decoration-thickness: 1px}
-.tre-case .tre > div > .piccolo{margin-bottom: 2px}
-.tre-case .tre .da{display: block;margin-top: 8px;color: var(--ink2)}
-.gruppo{padding-bottom: clamp(56px,6vw,100px);row-gap: 22px}
-.gruppo > h2{grid-column: 1 / 5;font-size: clamp(27px,2.4vw,38px);font-weight: 340}
-.gruppo > dl,.gruppo > div{grid-column: 5 / -1}
-.legale > div > p{max-width: 42em;color: var(--ink2)}
-.legale > div > p + p{margin-top: 14px}
-.legale .testuale{color: var(--ink)}
-.tabella-cookie{width: 100%;margin-bottom: 20px;font-size: 18px;line-height: 1.4}
-.tabella-cookie th,.tabella-cookie td{border-top: 1px solid var(--filo);padding: 12px 20px 12px 0;vertical-align: top}
-.tabella-cookie tbody tr:last-child > *{border-bottom: 1px solid var(--filo)}
-.tabella-cookie thead th{border-top: 0;padding-top: 0;color: var(--ink2)}
-.tabella-cookie tbody th{width: 24%}
-.tabella-cookie td:last-child{width: 26%}
-code{font: inherit}
-.gruppo .domande > div{display: grid;grid-template-columns: 5fr 7fr;column-gap: var(--gap)}
-.gruppo .domande dd{margin-top: 0}
-.piede{--pw: 64vw;overflow: hidden}
-.piede-riga{position: relative;z-index: 1;padding: 6px 0 0 var(--m);margin-bottom: calc(var(--pw) * -.021597)}
-.piede-nome{width: var(--pw);overflow: visible}
-.piede-mare{background: var(--ink);color: #fff;padding: clamp(80px,9vw,150px) var(--m) 40px}
-.piede-mare :focus-visible{outline-color: #fff}
-.piede-colonne{display: grid;grid-template-columns: repeat(4,1fr);gap: 40px var(--gap)}
-.piede h2{font-size: 18px;line-height: 1.4;font-weight: 420;letter-spacing: 0;color: #aab6bc;margin-bottom: 6px}
-.piede li a{display: inline-flex;align-items: center;min-height: 40px;text-decoration: none}
-.piede li a:hover{text-decoration: underline}
-.piede-lingue{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 48px}
-.piede-lingue a[aria-current]{text-decoration: underline}
-.piede-legale a,.piede-legale button{display: inline-flex;align-items: center;min-height: 32px;margin-right: 22px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.piede-legale{margin-top: 22px;padding-top: 22px;border-top: 1px solid #42525b;font-size: 16px;line-height: 1.5;color: #aab6bc;display: grid;gap: 8px}
-.barra{position: fixed;inset: auto 0 0;z-index: 25;display: none;background: #fff;border-top: 1px solid var(--ink);padding: 10px var(--m) calc(10px + env(safe-area-inset-bottom));align-items: center;justify-content: space-between;gap: 16px}
-.barra p{font-size: 18px;line-height: 1.25}
-.barra b{font-weight: 480}
-.barra .btn{min-height: 48px;padding: 2px 24px}
-.wa{position: fixed;right: var(--m);bottom: 24px;z-index: 24;display: inline-flex;align-items: center;gap: 11px;height: 54px;padding: 0 24px 0 20px;border-radius: 27px;background: var(--ink);color: #fff;box-shadow: 0 0 0 1.5px #fff,0 6px 22px rgb(19 37 47 / .28);font-size: 19px;line-height: 1;font-weight: 480;text-decoration: none;transition: opacity .2s,visibility .2s}
-.wa:hover{background: #fff;color: var(--ink);box-shadow: 0 0 0 1.5px var(--ink),0 6px 22px rgb(19 37 47 / .28)}
-.wa svg{width: 25px;height: 25px}
-.wa.via{opacity: 0;visibility: hidden}
-.consenso{position: fixed;left: var(--m);bottom: 24px;z-index: 26;width: min(470px,calc(100vw - 2 * var(--m)));background: #fff;border: 1px solid var(--ink);padding: 20px 22px 22px;font-size: 18px;line-height: 1.42}
-.consenso div{display: grid;grid-template-columns: 1fr 1fr;gap: 10px;margin-top: 16px}
-.consenso .btn{min-height: 48px;padding: 4px 12px;font-size: 18px}
-.persa header{padding: 34px var(--m) 0}
-.firma-persa{display: inline-flex;align-items: center;gap: 18px;color: var(--ink)}
-.firma-persa .firma-nome{--h: clamp(12px,3.6vw,18.75px);height: var(--h);width: calc(var(--h) * 16.9558);overflow: visible}
-.persa main section{padding-block: clamp(90px,14vw,220px);row-gap: 26px}
-.persa .guida-testo{max-width: 34em}
-.persa .temi-riga{padding: 0}
-.caparra{padding-block: clamp(44px,5vw,84px) var(--sez);align-items: start;row-gap: 56px}
-.caparra-testo{grid-column: 1 / 7;min-height: 460px}
-.caparra-foto{grid-column: 8 / -1;position: sticky;top: calc(var(--testa) + 28px)}
-.caparra-foto img{width: 100%;height: min(760px,calc(100vh - var(--testa) - 84px));object-fit: cover}
-.caparra .guida-testo{margin-top: 20px}
-.caparra .conto{margin-top: 34px;padding-top: 0;border-bottom: 1px solid var(--ink)}
-.caparra .conto-voci{margin-top: 0}
-.caparra .conto-voci > :first-child{border-top: 0}
-.caparra .conto-voci dd{text-align: right;white-space: normal}
-.caparra .conto-voci .tot small{display: block}
-.caparra [data-paga]{width: 100%;margin-top: 26px}
-.caparra .azioni{margin-top: 26px}
-.caparra .piccolo{margin-top: 16px}
-.caparra .avviso{margin: 22px 0 0}
-.caparra h2{font-size: 30px;font-weight: 380;letter-spacing: 0;margin-top: 40px}
-.caparra .temi-riga{padding: 0;margin-top: 4px}
-dialog{border: 0;padding: 0;color: var(--ink);background: #fff;max-width: none;max-height: none}
-dialog::backdrop{background: rgb(19 37 47 / .5)}
-.foglio{width: min(940px,calc(100vw - 48px));padding: 26px 40px 30px}
-.foglio-testa{display: grid;grid-template-columns: 1fr auto;align-items: baseline;margin-bottom: 14px}
-.foglio-testa h2{font-size: 32px;font-weight: 340}
-.foglio-testa p{grid-column: 1 / -1;grid-row: 2;color: var(--ink2);min-height: 1.5em}
+.conto-altro{margin-top: 12px}
+.conto-altro .campo{margin-top: 8px}
+.conto-esito{margin-top: 24px;font-weight: 700}
+.conto-esito .conto-invio{margin-top: 16px}
+.conto-testo{margin-top: 24px}
+:is(.conto-testo,.conto-altro) summary{display: flex;align-items: center;min-height: 48px;cursor: pointer;font-weight: 700;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+.conto-testo [data-testo-msg]{padding: 18px 22px;border-radius: 22px;background: var(--rilievo);font-size: 18px;line-height: 1.5;white-space: pre-line}
+.conto-recapiti{margin-top: 6px;font-size: 18px}
+.conto-giorni{margin-top: 30px;font-size: 18px;line-height: 1.5}
+.conto-giorni p + p{margin-top: 10px}
+.avviso{margin-bottom: 24px;font-weight: 700}
+.altrove{margin-top: 8px}
+.altrove li{display: flex;justify-content: space-between;gap: 16px;padding: 7px 0}
+.altrove a{font-weight: 700}
+.vicine{display: flex;flex-wrap: wrap;gap: 0 24px}
+.piede{padding: clamp(64px,7vw,120px) var(--m) 44px;background: var(--notte);color: #fff}
+.piede :focus-visible,.persa :focus-visible{outline-color: #fff}
+.piede-nome{display: block;font: 700 clamp(47px,9.4vw,176px)/.98 var(--titoli);letter-spacing: -.03em;text-decoration: none}
+.piede-colonne{display: grid;grid-template-columns: repeat(3,minmax(0,1fr)) max-content;gap: 44px var(--gap);margin-top: clamp(48px,5.6vw,96px)}
+.piede h2{margin-bottom: 8px;font: 700 19px/1.4 var(--testi);letter-spacing: 0}
+.piede li a{display: inline-flex;align-items: center;min-height: 44px;line-height: 1.35;text-decoration: none}
+.piede li a:hover,.piede-lingue a[aria-current]{text-decoration: underline;text-decoration-thickness: 2px}
+.piede-lingue{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 52px;font-weight: 700}
+.piede-legale{display: grid;gap: 12px;margin-top: 30px;font-size: 16px;line-height: 1.55}
+.piede-legale :is(a,button){display: inline-flex;align-items: center;min-height: 44px;margin-right: 24px;font-weight: 700;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+.barra{position: fixed;inset: auto 0 0;z-index: 25;display: none;align-items: center;gap: 12px;padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) 22px;background: var(--sabbia);box-shadow: 0 -10px 34px rgb(6 50 74 / .13)}
+.barra p{flex: 1;min-width: 0;font-size: 17px;line-height: 1.25}
+.barra b{white-space: nowrap}
+.barra .btn{min-height: 52px;padding: 4px 20px;font-size: 18px}
+.barra .tondo{width: 52px;height: 52px}
+.consenso{position: fixed;right: var(--m);bottom: 26px;z-index: 26;width: min(500px,calc(100vw - 2 * var(--m)));padding: 26px 28px 28px;border-radius: 28px;background: #fff;box-shadow: 0 18px 60px rgb(6 50 74 / .26);font-size: 18px;line-height: 1.5}
+.consenso div{display: grid;grid-template-columns: 1fr 1fr;gap: 12px;margin-top: 18px}
+.consenso .btn{min-height: 52px;padding: 6px 14px;font-size: 18px}
+dialog{max-width: none;max-height: none;padding: 0;border: 0;background: var(--sabbia);color: var(--notte)}
+dialog::backdrop{background: rgb(6 50 74 / .62)}
+.foglio{width: min(980px,calc(100vw - 48px));padding: 34px 44px 38px;border-radius: 34px}
+.foglio-testa{display: grid;grid-template-columns: 1fr auto;align-items: baseline;gap: 4px 20px;margin-bottom: 16px}
+.foglio-testa h2{font-size: 40px}
+.foglio-testa p{grid-column: 1 / -1;grid-row: 2;min-height: 1.6em;font-weight: 700}
 .foglio-testa .chiudi-x{grid-column: 2;grid-row: 1}
-.chiudi-x{min-height: 44px;padding: 0 4px;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: .22em}
-.foglio-piede{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-top: 20px;border-top: 1px solid var(--filo);padding-top: 20px}
-.lente{width: 100vw;height: 100vh;height: 100dvh}
+.chiudi-x{min-height: 48px;padding: 0 6px;font-size: 18px;font-weight: 700;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
+.foglio-piede{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-top: 24px}
+.lente{width: 100vw;height: 100vh;height: 100dvh;background: var(--notte);color: #fff}
+.lente :focus-visible{outline-color: #fff}
 .lente[open]{display: grid;grid-template-rows: minmax(0,1fr) auto}
 .lente-nastro{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior: contain}
 .lente-nastro::-webkit-scrollbar{display: none}
-.lente-nastro figure{flex: 0 0 100%;min-width: 0;scroll-snap-align: center;display: grid;place-items: center;padding: 60px clamp(0px,6vw,100px) 10px}
-.lente-nastro img{max-width: 100%;max-height: calc(100vh - 150px);max-height: calc(100dvh - 150px);width: auto;height: auto;object-fit: contain}
-.lente-testo{text-align: center;color: var(--ink2);font-size: 18px;line-height: 1.4;padding: 8px 84px 26px;min-height: 60px}
+.lente-nastro figure{flex: 0 0 100%;min-width: 0;scroll-snap-align: center;display: grid;place-items: center;padding: 64px clamp(0px,7vw,120px) 10px}
+.lente-nastro img{width: auto;height: auto;max-width: 100%;max-height: calc(100vh - 170px);max-height: calc(100dvh - 170px);object-fit: contain}
+.lente-testo{min-height: 76px;padding: 10px 92px 28px;font-size: 18px;line-height: 1.45;text-align: center}
 .lente .chiudi-x{position: absolute;right: var(--m);top: 8px}
-.lente-prec,.lente-succ{position: absolute;top: calc(50% - 40px);width: 64px;height: 80px;display: grid;place-items: center}
-.lente-prec{left: 6px} .lente-succ{right: 6px}
-.lente-prec svg,.lente-succ svg{width: 30px;height: 30px;fill: none;stroke: currentColor;stroke-width: 1.2}
+.lente :is(.lente-prec,.lente-succ){position: absolute;top: calc(50% - 40px);display: grid;place-items: center;width: 60px;height: 60px;border-radius: 50%;background: rgb(255 255 255 / .16)}
+.lente :is(.lente-prec,.lente-succ):hover{background: rgb(255 255 255 / .3)}
+.lente .lente-prec{left: 18px} .lente .lente-succ{right: 18px}
+.lente :is(.lente-prec,.lente-succ) svg{width: 26px;height: 26px;fill: none;stroke: currentColor;stroke-width: 2.6;stroke-linecap: round;stroke-linejoin: round}
 html.fermo{overflow: hidden}
-@media (max-width: 1379px) {
-.firma-costa,.or-dx i:first-child{display: none}
+@media (max-width: 1279px) {
+.testa-wa span{display: none}
+.firma{font-size: 25px}
+.menu a,.lingue summary{font-size: 17px}
 }
-@media (max-width: 1240px) {
-.menu{gap: 20px}
-.menu a,.lingue summary{font-size: 18px}
-}
-@media (max-width: 1179px) {
-.testa{--h: 15.625px}
-}
-@media (max-width: 1079px) {
-.menu{position: fixed;inset: var(--testa) 0 0;height: auto;flex-direction: column;gap: 0;background: #fff;padding: 20px var(--m);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
+@media (max-width: 1099px) {
+.velo::before{-webkit-mask-image: none;mask-image: none}
+.menu{position: fixed;inset: var(--testa) 0 0;z-index: 1;flex-direction: column;align-items: flex-start;gap: 0;padding: 12px var(--m) 40px;background: var(--sabbia);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
 .menu-aperto .menu{visibility: visible;opacity: 1}
-.menu a{font-size: 34px;font-weight: 320;padding: 16px 0;border-bottom: 1px solid var(--filo);white-space: normal}
+.menu a{min-height: 66px;font: 700 36px/1.15 var(--titoli);letter-spacing: -.015em;white-space: normal}
+.menu a.solo-menu{display: flex}
 .lingue{display: none}
-.menu .lingue-menu{display: flex;flex-wrap: wrap;gap: 0 26px;padding-top: 18px}
-.menu .lingue-menu a{font-size: 21px;font-weight: 420;border: 0;min-height: 48px;align-items: center;padding: 0}
-.apri-menu{display: flex;align-items: flex-end;position: absolute;right: var(--m);top: calc(var(--oy) - 45px);height: 45px;min-width: 48px;justify-content: flex-end;padding: 0 0 8px;font-size: 19px;line-height: 1.2}
-.btn-testa{right: calc(var(--m) + 74px)}
-.mesi-mare{height: auto;padding-inline: var(--m);margin-top: 26px}
-.onda{display: none}
-.mesi-mare ol{display: block;height: auto}
-.mesi-mare a{position: static;display: grid;grid-template-columns: 104px 1fr 92px;grid-template-rows: 1fr auto auto 1fr;grid-template-areas: '. barra prezzo' 'nome barra prezzo' 'aria barra prezzo' '. barra prezzo';align-items: center;column-gap: 12px;padding: 0;min-height: 62px;text-align: left;color: var(--ink);border-top: 1px solid var(--filo)}
-.mesi-mare li:last-child a{border-bottom: 1px solid var(--filo)}
-.mm-nome{grid-area: nome}
-.mesi-mare i{display: block;grid-area: barra;align-self: stretch;background: var(--ink);width: calc(34px + var(--f) * 74%)}
-.mm-mare{position: static;grid-area: barra;z-index: 1;color: #fff;font-size: 21px;font-weight: 400;padding-left: 12px}
-.mm-nome{line-height: 1.2}
-.mm-aria{grid-area: aria;color: var(--ink2);font-size: 16px;line-height: 1.25}
-.mm-prezzo{grid-area: prezzo;text-align: right}
-.mare-nota{background: none;color: var(--ink2);text-align: left;padding: 16px var(--m) 0}
-.mesi-mare a:focus-visible{outline-color: var(--ink)}
+.menu .lingue-menu{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 22px}
+.menu .lingue-menu a{min-height: 50px;font: 700 20px/1.2 var(--testi);letter-spacing: 0}
+.testa-wa{display: none}
+.apri-menu{display: block;order: 3;min-height: 48px;padding: 0 2px;font-size: 19px;font-weight: 700}
 .pr{grid-template-columns: minmax(0,1fr)}
-.pr-dx{grid-column: 1;grid-row: auto;position: static;margin-top: 44px}
-.pr-tutte .pr-lista{order: 2} .pr-tutte .pr-dx{order: 3}
-.cal{column-gap: 32px}
+.pr-dx,.pr-sx{position: static}
+.pr-dx{margin-top: 56px}
 }
 @media (max-width: 899px) {
-.apertura h1,.apertura .guida-testo,.testa-sezione > *,.testa-sezione > :first-child,.testa-sezione > :nth-child(2),.casa-testa > :nth-child(2),.casa-testa > :nth-child(3),
-.prezzo > *,.prezzo > :first-child,.prezzo > :last-child,.arrivare > :first-child,.arrivare > :last-child,.brevi > h2,.brevi > div,.chiudi h2,.chiudi > div,.casa-intro dl,.grande,
-.compreso > h2,.compreso > .due,.dove > :first-child,.dove > figure,.voci-ospiti > h2,.voci-ospiti > div,.tre-giorni > :first-child,.mappa,.gruppo > h2,.gruppo > dl,.gruppo > div,.con-mappa dl,.indice h2,.indice li > div,.posti li > :first-child,.posti li > :last-child,
-.testa-pagina h1,.testa-pagina .guida-testo,.stanza-testo,.stanza-foto,.ospite-foto,.ospite-testo,.caparra-testo,.caparra-foto,.tre > *{grid-column: 1 / -1 !important}
-.stanza-testo,.caparra-foto{position: static}
-.caparra{padding-block: 34px 0}
-.caparra-testo{min-height: 0}
-.caparra-foto{margin-inline: calc(var(--m) * -1)}
-.caparra-foto img{height: auto;aspect-ratio: 3 / 2}
-.posti li{row-gap: 10px}
-.tabella-mesi{table-layout: auto}
-.tabella-mesi thead,.tabella-mesi tbody,.tabella-mesi tr{display: block}
-.tabella-mesi{display: grid;grid-template-columns: auto 1fr}
-.tabella-mesi caption{grid-column: 1 / -1}
-.tabella-mesi th,.tabella-mesi td{display: block;padding: 9px 0;height: 48px;font-size: 19px;line-height: 30px;border-bottom: 0}
-.tabella-mesi td{text-align: right}
-.stanza-foto{margin-inline: calc(var(--m) * -1);gap: 4px}
-.quante-2 .apri-foto,.quante-4 .apri-foto:nth-child(-n + 2){grid-column: 1 / -1}
-.dove > figure{margin-inline: calc(var(--m) * -1)}
-.dove > figure figcaption{padding-inline: var(--m)}
-.dove > .mappa{margin-inline: 0}
-.dove > .mappa figcaption{padding-inline: 0}
-.ospite{padding-top: var(--sez)}
-.ospite-foto{margin-inline: calc(var(--m) * -1)}
-.ospite-foto img{aspect-ratio: 3 / 2;object-position: 50% 50%}
+.a-fianco,.casa-testa,.federico{grid-template-columns: minmax(0,1fr)}
+.tre{grid-template-columns: minmax(0,1fr)}
+.federico img{min-height: 0;height: auto;aspect-ratio: 4 / 3;object-position: 50% 50%}
+.federico-testo{padding: 44px var(--m) var(--sez)}
 .piede-colonne{grid-template-columns: 1fr 1fr}
-.gruppo .domande > div{display: block}
-.gruppo .domande dd{margin-top: 8px}
-.striscia{display: flex;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;overscroll-behavior-x: contain}
-.striscia::-webkit-scrollbar{display: none}
-.striscia li{flex: 0 0 min(66vw,330px);scroll-snap-align: start}
+.mare{padding-top: var(--sez);background: var(--notte);color: #fff}
+.mesi-mare{height: auto;margin-top: 34px;padding-inline: calc(var(--m) - 8px)}
+.onda{display: none}
+.mesi-mare ol{grid-template-columns: repeat(3,minmax(0,1fr));gap: 30px 4px;height: auto;padding: 0}
+.mesi-mare a{position: static;align-items: flex-start;justify-content: flex-start;padding: 0 8px;text-align: left}
+.mm-mare{position: static;order: 1;color: #fff;font-size: 29px;line-height: 1.3;white-space: nowrap}
+.mm-eti{position: static;width: auto;height: auto;clip-path: none;font: 500 17px/1 var(--testi)}
+.mm-aria{order: 2} .mm-prezzo{order: 3}
+.mare-nota{padding-top: 34px;padding-bottom: var(--sez)}
 }
 @media (max-width: 719px) {
-:root{--testa: 58px}
-body{font-size: 19px}
-.testa{--h: 14.0625px;--oy: 41px}
+:root{--testa: 68px}
+body{font-size: 18px}
+small,.piccolo{font-size: 16px}
+.firma{font-size: 23px}
 .btn-testa{display: none}
-.menu a.solo-menu{display: flex}
-.proposta{justify-content: space-between}
+.proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
+body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
-.consenso{left: 0;bottom: 0;width: 100%;border-width: 1px 0 0;padding: 18px var(--m) calc(18px + env(safe-area-inset-bottom));font-size: 17px}
-.apri-menu{padding-bottom: 7px}
-.testa-casa:not(.scorsa) .firma{top: calc(var(--oy) + .5px - 36px * .6);height: 36px}
-.testa-casa:not(.scorsa) .simbolo{width: 36px;height: 36px}
-.testa-casa:not(.scorsa) .or-dx{left: calc(var(--m) + 36px)}
-.solo-largo{display: none} .solo-stretto{display: block}
-.eroe{aspect-ratio: 1020 / 1067;max-height: 62vh;max-height: 62svh}
-.fascia{grid-template-columns: 1fr 1fr;padding-left: 0}
-.fascia > *{min-height: 82px}
-.fascia button[data-apri]{padding-inline: var(--m)}
-.fascia button[data-apri]:nth-child(2){border-right: 0}
-.fascia b{font-size: 22px}
-.fascia .passo{grid-column: 1 / -1;flex-direction: row;align-items: center;justify-content: space-between;border-top: 1px solid var(--filo);padding: 8px var(--m);min-height: 66px}
-.fascia .passo > span:first-child{font-size: 19px;color: var(--ink)}
-.fascia .passo-tasti{margin-right: -14px}
-.fascia .passo-tasti output{font-size: 22px}
-.fascia .btn{grid-column: 1 / -1;min-height: 60px;margin-right: 78px}
-.fascia-wa{position: absolute;right: 0;bottom: 0;width: 78px;height: 60px;min-height: 0}
-.fascia-wa span{display: none}
-.fatti{grid-template-columns: 1fr;row-gap: 26px}
-.fatti li{display: grid;grid-template-columns: 8.2em 1fr;gap: 14px;align-items: baseline;padding-top: 14px}
-.fatti b{font-size: 31px}
-.piena img,.casa-foto img{aspect-ratio: 4 / 3}
-.piena.bassa img{aspect-ratio: 3 / 2}
+.eroe h1{font-size: clamp(40px,13vw,62px);line-height: 1.02}
+.eroe-sotto{margin-top: .7em;font-size: 19px}
+.eroe img{object-position: 50% 45%}
+.eroe .azioni{flex-wrap: nowrap;gap: 12px}
+.eroe .azioni .btn{flex: 1;min-height: 62px;padding-inline: 20px;font-size: 20px}
+.eroe .tondo{width: 62px;height: 62px}
+.eroe-casa{height: 68vh;height: 68svh;min-height: 440px}
+.eroe-casa img{object-position: 50% 70%}
+.eroe-casa h1{font-size: clamp(46px,14.4vw,68px)}
+.grandi{grid-template-columns: minmax(0,1fr)}
+.grandi li .grande{height: auto;aspect-ratio: 4 / 5}
+.grandi h3{font-size: 46px}
+.velo::before,.grandi li:not(.intera) .velo::before{-webkit-mask-image: none;mask-image: none}
+.quattro{grid-template-columns: 1fr 1fr;gap: 6px}
+.grandi.quattro li .grande{aspect-ratio: 2 / 3}
+.grandi.quattro h3{font-size: 29px}
+.quattro .velo{--sopra: 70px;padding-inline: 14px;padding-bottom: 18px}
+.quattro .grande-riga{display: none}
+.quattro .grande .da{margin-top: 6px;font-size: 16px}
+.lido-foto{height: auto;aspect-ratio: 4 / 5}
+.sfuma{margin-top: calc(var(--sez) * -.9)}
+.sfuma img{height: auto;aspect-ratio: 4 / 5;object-position: 76% 50%}
+.acqua .azioni.solo-largo{display: none}
+.voli th,.voli td{padding-bottom: 24px}
+.apribili summary{padding-left: 52px}
+.apribili p,.brevi .azioni{padding-left: 52px}
+.casa-testa .azioni .btn{flex: 1}
+.quante-1,.quante-2,.stanza:nth-child(even) .quante-2,.quante-3{height: auto;grid-template-columns: 1fr 1fr;grid-template-rows: none;gap: 6px}
+.quante-1 .apri-foto,.quante-2 .apri-foto,.quante-3 .apri-foto:first-child{grid-column: 1 / -1}
+.quante-3 .apri-foto:first-child{grid-row: auto}
+.apri-foto{aspect-ratio: 5 / 4}
+.quante-3 .apri-foto:not(:first-child){aspect-ratio: 1}
 .cal{grid-template-columns: 1fr}
-.g{height: 58px}
-.compreso > .due{grid-template-columns: 1fr}
-.compreso .righe + .righe{margin-top: -1px}
-.righe li{padding-block: 9px}
-.scelta{grid-template-columns: 96px minmax(0,1fr);gap: 0 16px;align-items: start}
-.scelta img{width: 96px;aspect-ratio: 4 / 5;grid-row: 1 / span 2}
-.scelta b{font-size: 23px}
-.scelta .btn{padding-inline: 15px}
-.sc-prezzo{grid-column: 2;text-align: left;margin-top: 6px;display: grid;grid-template-columns: minmax(0,1fr) auto;align-items: center}
-.sc-prezzo strong{font-size: 27px}
-.sc-prezzo .da{grid-column: 1 / -1}
-.sc-prezzo .btn{grid-column: 2;grid-row: 1 / span 2;margin: 0}
-.piede{--pw: calc(100vw - 2 * var(--m))}
-.piede-mare{padding-top: 70px;padding-bottom: 120px}
+.date-prezzi .cal{margin-inline: calc(var(--m) * -.5)}
+.date-prezzi .mese-testa{padding-inline: calc(var(--m) * .5)}
+.mesi-prezzi dl{grid-template-columns: repeat(3,minmax(0,1fr))}
+.compreso-liste{grid-template-columns: minmax(0,1fr)}
+.dove-foto img{height: auto;aspect-ratio: 5 / 4}
+.distanze th{width: 46%}
+.piede-nome{font-size: clamp(47px,14.6vw,80px);text-wrap: balance}
+.piede-colonne{gap: 38px 18px}
+.piede-colonne > :nth-child(n + 3){grid-column: 1 / -1}
+.piede-colonne > :nth-child(3) ul{display: grid;grid-template-columns: 1fr 1fr;column-gap: 18px}
+.piede{padding-bottom: 60px}
 .barra:not([hidden]){display: flex}
-.wa{right: 16px;bottom: calc(18px + env(safe-area-inset-bottom));width: 58px;height: 58px;padding: 0;justify-content: center;border-radius: 50%}
-.wa span{display: none}
-.wa svg{width: 30px;height: 30px}
-.barra:not([hidden]) ~ .wa-dove .wa{bottom: calc(85px + env(safe-area-inset-bottom))}
-.con-domanda .wa{bottom: calc(var(--domanda,210px) + 16px)}
-.foglio{width: 100vw;height: 100vh;height: 100dvh;margin: 0;padding: 14px var(--m) 18px}
+.consenso{left: 0;right: 0;bottom: 0;width: 100%;padding: 24px var(--m) calc(24px + env(safe-area-inset-bottom));border-radius: 28px 28px 0 0;font-size: 17px}
+.foglio{width: 100vw;height: 100vh;height: 100dvh;margin: 0;padding: 16px var(--m) 20px;border-radius: 0}
 .foglio[open]{display: flex;flex-direction: column}
-.foglio .cal{flex: 1;overflow: hidden auto;margin-inline: calc(var(--m) * -1);padding-inline: var(--m);align-content: start}
-.foglio-piede{margin-top: 8px;padding-top: 14px}
-.lente-prec,.lente-succ{top: auto;bottom: 14px}
-.tabella-cookie thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
-.tabella-cookie :is(tbody,tr){display: block}
-.tabella-cookie :is(tbody th,td){display: block;width: auto;border: 0;padding: 0}
-.tabella-cookie tr{border-top: 1px solid var(--filo);padding: 14px 0 16px}
-.tabella-cookie tbody tr:last-child > *{border: 0}
-.tabella-cookie tbody tr:last-child{border-bottom: 1px solid var(--filo)}
-.tabella-cookie td:last-child{width: auto;color: var(--ink2)}
-.mappa{margin-left: calc(var(--m) * -1)}
-.mappa > svg,.mappa ul{width: calc(100% - 26px)}
-.mappa figcaption{padding-left: var(--m)}
-.mappa li:not(.t) :is(a,span){display: none}
-.mappa li :is(a,span){font-size: 15px}
-}
-@media (max-width: 379px) {
-.scelta{grid-template-columns: 68px minmax(0,1fr);gap: 0 14px}
-.scelta img{width: 68px}
-}
-@media (max-width: 420px) {
-.piede-colonne{grid-template-columns: 1fr;gap: 28px}
-.fatti li{grid-template-columns: 1fr;gap: 2px}
+.foglio-testa h2{font-size: 34px}
+.foglio .cal{flex: 1;overflow: hidden auto;margin-inline: calc(var(--m) * -.5);padding-inline: 0;align-content: start}
+.foglio .mese-testa{padding-inline: calc(var(--m) * .5)}
+.foglio-piede{margin-top: 12px}
+.foglio-piede .btn{flex: none;padding-inline: 20px}
+.foglio-piede .testuale{flex: 0 1 min-content;text-align: left}
+.conto-invio .btn{padding-inline: 12px;font-size: 18px}
+.lente-nastro figure{padding: 60px 0 0}
+.lente-nastro img{max-height: calc(100vh - 230px);max-height: calc(100dvh - 230px)}
+.lente-testo{min-height: 150px;padding: 14px var(--m) 86px}
+.lente :is(.lente-prec,.lente-succ){top: auto;bottom: 18px;width: 56px;height: 56px}
 }
 @media (prefers-reduced-motion: no-preference) {
 html{scroll-behavior: smooth}
+.testa.su-foto.scorsa:not(.menu-aperto){animation: scende .35s cubic-bezier(.2,.7,.2,1)}
+.eroe img{animation: respira 2.4s cubic-bezier(.2,.6,.2,1)}
+.grande:hover img,.apri-foto:hover img{transform: scale(1.035)}
 }
-@media print{.testa,.barra,.wa,.fascia,.pr,.consenso,.proposta{display: none} }</style>
+@keyframes scende{from{transform: translateY(-100%)} }
+@keyframes respira{from{transform: scale(1.045)} }
+@media (max-width: 719px) and (max-height: 620px) {
+.eroe{min-height: 500px}
+body:has(.eroe:not(.eroe-casa)) .proposta{top: calc(max(100vh,500px) - 148px);top: calc(max(100svh,500px) - 148px)}
+.eroe-testo{padding-top: calc(var(--testa) + 14px);padding-bottom: 24px}
+.eroe h1{font-size: clamp(36px,11.4vw,46px)}
+.eroe img{object-position: 50% 14%}
+}
+@media (min-width: 560px) and (max-height: 500px) {
+.eroe{min-height: 330px}
+.eroe-testo{padding-top: calc(var(--testa) + 6px);padding-bottom: 22px}
+.eroe h1{font-size: clamp(40px,6.4vw,60px)}
+.eroe img{object-position: 50% 24%}
+.eroe .btn{min-height: 54px;font-size: 19px}
+.eroe .tondo{width: 54px;height: 54px}
+.eroe-casa{height: 100vh;height: 100svh;min-height: 330px}
+}
+@media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.algherofrontemare.it/#sito","url":"https://www.algherofrontemare.it/","name":"Alghero Fronte Mare","inLanguage":["en","it","de","fr","es"],"publisher":{"@id":"https://www.algherofrontemare.it/#attivita"}},{"@type":"LodgingBusiness","@id":"https://www.algherofrontemare.it/#attivita","name":"Alghero Fronte Mare","legalName":"Federico Mocci","vatID":"IT02821390909","description":"Fünf Ferienwohnungen mit Meerblick in Alghero, Sardinien, direkt beim Gastgeber zu buchen. Zwei liegen in der Via Lido 113, zehn Meter vom Lido-Strand.","url":"https://www.algherofrontemare.it/de/","telephone":"+393293370792","email":"algherovistamare@gmail.com","logo":"https://www.algherofrontemare.it/icone/icona-512.png","image":["https://www.algherofrontemare.it/icone/og-alghero.jpg","https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52","https://www.algherofrontemare.it/foto/loft/terrazza-vista-mare-1600.webp?v=efceac"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.57744,"longitude":8.31382},"priceRange":"€86–€720","currenciesAccepted":"EUR","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"availableLanguage":["en","it"],"founder":{"@id":"https://www.algherofrontemare.it/#federico"},"containsPlace":[{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"},{"@id":"https://www.algherofrontemare.it/lido-113-loft#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sky-suite#casa"},{"@id":"https://www.algherofrontemare.it/orti-36-sea-suite#casa"},{"@id":"https://www.algherofrontemare.it/attico-vista-mare#casa"}]},{"@type":"Person","@id":"https://www.algherofrontemare.it/#federico","name":"Federico Mocci","givenName":"Federico","url":"https://www.algherofrontemare.it/de/ueber-mich","telephone":"+393293370792","email":"algherovistamare@gmail.com","worksFor":{"@id":"https://www.algherofrontemare.it/#attivita"},"homeLocation":{"@type":"City","name":"Alghero"}},{"@type":"WebPage","@id":"https://www.algherofrontemare.it/de/lido-113-fronte-mare#pagina","url":"https://www.algherofrontemare.it/de/lido-113-fronte-mare","name":"Fronte Mare, Ferienwohnung am Strand von Alghero","description":"Zwei Schlafzimmer, eine Terrasse über dem Sand, 10 Meter zum Lido-Strand. Eigener Parkplatz inklusive. Freie Termine und Preise pro Nacht.","inLanguage":"de","isPartOf":{"@id":"https://www.algherofrontemare.it/#sito"},"dateModified":"2026-12-25","mainEntity":{"@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa"}},{"@type":"VacationRental","@id":"https://www.algherofrontemare.it/lido-113-fronte-mare#casa","additionalType":"Apartment","identifier":"IT090003B4000F3434","name":"Fronte Mare","description":"Fronte Mare ist eine Ferienwohnung mit zwei Schlafzimmern für vier Personen in der Via Lido 113 in Alghero, Sardinien, zehn Meter vom Strand. Sie hat eine 12 m² große Terrasse zum Meer, ein Bad, 65 m² Fläche und einen eigenen Parkplatz am Haus. Mindestaufenthalt drei Nächte, kürzer auf Anfrage.","url":"https://www.algherofrontemare.it/de/lido-113-fronte-mare","image":["https://www.algherofrontemare.it/foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52","https://www.algherofrontemare.it/foto/fronte-mare/terrazza-mare-2-1600.webp?v=ff3bba","https://www.algherofrontemare.it/foto/fronte-mare/terrazza-mare-1-1600.webp?v=086444","https://www.algherofrontemare.it/foto/fronte-mare/soggiorno-vista-mare-1600.webp?v=d41d78","https://www.algherofrontemare.it/foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9","https://www.algherofrontemare.it/foto/fronte-mare/cucina-1600.webp?v=d71ad6","https://www.algherofrontemare.it/foto/fronte-mare/camera-matrimoniale-1-1600.webp?v=4e11d4","https://www.algherofrontemare.it/foto/fronte-mare/camera-matrimoniale-2-1600.webp?v=52ce87","https://www.algherofrontemare.it/foto/fronte-mare/cameretta-1-1600.webp?v=41cd56","https://www.algherofrontemare.it/foto/fronte-mare/bagno-2-1600.webp?v=df4b45"],"address":{"@type":"PostalAddress","streetAddress":"Via Lido 113","addressLocality":"Alghero","postalCode":"07041","addressRegion":"SS","addressCountry":"IT"},"latitude":40.57744,"longitude":8.31382,"telephone":"+393293370792","priceRange":"€194–€720","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true,"parentOrganization":{"@id":"https://www.algherofrontemare.it/#attivita"},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","floorLevel":"2","floorSize":{"@type":"QuantitativeValue","value":65,"unitCode":"MTK"},"occupancy":{"@type":"QuantitativeValue","value":4},"numberOfBedrooms":2,"numberOfBathroomsTotal":1,"bed":[{"@type":"BedDetails","typeOfBed":"Double","numberOfBeds":1},{"@type":"BedDetails","typeOfBed":"Bunk bed","numberOfBeds":1}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"ac","value":true},{"@type":"LocationFeatureSpecification","name":"wifi","value":true},{"@type":"LocationFeatureSpecification","name":"balcony","value":true},{"@type":"LocationFeatureSpecification","name":"kitchen","value":true},{"@type":"LocationFeatureSpecification","name":"petsAllowed","value":true},{"@type":"LocationFeatureSpecification","name":"selfCheckinCheckout","value":true},{"@type":"LocationFeatureSpecification","name":"beachAccess","value":true},{"@type":"LocationFeatureSpecification","name":"childFriendly","value":true},{"@type":"LocationFeatureSpecification","name":"internetType","value":"Free"},{"@type":"LocationFeatureSpecification","name":"parkingType","value":"Free"},{"@type":"LocationFeatureSpecification","name":"licenseNum","value":"IT090003B4000F3434"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alghero Fronte Mare","item":"https://www.algherofrontemare.it/de/"},{"@type":"ListItem","position":2,"name":"Wohnungen","item":"https://www.algherofrontemare.it/de/ferienwohnung-alghero-am-meer"},{"@type":"ListItem","position":3,"name":"Fronte Mare"}]}]}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-l="de">
-<header class="testa" data-testa>
+<header class="testa su-foto" data-testa>
 <a class="salta" href="#contenuto">Zum Inhalt springen</a>
-<div class="orizzonte" aria-hidden="true"><i class="or-sx"></i><span class="or-dx"><i></i><svg class="firma-costa" viewBox="0 -18 187 19" width="187" height="19" aria-hidden="true"><path d="M0 0C0.23 0 1.05 0.87 1.36 0C1.67 -0.87 1.64 -4.02 1.87 -5.2C2.1 -6.38 2.24 -6.66 2.72 -7.07C3.2 -7.49 4.08 -7.66 4.76 -7.7C5.44 -7.73 6.18 -7.52 6.8 -7.28C7.42 -7.04 8.02 -6.65 8.5 -6.24C8.98 -5.83 9.24 -5.04 9.69 -4.84C10.14 -4.63 10.57 -4.76 11.22 -4.99C11.87 -5.23 12.3 -5.77 13.6 -6.24C14.9 -6.71 17.23 -7.19 19.04 -7.8C20.85 -8.41 22.67 -9.24 24.48 -9.88C26.29 -10.52 28.45 -11.28 29.92 -11.65C31.39 -12.02 32.19 -12.17 33.32 -12.12C34.45 -12.06 35.36 -11.76 36.72 -11.34C38.08 -10.91 40.12 -9.88 41.48 -9.57C42.84 -9.26 43.63 -9.33 44.88 -9.46C46.13 -9.6 47.49 -10 48.96 -10.4C50.43 -10.8 52.13 -11.49 53.72 -11.86C55.31 -12.22 56.67 -12.43 58.48 -12.58C60.29 -12.74 62.67 -12.88 64.6 -12.79C66.53 -12.71 68.11 -12.24 70.04 -12.06C71.97 -11.89 74.23 -11.83 76.16 -11.75C78.09 -11.67 79.33 -11.73 81.6 -11.6C83.87 -11.46 86.93 -11.16 89.76 -10.92C92.59 -10.68 96.22 -10.24 98.6 -10.14C100.98 -10.04 102.23 -10.27 104.04 -10.3C105.85 -10.32 107.67 -10.17 109.48 -10.3C111.29 -10.42 113.22 -10.73 114.92 -11.02C116.62 -11.32 118.32 -11.87 119.68 -12.06C121.04 -12.25 121.72 -12.27 123.08 -12.17C124.44 -12.06 126.14 -11.94 127.84 -11.44C129.54 -10.94 131.69 -9.79 133.28 -9.15C134.87 -8.51 135.77 -8.03 137.36 -7.59C138.95 -7.16 140.76 -6.81 142.8 -6.55C144.84 -6.29 146.77 -6.17 149.6 -6.03C152.43 -5.89 158.1 -5.77 159.8 -5.72C169.32 -5.72 174.76 0 187 0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg><i></i></span></div>
-<a class="firma" href="/de/" aria-label="Alghero Fronte Mare, Startseite"><svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#fff"/><path fill="currentColor" fill-rule="evenodd" d="M100 50Q100 51.26 99.94 52.52Q99.87 53.77 99.75 55.03Q99.62 56.28 99.43 57.52Q99.24 58.77 98.99 60Q98.89 60.47 98.79 60.95Q98.68 61.42 98.57 61.89Q98.45 62.36 98.33 62.83Q98.2 63.29 98.07 63.76Q95.83 71.59 91.22 78.3Q86.61 85.02 80.1 89.92Q73.6 94.83 65.87 97.41Q58.15 100 50 100Q41.36 100 33.21 97.1Q25.07 94.2 18.38 88.73Q11.68 83.26 7.21 75.87Q2.74 68.47 1.01 60Q0.76 58.77 0.57 57.52Q0.38 56.28 0.25 55.03Q0.13 53.77 0.06 52.52Q0 51.26 0 50Q0 40.05 3.81 30.87Q7.61 21.68 14.64 14.64Q21.68 7.61 30.87 3.81Q40.05 0 50 0Q59.95 0 69.13 3.81Q78.32 7.61 85.36 14.64Q92.39 21.68 96.19 30.87Q100 40.05 100 50ZM3.46 60Q3.2 58.77 3 57.52Q2.8 56.28 2.67 55.03Q2.53 53.78 2.47 52.52Q2.4 51.26 2.4 50Q2.4 40.53 6.02 31.78Q9.65 23.04 16.34 16.34Q23.04 9.65 31.78 6.02Q40.53 2.4 50 2.4Q59.47 2.4 68.22 6.02Q76.96 9.65 83.66 16.34Q90.35 23.04 93.98 31.78Q97.6 40.53 97.6 50Q97.6 51.26 97.53 52.52Q97.47 53.78 97.33 55.03Q97.2 56.28 97 57.52Q96.8 58.77 96.54 60L71.77 60L51.9 15.68L48.1 15.68L28.23 60L3.46 60ZM17.23 84.53L28.23 60L34.19 60L22.64 85.76L18.58 85.76Q18.41 85.61 18.24 85.46Q18.07 85.3 17.9 85.15Q17.73 85 17.57 84.84Q17.4 84.68 17.23 84.53ZM81.42 85.76L77.36 85.76L65.81 60L71.77 60L82.77 84.53Q82.6 84.68 82.43 84.84Q82.27 85 82.1 85.15Q81.93 85.3 81.76 85.46Q81.59 85.61 81.42 85.76ZM65.81 60L34.19 60L50 24.73L65.81 60Z"/></svg><svg class="firma-nome" viewBox="0 0 1695.58 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M92.25 102.7L76.11 66.7L20.89 66.7L4.75 102.7L-1.17 102.7L46.53 -3.7L50.47 -3.7L98.17 102.7L92.25 102.7ZM73.69 61.3L48.5 5.1L23.31 61.3L73.69 61.3ZM120.04 102.7L165.74 102.7L165.74 97.3L125.44 97.3L125.44 0L120.04 0L120.04 102.7ZM270.16 19.21Q257.41 3.69 237.41 1.73Q217.42 -0.23 201.9 12.52Q186.38 25.28 184.42 45.27Q182.46 65.26 195.21 80.79Q207.96 96.31 227.95 98.27Q247.95 100.23 263.47 87.48Q273.78 79.01 278.23 66.7L237.68 66.7L237.68 61.3L281.93 61.3L281.93 64L284.53 64.74Q279.92 80.95 266.9 91.65Q249.65 105.82 227.43 103.64Q205.21 101.47 191.04 84.21Q176.86 66.96 179.04 44.74Q181.22 22.52 198.47 8.35Q215.72 -5.82 237.94 -3.64Q260.16 -1.47 274.33 15.79L270.16 19.21ZM313.35 61.3L313.35 0L307.95 0L307.95 100L313.35 100L313.35 66.7L377.95 66.7L377.95 100L383.35 100L383.35 0L377.95 0L377.95 61.3L313.35 61.3ZM419.2 102.7L465.9 102.7L465.9 97.3L424.6 97.3L424.6 66.7L459.9 66.7L459.9 61.3L424.6 61.3L424.6 2.7L465.9 2.7L465.9 -2.7L419.2 -2.7L419.2 102.7ZM551.68 102.7L544.35 102.7L511.35 66.7L492.24 66.7L492.24 100L486.84 100L486.84 -2.7L513.54 -2.7Q527.91 -2.7 538.07 7.46Q548.24 17.63 548.24 32Q548.24 46.37 538.07 56.54Q529.67 64.94 518.4 66.39L551.68 102.7ZM513.54 61.3L492.24 61.3L492.24 2.7L513.54 2.7Q525.67 2.7 534.26 11.28Q542.84 19.86 542.84 32Q542.84 44.14 534.26 52.72Q525.67 61.3 513.54 61.3ZM662.47 88.11Q678.26 72.33 678.26 50Q678.26 27.67 662.47 11.89Q646.69 -3.9 624.36 -3.9Q602.03 -3.9 586.25 11.89Q570.46 27.67 570.46 50Q570.46 72.33 586.25 88.11Q602.03 103.9 624.36 103.9Q646.69 103.9 662.47 88.11ZM658.65 15.71Q672.86 29.91 672.86 50Q672.86 70.09 658.65 84.29Q644.45 98.5 624.36 98.5Q604.27 98.5 590.07 84.29Q575.86 70.09 575.86 50Q575.86 29.91 590.07 15.71Q604.27 1.5 624.36 1.5Q644.45 1.5 658.65 15.71ZM784.66 -2.7L739.96 -2.7L739.96 100L745.36 100L745.36 66.7L778.66 66.7L778.66 61.3L745.36 61.3L745.36 2.7L784.66 2.7L784.66 -2.7ZM869.98 102.7L862.66 102.7L829.65 66.7L810.54 66.7L810.54 100L805.14 100L805.14 -2.7L831.84 -2.7Q846.22 -2.7 856.38 7.46Q866.54 17.63 866.54 32Q866.54 46.37 856.38 56.54Q847.98 64.94 836.7 66.39L869.98 102.7ZM831.84 61.3L810.54 61.3L810.54 2.7L831.84 2.7Q843.98 2.7 852.56 11.28Q861.14 19.86 861.14 32Q861.14 44.14 852.56 52.72Q843.98 61.3 831.84 61.3ZM980.78 88.11Q996.56 72.33 996.56 50Q996.56 27.67 980.78 11.89Q964.99 -3.9 942.66 -3.9Q920.34 -3.9 904.55 11.89Q888.76 27.67 888.76 50Q888.76 72.33 904.55 88.11Q920.34 103.9 942.66 103.9Q964.99 103.9 980.78 88.11ZM976.96 15.71Q991.16 29.91 991.16 50Q991.16 70.09 976.96 84.29Q962.75 98.5 942.66 98.5Q922.57 98.5 908.37 84.29Q894.16 70.09 894.16 50Q894.16 29.91 908.37 15.71Q922.57 1.5 942.66 1.5Q962.75 1.5 976.96 15.71ZM1029.61 -2.7L1025.55 -2.7L1025.55 100L1030.95 100L1030.95 8.19L1100.89 102.7L1104.95 102.7L1104.95 0L1099.55 0L1099.55 91.81L1029.61 -2.7ZM1186.8 -2.7L1124.8 -2.7L1124.8 2.7L1153.1 2.7L1153.1 100L1158.5 100L1158.5 2.7L1186.8 2.7L1186.8 -2.7ZM1206.65 102.7L1253.35 102.7L1253.35 97.3L1212.05 97.3L1212.05 66.7L1247.35 66.7L1247.35 61.3L1212.05 61.3L1212.05 2.7L1253.35 2.7L1253.35 -2.7L1206.65 -2.7L1206.65 102.7ZM1328.82 -2.7L1324.9 -2.7L1314.88 102.7L1320.31 102.7L1329.31 7.97L1367.35 66.58L1405.4 7.97L1414.4 102.7L1419.82 102.7L1409.81 -2.7L1405.89 -2.7L1367.35 56.66L1328.82 -2.7ZM1530.91 102.7L1514.78 66.7L1459.55 66.7L1443.41 102.7L1437.5 102.7L1485.19 -3.7L1489.14 -3.7L1536.83 102.7L1530.91 102.7ZM1512.35 61.3L1487.16 5.1L1461.97 61.3L1512.35 61.3ZM1623.55 102.7L1616.22 102.7L1583.22 66.7L1564.1 66.7L1564.1 100L1558.71 100L1558.71 -2.7L1585.41 -2.7Q1599.78 -2.7 1609.94 7.46Q1620.1 17.63 1620.1 32Q1620.1 46.37 1609.94 56.54Q1601.54 64.94 1590.26 66.39L1623.55 102.7ZM1585.41 61.3L1564.1 61.3L1564.1 2.7L1585.41 2.7Q1597.54 2.7 1606.12 11.28Q1614.71 19.86 1614.71 32Q1614.71 44.14 1606.12 52.72Q1597.54 61.3 1585.41 61.3ZM1649.13 102.7L1695.83 102.7L1695.83 97.3L1654.53 97.3L1654.53 66.7L1689.83 66.7L1689.83 61.3L1654.53 61.3L1654.53 2.7L1695.83 2.7L1695.83 -2.7L1649.13 -2.7L1649.13 102.7Z"/></svg></a>
-<nav class="menu" id="de-menu" aria-label="Hauptmenü"><a class="solo-menu" href="/de/lido-113-fronte-mare#date" data-cta>Termine und Preise</a><a href="/de/ferienwohnung-alghero-am-meer" data-voce="case" aria-current="true">Wohnungen</a><a href="/de/guide" data-voce="guida">Alghero</a><a href="/de/ueber-mich" data-voce="chi">Gastgeber</a><a href="/de/info" data-voce="info">Fragen</a><a class="solo-menu" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a><details class="lingue" data-lingue><summary>DE<span class="solo-voce"> Sprache: Deutsch</span></summary><ul><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></details><ul class="lingue-menu solo-menu" aria-label="Sprache"><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></nav>
+<a class="firma" href="/de/" aria-label="Alghero Fronte Mare, Startseite">Alghero Fronte Mare</a>
 <button class="apri-menu" type="button" aria-expanded="false" aria-controls="de-menu" data-menu data-altro="Schließen">Menü</button>
-<a class="btn btn-testa" href="/de/lido-113-fronte-mare#date" data-cta>Termine und Preise</a>
+<nav class="menu" id="de-menu" aria-label="Hauptmenü"><a class="solo-menu" href="/de/lido-113-fronte-mare#date" data-cta>Termine und Preise</a><a href="/de/ferienwohnung-alghero-am-meer" data-voce="case" aria-current="true">Wohnungen</a><a href="/de/guide" data-voce="guida">Alghero</a><a href="/de/ueber-mich" data-voce="chi">Gastgeber</a><a href="/de/info" data-voce="info">Fragen</a><a class="solo-menu" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a><details class="lingue" data-lingue><summary>DE<span class="solo-voce"> Sprache: Deutsch</span></summary><ul><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></details><ul class="lingue-menu solo-menu" aria-label="Sprache"><li><a href="/en/lido-113-fronte-mare" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/lido-113-fronte-mare" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/lido-113-fronte-mare" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/lido-113-fronte-mare" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/lido-113-fronte-mare" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></nav>
+<a class="testa-wa" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+<a class="btn btn-2 btn-testa" href="/de/lido-113-fronte-mare#date" data-cta>Termine und Preise</a>
 </header>
 <aside class="proposta" data-proposta hidden></aside>
 <main id="contenuto" tabindex="-1">
-<section class="griglia casa-testa"><nav class="briciole" aria-label="Sie sind hier"><a href="/de/ferienwohnung-alghero-am-meer">Wohnungen</a></nav><div><h1>Fronte Mare</h1><p class="sotto">Im zweiten Stock, direkt über dem Sand.</p></div><div><ul class="dati"><li>Für 4 Personen</li><li>2 Schlafzimmer</li><li>1 Bad</li><li>65 m²</li><li>Zweiter Stock</li></ul><p><span class="da" data-da="fronte">Ab <b>194 €</b> pro Nacht</span></p></div></section>
-<figure class="piena casa-foto"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="100vw" width="1600" height="1067" alt="Im zweiten Stock, direkt über dem Sand." fetchpriority="high"></figure>
-<section class="griglia casa-intro"><p class="grande">Das Meer sehen Sie schon vom Sofa aus. Schieben Sie die Tür auf, und Sie hören es auch. Eine Terrasse mit einem Tisch für vier, ein roter Leuchtturm auf seiner kleinen Insel und Capo Caccia, das den Horizont abschließt.</p><dl><div><dt>Passt zu Ihnen, wenn</dt><dd>Sie mit kleinen Kindern reisen oder gern zwei richtige Schlafzimmer hätten.</dd></div><div><dt>Gut zu wissen</dt><dd>Keine der fünf ist so gefragt. Für Juli und August schreiben Sie am besten früh.</dd></div></dl></section>
-<section class="stanze" aria-label="Raum für Raum"><div class="griglia stanza"><div class="stanza-testo"><h2>Die Terrasse</h2><p>Eine Markise, ein Tisch und vier Stühle. Vor Ihnen liegen der Strand, die Wellenbrecher, die kleine Insel mit dem roten Leuchtturm und ganz hinten Capo Caccia.</p></div><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/terrazza-mare-2-1600.webp?v=ff3bba" data-testo="Kaffee auf der Terrasse von Fronte Mare, dahinter der Lido-Strand und Capo Caccia am Horizont"><img src="/foto/fronte-mare/terrazza-mare-2-800.webp?v=7eff50" srcset="/foto/fronte-mare/terrazza-mare-2-800.webp?v=7eff50 800w, /foto/fronte-mare/terrazza-mare-2-1600.webp?v=ff3bba 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Kaffee auf der Terrasse von Fronte Mare, dahinter der Lido-Strand und Capo Caccia am Horizont" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/terrazza-mare-1-1600.webp?v=086444" data-testo="Das Meer und die Leuchtturminsel, vom Wohnzimmer aus gesehen"><img src="/foto/fronte-mare/terrazza-mare-1-800.webp?v=281a7a" srcset="/foto/fronte-mare/terrazza-mare-1-800.webp?v=281a7a 800w, /foto/fronte-mare/terrazza-mare-1-1600.webp?v=086444 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Das Meer und die Leuchtturminsel, vom Wohnzimmer aus gesehen" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Wohnzimmer und Küche</h2><p>Ein offener Raum: Sofa, runder Tisch und eine Glastür zur Terrasse. In der Küche finden Sie Kochfeld, Backofen, einen großen Kühlschrank, eine Kaffeemaschine und alles, was man zum Kochen braucht.</p></div><div class="stanza-foto quante-3"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/soggiorno-vista-mare-1600.webp?v=d41d78" data-testo="Wohnzimmer mit Sofa und offener Glastür zur Terrasse und zum Meer"><img src="/foto/fronte-mare/soggiorno-vista-mare-800.webp?v=1c8d35" srcset="/foto/fronte-mare/soggiorno-vista-mare-800.webp?v=1c8d35 800w, /foto/fronte-mare/soggiorno-vista-mare-1600.webp?v=d41d78 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Wohnzimmer mit Sofa und offener Glastür zur Terrasse und zum Meer" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9" data-testo="Runder Spiegel, darin die Terrasse und das Meer"><img src="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7" srcset="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7 800w, /foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9 1600w" sizes="(min-width:900px) 32vw, 50vw" width="1600" height="1067" alt="Runder Spiegel, darin die Terrasse und das Meer" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cucina-1600.webp?v=d71ad6" data-testo="Küche mit rundem Tisch und großem Kühlschrank"><img src="/foto/fronte-mare/cucina-800.webp?v=a50d31" srcset="/foto/fronte-mare/cucina-800.webp?v=a50d31 800w, /foto/fronte-mare/cucina-1600.webp?v=d71ad6 1600w" sizes="(min-width:900px) 32vw, 50vw" width="1600" height="1067" alt="Küche mit rundem Tisch und großem Kühlschrank" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Erstes Schlafzimmer</h2><p>Ein Doppelbett, ein Einbauschrank, leichte Vorhänge und Klimaanlage.</p></div><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-1-1600.webp?v=4e11d4" data-testo="Erstes Schlafzimmer mit meergrünen Wänden und Doppelbett"><img src="/foto/fronte-mare/camera-matrimoniale-1-800.webp?v=d3af28" srcset="/foto/fronte-mare/camera-matrimoniale-1-800.webp?v=d3af28 800w, /foto/fronte-mare/camera-matrimoniale-1-1600.webp?v=4e11d4 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Erstes Schlafzimmer mit meergrünen Wänden und Doppelbett" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-2-1600.webp?v=52ce87" data-testo="Erstes Schlafzimmer mit Blick zum Wohnzimmer und zum Meer"><img src="/foto/fronte-mare/camera-matrimoniale-2-800.webp?v=c56c1f" srcset="/foto/fronte-mare/camera-matrimoniale-2-800.webp?v=c56c1f 800w, /foto/fronte-mare/camera-matrimoniale-2-1600.webp?v=52ce87 1600w" sizes="(min-width:900px) 32vw, 100vw" width="1600" height="1067" alt="Erstes Schlafzimmer mit Blick zum Wohnzimmer und zum Meer" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Zweites Schlafzimmer</h2><p>Ein Etagenbett, eine Kommode und eine eigene Glastür. Für Kinder, Jugendliche oder zwei Freunde.</p></div><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cameretta-1-1600.webp?v=41cd56" data-testo="Zweites Schlafzimmer mit weißem Etagenbett und Glastür"><img src="/foto/fronte-mare/cameretta-1-800.webp?v=0551e0" srcset="/foto/fronte-mare/cameretta-1-800.webp?v=0551e0 800w, /foto/fronte-mare/cameretta-1-1600.webp?v=41cd56 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Zweites Schlafzimmer mit weißem Etagenbett und Glastür" loading="lazy" decoding="async"></button></div></div><div class="griglia stanza"><div class="stanza-testo"><h2>Bad</h2><p>Meergrüne Fliesen, eine Dusche und ein Fenster.</p></div><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/bagno-2-1600.webp?v=df4b45" data-testo="Bad mit meergrünen Fliesen, rundem Spiegel und Fenster"><img src="/foto/fronte-mare/bagno-2-800.webp?v=06fc79" srcset="/foto/fronte-mare/bagno-2-800.webp?v=06fc79 800w, /foto/fronte-mare/bagno-2-1600.webp?v=df4b45 1600w" sizes="(min-width:900px) 65vw, 100vw" width="1600" height="1067" alt="Bad mit meergrünen Fliesen, rundem Spiegel und Fenster" loading="lazy" decoding="async"></button></div></div></section>
-<section class="date-prezzi" id="date"><div class="griglia testa-sezione"><h2>Termine und Preise</h2><p>Bei jeder Nacht steht der Preis, alles inbegriffen. Wählen Sie Anreise- und Abreisetag, und der Gesamtpreis erscheint.</p></div><div class="pr" data-pr data-casa="fronte">
+<section class="eroe eroe-casa"><picture><source media="(orientation:portrait)" srcset="/foto/grandi/fronte-mare-560.webp?v=9895d7 560w, /foto/grandi/fronte-mare-854.webp?v=9b2a7a 854w" sizes="100vw" width="854" height="1067"><img src="/foto/fronte-mare/hero-terrazza-800.webp?v=708446" srcset="/foto/fronte-mare/hero-terrazza-800.webp?v=708446 800w, /foto/fronte-mare/hero-terrazza-1600.webp?v=d78b52 1600w" sizes="100vw" width="1600" height="1067" alt="Im zweiten Stock, direkt über dem Sand." fetchpriority="high"></picture>
+<div class="velo"><nav class="briciole" aria-label="Sie sind hier"><a href="/de/ferienwohnung-alghero-am-meer">Wohnungen</a></nav><h1>Fronte Mare</h1><p class="eroe-riga">Im zweiten Stock, direkt über dem Sand.</p></div></section>
+<section class="testo casa-testa"><div><ul class="dati"><li>Für 4 Personen</li><li>2 Schlafzimmer</li><li>1 Bad</li><li>65 m²</li><li>Zweiter Stock</li></ul><span class="da" data-da="fronte">Ab <b>194 €</b> pro Nacht</span></div><p class="azioni"><a class="btn" href="/de/lido-113-fronte-mare#date">Reisedaten wählen</a><a class="tondo" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a></p></section>
+<section class="testo casa-intro"><p>Das Meer sehen Sie schon vom Sofa aus. Schieben Sie die Tür auf, und Sie hören es auch. Eine Terrasse mit einem Tisch für vier, ein roter Leuchtturm auf seiner kleinen Insel und Capo Caccia, das den Horizont abschließt.</p></section>
+<section class="stanze" aria-label="Raum für Raum"><div class="stanza"><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/terrazza-mare-2-1600.webp?v=ff3bba" data-testo="Kaffee auf der Terrasse von Fronte Mare, dahinter der Lido-Strand und Capo Caccia am Horizont"><img src="/foto/fronte-mare/terrazza-mare-2-800.webp?v=7eff50" srcset="/foto/fronte-mare/terrazza-mare-2-800.webp?v=7eff50 800w, /foto/fronte-mare/terrazza-mare-2-1600.webp?v=ff3bba 1600w" sizes="(min-width:720px) 64vw, 125vw" width="1600" height="1067" alt="Kaffee auf der Terrasse von Fronte Mare, dahinter der Lido-Strand und Capo Caccia am Horizont" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/terrazza-mare-1-1600.webp?v=086444" data-testo="Das Meer und die Leuchtturminsel, vom Wohnzimmer aus gesehen"><img src="/foto/fronte-mare/terrazza-mare-1-800.webp?v=281a7a" srcset="/foto/fronte-mare/terrazza-mare-1-800.webp?v=281a7a 800w, /foto/fronte-mare/terrazza-mare-1-1600.webp?v=086444 1600w" sizes="(min-width:720px) 64vw, 125vw" width="1600" height="1067" alt="Das Meer und die Leuchtturminsel, vom Wohnzimmer aus gesehen" loading="lazy" decoding="async"></button></div><div class="testo a-fianco stanza-testo"><h2>Die Terrasse</h2><p>Eine Markise, ein Tisch und vier Stühle. Vor Ihnen liegen der Strand, die Wellenbrecher, die kleine Insel mit dem roten Leuchtturm und ganz hinten Capo Caccia.</p></div></div><div class="stanza"><div class="stanza-foto quante-3"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/soggiorno-vista-mare-1600.webp?v=d41d78" data-testo="Wohnzimmer mit Sofa und offener Glastür zur Terrasse und zum Meer"><img src="/foto/fronte-mare/soggiorno-vista-mare-800.webp?v=1c8d35" srcset="/foto/fronte-mare/soggiorno-vista-mare-800.webp?v=1c8d35 800w, /foto/fronte-mare/soggiorno-vista-mare-1600.webp?v=d41d78 1600w" sizes="(min-width:720px) 84vw, 125vw" width="1600" height="1067" alt="Wohnzimmer mit Sofa und offener Glastür zur Terrasse und zum Meer" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9" data-testo="Runder Spiegel, darin die Terrasse und das Meer"><img src="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7" srcset="/foto/fronte-mare/dettaglio-specchio-800.webp?v=320db7 800w, /foto/fronte-mare/dettaglio-specchio-1600.webp?v=f41da9 1600w" sizes="(min-width:720px) 45vw, 75vw" width="1600" height="1067" alt="Runder Spiegel, darin die Terrasse und das Meer" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cucina-1600.webp?v=d71ad6" data-testo="Küche mit rundem Tisch und großem Kühlschrank"><img src="/foto/fronte-mare/cucina-800.webp?v=a50d31" srcset="/foto/fronte-mare/cucina-800.webp?v=a50d31 800w, /foto/fronte-mare/cucina-1600.webp?v=d71ad6 1600w" sizes="(min-width:720px) 45vw, 75vw" width="1600" height="1067" alt="Küche mit rundem Tisch und großem Kühlschrank" loading="lazy" decoding="async"></button></div><div class="testo a-fianco stanza-testo"><h2>Wohnzimmer und Küche</h2><p>Ein offener Raum: Sofa, runder Tisch und eine Glastür zur Terrasse. In der Küche finden Sie Kochfeld, Backofen, einen großen Kühlschrank, eine Kaffeemaschine und alles, was man zum Kochen braucht.</p></div></div><div class="stanza"><div class="stanza-foto quante-2"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-1-1600.webp?v=4e11d4" data-testo="Erstes Schlafzimmer mit meergrünen Wänden und Doppelbett"><img src="/foto/fronte-mare/camera-matrimoniale-1-800.webp?v=d3af28" srcset="/foto/fronte-mare/camera-matrimoniale-1-800.webp?v=d3af28 800w, /foto/fronte-mare/camera-matrimoniale-1-1600.webp?v=4e11d4 1600w" sizes="(min-width:720px) 64vw, 125vw" width="1600" height="1067" alt="Erstes Schlafzimmer mit meergrünen Wänden und Doppelbett" loading="lazy" decoding="async"></button><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/camera-matrimoniale-2-1600.webp?v=52ce87" data-testo="Erstes Schlafzimmer mit Blick zum Wohnzimmer und zum Meer"><img src="/foto/fronte-mare/camera-matrimoniale-2-800.webp?v=c56c1f" srcset="/foto/fronte-mare/camera-matrimoniale-2-800.webp?v=c56c1f 800w, /foto/fronte-mare/camera-matrimoniale-2-1600.webp?v=52ce87 1600w" sizes="(min-width:720px) 64vw, 125vw" width="1600" height="1067" alt="Erstes Schlafzimmer mit Blick zum Wohnzimmer und zum Meer" loading="lazy" decoding="async"></button></div><div class="testo a-fianco stanza-testo"><h2>Erstes Schlafzimmer</h2><p>Ein Doppelbett, ein Einbauschrank, leichte Vorhänge und Klimaanlage.</p></div></div><div class="stanza"><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/cameretta-1-1600.webp?v=41cd56" data-testo="Zweites Schlafzimmer mit weißem Etagenbett und Glastür"><img src="/foto/fronte-mare/cameretta-1-800.webp?v=0551e0" srcset="/foto/fronte-mare/cameretta-1-800.webp?v=0551e0 800w, /foto/fronte-mare/cameretta-1-1600.webp?v=41cd56 1600w" sizes="100vw" width="1600" height="1067" alt="Zweites Schlafzimmer mit weißem Etagenbett und Glastür" loading="lazy" decoding="async"></button></div><div class="testo a-fianco stanza-testo"><h2>Zweites Schlafzimmer</h2><p>Ein Etagenbett, eine Kommode und eine eigene Glastür. Für Kinder, Jugendliche oder zwei Freunde.</p></div></div><div class="stanza"><div class="stanza-foto quante-1"><button type="button" class="apri-foto" data-foto="/foto/fronte-mare/bagno-2-1600.webp?v=df4b45" data-testo="Bad mit meergrünen Fliesen, rundem Spiegel und Fenster"><img src="/foto/fronte-mare/bagno-2-800.webp?v=06fc79" srcset="/foto/fronte-mare/bagno-2-800.webp?v=06fc79 800w, /foto/fronte-mare/bagno-2-1600.webp?v=df4b45 1600w" sizes="100vw" width="1600" height="1067" alt="Bad mit meergrünen Fliesen, rundem Spiegel und Fenster" loading="lazy" decoding="async"></button></div><div class="testo a-fianco stanza-testo"><h2>Bad</h2><p>Meergrüne Fliesen, eine Dusche und ein Fenster.</p></div></div></section>
+<section class="testo a-fianco per-te"><div><h2>Passt zu Ihnen, wenn…</h2><p class="guida">Sie mit kleinen Kindern reisen oder gern zwei richtige Schlafzimmer hätten.</p></div><div><h2>Gut zu wissen</h2><p class="guida">Keine der fünf ist so gefragt. Für Juli und August schreiben Sie am besten früh.</p></div></section>
+<section class="acqua date-prezzi" id="date"><div class="testo a-fianco"><h2>Termine und Preise</h2><p class="guida">Bei jeder Nacht steht der Preis, alles inbegriffen. Wählen Sie Anreise- und Abreisetag, und der Gesamtpreis erscheint.</p></div><div class="pr" data-pr data-casa="fronte">
 <div class="pr-sx"><div class="pr-guida"><p data-guida aria-live="polite">Wählen Sie den Anreisetag.</p><button type="button" class="testuale" data-azzera hidden>Auswahl löschen</button></div>
 <div class="cal" data-cal></div>
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <p class="pr-nota" data-nota>Preis pro Nacht, alles inbegriffen. Mindestaufenthalt drei Nächte; für weniger schreiben Sie Federico.</p></div>
 <div class="pr-dx" data-conto></div>
-<noscript><p>Der Kalender braucht JavaScript. Sie können Federico Ihre Reisedaten auch schreiben: <a href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a>, <a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></p></noscript></div><table class="tabella-mesi"><caption>Niedrigster Preis pro Nacht, Monat für Monat</caption><thead><tr><th scope="col"><abbr title="März">März</abbr></th><th scope="col"><abbr title="April">Apr.</abbr></th><th scope="col"><abbr title="Mai">Mai</abbr></th><th scope="col"><abbr title="Juni">Juni</abbr></th><th scope="col"><abbr title="Juli">Juli</abbr></th><th scope="col"><abbr title="August">Aug.</abbr></th><th scope="col"><abbr title="September">Sept.</abbr></th><th scope="col"><abbr title="Oktober">Okt.</abbr></th><th scope="col"><abbr title="November">Nov.</abbr></th></tr></thead><tbody><tr><td data-da-mese="fronte-3">203 €</td><td data-da-mese="fronte-4">234 €</td><td data-da-mese="fronte-5">275 €</td><td data-da-mese="fronte-6">414 €</td><td data-da-mese="fronte-7">531 €</td><td data-da-mese="fronte-8">522 €</td><td data-da-mese="fronte-9">465 €</td><td data-da-mese="fronte-10">221 €</td><td data-da-mese="fronte-11">194 €</td></tr></tbody></table></section>
-<section class="griglia compreso"><h2>Schon im Preis enthalten</h2><div class="due"><ul class="righe"><li><span>Eigener Parkplatz am Haus</span></li><li><span>Endreinigung</span></li><li><span>Bettwäsche und Handtücher</span></li><li><span>Strandtücher und Sonnenschirm</span></li><li><span>Klimaanlage</span></li><li><span>Schnelles WLAN</span></li><li><span>Waschmaschine</span></li></ul><ul class="righe"><li><span>Voll ausgestattete Küche</span></li><li><span>Markise auf der Terrasse</span></li><li><span>Espressokocher und Kapselmaschine</span></li><li><span>Smart-TV</span></li><li><span>Föhn</span></li><li><span>Kühltasche für den Strand</span></li><li><span>Bügeleisen, auf Anfrage</span></li></ul><p class="piccolo">Dazu kommt nur die Kurtaxe von Alghero: 2 € pro Person und Nacht für die ersten sieben Nächte (Tarif 2026). Haustiere sind willkommen: Sagen Sie Federico einfach Bescheid.</p></div></section>
-<section class="griglia dove"><div><h2>Lage</h2><p>Via Lido 113, 07041 Alghero. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Lido%20113%2C%20Alghero%2C%20Italy" target="_blank" rel="noopener">In Google Maps öffnen</a></p><table class="distanze"><caption class="solo-voce">Entfernungen</caption><tbody><tr><th scope="row">Lido-Strand</th><td>10 m, auf der anderen Straßenseite</td></tr><tr><th scope="row">Restaurants am Lido</th><td>50 m</td></tr><tr><th scope="row">Supermarkt</th><td>200 m</td></tr><tr><th scope="row">Apotheke</th><td>300 m</td></tr><tr><th scope="row">Altstadt</th><td>2 km, 25 Minuten zu Fuß am Meer entlang</td></tr><tr><th scope="row">Flughafen Alghero</th><td>12 km, 15 Minuten mit dem Auto</td></tr></tbody></table></div><figure><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="(min-width:900px) 55vw, 100vw" width="1600" height="1067" alt="Der Lido-Strand von oben: Die Via Lido verläuft direkt hinter dem Sand" loading="lazy" decoding="async"><figcaption>Der Lido-Strand. Die Via Lido ist die Straße direkt hinter dem Sand.</figcaption></figure></section>
-<section class="griglia voci-ospiti"><h2>4,99 von 5, aus 108 Bewertungen dieser Wohnung</h2><div><figure class="recensione"><blockquote><p>Ein wunderbarer Ort, und Federico ist vielleicht der netteste Mensch auf diesem Planeten. Er hat uns willkommen geheißen und uns alle Tipps gegeben, die wir brauchten. Die Lage ist perfekt, und der private Parkplatz hinter dem Tor ist ein riesiger Pluspunkt!</p></blockquote><figcaption>Matt, Texas, USA<small>Aus dem Englischen übersetzt</small></figcaption></figure><figure class="recensione"><blockquote><p>Wir waren als Familie zu viert da und hatten eine fantastische Zeit. Die Wohnung war sehr gut ausgestattet, mit allem, was man braucht. Federico war ein großartiger Gastgeber, freundlich, hilfsbereit und unkompliziert in der Kommunikation. Sehr zu empfehlen!</p></blockquote><figcaption>Marlén, zu viert mit der Familie<small>Aus dem Englischen übersetzt</small></figcaption></figure></div></section>
-<section class="fascia-case altre"><div class="griglia testa-sezione"><h2>Die anderen vier</h2><p><a href="/de/ferienwohnung-alghero-am-meer">Alle fünf vergleichen</a></p></div><ul class="striscia" style="--quante:4"><li><a href="/de/lido-113-loft"><img src="/foto/striscia/loft-560.webp?v=eaf6b5" width="560" height="960" alt="Sopra il Mare: die Terrasse mit Blick aufs Meer" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sopra il Mare</b><span>Dritter Stock, 4 Personen</span><span class="da" data-da="sopra">Ab <b>167 €</b> pro Nacht</span></span></a></li><li><a href="/de/orti-36-sky-suite"><img src="/foto/striscia/sky-suite-560.webp?v=c348ef" width="560" height="960" alt="Sky Suite: die Terrasse mit Blick aufs Meer" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sky Suite</b><span>Vierter Stock, 2 Personen</span><span class="da" data-da="sky">Ab <b>99 €</b> pro Nacht</span></span></a></li><li><a href="/de/orti-36-sea-suite"><img src="/foto/striscia/sea-suite-560.webp?v=97906e" width="560" height="960" alt="Sea Suite: die Terrasse mit Blick aufs Meer" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Sea Suite</b><span>Dritter Stock, 2 Personen</span><span class="da" data-da="sea">Ab <b>86 €</b> pro Nacht</span></span></a></li><li><a href="/de/attico-vista-mare"><img src="/foto/striscia/attico-560.webp?v=9158df" width="560" height="960" alt="Attico Vista Mare: die Terrasse mit Blick aufs Meer" loading="lazy" fetchpriority="low" decoding="async"><span class="st-testo"><b>Attico Vista Mare</b><span>Sechster Stock, 6 Personen</span><span class="da" data-da="attico">Ab <b>194 €</b> pro Nacht</span></span></a></li></ul></section>
-<p class="cin">Nationale Registrierungsnummer (CIN): IT090003B4000F3434</p></main>
-<footer class="piede" data-piede><div class="piede-riga"><svg class="piede-nome" viewBox="0 0 1666.92 100" aria-hidden="true"><defs><clipPath id="p-de-su"><path d="M-9 -9H2560V64H-9Z"/></clipPath><clipPath id="p-de-giu"><path d="M-9 64H2560V109H-9Z"/></clipPath></defs><path class="piede-costa" fill="var(--ink)" transform="translate(1916.92 64)" d="M0 0C0.95 0 4.38 3.17 5.68 0C6.98 -3.17 6.86 -14.69 7.81 -19C8.76 -23.31 9.35 -24.32 11.36 -25.84C13.37 -27.36 17.04 -27.99 19.88 -28.12C22.72 -28.25 25.8 -27.49 28.4 -26.6C31 -25.71 33.49 -24.29 35.5 -22.8C37.51 -21.31 38.58 -18.43 40.47 -17.67C42.36 -16.91 44.14 -17.38 46.86 -18.24C49.58 -19.09 51.36 -21.09 56.8 -22.8C62.24 -24.51 71.95 -26.28 79.52 -28.5C87.09 -30.72 94.67 -33.76 102.24 -36.1C109.81 -38.44 118.81 -41.2 124.96 -42.56C131.11 -43.92 134.43 -44.46 139.16 -44.27C143.89 -44.08 147.68 -42.97 153.36 -41.42C159.04 -39.87 167.56 -36.1 173.24 -34.96C178.92 -33.82 182.23 -34.07 187.44 -34.58C192.65 -35.09 198.33 -36.54 204.48 -38C210.63 -39.46 217.73 -41.99 224.36 -43.32C230.99 -44.65 236.67 -45.41 244.24 -45.98C251.81 -46.55 261.75 -47.06 269.8 -46.74C277.85 -46.42 284.47 -44.71 292.52 -44.08C300.57 -43.45 310.03 -43.22 318.08 -42.94C326.13 -42.65 331.33 -42.88 340.8 -42.37C350.27 -41.86 363.05 -40.79 374.88 -39.9C386.71 -39.01 401.86 -37.43 411.8 -37.05C421.74 -36.67 426.95 -37.52 434.52 -37.62C442.09 -37.71 449.67 -37.18 457.24 -37.62C464.81 -38.06 472.86 -39.2 479.96 -40.28C487.06 -41.36 494.16 -43.38 499.84 -44.08C505.52 -44.78 508.36 -44.84 514.04 -44.46C519.72 -44.08 526.82 -43.64 533.92 -41.8C541.02 -39.96 550.01 -35.78 556.64 -33.44C563.27 -31.1 567.05 -29.32 573.68 -27.74C580.31 -26.16 587.88 -24.89 596.4 -23.94C604.92 -22.99 612.97 -22.55 624.8 -22.04C636.63 -21.53 660.3 -21.09 667.4 -20.9C697.22 -20.9 714.26 0 752.6 0Z"/><g clip-path="url(#p-de-su)"><path fill="var(--ink)" fill-rule="evenodd" d="M91.83 101.8L75.69 65.8L19.31 65.8L3.17 101.8L-0.78 101.8L46.11 -2.8L48.89 -2.8L95.78 101.8L91.83 101.8ZM74.08 62.2L47.5 2.9L20.92 62.2L74.08 62.2ZM117.95 101.8L162.75 101.8L162.75 98.2L121.55 98.2L121.55 0L117.95 0L117.95 101.8ZM266.68 18.64Q253.69 2.83 233.32 0.84Q212.96 -1.16 197.15 11.83Q181.34 24.82 179.34 45.18Q177.35 65.55 190.33 81.36Q203.32 97.17 223.69 99.16Q244.05 101.16 259.86 88.17Q270.87 79.13 275.32 65.8L233.51 65.8L233.51 62.2L277.76 62.2L277.76 64L279.49 64.49Q274.95 80.43 262.15 90.95Q245.19 104.89 223.34 102.75Q201.49 100.61 187.55 83.64Q173.62 66.68 175.76 44.83Q177.9 22.98 194.86 9.05Q211.83 -4.89 233.68 -2.75Q255.52 -0.61 269.46 16.36L266.68 18.64ZM306.26 62.2L306.26 0L302.66 0L302.66 100L306.26 100L306.26 65.8L372.66 65.8L372.66 100L376.26 100L376.26 0L372.66 0L372.66 62.2L306.26 62.2ZM411.91 101.8L457.71 101.8L457.71 98.2L415.51 98.2L415.51 65.8L451.71 65.8L451.71 62.2L415.51 62.2L415.51 1.8L457.71 1.8L457.71 -1.8L411.91 -1.8L411.91 101.8ZM539.88 101.8L535 101.8L502 65.8L481.59 65.8L481.59 100L477.99 100L477.99 -1.8L503.79 -1.8Q517.79 -1.8 527.69 8.1Q537.59 18 537.59 32Q537.59 46 527.69 55.9Q518.86 64.73 506.77 65.68L539.88 101.8ZM503.79 62.2L481.59 62.2L481.59 1.8L503.79 1.8Q516.3 1.8 525.14 10.65Q533.99 19.49 533.99 32Q533.99 44.51 525.14 53.35Q516.3 62.2 503.79 62.2ZM649.88 87.48Q665.4 71.95 665.4 50Q665.4 28.05 649.88 12.52Q634.35 -3 612.4 -3Q590.45 -3 574.92 12.52Q559.4 28.05 559.4 50Q559.4 71.95 574.92 87.48Q590.45 103 612.4 103Q634.35 103 649.88 87.48ZM647.33 15.07Q661.8 29.54 661.8 50Q661.8 70.46 647.33 84.93Q632.86 99.4 612.4 99.4Q591.94 99.4 577.47 84.93Q563 70.46 563 50Q563 29.54 577.47 15.07Q591.94 0.6 612.4 0.6Q632.86 0.6 647.33 15.07ZM770.95 -1.8L727.15 -1.8L727.15 100L730.75 100L730.75 65.8L764.95 65.8L764.95 62.2L730.75 62.2L730.75 1.8L770.95 1.8L770.95 -1.8ZM852.83 101.8L847.95 101.8L814.95 65.8L794.54 65.8L794.54 100L790.94 100L790.94 -1.8L816.74 -1.8Q830.74 -1.8 840.64 8.1Q850.54 18 850.54 32Q850.54 46 840.64 55.9Q831.81 64.73 819.72 65.68L852.83 101.8ZM816.74 62.2L794.54 62.2L794.54 1.8L816.74 1.8Q829.25 1.8 838.09 10.65Q846.94 19.49 846.94 32Q846.94 44.51 838.09 53.35Q829.25 62.2 816.74 62.2ZM962.83 87.48Q978.35 71.95 978.35 50Q978.35 28.05 962.83 12.52Q947.3 -3 925.35 -3Q903.4 -3 887.87 12.52Q872.35 28.05 872.35 50Q872.35 71.95 887.87 87.48Q903.4 103 925.35 103Q947.3 103 962.83 87.48ZM960.28 15.07Q974.75 29.54 974.75 50Q974.75 70.46 960.28 84.93Q945.81 99.4 925.35 99.4Q904.89 99.4 890.42 84.93Q875.95 70.46 875.95 50Q875.95 29.54 890.42 15.07Q904.89 0.6 925.35 0.6Q945.81 0.6 960.28 15.07ZM1009.91 -1.8L1007.2 -1.8L1007.2 100L1010.8 100L1010.8 5.46L1082.09 101.8L1084.8 101.8L1084.8 0L1081.2 0L1081.2 94.54L1009.91 -1.8ZM1166.39 -1.8L1104.39 -1.8L1104.39 1.8L1133.59 1.8L1133.59 100L1137.19 100L1137.19 1.8L1166.39 1.8L1166.39 -1.8ZM1185.98 101.8L1231.78 101.8L1231.78 98.2L1189.58 98.2L1189.58 65.8L1225.78 65.8L1225.78 62.2L1189.58 62.2L1189.58 1.8L1231.78 1.8L1231.78 -1.8L1185.98 -1.8L1185.98 101.8ZM1305.76 -1.8L1303.14 -1.8L1293.3 101.8L1296.91 101.8L1306.07 5.36L1344.78 65.75L1383.48 5.36L1392.64 101.8L1396.25 101.8L1386.41 -1.8L1383.79 -1.8L1344.78 59.08L1305.76 -1.8ZM1507.01 101.8L1490.87 65.8L1434.48 65.8L1418.34 101.8L1414.4 101.8L1461.29 -2.8L1464.07 -2.8L1510.95 101.8L1507.01 101.8ZM1489.26 62.2L1462.68 2.9L1436.1 62.2L1489.26 62.2ZM1595.02 101.8L1590.14 101.8L1557.13 65.8L1536.72 65.8L1536.72 100L1533.12 100L1533.12 -1.8L1558.92 -1.8Q1572.92 -1.8 1582.82 8.1Q1592.72 18 1592.72 32Q1592.72 46 1582.82 55.9Q1574 64.73 1561.91 65.68L1595.02 101.8ZM1558.92 62.2L1536.72 62.2L1536.72 1.8L1558.92 1.8Q1571.43 1.8 1580.28 10.65Q1589.12 19.49 1589.12 32Q1589.12 44.51 1580.28 53.35Q1571.43 62.2 1558.92 62.2ZM1621.37 101.8L1667.17 101.8L1667.17 98.2L1624.97 98.2L1624.97 65.8L1661.17 65.8L1661.17 62.2L1624.97 62.2L1624.97 1.8L1667.17 1.8L1667.17 -1.8L1621.37 -1.8L1621.37 101.8Z"/></g><g clip-path="url(#p-de-giu)"><path fill="#fff" fill-rule="evenodd" d="M91.83 101.8L75.69 65.8L19.31 65.8L3.17 101.8L-0.78 101.8L46.11 -2.8L48.89 -2.8L95.78 101.8L91.83 101.8ZM74.08 62.2L47.5 2.9L20.92 62.2L74.08 62.2ZM117.95 101.8L162.75 101.8L162.75 98.2L121.55 98.2L121.55 0L117.95 0L117.95 101.8ZM266.68 18.64Q253.69 2.83 233.32 0.84Q212.96 -1.16 197.15 11.83Q181.34 24.82 179.34 45.18Q177.35 65.55 190.33 81.36Q203.32 97.17 223.69 99.16Q244.05 101.16 259.86 88.17Q270.87 79.13 275.32 65.8L233.51 65.8L233.51 62.2L277.76 62.2L277.76 64L279.49 64.49Q274.95 80.43 262.15 90.95Q245.19 104.89 223.34 102.75Q201.49 100.61 187.55 83.64Q173.62 66.68 175.76 44.83Q177.9 22.98 194.86 9.05Q211.83 -4.89 233.68 -2.75Q255.52 -0.61 269.46 16.36L266.68 18.64ZM306.26 62.2L306.26 0L302.66 0L302.66 100L306.26 100L306.26 65.8L372.66 65.8L372.66 100L376.26 100L376.26 0L372.66 0L372.66 62.2L306.26 62.2ZM411.91 101.8L457.71 101.8L457.71 98.2L415.51 98.2L415.51 65.8L451.71 65.8L451.71 62.2L415.51 62.2L415.51 1.8L457.71 1.8L457.71 -1.8L411.91 -1.8L411.91 101.8ZM539.88 101.8L535 101.8L502 65.8L481.59 65.8L481.59 100L477.99 100L477.99 -1.8L503.79 -1.8Q517.79 -1.8 527.69 8.1Q537.59 18 537.59 32Q537.59 46 527.69 55.9Q518.86 64.73 506.77 65.68L539.88 101.8ZM503.79 62.2L481.59 62.2L481.59 1.8L503.79 1.8Q516.3 1.8 525.14 10.65Q533.99 19.49 533.99 32Q533.99 44.51 525.14 53.35Q516.3 62.2 503.79 62.2ZM649.88 87.48Q665.4 71.95 665.4 50Q665.4 28.05 649.88 12.52Q634.35 -3 612.4 -3Q590.45 -3 574.92 12.52Q559.4 28.05 559.4 50Q559.4 71.95 574.92 87.48Q590.45 103 612.4 103Q634.35 103 649.88 87.48ZM647.33 15.07Q661.8 29.54 661.8 50Q661.8 70.46 647.33 84.93Q632.86 99.4 612.4 99.4Q591.94 99.4 577.47 84.93Q563 70.46 563 50Q563 29.54 577.47 15.07Q591.94 0.6 612.4 0.6Q632.86 0.6 647.33 15.07ZM770.95 -1.8L727.15 -1.8L727.15 100L730.75 100L730.75 65.8L764.95 65.8L764.95 62.2L730.75 62.2L730.75 1.8L770.95 1.8L770.95 -1.8ZM852.83 101.8L847.95 101.8L814.95 65.8L794.54 65.8L794.54 100L790.94 100L790.94 -1.8L816.74 -1.8Q830.74 -1.8 840.64 8.1Q850.54 18 850.54 32Q850.54 46 840.64 55.9Q831.81 64.73 819.72 65.68L852.83 101.8ZM816.74 62.2L794.54 62.2L794.54 1.8L816.74 1.8Q829.25 1.8 838.09 10.65Q846.94 19.49 846.94 32Q846.94 44.51 838.09 53.35Q829.25 62.2 816.74 62.2ZM962.83 87.48Q978.35 71.95 978.35 50Q978.35 28.05 962.83 12.52Q947.3 -3 925.35 -3Q903.4 -3 887.87 12.52Q872.35 28.05 872.35 50Q872.35 71.95 887.87 87.48Q903.4 103 925.35 103Q947.3 103 962.83 87.48ZM960.28 15.07Q974.75 29.54 974.75 50Q974.75 70.46 960.28 84.93Q945.81 99.4 925.35 99.4Q904.89 99.4 890.42 84.93Q875.95 70.46 875.95 50Q875.95 29.54 890.42 15.07Q904.89 0.6 925.35 0.6Q945.81 0.6 960.28 15.07ZM1009.91 -1.8L1007.2 -1.8L1007.2 100L1010.8 100L1010.8 5.46L1082.09 101.8L1084.8 101.8L1084.8 0L1081.2 0L1081.2 94.54L1009.91 -1.8ZM1166.39 -1.8L1104.39 -1.8L1104.39 1.8L1133.59 1.8L1133.59 100L1137.19 100L1137.19 1.8L1166.39 1.8L1166.39 -1.8ZM1185.98 101.8L1231.78 101.8L1231.78 98.2L1189.58 98.2L1189.58 65.8L1225.78 65.8L1225.78 62.2L1189.58 62.2L1189.58 1.8L1231.78 1.8L1231.78 -1.8L1185.98 -1.8L1185.98 101.8ZM1305.76 -1.8L1303.14 -1.8L1293.3 101.8L1296.91 101.8L1306.07 5.36L1344.78 65.75L1383.48 5.36L1392.64 101.8L1396.25 101.8L1386.41 -1.8L1383.79 -1.8L1344.78 59.08L1305.76 -1.8ZM1507.01 101.8L1490.87 65.8L1434.48 65.8L1418.34 101.8L1414.4 101.8L1461.29 -2.8L1464.07 -2.8L1510.95 101.8L1507.01 101.8ZM1489.26 62.2L1462.68 2.9L1436.1 62.2L1489.26 62.2ZM1595.02 101.8L1590.14 101.8L1557.13 65.8L1536.72 65.8L1536.72 100L1533.12 100L1533.12 -1.8L1558.92 -1.8Q1572.92 -1.8 1582.82 8.1Q1592.72 18 1592.72 32Q1592.72 46 1582.82 55.9Q1574 64.73 1561.91 65.68L1595.02 101.8ZM1558.92 62.2L1536.72 62.2L1536.72 1.8L1558.92 1.8Q1571.43 1.8 1580.28 10.65Q1589.12 19.49 1589.12 32Q1589.12 44.51 1580.28 53.35Q1571.43 62.2 1558.92 62.2ZM1621.37 101.8L1667.17 101.8L1667.17 98.2L1624.97 98.2L1624.97 65.8L1661.17 65.8L1661.17 62.2L1624.97 62.2L1624.97 1.8L1667.17 1.8L1667.17 -1.8L1621.37 -1.8L1621.37 101.8Z"/></g></svg></div>
-<div class="piede-mare"><div class="piede-colonne">
+<noscript><p>Der Kalender braucht JavaScript. Sie können Federico Ihre Reisedaten auch schreiben: <a href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a>, <a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></p></noscript></div>
+<table class="mesi-prezzi"><caption>Niedrigster Preis pro Nacht, Monat für Monat</caption><tbody><tr><th scope="row">März</th><td data-da-mese="fronte-3">203 €</td></tr><tr><th scope="row">April</th><td data-da-mese="fronte-4">234 €</td></tr><tr><th scope="row">Mai</th><td data-da-mese="fronte-5">275 €</td></tr><tr><th scope="row">Juni</th><td data-da-mese="fronte-6">414 €</td></tr><tr><th scope="row">Juli</th><td data-da-mese="fronte-7">531 €</td></tr><tr><th scope="row">August</th><td data-da-mese="fronte-8">522 €</td></tr><tr><th scope="row">September</th><td data-da-mese="fronte-9">465 €</td></tr><tr><th scope="row">Oktober</th><td data-da-mese="fronte-10">221 €</td></tr><tr><th scope="row">November</th><td data-da-mese="fronte-11">194 €</td></tr></tbody></table>
+<section class="testo a-fianco compreso"><h2>Schon im Preis enthalten</h2><div class="compreso-liste"><ul class="righe"><li><span>Eigener Parkplatz am Haus</span></li><li><span>Endreinigung</span></li><li><span>Bettwäsche und Handtücher</span></li><li><span>Strandtücher und Sonnenschirm</span></li><li><span>Klimaanlage</span></li><li><span>Schnelles WLAN</span></li><li><span>Waschmaschine</span></li></ul><ul class="righe"><li><span>Voll ausgestattete Küche</span></li><li><span>Markise auf der Terrasse</span></li><li><span>Espressokocher und Kapselmaschine</span></li><li><span>Smart-TV</span></li><li><span>Föhn</span></li><li><span>Kühltasche für den Strand</span></li><li><span>Bügeleisen, auf Anfrage</span></li></ul><p class="piccolo">Dazu kommt nur die Kurtaxe von Alghero: 2 € pro Person und Nacht für die ersten sieben Nächte (Tarif 2026). Haustiere sind willkommen: Sagen Sie Federico einfach Bescheid.</p></div></section></section>
+<section class="dove"><figure class="dove-foto"><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1600.webp?v=321ead 1600w" sizes="(min-width:720px) 100vw, 120vw" width="1600" height="1067" alt="Der Lido-Strand von oben: Die Via Lido verläuft direkt hinter dem Sand" loading="lazy" decoding="async"><figcaption>Der Lido-Strand. Die Via Lido ist die Straße direkt hinter dem Sand.</figcaption></figure>
+<div class="testo a-fianco dove-testo"><div><h2>Lage</h2><p>Via Lido 113, 07041 Alghero. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Lido%20113%2C%20Alghero%2C%20Italy" target="_blank" rel="noopener">In Google Maps öffnen</a></p><p class="cin">Nationale Registrierungsnummer (CIN): IT090003B4000F3434</p></div><table class="distanze"><caption class="solo-voce">Entfernungen</caption><tbody><tr><th scope="row">Lido-Strand</th><td>10 m, auf der anderen Straßenseite</td></tr><tr><th scope="row">Restaurants am Lido</th><td>50 m</td></tr><tr><th scope="row">Supermarkt</th><td>200 m</td></tr><tr><th scope="row">Apotheke</th><td>300 m</td></tr><tr><th scope="row">Altstadt</th><td>2 km, 25 Minuten zu Fuß am Meer entlang</td></tr><tr><th scope="row">Flughafen Alghero</th><td>12 km, 15 Minuten mit dem Auto</td></tr></tbody></table></div></section>
+<section class="testo voci voci-casa"><h2>4,99 von 5, aus 108 Bewertungen dieser Wohnung</h2><div class="recensioni"><figure class="recensione"><blockquote><p>Ein wunderbarer Ort, und Federico ist vielleicht der netteste Mensch auf diesem Planeten. Er hat uns willkommen geheißen und uns alle Tipps gegeben, die wir brauchten. Die Lage ist perfekt, und der private Parkplatz hinter dem Tor ist ein riesiger Pluspunkt!</p></blockquote><figcaption>Matt, Texas, USA<small>Aus dem Englischen übersetzt</small></figcaption></figure><figure class="recensione"><blockquote><p>Wir waren als Familie zu viert da und hatten eine fantastische Zeit. Die Wohnung war sehr gut ausgestattet, mit allem, was man braucht. Federico war ein großartiger Gastgeber, freundlich, hilfsbereit und unkompliziert in der Kommunikation. Sehr zu empfehlen!</p></blockquote><figcaption>Marlén, zu viert mit der Familie<small>Aus dem Englischen übersetzt</small></figcaption></figure></div></section>
+<section class="testo chiudi"><h2>Noch eine Frage? Schreiben Sie Federico.</h2><p class="guida">Per WhatsApp kommt die Antwort meist innerhalb weniger Minuten. Anrufen oder eine <span class="unito">E-Mail</span> schreiben geht auch.</p><p class="azioni"><a class="btn" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Per WhatsApp schreiben</a></p><ul class="contatti"><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></section>
+<section class="altre"><div class="testo a-fianco"><h2>Die anderen vier</h2><p class="azioni"><a class="btn btn-2" href="/de/ferienwohnung-alghero-am-meer">Alle fünf vergleichen</a></p></div><ul class="grandi quattro"><li><a class="grande" href="/de/lido-113-loft"><picture><source media="(max-width:719px)" srcset="/foto/grandi/loft-560.webp?v=268e1e 560w, /foto/grandi/loft-854.webp?v=54e642 854w" sizes="52vw" width="854" height="1067"><img src="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af" srcset="/foto/loft/terrazza-vista-mare-800.webp?v=9d17af 800w, /foto/loft/terrazza-vista-mare-1600.webp?v=efceac 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sopra il Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sopra il Mare</h3><span class="grande-riga">Einen Stock höher öffnet sich die ganze Bucht.</span><span class="da" data-da="sopra">Ab <b>167 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sky-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sky-suite-560.webp?v=324891 560w, /foto/grandi/sky-suite-854.webp?v=19d3fe 854w" sizes="52vw" width="854" height="1067"><img src="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c" srcset="/foto/sky-suite/hero-terrazza-800.webp?v=eb1e6c 800w, /foto/sky-suite/hero-terrazza-1600.webp?v=a2bcc3 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sky Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sky Suite</h3><span class="grande-riga">Im vierten Stock, über dem Yachthafen.</span><span class="da" data-da="sky">Ab <b>99 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/orti-36-sea-suite"><picture><source media="(max-width:719px)" srcset="/foto/grandi/sea-suite-560.webp?v=b745c5 560w, /foto/grandi/sea-suite-854.webp?v=45dd7e 854w" sizes="52vw" width="854" height="1067"><img src="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b" srcset="/foto/sea-suite/terrazza-vista-mare-800.webp?v=c1225b 800w, /foto/sea-suite/terrazza-vista-mare-1600.webp?v=d3760f 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Sea Suite: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Sea Suite</h3><span class="grande-riga">Im dritten Stock, das Meer zwischen den Palmen.</span><span class="da" data-da="sea">Ab <b>86 €</b> pro Nacht</span></div></a></li><li><a class="grande" href="/de/attico-vista-mare"><picture><source media="(max-width:719px)" srcset="/foto/grandi/attico-560.webp?v=ac9701 560w, /foto/grandi/attico-854.webp?v=c4d170 854w" sizes="52vw" width="854" height="1067"><img src="/foto/attico/terrazza-lettini-800.webp?v=62fb7c" srcset="/foto/attico/terrazza-lettini-800.webp?v=62fb7c 800w, /foto/attico/terrazza-lettini-1600.webp?v=c56715 1600w" sizes="(min-width:720px) 52vw, 100vw" width="1600" height="1067" alt="Attico Vista Mare: die Terrasse mit Blick aufs Meer" loading="lazy" decoding="async"></picture><div class="velo"><h3>Attico Vista Mare</h3><span class="grande-riga">Im sechsten Stock, mit einer Terrasse, so groß wie eine Wohnung.</span><span class="da" data-da="attico">Ab <b>194 €</b> pro Nacht</span></div></a></li></ul></section></main>
+<footer class="piede" data-piede><a class="piede-nome" href="/de/">Alghero Fronte Mare</a>
+<div class="piede-colonne">
 <div><h2>Wohnungen</h2><ul><li><a href="/de/lido-113-fronte-mare">Fronte Mare</a></li><li><a href="/de/lido-113-loft">Sopra il Mare</a></li><li><a href="/de/orti-36-sky-suite">Sky Suite</a></li><li><a href="/de/orti-36-sea-suite">Sea Suite</a></li><li><a href="/de/attico-vista-mare">Attico Vista Mare</a></li><li><a href="/de/ferienwohnung-alghero-am-meer">Alle vergleichen</a></li></ul></div>
 <div><h2>Ihr Aufenthalt</h2><ul><li><a href="/de/buchen">Termine und Preise</a></li><li><a href="/de/info">Fragen und Antworten</a></li><li><a href="/de/ueber-mich">Gastgeber</a></li><li><a href="/de/alghero-urlaub-mit-kindern">Mit Kindern</a></li></ul></div>
 <div><h2>Reiseführer Alghero</h2><ul><li><a href="/de/guide/straende">Strände</a></li><li><a href="/de/guide/restaurants">Restaurants</a></li><li><a href="/de/guide/bars-aperitivo">Aperitivo</a></li><li><a href="/de/guide/eis">Eis</a></li><li><a href="/de/guide/erlebnisse">Unternehmungen</a></li><li><a href="/de/guide/geheimtipps">Ruhige Ecken</a></li><li><a href="/de/guide/ausfluege">Ausflüge</a></li></ul></div>
 <div><h2>Kontakt</h2><ul><li><a href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></div>
 </div>
 <ul class="piede-lingue" aria-label="Sprache"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
-<div class="piede-legale"><p>Nationale Registrierungsnummern (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardinien, Italien. USt-IdNr. 02821390909.</p><p><a href="/de/datenschutz">Datenschutz und Cookies</a> <button type="button" data-consenso>Meine Antwort zur Statistik ändern</button></p></div></div></footer>
-<aside class="barra" data-barra aria-label="Ihre Buchung" hidden><p data-barra-testo></p><a class="btn" href="/de/buchen" data-barra-via>Datum wählen</a></aside>
-<aside class="wa-dove" aria-label="WhatsApp"><a class="wa" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto data-wa-veloce data-ciao="Hallo Federico! Ich schreibe Ihnen über Ihre Website. " data-ciao-casa="Hallo Federico! Ich bin auf Ihrer Website und sehe mir gerade {casa} an. " aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a></aside>
+<div class="piede-legale"><p>Nationale Registrierungsnummern (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardinien, Italien. USt-IdNr. 02821390909.</p><p><a href="/de/datenschutz">Datenschutz und Cookies</a> <button type="button" data-consenso>Meine Antwort zur Statistik ändern</button></p></div></footer>
+<aside class="barra" data-barra aria-label="Ihre Buchung" hidden><p data-barra-testo></p><a class="wa tondo" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20bin%20auf%20Ihrer%20Website%20und%20sehe%20mir%20gerade%20Fronte%20Mare%20an.%20" target="_blank" rel="noopener" data-saluto data-wa-veloce data-ciao="Hallo Federico! Ich schreibe Ihnen über Ihre Website. " data-ciao-casa="Hallo Federico! Ich bin auf Ihrer Website und sehe mir gerade {casa} an. " aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a><a class="btn" href="/de/buchen" data-barra-via>Datum wählen</a></aside>
 <section class="consenso" data-domanda aria-label="Statistik" hidden><p>Darf ich die Besuche mit Cookies von Google Analytics zählen? So sehe ich, welche Seiten nützlich sind. Ohne diese Cookies funktioniert die Website genauso gut. <a href="/de/datenschutz#statistiche">Datenschutz und Cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Nein, danke</button><button type="button" class="btn btn-2" data-risposta="accepted">Ja, gern</button></div></section>
 <dialog class="foglio" data-foglio aria-labelledby="de-foglio-t"><div class="foglio-testa"><h2 id="de-foglio-t">Ihre Reisedaten</h2><p data-guida aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Schließen</button></div>
 <div class="cal" data-cal></div>
 <p class="pr-avviso" data-avviso aria-live="polite"></p>
 <div class="foglio-piede"><button type="button" class="testuale" data-azzera>Auswahl löschen</button><a class="btn" href="/de/buchen" data-vedi>Freie Wohnungen zeigen</a></div></dialog>
 <dialog class="lente" data-lente aria-label="Fotos"><div class="lente-nastro" data-nastro tabindex="0"></div><p class="lente-testo" data-lente-testo aria-live="polite"></p><button type="button" class="chiudi-x" data-chiudi>Schließen</button><button type="button" class="lente-prec" data-lente-passo="-1" aria-label="Voriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="lente-succ" data-lente-passo="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
-<script src="/script/sito-de.js?v=1e86a7517b" defer></script>
+<script src="/script/sito-de.js?v=0829cdf65c" defer></script>
 </body>
 </html>

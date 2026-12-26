@@ -1032,7 +1032,7 @@ if (art) {
   const pagine = $$('[data-pagina]');
   const rotta = () => {
     const h = decodeURIComponent(location.hash.slice(1));
-    const punto = h && document.getElementById(h);
+    const punto = h && (document.getElementById(h) || document.getElementById(h.split('-').slice(0, 2).join('-')));
     if (punto && punto.matches('main')) { punto.focus(); return; }
     const pag = (punto && punto.closest('[data-pagina]')) || pagine[0];
     const l = linguaDi(pag);
