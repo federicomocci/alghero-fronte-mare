@@ -15,6 +15,7 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 - La data che i motori leggono per ogni pagina è quella in cui è cambiata davvero. Prima era uguale per tutte
 - Il volo da Roma: non c'è più scritto «tutto l'anno», perché la compagnia ha chiesto di lasciare la rotta da metà gennaio 2027
 - In francese, nella home, alcune parole con il trattino andavano a capo da sole: corretto
+- Nella mappa della costa, su alcuni telefoni, restava una riga scura sottilissima lungo il bordo: tolta
 
 ### Fronte Mare e Sopra il Mare, una accanto all'altra
 - Nella home le due case di Via Lido stanno affiancate, con lo stesso orizzonte, lo stesso isolotto e lo stesso Capo Caccia: si vede che hanno la stessa vista. Sotto il titolo c'è scritto che sono nello stesso palazzo, al secondo e al terzo piano

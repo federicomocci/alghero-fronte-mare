@@ -53,7 +53,10 @@ const ETICHETTE = {
 };
 const CORTI = { 'The old town and the ramparts': ['Old town', 'Centro storico'], 'Nuraghe Palmavera': 'Palmavera' };
 
-/** X è la lingua della pagina: { t, _, vai }. I nomi portano al posto, nella sua pagina della guida. */
+/**
+ * X è la lingua della pagina: { t, _, vai }. I nomi portano al posto, nella sua pagina della guida.
+ * Il mare è un rettangolo sotto la terra, ma dove la terra arriva al bordo si ferma prima: sennò su certi schermi, lungo il bordo, resta una riga scura sottilissima.
+ */
 export function mappa({ t, _, vai }, qui = 'Via Lido 113') {
   const w = M.x1 - M.x0, h = M.y1 - M.y0;
   const s = 100 / w;
@@ -61,7 +64,7 @@ export function mappa({ t, _, vai }, qui = 'Via Lido 113') {
   const voci = luoghi.filter((x) => x.x !== undefined && ETICHETTE[inglese(x)]);
   const punto = (v, testo, [lato, dx, dy, resto], c = '') => { const [a, b] = sullaMappa(v.x, v.y); return `<li class="${[lato, resto, c].filter(Boolean).join(' ')}" style="left:${n2(a)}%;top:${n2(b)}%;--x:${dx}px;--y:${dy}px">${testo}</li>`; };
   const air = riferimenti[0];
-  return `<figure class="mappa"><svg viewBox="0 0 100 ${n2(h * s)}" aria-hidden="true"><path fill="var(--notte)" d="M0 0H100V${n2(h * s)}H0Z"/><path fill="var(--sabbia)" fill-rule="evenodd" transform="scale(${n2(s)}) translate(${-M.x0} ${-M.y0})" d="${costa}"/></svg>
+  return `<figure class="mappa"><svg viewBox="0 0 100 ${n2(h * s)}" aria-hidden="true"><path fill="var(--notte)" d="M0 0H24V1.6H98.4V${n2(h * s - 1.6)}H87V${n2(h * s)}H0Z"/><path fill="var(--sabbia)" fill-rule="evenodd" transform="scale(${n2(s)}) translate(${-M.x0} ${-M.y0})" d="${costa}"/></svg>
 <ul>${voci.map((v) => { const n = inglese(v); return punto(v, `<a href="${vai(v.c, ancora(n))}">${t(CORTI[n] || v.nome)}</a>`, ETICHETTE[n]); }).join('')}${punto(air, `<span>${t(air.nome)}</span>`, ['d', 12, 0, 't'], 'vuoto')}<li class="qui d t" style="left:${n2(sullaMappa(0, 0)[0])}%;top:${n2(sullaMappa(0, 0)[1])}%"><span>${qui}</span></li></ul>
 <figcaption>${_('The coast around Alghero. La Pelosa is 55 km (34 mi) farther north.', 'La costa di Alghero. La Pelosa è 55 km più a nord.')}</figcaption></figure>`;
 }
@@ -74,14 +77,17 @@ const nelRiquadro = (x, y) => `left:${n2(((x - C.x0) / (C.x1 - C.x0)) * 100)}%;t
 /** Dove sta una casa, in km da Via Lido 113: un grado di latitudine è lungo 111 km, uno di longitudine si accorcia salendo */
 const inKm = (c) => (c.lido ? [0, 0] : [(c.lon - sito.lon) * 111.32 * Math.cos((sito.lat * Math.PI) / 180), (sito.lat - c.lat) * 111.04]);
 
-/** Le case di tutte e tre le vie, oppure solo quella della pagina (qui). I nomi delle zone portano alla pagina «Dove dormire» */
+/**
+ * Le case di tutte e tre le vie, oppure solo quella della pagina (qui). I nomi delle zone portano alla pagina «Dove dormire».
+ * Anche qui il mare si ferma prima del bordo, dove c'è la terra.
+ */
 export function mappaCitta({ t, _, vai }, qui = null) {
   const vie = qui ? [[qui]] : [...new Set(case_.map((c) => c.via))].map((v) => case_.filter((c) => c.via === v));
   const punto = (cs) => `<li class="${qui ? 'qui' : 'casa'}" style="${nelRiquadro(...inKm(cs[0]))}"><div>${cs.map((c) => (qui ? `<span>${c.nome}</span>` : `<a href="${vai(c.id)}">${c.nome}</a>`)).join('')}</div></li>`;
   const zona = (z) => `<li class="zona${z.sotto ? ' sotto' : z.freccia ? ' freccia' : ''}" style="${nelRiquadro(z.x, z.y)}"><div><a href="${vai('zone', z.id)}">${z.freccia ? icone.prec : ''}${t(z.corto)}</a>${z.freccia ? `<small>${t(z.freccia)}</small>` : ''}</div></li>`;
   const tratto = (d, colore, largo) => `<path d="${d}" fill="none" stroke="${colore}" stroke-width="${largo}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const osm = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
-  return `<figure class="mappa citta"><svg viewBox="${C.x0} ${C.y0} ${n2(C.x1 - C.x0)} ${n2(C.y1 - C.y0)}" aria-hidden="true"><path fill="var(--notte)" d="M${C.x0} ${C.y0}H${C.x1}V${C.y1}H${C.x0}Z"/><path fill="#4f7f96" d="${citta.riva}"/><path fill="var(--sabbia)" fill-rule="evenodd" d="${citta.terra}"/><path fill="var(--notte)" fill-rule="evenodd" d="${citta.acque}"/><path fill="#fff" d="${citta.spiagge}"/>${tratto(citta.medie, '#e8dfcf', 0.03)}${tratto(citta.vicoli, '#e8dfcf', 0.022)}${tratto(citta.grandi, '#dfd4c0', 0.045)}${tratto(citta.moli, 'var(--sabbia)', 0.03)}</svg>
+  return `<figure class="mappa citta"><svg viewBox="${C.x0} ${C.y0} ${n2(C.x1 - C.x0)} ${n2(C.y1 - C.y0)}" aria-hidden="true"><path fill="var(--notte)" d="M${C.x0} ${C.y0 + 0.1}H${C.x1}V${C.y1 - 0.08}H.76V${C.y1}H${C.x0}Z"/><path fill="#4f7f96" d="${citta.riva}"/><path fill="var(--sabbia)" fill-rule="evenodd" d="${citta.terra}"/><path fill="var(--notte)" fill-rule="evenodd" d="${citta.acque}"/><path fill="#fff" d="${citta.spiagge}"/>${tratto(citta.medie, '#e8dfcf', 0.03)}${tratto(citta.vicoli, '#e8dfcf', 0.022)}${tratto(citta.grandi, '#dfd4c0', 0.045)}${tratto(citta.moli, 'var(--sabbia)', 0.03)}</svg>
 <ul>${vie.map(punto).join('')}${zone.elenco.map(zona).join('')}<li class="scala" style="${nelRiquadro(-3.2, 3.06)}"><span>${_('1 km (0.6 mi)', '1 km')}</span></li></ul>
 <figcaption>${qui ? _('The dot is {casa}. Map data {osm}.', 'Il punto è {casa}. Dati della mappa {osm}.', { casa: qui.nome, osm }) : _('The dots are our homes. Map data {osm}.', 'I punti sono le nostre case. Dati della mappa {osm}.', { osm })}</figcaption></figure>`;
 }
