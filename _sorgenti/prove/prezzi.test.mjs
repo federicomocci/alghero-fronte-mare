@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { CASE, SCONTO, chiedi, leggi } from '../../api/_prezzi.mjs';
 import prezzi from '../../api/prezzi.mjs';
+import chiedeLApp, { leggiDomanda, soggiorno } from '../../api/soggiorno.mjs';
 import stato from '../../api/stato.mjs';
 import cambio from '../../api/cambio.mjs';
 import { case_, regolePrezzo } from '../dati.mjs';
@@ -167,6 +168,72 @@ test('/api/cambio: legge il file della BCE, e se manca non inventa', async () =>
   const xml = `<gesmes:Envelope><Cube><Cube time='2026-12-23'><Cube currency='USD' rate='1.0678'/><Cube currency='DKK' rate='7.4756'/><Cube currency='GBP' rate='0.8367'/><Cube currency='SEK' rate='11.3685'/><Cube currency='CHF' rate='0.9249'/><Cube currency='NOK' rate='11.8365'/></Cube></Cube></gesmes:Envelope>`;
   await conServer(cambio, di(200, xml), async (vai) => assert.deepEqual(await (await vai('/api/cambio')).json(), { data: '2026-12-23', tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 11.8365 } }));
   await conServer(cambio, di(200, '<html>'), async (vai) => assert.equal((await vai('/api/cambio')).status, 503));
+});
+
+/* --------------------------------------------------------------- quello che l'app chiede per un messaggio di WhatsApp */
+
+const CHIAVE_STRIPE = ['rk', 'live', 'Finta'.repeat(5)].join('_'); // a pezzi: intera sembrerebbe vera
+/** Tutte libere a 220 €, che sul sito sono 198: quattro notti fanno 792 €, sette 1.386 meno il 10% */
+const tutteLibere = (cambia = {}) => ({ ...risposta('Alghero Fronte Mare'), notti: giorni('2026-12-24', 365).map((data) => ({ data, stato: 'libera', prezzo: 220, ...cambia[data] })) });
+const caparraDi = (casa, via) => ({ percento: 30, pagina: `https://www.algherofrontemare.it${via}#${casa}-` });
+
+test('/api/soggiorno: lo stesso prezzo che vede chi sceglie quelle date, e la caparra nella sua lingua', async () => {
+  const chiedi_ = (domanda, dati = tutteLibere(), altro = {}) =>
+    soggiorno({ appartamento: 'Alghero Fronte Mare', lingua: 'it', ...domanda }, { env: { ...env, CHIAVE_STRIPE }, memoria: memoria(), chiama: di(200, dati), ...altro });
+  const quattro = { arrivo: '2027-04-05', partenza: '2027-04-09' };
+  const caparra = caparraDi('fronte', '/caparra');
+
+  assert.deepEqual(await chiedi_(quattro), { casa: 'fronte', notti: 'libere', totale: 792, caparra });
+  assert.equal((await chiedi_({ arrivo: '2027-04-05', partenza: '2027-04-12' })).totale, 1247); // con lo sconto da sette notti
+  assert.deepEqual((await chiedi_({ ...quattro, lingua: 'de' })).caparra, caparraDi('fronte', '/de/anzahlung'));
+  // meno di tre notti dal calendario non si prenotano, ma si possono chiedere: il conto è lo stesso
+  assert.equal((await chiedi_({ arrivo: '2027-04-05', partenza: '2027-04-07' })).totale, 396);
+
+  assert.deepEqual(await chiedi_(quattro, tutteLibere({ '2027-04-08': { stato: 'occupata', prezzo: null } })), { casa: 'fronte', notti: 'occupate', totale: null, caparra });
+  assert.equal((await chiedi_(quattro, tutteLibere({ '2027-04-09': { stato: 'occupata', prezzo: null } }))).notti, 'libere', 'la notte della partenza non conta');
+  assert.deepEqual(await chiedi_(quattro, tutteLibere({ '2027-04-07': { prezzo: null } })), { casa: 'fronte', notti: 'libere', totale: null, caparra });
+
+  // fuori dal calendario, prima o dopo, non è «occupata»: non si sa
+  for (const [arrivo, partenza] of [['2026-12-23', '2026-12-27'], ['2027-12-22', '2027-12-25'], ['2028-04-05', '2028-04-09']]) {
+    assert.deepEqual(await chiedi_({ arrivo, partenza }), { casa: 'fronte', notti: null, totale: null, caparra }, arrivo);
+  }
+  assert.equal((await chiedi_({ arrivo: '2027-12-21', partenza: '2027-12-24' })).notti, 'libere', 'fino all\'ultima notte del calendario');
+});
+
+test('/api/soggiorno: se i prezzi non si leggono lo dice, e senza date risponde con la caparra e non disturba l\'app', async () => {
+  const domanda = { appartamento: 'orti 36  sky suite', lingua: 'en' };
+  const caparra = caparraDi('sky', '/en/deposit');
+  const conDate = { ...domanda, arrivo: '2027-04-05', partenza: '2027-04-09' };
+  const conChiave = { ...env, CHIAVE_STRIPE };
+  for (const chiama of [di(503, {}), di(404, {}), async () => { throw new TypeError('fetch failed'); }]) {
+    assert.equal(await soggiorno(conDate, { env: conChiave, memoria: memoria(), chiama }), 'non_letto'); // non è «per quelle notti non c'è un prezzo»
+  }
+  let chiamate = 0;
+  assert.deepEqual(await soggiorno(domanda, { env: conChiave, memoria: memoria(), chiama: async () => { chiamate++; return Response.json({}); } }), { casa: 'sky', notti: null, totale: null, caparra });
+  assert.equal(chiamate, 0);
+  assert.equal((await soggiorno(domanda, { env })).caparra, null, 'senza la chiave di Stripe il sito la caparra non la chiede');
+  assert.equal(await soggiorno({ ...domanda, appartamento: 'Casa al Castello' }, { env: conChiave }), null);
+});
+
+test('/api/soggiorno: che cosa si può chiedere, e i codici', async () => {
+  const via = (x) => `/api/soggiorno?${new URLSearchParams({ appartamento: 'Alghero Fronte Mare', lingua: 'it', ...x })}`;
+  assert.deepEqual(leggiDomanda(via({})), { appartamento: 'Alghero Fronte Mare', lingua: 'it' });
+  for (const x of [
+    { lingua: 'pt' }, { lingua: 'constructor' }, { appartamento: '' }, { arrivo: '2027-04-05' }, { partenza: '2027-04-05' },
+    { arrivo: '2027-04-09', partenza: '2027-04-05' }, { arrivo: '2027-04-05', partenza: '2027-04-05' }, { arrivo: '2027-02-30', partenza: '2027-03-04' },
+    { arrivo: '2027-13-01', partenza: '2027-13-04' }, { arrivo: '05/04/2027', partenza: '09/04/2027' }, { arrivo: '2027-01-01', partenza: '2029-01-01' },
+  ]) assert.equal(leggiDomanda(via(x)), null, JSON.stringify(x));
+
+  const registri = await conServer(chiedeLApp, di(200, tutteLibere()), async (vai) => {
+    const r = await vai(via({ arrivo: '2027-04-05', partenza: '2027-04-09' }));
+    assert.deepEqual([r.status, r.headers.get('cache-control'), r.headers.get('x-robots-tag')], [200, 'no-store', 'noindex']);
+    // le notti possono essere quelle lette nelle prove qui sopra, ancora fresche: qui conta la forma
+    assert.deepEqual(Object.keys(await r.json()), ['casa', 'notti', 'totale', 'caparra']);
+    assert.equal((await vai(via({}), { method: 'POST' })).status, 405);
+    assert.equal((await vai('/api/soggiorno')).status, 400);
+    assert.equal((await vai(via({ appartamento: 'Casa al Castello' }))).status, 404);
+  });
+  assert.ok(!registri.join('\n').includes('app.invalid'));
 });
 
 /* --------------------------------------------------------------- le due metà del sito vanno d'accordo */

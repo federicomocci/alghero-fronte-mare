@@ -356,7 +356,7 @@ ${se('da_pagare', `<button type="button" class="btn" data-paga><span>${_('Pay {i
 <p class="piccolo" data-v="regola"></p>
 <p class="piccolo">${_('Would you rather pay by bank transfer?', 'Preferisci il bonifico?')} ${viaWa(_('Ask Federico for the details', 'Chiedi i dati a Federico'), '', 'bonifico')}</p>`)}
 <p class="piccolo" data-quando="${conImporti}" hidden>${_('Alghero’s tourist tax isn’t in the balance: in {anno}, €2 per person per night for the first seven nights. Children under 12 don’t pay.', 'Nel saldo non c’è l’imposta di soggiorno di Alghero: nel {anno}, 2 € a persona a notte per le prime sette notti. Sotto i 12 anni non si paga.')}</p>
-${se('pagata', `<p class="piccolo" data-quando="con_carta">${_('Stripe sends the receipt for the payment to your email.', 'La ricevuta del pagamento te la manda Stripe per email.')}</p>
+${se('pagata', `<p class="piccolo" data-quando="ricevuta">${_('Stripe sends the receipt for the payment to your email.', 'La ricevuta del pagamento te la manda Stripe per email.')}</p>
 <h2>${_('While you wait', 'Intanto')}</h2><ul class="temi-riga"><li><a href="${vai('guida')}">${_('Alghero guide', 'Guida di Alghero')}</a></li><li><a href="${vai('info', 'voli')}">${_('Nonstop flights', 'Voli diretti')}</a></li><li><a href="${vai('info')}">${_('Questions and answers', 'Domande e risposte')}</a></li></ul>`)}
 ${se('spento', `<p class="azioni">${viaWa(`${icone.whatsapp}${_('Ask for the bank details', 'Chiedi i dati per il bonifico')}`, 'btn', 'bonifico')}</p>`)}
 ${se('errore verifica', `<p class="azioni"><button type="button" class="btn" data-riprova>${_('Try again', 'Riprova')}</button>${viaWa(`${icone.whatsapp}${_('Write on WhatsApp', 'Scrivi su WhatsApp')}`, 'btn btn-2', 'caparra')}</p>`)}

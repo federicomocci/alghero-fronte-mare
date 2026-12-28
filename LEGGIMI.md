@@ -92,6 +92,7 @@ Finché Federico non risponde, le notti chieste sul sito risultano occupate, su 
 - **Quanti posti letto** ha ogni casa è scritto due volte, in `CASE` in `api/_prezzi.mjs` e in `_sorgenti/dati.mjs`: una prova controlla che siano uguali. Anche nell'app il massimo di ospiti deve essere almeno quello, altrimenti le richieste più numerose non passano.
 - **Nei registri di Vercel** le righe `[richiesta]` dicono perché una non è partita, senza nomi, email o link.
 - **Le funzioni girano a Stoccolma** (`regions` in `vercel.json`), dove stanno l'app e i suoi dati. È scritto anche nella pagina sulla privacy.
+- **Chi scrive su WhatsApp** non passa da qui: il messaggio arriva solo nella chat. Federico può incollarlo nell'app, che prepara la richiesta e la risposta con il link della caparra. Per sapere quanto costano quelle notti sul sito, e dove si paga, l'app chiede ad `api/soggiorno.mjs`: gli dice casa, date e lingua, dell'ospite niente. Se si cambiano le frasi dei messaggi in `_sorgenti/parole/`, conviene provare che l'app li legga ancora.
 - **Se si cambia l'app**, la pagina che riceve le richieste deve restarci. Se sparisce, `/api/stato` lo dice ed entro qualche ora arriva l'avviso di GitHub.
 
 ## La caparra
@@ -116,6 +117,7 @@ Quando Federico conferma una richiesta, nel messaggio per l'ospite c'è il link 
 - **Se la prenotazione passa a un'altra casa**, il link già mandato vale ancora e la pagina parla della casa nuova.
 - **Se chi paga chiude il telefono prima di tornare sul sito**, l'app lo sa lo stesso: ci pensa `/api/stato`, che GitHub apre ogni tre ore durante il giorno e che dice all'app quelle degli ultimi tre giorni che ancora non sa.
 - **Il codice della prenotazione sta dopo il `#`** del link, che il browser tiene per sé: non arriva ai server né alle statistiche. Chi ha il link vede casa, date e importi, mai il nome; l'email compare già scritta solo sulla pagina di Stripe.
+- **La ricevuta la manda Stripe**, e la pagina la promette solo quando è certa, cioè se il sito gli ha passato l'email. Chi ha scritto su WhatsApp può non averla data: gliela chiede Stripe, e la ricevuta parte se nel conto è accesa quella dei [pagamenti riusciti](https://dashboard.stripe.com/account/emails).
 - **La pagina non si trova su Google** e non è nella mappa del sito: si apre solo dal messaggio.
 - **I rimborsi si fanno da Stripe**, a mano. Annullare la prenotazione nell'app non restituisce i soldi. E un rimborso il sito non lo vede: se la prenotazione resta confermata, l'ospite continua a leggere che la caparra è arrivata e da lì non può pagarla di nuovo. In quel caso si usa il bonifico.
 - **Le parole contano**: «caparra», «arrhes», «señal», non «acconto» o «acompte». Anche su Stripe.

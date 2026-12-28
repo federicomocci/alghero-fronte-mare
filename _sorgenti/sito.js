@@ -892,7 +892,7 @@ function caparra() {
     const nome = r.nome || (casaDi[casa] ? casaDi[casa].nome : '');
     if ('casa' in r) mettiFoto(r.casa);
     scrivi('casa', nome);
-    const stati = [r.esito, r.carta ? 'con_carta' : ''];
+    const stati = [r.esito, r.ricevuta ? 'ricevuta' : ''];
     $$('[data-quando]', cap).forEach((x) => { x.hidden = !x.dataset.quando.split(' ').some((s) => stati.includes(s)); });
     // il messaggio per WhatsApp dice già di quale soggiorno si parla
     $$('[data-scrivi]', cap).forEach((x) => {

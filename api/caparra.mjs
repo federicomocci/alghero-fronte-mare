@@ -9,7 +9,8 @@
  * se il link è nato per un'altra:
  *  - 'da_pagare'  Federico ha confermato: si può pagare;
  *  - 'paga'       si va su Stripe, a `indirizzo`;
- *  - 'pagata'     è arrivata. `carta` se da qui, altrimenti l'ha segnata Federico dopo un bonifico;
+ *  - 'pagata'     è arrivata. `carta` se da qui, altrimenti l'ha segnata Federico dopo un bonifico. `ricevuta` se Stripe la manda di
+ *                 sicuro, perché aveva già l'email: chi ha scritto su WhatsApp può non averla data, e gliela chiede la pagina di Stripe;
  *  - 'verifica'   chi torna da Stripe ha pagato, ma adesso non si riesce a vederlo: non gli si chiede di pagare di nuovo;
  *  - 'persa'      ha pagato, ma l'app non trova la prenotazione. Che sia annullata non è detto: può essere cambiato il link della casa;
  *  - 'attesa'     Federico non ha ancora confermato, o il prezzo è da concordare;
@@ -85,7 +86,7 @@ export async function guarda({ casa, id, lingua, paga, s }, { env = process.env,
   if (esito !== 'da_pagare') {
     // una pagina di Stripe rimasta aperta farebbe pagare lo stesso
     if (trovate?.ok && esito !== 'errore') await chiudi(trovate.dati, { chiave, chiama });
-    return { esito, ...(esito === 'pagata' && incassata && { carta: true }), ...fatti };
+    return { esito, ...(esito === 'pagata' && incassata && { carta: true, ...(incassata.customer_email && { ricevuta: true }) }), ...fatti };
   }
   const adessoE = { ...p, nome: fatti.nome };
   if (!paga) {

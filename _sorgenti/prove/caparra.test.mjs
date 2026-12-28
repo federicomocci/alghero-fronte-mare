@@ -252,7 +252,7 @@ test('chi ha pagato lo legge subito, e l’app lo sa una volta sola', async () =
   const [x] = m.sessioni;
   m.paga(x);
   const primo = await m.va(p, { s: x.id });
-  assert.deepEqual(primo, { esito: 'pagata', carta: true, casa: 'sky', nome: 'Sky Suite', arrivo: p.arrivo, partenza: p.partenza, totale: 990, caparra: 297, pagata: oggiARoma() });
+  assert.deepEqual(primo, { esito: 'pagata', carta: true, ricevuta: true, casa: 'sky', nome: 'Sky Suite', arrivo: p.arrivo, partenza: p.partenza, totale: 990, caparra: 297, pagata: oggiARoma() });
   assert.deepEqual(m.avvisi, [{ casa: 'sky', importo: 297, il: oggiARoma() }]);
   for (const altro of [{}, { s: x.id }, { paga: true }]) assert.equal((await m.va(p, altro)).esito, 'pagata');
   assert.deepEqual([m.avvisi.length, m.sessioni.length], [1, 1]);
@@ -260,6 +260,19 @@ test('chi ha pagato lo legge subito, e l’app lo sa una volta sola', async () =
   // il codice di pagamento di un'altra prenotazione non conta
   const altra = m.prenota({ casa: 'sea', totale: 600 });
   assert.equal((await m.va(altra, { s: x.id })).esito, 'da_pagare');
+  assert.equal(m.avvisi.length, 1);
+});
+
+test('chi ha scritto su WhatsApp non ha lasciato l’email: paga lo stesso, e la ricevuta non gli si promette', async () => {
+  const m = mondo();
+  const p = m.prenota({ email: null });
+  const { esito, indirizzo } = await m.va(p, { paga: true });
+  const { campi } = m.sessioni[0];
+  assert.deepEqual([esito, 'customer_email' in campi, 'payment_intent_data[receipt_email]' in campi], ['paga', false, false]);
+  assert.equal((await m.va(p, { paga: true })).indirizzo, indirizzo, 'la seconda volta è la stessa pagina');
+  m.paga(m.sessioni[0]);
+  const r = await m.va(p, { s: m.sessioni[0].id });
+  assert.deepEqual([r.esito, r.carta, 'ricevuta' in r], ['pagata', true, false]);
   assert.equal(m.avvisi.length, 1);
 });
 
@@ -276,7 +289,7 @@ test('se dopo il pagamento l’app è ferma, chi ha pagato lo legge lo stesso e 
   m.sessioni.push({ ...m.sessioni[0], id: 'cs_live_altro', client_reference_id: 'maglietta-12' }, { ...m.sessioni[0], id: 'cs_live_niente', client_reference_id: null });
   guasti.app = () => json({}, 503);
   const [r, righe] = await registri(() => m.va(p, { s: m.sessioni[0].id }));
-  assert.deepEqual(r, { esito: 'pagata', carta: true, nome: 'Fronte Mare', arrivo: p.arrivo, partenza: p.partenza, totale: 2746, caparra: 824, pagata: oggiARoma() });
+  assert.deepEqual(r, { esito: 'pagata', carta: true, ricevuta: true, nome: 'Fronte Mare', arrivo: p.arrivo, partenza: p.partenza, totale: 2746, caparra: 824, pagata: oggiARoma() });
   assert.match(righe.join('\n'), /pagata su Stripe, ma l'app non l'ha ancora segnata/);
   assert.equal((await controlla()).esito, 'indietro');
   assert.equal(m.avvisi.length, 0);
