@@ -133,7 +133,7 @@ const datiPer = (ls) => ({
   icone: { prec: icone.prec, succ: icone.succ, whatsapp: icone.whatsapp },
   ...(art
     // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026; PLN del 4 dicembre 2026, da un sito che la riporta
-    ? { guida: guida.map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365, PLN: 4.449 } } }
+    ? { guida: guida.map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0662, GBP: 0.83415, CHF: 0.9242, DKK: 7.4758, SEK: 11.238, NOK: 10.6435, PLN: 4.435 } } }
     : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', apiCaparra: '/api/caparra', ga: sito.ga }),
 });
 
