@@ -4,6 +4,15 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ---
 
+## 30 Dicembre 2026
+
+### Il polacco, la lingua in alto e WhatsApp verde
+- Tutto il sito anche in polacco (`/pl/`): pagine, calendario, modulo, messaggi per WhatsApp, pagina della caparra e testi su Stripe. Ci sono i voli diretti dalla Polonia e, nel calendario, il totale anche in zloty
+- Chi manda la richiesta dal sito in polacco riceve la conferma in inglese, perché l'app non conosce il polacco. Federico lo legge in una nota
+- La lingua si cambia in alto anche dal telefono, accanto a «Menu»
+- WhatsApp è nel suo verde e si vede sempre, anche dal telefono e anche prima di rispondere alla domanda sui cookie
+- Nella home la frase grande va a capo dopo ogni punto
+
 ## 26 Dicembre 2026
 
 ### Quello che dicono gli annunci Airbnb, anche sul sito

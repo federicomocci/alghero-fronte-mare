@@ -16,7 +16,7 @@ import { CASE, GIORNO, deposito, linkDi } from './_prezzi.mjs';
 export const SITO = 'https://www.algherofrontemare.it';
 /** Gli stessi numeri, nomi e indirizzi di _sorgenti, che qui non arriva: una prova controlla che siano uguali */
 export const REGOLA = { percento: 30, disdetta: 30 };
-export const PAGINA = { en: '/en/deposit', it: '/caparra', de: '/de/anzahlung', fr: '/fr/arrhes', es: '/es/senal' };
+export const PAGINA = { en: '/en/deposit', it: '/caparra', de: '/de/anzahlung', fr: '/fr/arrhes', es: '/es/senal', pl: '/pl/zadatek' };
 export const NOMI = { fronte: 'Fronte Mare', sopra: 'Sopra il Mare', sky: 'Sky Suite', sea: 'Sea Suite', attico: 'Attico Vista Mare' };
 
 /** La versione di Stripe con cui è scritto e provato tutto questo: resta valida anche quando ne escono altre */
@@ -198,6 +198,12 @@ const PAROLE = {
     saldo: (x) => `El resto, ${x}, se paga a la llegada.`,
     fino: (g) => `Último día para cancelar con reembolso completo: ${g}. Después, la señal no se reembolsa.`,
     tardi: (n) => `Faltan menos de ${n} días para la llegada: si cancelas, la señal no se reembolsa.`,
+  },
+  pl: {
+    luogo: 'pl-PL', cosa: (c) => `Zadatek za ${c}, Alghero`, notti: (n) => `${n} ${n === 1 ? 'noc' : n % 10 > 1 && n % 10 < 5 && !(n % 100 > 11 && n % 100 < 15) ? 'noce' : 'nocy'}`,
+    saldo: (x) => `Resztę, ${x}, płaci się po przyjeździe.`,
+    fino: (g) => `Ostatni dzień na odwołanie z pełnym zwrotem: ${g}. Później zadatek nie podlega zwrotowi.`,
+    tardi: (n) => `Do przyjazdu jest mniej niż ${n} dni: w razie odwołania zadatek nie podlega zwrotowi.`,
   },
 };
 

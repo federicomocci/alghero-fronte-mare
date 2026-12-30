@@ -1,5 +1,5 @@
 /**
- * Le pagine del sito, nelle cinque lingue di lingue.mjs.
+ * Le pagine del sito, nelle lingue di lingue.mjs.
  * crea(modo, lingua, base) restituisce testata, piede e corpo di ogni pagina.
  *   modo = 'sito' (gli indirizzi veri) oppure 'artefatto' (tutto in un file solo, da guardare con un link)
  *   base = { data, fonte, casa: { mese: prezzo } }  prezzi di partenza scritti in pagina
@@ -8,7 +8,7 @@
  * Le pagine della guida stanno in pagine-guida.mjs, il testo sulla privacy in privacy.mjs.
  */
 import { sito, regolePrezzo, case_, casa, compreso, parcheggi, mesi, distanze, distanzeOrti, distanzeAttico, arrivare, voli, recensioni, domande, luoghi, quantiPosti, temi, gite, famiglie, zone, quando, guida, aperture,  } from './dati.mjs';
-import { LINGUE, NOMI, MESI, PAGINE, VIRGOLETTE, ancora, percorso, voce } from './lingue.mjs';
+import { LINGUE, NOMI, MESI, MESI_DA_SOLI, PAGINE, VIRGOLETTE, ancora, percorso, voce } from './lingue.mjs';
 import { decimale, euro, giorno, daIso, parti } from './calcoli.mjs';
 import { onda, quota, temperatura, mappa, mappaCitta, icone } from './disegni.mjs';
 import { misure, serie } from './misure.mjs';
@@ -28,7 +28,7 @@ export function crea(modo, l, base) {
 
   const vai = (k, dove = '', lingua = l) => (art ? `#${lingua}-${k}${dove ? '-' + dove : ''}` : percorso(k, lingua) + (dove ? '#' + dove : ''));
   const id = (k, x) => (art ? `${l}-${k}-${x}` : x);
-  const M = (n) => MESI[l][n - 1];
+  const M = (n) => MESI_DA_SOLI[l][n - 1];
   const duePunti = l === 'fr' ? '\u00a0:' : ':'; // in francese prima dei due punti c'è uno spazio
   /** «December 24, 2026» / «24 dicembre 2026» */
   const dataScritta = (iso) => { const n = daIso(iso); const g = giorno(n, l, MESI[l]); return `${g}${l === 'en' ? ', ' : l === 'es' ? ' de ' : ' '}${parti(n).a}`; };
@@ -63,7 +63,8 @@ export function crea(modo, l, base) {
   const GUIDA = guida.map((x) => x.id);
   const altreLingue = (k) => LINGUE.map((x) => `<li><a href="${vai(k, '', x)}" lang="${x}" hreflang="${x}" data-lingua="${x}"${x === l ? ' aria-current="true"' : ''}>${NOMI[x]}</a></li>`).join('');
 
-  /** Sta sopra la foto d'apertura, trasparente; scendendo diventa piena (lo decide lo script) */
+  /** Sta sopra la foto d'apertura, trasparente; scendendo diventa piena (lo decide lo script). La lingua si vede sempre, anche al telefono:
+      con la sigla e non con la bandiera, che è di un Paese. A menu aperto lascia il posto a «Chiudi», e le lingue sono lì sotto */
   const testata = (k) => {
     const date = casa[k] ? vai(k, 'date') : vai('prenota');
     const qui = (p) => (p === k ? ' aria-current="page"' : (p === 'case' && casa[k]) || (p === 'guida' && GUIDA.includes(k)) ? ' aria-current="true"' : '');
@@ -71,7 +72,8 @@ export function crea(modo, l, base) {
 <a class="salta" href="#${art ? l + '-' : ''}contenuto">${_('Skip to content', 'Vai al contenuto')}</a>
 <a class="firma" href="${vai('home')}" aria-label="${sito.nome}, ${_('home page', 'pagina iniziale')}">${sito.nome}</a>
 <button class="apri-menu" type="button" aria-expanded="false" aria-controls="${l}-menu" data-menu data-altro="${_('Close', 'Chiudi')}">${_('Menu', 'Menu')}</button>
-<nav class="menu" id="${l}-menu" aria-label="${_('Main', 'Principale')}"><a class="solo-menu" href="${date}" data-cta>${_('Dates and prices', 'Date e prezzi')}</a>${voci.map(([p, v]) => `<a href="${vai(p)}" data-voce="${p}"${qui(p)}>${v}</a>`).join('')}${wa('WhatsApp', 'solo-menu')}<details class="lingue" data-lingue><summary>${l.toUpperCase()}<span class="solo-voce"> ${_('Language', 'Lingua')}${duePunti} ${NOMI[l]}</span></summary><ul>${altreLingue(k)}</ul></details><ul class="lingue-menu solo-menu" aria-label="${_('Language', 'Lingua')}">${altreLingue(k)}</ul></nav>
+<nav class="menu" id="${l}-menu" aria-label="${_('Main', 'Principale')}"><a class="solo-menu" href="${date}" data-cta>${_('Dates and prices', 'Date e prezzi')}</a>${voci.map(([p, v]) => `<a href="${vai(p)}" data-voce="${p}"${qui(p)}>${v}</a>`).join('')}${wa('WhatsApp', 'solo-menu')}<ul class="lingue-menu solo-menu" aria-label="${_('Language', 'Lingua')}">${altreLingue(k)}</ul></nav>
+<details class="lingue" data-lingue><summary>${l.toUpperCase()}<span class="solo-voce"> ${_('Language', 'Lingua')}${duePunti} ${NOMI[l]}</span></summary><ul>${altreLingue(k)}</ul></details>
 ${waBreve('testa-wa')}
 <a class="btn btn-2 btn-testa" href="${date}" data-cta>${_('Dates and prices', 'Date e prezzi')}</a>
 </header>
@@ -96,8 +98,9 @@ ${colonna(_('Contact', 'Contatti'), [wa('WhatsApp'), `<a href="tel:${sito.tel}">
   /** In basso, al telefono: il prezzo o le date, WhatsApp e un pulsante. WhatsApp sta qui dentro, così non copre i testi */
   const barra = (k) => `<aside class="barra" data-barra aria-label="${_('Your booking', 'La tua prenotazione')}" hidden><p data-barra-testo></p>${waSempre(k, 'wa tondo')}<a class="btn" href="${vai('prenota')}" data-barra-via>${_('Choose dates', 'Scegli le date')}</a></aside>`;
 
-  /** La domanda sulle statistiche: due pulsanti uguali, e niente parte finché non si dice di sì */
-  const consenso = art ? '' : `<section class="consenso" data-domanda aria-label="${_('Statistics', 'Statistiche')}" hidden><p>${_('May I count visits with Google Analytics cookies? They tell me which pages are useful. The website works just the same without them.', 'Posso contare le visite con i cookie di Google Analytics? Mi dicono quali pagine servono davvero. Il sito funziona uguale anche senza.')} <a href="${vai('privacy', 'statistiche')}">${t(privacy.titolo)}</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">${_('No, thanks', 'No, grazie')}</button><button type="button" class="btn btn-2" data-risposta="accepted">${_('Yes, that’s fine', 'Sì, va bene')}</button></div></section>`;
+  /** La domanda sulle statistiche: due pulsanti uguali, e niente parte finché non si dice di sì. Al telefono prende il posto della barra in
+      basso, e allora WhatsApp sta qui sopra */
+  const consenso = art ? '' : `<section class="consenso" data-domanda aria-label="${_('Statistics', 'Statistiche')}" hidden>${waBreve('tondo')}<p>${_('May I count visits with Google Analytics cookies? They tell me which pages are useful. The website works just the same without them.', 'Posso contare le visite con i cookie di Google Analytics? Mi dicono quali pagine servono davvero. Il sito funziona uguale anche senza.')} <a href="${vai('privacy', 'statistiche')}">${t(privacy.titolo)}</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">${_('No, thanks', 'No, grazie')}</button><button type="button" class="btn btn-2" data-risposta="accepted">${_('Yes, that’s fine', 'Sì, va bene')}</button></div></section>`;
 
   /* ------------------------------------------------------------ calendario e richiesta */
 
@@ -123,6 +126,8 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 
   /* ------------------------------------------------------------ pezzi ricorrenti */
 
+  /** Ogni frase comincia a capo */
+  const aCapo = (s) => s.split(/(?<=\.) (?=\p{Lu})/u).map((x) => `<span>${x}</span>`).join(' ');
   const maiuscola = (s) => { const x = String(s); return x.charAt(0).toUpperCase() + x.slice(1); };
 
   const dati = (c) => [
@@ -148,7 +153,7 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
     return `<figure class="recensione"><blockquote><p>${sua && r.originale ? r.originale : t(r.testo)}</p></blockquote><figcaption>${r.nome}, ${t(r.da)}${sua ? '' : `<small>${r.lingua === 'de' ? _('Translated from German', 'Tradotta dal tedesco') : _('Translated from English', 'Tradotta dall’inglese')}</small>`}</figcaption></figure>`;
   };
 
-  const tabellaVoli = () => `<table class="voli"><caption class="solo-voce">${_('Nonstop flights', 'Voli diretti')}</caption><tbody>${voli.per[l].map((k) => voli.righe[k]).map((r) => `<tr><th scope="row">${t(r.da)}<small>${_('to {citta}', 'per {citta}', { citta: r.a })}</small></th><td>${r.chi}<small>${t(r.quando)}</small></td></tr>`).join('')}</tbody></table><p class="piccolo">${_('Checked on {data}. Schedules change: confirm with the airline before you book.', 'Verificati il {data}. Gli orari cambiano: controlla con la compagnia prima di prenotare.', { data: dataScritta(voli.verificato) })}</p>`;
+  const tabellaVoli = () => `<table class="voli"><caption class="solo-voce">${_('Nonstop flights', 'Voli diretti')}</caption><tbody>${voli.per[l].map((k) => voli.righe[k]).map((r) => `<tr><th scope="row">${t(r.da)}<small>${_('to {citta}', 'per {citta}', { citta: r.a })}</small></th><td>${r.chi}<small>${t(r.quando)}</small></td></tr>`).join('')}</tbody></table><p class="piccolo">${_('Checked on {data}. Schedules change: confirm with the airline before you book.', 'Verificati il {data}. Gli orari cambiano: controlla con la compagnia prima di prenotare.', { data: dataScritta(voli.verificatoPer[l] ?? voli.verificato) })}</p>`;
 
   /** Di tutto il profilo, o di una casa sola */
   const votoSuAirbnb = (x) => _('{voto} out of 5, across {n} reviews on Airbnb', '{voto} su 5, in {n} recensioni su Airbnb', { voto: decimale(x.voto, l), n: x.recensioni });
@@ -216,7 +221,7 @@ ${c ? '' : `<div class="pr-lista" id="${id('prenota', 'case')}" data-lista></div
 <section class="eroe eroe-mare" aria-label="${sito.nome}"><picture><source media="(orientation:portrait)" srcset="${srcset('eroe-tel')}" sizes="100vw" width="540" height="877"><img src="${FOTO}/eroe-pc-${misure('eroe-pc')[0]}.webp" srcset="${srcset('eroe-pc')}" sizes="100vw" width="1338" height="889" fetchpriority="high" alt="${esc(_('The terrace of Alghero Fronte Mare, with wine and fruit on the table. Beyond the railing, the turquoise sea and Capo Caccia on the horizon', 'La terrazza di Alghero Fronte Mare, con il vino in fresco e la frutta sul tavolo. Oltre la ringhiera, il mare turchese e Capo Caccia all’orizzonte'))}"></picture>
 <div class="eroe-testo"><h1>${_('Wake up to the sea.', 'Svegliati davanti al mare.', null, 'The big title over the photo of the sea, in place of everything else: short, warm, natural')} <span class="eroe-sotto">${_('Five homes by the sea in Alghero, Sardinia', 'Cinque case sul mare di Alghero')}</span></h1>
 <p class="azioni"><button type="button" class="btn" data-apri>${_('When are you coming?', 'Quando vieni?', null, 'Main button of the home page: opens the calendar')}</button>${waBreve('tondo')}</p></div></section>
-<section class="testo frase"><p class="frase-grande">${_('Ten meters from the sand. Coffee on the terrace. And for everything else there’s {federico}, who lives here in Alghero.', 'A dieci metri dalla sabbia. Il caffè in terrazza. E per tutto il resto c’è {federico}, che vive qui ad Alghero.', { federico: `<a href="${vai('chi')}">Federico</a>` }, 'The big sentence under the opening photo. No gendered words for Federico. It must be clear that Federico lives in the town, not in the homes')}</p>
+<section class="testo frase"><p class="frase-grande">${aCapo(_('Ten meters from the sand. Coffee on the terrace. And for everything else there’s {federico}, who lives here in Alghero.', 'A dieci metri dalla sabbia. Il caffè in terrazza. E per tutto il resto c’è {federico}, che vive qui ad Alghero.', { federico: `<a href="${vai('chi')}">Federico</a>` }, 'The big sentence under the opening photo. No gendered words for Federico. It must be clear that Federico lives in the town, not in the homes'))}</p>
 <p class="guida">${_('The ten meters (33 feet) are for {fronte} and {sopra}, at Via Lido 113. {sky}, {sea} and {attico} look over the rooftops to the same water. All five have a terrace and a full kitchen.', 'I dieci metri valgono per {fronte} e {sopra}, in Via Lido 113. {sky}, {sea} e {attico} guardano lo stesso mare sopra i tetti della città. Tutte e cinque hanno una terrazza e una cucina completa.', nomi)}</p></section>
 <section class="case-grandi" aria-labelledby="${id('home', 'case')}"><div class="testo"><h2 id="${id('home', 'case')}">${_('Five terraces, one horizon', 'Cinque terrazze, un orizzonte')}</h2><p class="guida">${_('The first two are in the same building, at Via Lido 113, and share the same view: Fronte Mare is two floors up, Sopra il Mare three.', 'Le prime due sono nello stesso palazzo, in Via Lido 113, e hanno la stessa vista: Fronte Mare al secondo piano, Sopra il Mare al terzo.')}</p><p><a href="${vai('case')}">${_('Compare the homes', 'Confronta le case')}</a></p></div>
 ${grandi(case_, { intere: ['attico'], gemelle: { fronte: 'insieme-fronte', sopra: 'insieme-sopra' } })}</section>

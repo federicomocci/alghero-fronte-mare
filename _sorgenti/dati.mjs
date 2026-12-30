@@ -525,11 +525,14 @@ export const arrivare = {
   de: ['Fünfzehn Minuten vom Flughafen', 'Im Sommer 2027 fliegen Sie direkt aus München, Memmingen und Frankfurt-Hahn nach Alghero. Vom Flughafen bis zur Haustür sind es fünfzehn Minuten mit dem Auto.'],
   fr: ['À quinze minutes de l’aéroport', 'À l’été 2027, des vols directs relient Paris, Lyon, Bordeaux et Bruxelles Charleroi à Alghero. De l’aéroport à votre porte, comptez quinze minutes en voiture.'],
   es: ['A quince minutos del aeropuerto', 'En el verano de 2027 hay vuelos directos a Alghero desde Barcelona y Madrid. Del aeropuerto a la puerta de casa son quince minutos en coche.'],
+  pl: ['Piętnaście minut od lotniska', 'Latem 2027 do Alghero polecisz bezpośrednio z Warszawy (Modlin) i\u00a0z\u00a0Katowic. Z\u00a0lotniska w\u00a0Alghero do drzwi jest piętnaście minut samochodem.'],
 };
 
 /* Voli diretti, controllati il 24 dicembre 2026 (compagnie e giornali locali). Da ricontrollare ogni primavera. */
 export const voli = {
   verificato: '2026-12-24',
+  /** Le lingue con voli controllati in un altro giorno */
+  verificatoPer: { pl: '2026-12-30' },
   righe: {
     jfk: { da: ['New York JFK', 'New York JFK'], a: 'Olbia', chi: 'Delta', quando: ['Nonstop from May, four times a week', 'Diretto da maggio, quattro volte a settimana'] },
     ewr: { da: ['New York Newark', 'New York Newark'], a: 'Olbia', chi: 'United', quando: ['Nonstop, planned from late May 2027', 'Diretto, previsto da fine maggio 2027'] },
@@ -547,6 +550,8 @@ export const voli = {
     fra: { da: ['Paris, Lyon and Bordeaux', 'Parigi, Lione e Bordeaux'], a: 'Alghero', chi: 'Volotea', quando: ['Nonstop, summer 2027', 'Diretto, estate 2027'] },
     bcn: { da: ['Barcelona', 'Barcellona'], a: 'Alghero', chi: 'Ryanair', quando: ['Nonstop, summer 2027, from late March', 'Diretto, estate 2027, da fine marzo'] },
     mad: { da: ['Madrid', 'Madrid'], a: 'Alghero', chi: 'Ryanair', quando: ['Nonstop, summer 2027, from late March', 'Diretto, estate 2027, da fine marzo'] },
+    wmi: { da: ['Warsaw Modlin', 'Varsavia Modlin'], a: 'Alghero', chi: 'Wizz Air', quando: ['Nonstop, summer 2027, from late March', 'Diretto, estate 2027, da fine marzo'] },
+    ktw: { da: ['Katowice', 'Katowice'], a: 'Alghero', chi: 'Ryanair', quando: ['Nonstop, summer 2027, five times a week', 'Diretto, estate 2027, cinque volte a settimana'] },
   },
   /** Quali voli mostrare in ogni lingua, nell'ordine */
   per: {
@@ -555,6 +560,7 @@ export const voli = {
     de: ['muc', 'fmm', 'hhn', 'fco'],
     fr: ['fra', 'crl', 'fco'],
     es: ['bcn', 'mad', 'fco'],
+    pl: ['wmi', 'ktw'],
   },
 };
 

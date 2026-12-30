@@ -20,7 +20,8 @@ const RADICE = path.resolve(QUI, '../..');
 const leggi = (f) => fs.readFileSync(path.join(RADICE, f), 'utf8');
 const pagine = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => ({ k, l, file: fileDi(k, l) })));
 const numeri = (s) => (s.match(/\d+/g) || []).map(Number);
-const traduzioni = ['de', 'fr', 'es'].map((l) => JSON.parse(fs.readFileSync(path.join(QUI, `../lingue/${l}.json`), 'utf8')));
+const TRADOTTE = ['de', 'fr', 'es', 'pl'];
+const traduzioni = TRADOTTE.map((l) => JSON.parse(fs.readFileSync(path.join(QUI, `../lingue/${l}.json`), 'utf8')));
 
 test('i gradi scritti nelle risposte sono quelli del grafico', () => {
   const F = (c) => Math.round(c * 1.8 + 32);
@@ -117,7 +118,7 @@ test('chi disdice riceve tutto fino a 30 giorni prima, poi perde la caparra: lo 
     const x = T[l].disdetta(g);
     assert.ok(x.includes(g) && /Federico.*30/.test(x), `${l}: ${x}`);
     assert.match(T[l].disdettaTardi, /30.*30/, l);
-    const scritta = (l === 'en' ? regola[0] : l === 'it' ? regola[1] : traduzioni[['de', 'fr', 'es'].indexOf(l)][regola[0]]).replace(/\{\w+\}/g, '30');
+    const scritta = (l === 'en' ? regola[0] : l === 'it' ? regola[1] : traduzioni[TRADOTTE.indexOf(l)][regola[0]]).replace(/\{\w+\}/g, '30');
     for (const k of ['info', 'home']) assert.ok(leggi(fileDi(k, l)).includes(scritta), `${l}: nella pagina «${k}» manca la regola`);
     assert.match(leggi(fileDi('prenota', l)).match(/<section class="testo tre come">[\s\S]*?<\/section>/)[0], /30[\s\S]*30/, `${l}: fra i passi per prenotare manca la regola`);
   }
@@ -125,7 +126,7 @@ test('chi disdice riceve tutto fino a 30 giorni prima, poi perde la caparra: lo 
   assert.match(leggi('llms.txt'), /Cancellation: full refund up to 30 days before arrival; after that the 30% deposit/);
 
   // «acconto» e «acompte» vogliono dire un'altra cosa: chi li riceve deve restituirli
-  const altre = { it: /\baccont/i, fr: /\bacompte/i, es: /\banticipo/i };
+  const altre = { it: /\baccont/i, fr: /\bacompte/i, es: /\banticipo/i, pl: /\bzaliczk/i };
   const nascoste = Object.keys(NASCOSTE).flatMap((k) => LINGUE.map((l) => ({ l, file: fileDi(k, l) })));
   for (const { l, file } of [...pagine, ...nascoste]) if (altre[l]) assert.doesNotMatch(leggi(file), altre[l], file);
 });
@@ -173,9 +174,10 @@ test('nel confronto si dice quanti si è, e restano solo le case con posto per t
 test('la frase grande della home: a dieci metri dalla sabbia, e Federico vive ad Alghero, non nelle case', () => {
   for (const l of LINGUE) {
     const frase = leggi(fileDi('home', l)).match(/<p class="frase-grande">([\s\S]*?)<\/p>/)[1];
-    assert.match(frase, />Federico<\/a>[^<]*Alghero[^<]*\.$/, l);
+    assert.match(frase, />Federico<\/a>[^<]*Alghero[^<]*\.<\/span>$/, l);
+    assert.equal(frase.match(/<span>[^<]*(?:<a [^>]*>Federico<\/a>[^<]*)?\.<\/span>/g).length, 3, `${l}: ogni frase comincia a capo`);
   }
-  assert.match(leggi(fileDi('home', 'it')), />A dieci metri dalla sabbia\. Il caffè in terrazza\. E per tutto il resto c’è <a [^>]*>Federico<\/a>, che vive qui ad Alghero\.</);
+  assert.match(leggi(fileDi('home', 'it')), /<span>A dieci metri dalla sabbia\.<\/span> <span>Il caffè in terrazza\.<\/span> <span>E per tutto il resto c’è <a [^>]*>Federico<\/a>, che vive qui ad Alghero\.<\/span>/);
 });
 
 test('la guida dice quanti posti ci sono, e sono quelli', () => {
@@ -255,6 +257,7 @@ test('ogni casa mostra il suo voto, e quello che può deludere si legge prima di
     de: ['Aufzug', 'bis zum fünften', 'für ein kleines Auto', 'Kleine Haustiere'],
     fr: ['ascenseur', 'jusqu’au cinquième', 'pour une petite voiture', 'animaux de petite taille'],
     es: ['ascensor', 'hasta la quinta', 'para un coche pequeño', 'mascotas pequeñas'],
+    pl: ['winda', 'do piątego', 'na\u0020mały samochód', 'Małe zwierzęta'],
   };
   const pezzo = (h, inizio, fine) => { const i = h.indexOf(inizio); assert.ok(i > 0, inizio); return h.slice(i, h.indexOf(fine, i)); };
   for (const l of LINGUE) {

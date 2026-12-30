@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"disdetta":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"it":"Secondo piano con ascensore"},"foto":"/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"it":"Terzo piano con ascensore"},"foto":"/foto/loft/terrazza-vista-mare-800.webp?v=d2eaf4"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"it":"Quarto piano con ascensore"},"foto":"/foto/sky-suite/hero-terrazza-800.webp?v=942029"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"it":"Terzo piano con ascensore"},"foto":"/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"it":"Sesto piano, ascensore fino al quinto"},"foto":"/foto/attico/terrazza-lettini-800.webp?v=f1a9c6"}],"mesi":{"it":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},"stagione":[[15,15],[14,16],[15,18],[16,20],[19,24],[23,30],[25,33],[26,32],[25,29],[23,25],[20,20],[17,16]],"consigli":{"it":["Alghero è quieta: bastioni vuoti e un tavolo dove vuoi.","Fuori stagione vera. La luce migliore per camminare a Punta Giglio.","Primi pranzi all’aperto. Il mare è ancora freddo, e i prezzi sono fra i più bassi dell’anno.","Il mese dei sentieri: Punta Giglio e Capo Caccia senza il caldo.","Giornate da spiaggia quasi vuote. Il bagno è per chi non teme il fresco.","Con settembre, il mio mese preferito: mare caldo, meno gente, prezzi più bassi di agosto.","Alle Bombarde vacci prima delle nove, o nel tardo pomeriggio.","È tutto pieno e tutto vivo. Se vuoi spazio, vai a Porto Ferro.","Con giugno, il mio mese preferito: il mare è caldo come a luglio e la gente è andata via.","Si fa ancora il bagno, e le spiagge sono tornate degli algheresi.","Cene in centro senza prenotare giorni prima e lunghe passeggiate sul mare.","Bastioni, vino e tramonti alle cinque."]},"link":{"it":{"prenota":"/prenota","privacy":"/privacy-policy","fronte":"/lido-113-fronte-mare","sopra":"/lido-113-loft","sky":"/orti-36-sky-suite","sea":"/orti-36-sea-suite","attico":"/attico-vista-mare"}},"icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","apiRichiesta":"/api/richiesta","apiCaparra":"/api/caparra","ga":"G-SWY4HV4168"};
+const D = {"modo":"sito","wa":"393293370792","tel":"+393293370792","telScritto":"+39 329 337 0792","email":"algherovistamare@gmail.com","regole":{"sconto":10,"minNotti":3,"settimana":10,"acconto":30,"disdetta":30,"imposta":{"euro":2,"notti":7,"anno":2026}},"case":[{"id":"fronte","nome":"Fronte Mare","posti":4,"piano":{"it":"Secondo piano con ascensore"},"foto":"/foto/fronte-mare/hero-terrazza-800.webp?v=199a6d"},{"id":"sopra","nome":"Sopra il Mare","posti":4,"piano":{"it":"Terzo piano con ascensore"},"foto":"/foto/loft/terrazza-vista-mare-800.webp?v=d2eaf4"},{"id":"sky","nome":"Sky Suite","posti":2,"piano":{"it":"Quarto piano con ascensore"},"foto":"/foto/sky-suite/hero-terrazza-800.webp?v=942029"},{"id":"sea","nome":"Sea Suite","posti":2,"piano":{"it":"Terzo piano con ascensore"},"foto":"/foto/sea-suite/terrazza-vista-mare-800.webp?v=63dfff"},{"id":"attico","nome":"Attico Vista Mare","posti":6,"piano":{"it":"Sesto piano, ascensore fino al quinto"},"foto":"/foto/attico/terrazza-lettini-800.webp?v=f1a9c6"}],"mesi":{"it":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},"mesiDaSoli":{"it":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},"stagione":[[15,15],[14,16],[15,18],[16,20],[19,24],[23,30],[25,33],[26,32],[25,29],[23,25],[20,20],[17,16]],"consigli":{"it":["Alghero è quieta: bastioni vuoti e un tavolo dove vuoi.","Fuori stagione vera. La luce migliore per camminare a Punta Giglio.","Primi pranzi all’aperto. Il mare è ancora freddo, e i prezzi sono fra i più bassi dell’anno.","Il mese dei sentieri: Punta Giglio e Capo Caccia senza il caldo.","Giornate da spiaggia quasi vuote. Il bagno è per chi non teme il fresco.","Con settembre, il mio mese preferito: mare caldo, meno gente, prezzi più bassi di agosto.","Alle Bombarde vacci prima delle nove, o nel tardo pomeriggio.","È tutto pieno e tutto vivo. Se vuoi spazio, vai a Porto Ferro.","Con giugno, il mio mese preferito: il mare è caldo come a luglio e la gente è andata via.","Si fa ancora il bagno, e le spiagge sono tornate degli algheresi.","Cene in centro senza prenotare giorni prima e lunghe passeggiate sul mare.","Bastioni, vino e tramonti alle cinque."]},"link":{"it":{"prenota":"/prenota","privacy":"/privacy-policy","fronte":"/lido-113-fronte-mare","sopra":"/lido-113-loft","sky":"/orti-36-sky-suite","sea":"/orti-36-sea-suite","attico":"/attico-vista-mare"}},"icone":{"prec":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 4 7 12l8 8\"/><\/svg>","succ":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 8 8-8 8\"/><\/svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/><\/svg>"},"api":"/api/prezzi","apiCambio":"/api/cambio","apiRichiesta":"/api/richiesta","apiCaparra":"/api/caparra","ga":"G-SWY4HV4168"};
 const GG = 86400000;
 const daIso = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / GG;
 const aIso = (n) => new Date(n * GG).toISOString().slice(0, 10);
@@ -80,6 +80,7 @@ it: { mila: '.', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g === 1 ? '1
 de: { mila: '.', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g}. ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
 fr: { mila: '\u202f', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g === 1 ? '1er' : g} ${m}`, lungo: (s, x) => `${s} ${x}`, ora: (h, m) => `${h}\u00a0h\u00a0${due(m)}` },
 es: { mila: '.', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g} de ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
+pl: { mila: '\u00a0', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g} ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
 };
 const migliaia = (n, l) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, FORMA[l].mila);
 const euro = (n, l) => FORMA[l].euro(migliaia(n, l));
@@ -128,7 +129,7 @@ scegliCasa: 'Ora scegli la casa.',
 settimana: `${D.regole.settimana}% in meno da sette notti`,
 totale: 'Totale', dubbio: 'Il prezzo di queste notti te lo dice Federico.',
 circa: (x) => `Circa ${x}. Paghi in euro.`, valuta: 'Mostra il totale anche in un’altra valuta',
-valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi' },
+valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi', PLN: 'Zloty polacchi' },
 acconto: `Per confermare, il ${D.regole.acconto}%`, saldo: 'Quando arrivi',
 disdetta: (g) => `Se disdici entro ${/^(8|11)\b/.test(g) ? 'l’' : 'il '}${g}, Federico ti rimborsa tutto. Dopo, la caparra del ${D.regole.acconto}% non si rimborsa.`,
 disdettaTardi: `All’arrivo mancano meno di ${D.regole.disdetta} giorni: se poi disdici, la caparra del ${D.regole.acconto}% non si rimborsa.`,
@@ -196,9 +197,9 @@ const quando = (l) => periodo(S.da, S.a, l, D.mesi[l]);
 const lungo = (n, l) => giornoLungo(n, l, T[l].giorni, D.mesi[l]);
 const minuscola = (x) => x.charAt(0).toLowerCase() + x.slice(1);
 const maiuscola = (x) => x.charAt(0).toUpperCase() + x.slice(1);
-const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK' };
-const VALUTE_LINGUA = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK' };
-const VALUTE_ZONA = { London: 'GBP', Zurich: 'CHF', Copenhagen: 'DKK', Stockholm: 'SEK', Oslo: 'NOK' };
+const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK', PL: 'PLN' };
+const VALUTE_LINGUA = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK', pl: 'PLN' };
+const VALUTE_ZONA = { London: 'GBP', Zurich: 'CHF', Copenhagen: 'DKK', Stockholm: 'SEK', Oslo: 'NOK', Warsaw: 'PLN' };
 const valutaDiCasa = () => {
 const [l, p] = LINGUA.split('-');
 const paese = (p || '').toUpperCase();
@@ -385,7 +386,7 @@ if ((vuoti + g) % 7 === 0 && g < giorni) celle += '</tr><tr>';
 const id = `${n0}-m${i}`;
 const nomi = daDomenica && l === 'en' ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
 const carico = os.some((o) => o.case.some((c) => stato[c] === 'attesa'));
-return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="${t.mesePrec}"${x <= primoMese() ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<${hMese} id="${id}">${D.mesi[l][m - 1].replace(/^./, (y) => y.toUpperCase())} ${a}${!conPrezzo && !carico ? `<small>${t.richiesta}</small>` : ''}</${hMese}>${i === quante - 1 ? `<button type="button" class="freccia" data-passo="1" data-k="succ" aria-label="${t.meseSucc}"${x >= ultimoMese() ? ' disabled' : ''}>${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${nomi.map((s) => `<th scope="col" abbr="${t.giorni[s]}">${t.giorni[s].slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
+return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="${t.mesePrec}"${x <= primoMese() ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<${hMese} id="${id}">${D.mesiDaSoli[l][m - 1].replace(/^./, (y) => y.toUpperCase())} ${a}${!conPrezzo && !carico ? `<small>${t.richiesta}</small>` : ''}</${hMese}>${i === quante - 1 ? `<button type="button" class="freccia" data-passo="1" data-k="succ" aria-label="${t.meseSucc}"${x >= ultimoMese() ? ' disabled' : ''}>${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${nomi.map((s) => `<th scope="col" abbr="${t.giorni[s]}">${t.giorni[s].slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
 }
 function metti(dove, html, poi) {
 const f = document.activeElement;
@@ -523,6 +524,7 @@ scritto = tutto;
 const aperti = $$('[data-apre][open]', nodi.conto).map((x) => x.dataset.apre);
 if ($('[data-apre]', nodi.conto)) I.aperti = aperti;
 metti(nodi.conto, tutto, () => { $$('[data-apre]', nodi.conto).forEach((x) => { x.open = I.aperti.includes(x.dataset.apre); }); riempi(); });
+guardaWhatsApp(nodi.conto);
 }
 const mostra = (quale, sopra) => {
 const x = $(quale, nodi.conto);
@@ -788,12 +790,18 @@ meta.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
 }
 const visti = new Set();
 const domanda = $('[data-domanda]');
-function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); }
+function mostraBarra() {
+const chiede = Boolean(domanda && !domanda.hidden);
+$$('[data-barra]').forEach((b) => { b.hidden = chiede || visti.size > 0; });
+}
 const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
 voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
 mostraBarra();
-}, { threshold: 0.02 });
-if (oss) $$('.eroe, .casa-testa, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
+}, { rootMargin: '-70px 0px 0px', threshold: 0.6 });   // 70: la testata, che sta sopra a tutto
+function guardaWhatsApp(dove) {
+if (oss) $$('main :is(.tondo, a.btn:is([data-saluto], [data-wa], [data-scrivi]))', dove).forEach((x) => oss.observe(x));
+}
+guardaWhatsApp(document);
 function viaSaluto(l) {
 const b = $$('[data-wa-veloce]').find((x) => linguaDi(x) === l);
 const qui = istanze.find((i) => i.casa && i.l === l && i.visibile());
@@ -825,7 +833,7 @@ document.documentElement.classList.toggle('fermo', aperto);
 const PROPOSTA = {
 en: ['This page is also in English.', 'Read it in English', 'Close'], it: ['Questa pagina c’è anche in italiano.', 'Leggila in italiano', 'Chiudi'],
 de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch lesen', 'Schließen'], fr: ['Cette page existe aussi en français.', 'La lire en français', 'Fermer'],
-es: ['Esta página también está en español.', 'Leerla en español', 'Cerrar'],
+es: ['Esta página también está en español.', 'Leerla en español', 'Cerrar'], pl: ['Ta strona jest też po polsku.', 'Czytaj po polsku', 'Zamknij'],
 };
 const RICORDA_LINGUA = 'afm-lingua';
 function ricordaLingua(l) { try { localStorage.setItem(RICORDA_LINGUA, l); } catch { /* niente */ } $$('[data-proposta]').forEach((x) => { x.hidden = true; }); }

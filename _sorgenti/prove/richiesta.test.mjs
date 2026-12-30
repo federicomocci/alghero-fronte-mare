@@ -101,6 +101,20 @@ test('se la carta funziona, con la richiesta parte anche quanto è la caparra e 
   assert.ok(!('caparra' in senza.arrivate[0]), 'senza la chiave il messaggio di conferma non deve promettere un link che non va');
 });
 
+test('dal sito in polacco: all’app si dice inglese, che lei sa scrivere, e la caparra resta in polacco', async () => {
+  const conChiave = { ...env, CHIAVE_STRIPE: ['rk', 'live', 'Finta'.repeat(5)].join('_') };
+  const a = app();
+  const testo = 'x'.repeat(800);
+  const [r] = await prova({ casa: 'due', adulti: 4, lingua: 'pl', totale: 720, testo }, a, { env: conChiave });
+  assert.deepEqual(r, { esito: 'ricevuta' });
+  for (const x of a.arrivate) {
+    assert.equal(x.lingua, 'en');
+    assert.equal(x.caparra.pagina, `https://www.algherofrontemare.it/pl/zadatek#${x.casa}-`);
+    assert.match(x.note, /^Chiede insieme [^\n]+\n\nHa letto il sito in polacco[^\n]+\n\nx{800}$/);
+    assert.ok(x.note.length <= 1000, `la nota è di ${x.note.length} caratteri: l’app ne vuole al massimo 1000`);
+  }
+});
+
 test('una notte senza prezzo: la richiesta parte lo stesso, con il prezzo da concordare', async () => {
   const a = app({ prezzi: { fronte: { [fra(31)]: null } } });
   const [r] = await prova({ totale: null }, a);

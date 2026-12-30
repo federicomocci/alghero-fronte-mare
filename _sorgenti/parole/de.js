@@ -31,7 +31,7 @@ T.de = {
   settimana: `${D.regole.settimana}\u00a0% weniger ab sieben Nächten`,
   totale: 'Gesamt', dubbio: 'Den Preis für diese Nächte nennt Ihnen Federico.',
   circa: (x) => `Etwa ${x}. Sie zahlen in Euro.`, valuta: 'Gesamtpreis auch in einer anderen Währung zeigen',
-  valute: { '': 'Nur Euro', USD: 'US-Dollar', GBP: 'Britische Pfund', CHF: 'Schweizer Franken', DKK: 'Dänische Kronen', SEK: 'Schwedische Kronen', NOK: 'Norwegische Kronen' },
+  valute: { '': 'Nur Euro', USD: 'US-Dollar', GBP: 'Britische Pfund', CHF: 'Schweizer Franken', DKK: 'Dänische Kronen', SEK: 'Schwedische Kronen', NOK: 'Norwegische Kronen', PLN: 'Polnische Zloty' },
   acconto: `Zur Bestätigung ${D.regole.acconto}\u00a0%`, saldo: 'Bei der Ankunft',
   disdetta: (g) => `Bei Stornierung bis zum ${g} erstattet Ihnen Federico alles. Danach wird die Anzahlung von ${D.regole.acconto}\u00a0% nicht erstattet.`,
   disdettaTardi: `Bis zur Ankunft sind es weniger als ${D.regole.disdetta}\u00a0Tage: Wenn Sie stornieren, wird die Anzahlung von ${D.regole.acconto}\u00a0% nicht erstattet.`,

@@ -165,8 +165,8 @@ test('/api/stato: un guasto passeggero, con una lettura buona di oggi, non fa sc
 });
 
 test('/api/cambio: legge il file della BCE, e se manca non inventa', async () => {
-  const xml = `<gesmes:Envelope><Cube><Cube time='2026-12-23'><Cube currency='USD' rate='1.0678'/><Cube currency='DKK' rate='7.4756'/><Cube currency='GBP' rate='0.8367'/><Cube currency='SEK' rate='11.3685'/><Cube currency='CHF' rate='0.9249'/><Cube currency='NOK' rate='11.8365'/></Cube></Cube></gesmes:Envelope>`;
-  await conServer(cambio, di(200, xml), async (vai) => assert.deepEqual(await (await vai('/api/cambio')).json(), { data: '2026-12-23', tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 11.8365 } }));
+  const xml = `<gesmes:Envelope><Cube><Cube time='2026-12-23'><Cube currency='USD' rate='1.0678'/><Cube currency='DKK' rate='7.4756'/><Cube currency='GBP' rate='0.8367'/><Cube currency='SEK' rate='11.3685'/><Cube currency='CHF' rate='0.9249'/><Cube currency='NOK' rate='11.8365'/><Cube currency='PLN' rate='4.449'/></Cube></Cube></gesmes:Envelope>`;
+  await conServer(cambio, di(200, xml), async (vai) => assert.deepEqual(await (await vai('/api/cambio')).json(), { data: '2026-12-23', tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 11.8365, PLN: 4.449 } }));
   await conServer(cambio, di(200, '<html>'), async (vai) => assert.equal((await vai('/api/cambio')).status, 503));
 });
 

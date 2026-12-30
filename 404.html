@@ -22,6 +22,7 @@
 --sabbia: #f7f3ec;
 --acqua: #e4f0f2;
 --tenue: #45606f;
+--whatsapp: #25d366;
 --rilievo: var(--acqua);
 --m: clamp(22px,5.6vw,104px);
 --gap: clamp(24px,4vw,80px);
@@ -69,8 +70,9 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .btn-2{background: var(--rilievo);color: var(--notte)}
 .btn-2:hover{background: #cfe3e7}
 .btn svg{flex: none;width: 24px;height: 24px}
-.tondo{display: inline-grid;place-items: center;flex: none;width: 60px;height: 60px;border-radius: 50%;background: var(--rilievo);color: var(--notte);transition: background-color .2s}
-.tondo:hover{background: #cfe3e7}
+.tondo{display: inline-grid;place-items: center;flex: none;width: 60px;height: 60px;border-radius: 50%;background: var(--whatsapp);color: #fff;transition: background-color .2s}
+a.btn:is([data-saluto],[data-wa],[data-scrivi]){background: var(--whatsapp);color: var(--notte)}
+.tondo:hover,a.btn:is([data-saluto],[data-wa],[data-scrivi]):hover{background: #1fbd5a}
 .tondo svg{width: 29px;height: 29px}
 .tondo span{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
 .testuale{min-width: 44px;min-height: 44px;font-weight: 700;text-align: left;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
@@ -82,10 +84,10 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .salta:focus{top: 12px}
 .firma{margin-right: auto;font: 700 28px/1.1 var(--titoli);letter-spacing: -.015em;text-decoration: none;white-space: nowrap}
 .menu{display: flex;align-items: center;gap: clamp(16px,2.1vw,38px)}
-.menu a,.testa-wa,.lingue summary{display: flex;align-items: center;min-height: 48px;font-size: 18px;line-height: 1.2;font-weight: 700;text-decoration: none;white-space: nowrap}
-.menu a:hover,.menu a[aria-current],.testa-wa:hover,.lingue summary:hover{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .35em}
+.menu a,.testa-wa,.lingue :is(summary,a){display: flex;align-items: center;min-height: 48px;font-size: 18px;line-height: 1.2;font-weight: 700;text-decoration: none;white-space: nowrap}
+.menu a:hover,.testa a[aria-current],.testa-wa:hover,.lingue :is(summary,a):hover{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .35em}
 .testa-wa{gap: 9px}
-.testa-wa svg{width: 24px;height: 24px}
+.testa-wa svg{box-sizing: border-box;width: 36px;height: 36px;padding: 7px;border-radius: 50%;background: var(--whatsapp);color: #fff}
 .btn-testa{min-height: 50px;padding: 6px 24px;font-size: 18px}
 .apri-menu,.menu .solo-menu{display: none}
 .lingue{position: relative}
@@ -108,7 +110,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .eroe-sotto{display: block;margin-top: .75em;font: 700 clamp(20px,1.75vw,29px)/1.3 var(--testi);letter-spacing: 0}
 .eroe .azioni{margin-top: auto}
 .eroe .btn{min-height: 66px;padding-inline: 44px;font-size: 21px}
-.eroe .tondo{width: 66px;height: 66px;background: var(--sabbia)}
+.eroe .tondo{width: 66px;height: 66px}
 .velo{position: absolute;inset: auto 0 0;z-index: 1;isolation: isolate;padding: var(--sopra) var(--m) clamp(28px,3.4vw,60px);color: #fff;text-shadow: 0 1px 24px rgb(6 50 74 / .42);--sopra: clamp(92px,9vw,150px)}
 .velo::before{content: '';position: absolute;inset: calc(var(--sopra) * -.5) 0 0;z-index: -1;background: linear-gradient(to bottom,rgb(6 50 74 / 0),rgb(6 50 74 / .017) calc(var(--sopra) * 0.25),rgb(6 50 74 / .069) calc(var(--sopra) * 0.5),rgb(6 50 74 / .155) calc(var(--sopra) * 0.75),rgb(6 50 74 / .276) var(--sopra),rgb(6 50 74 / .431) calc(var(--sopra) * 1.25),rgb(6 50 74 / .62) calc(var(--sopra) * 1.5),rgb(6 50 74 / .84));-webkit-mask-image: linear-gradient(to right,#000 46%,transparent 94%);mask-image: linear-gradient(to right,#000 46%,transparent 94%)}
 .grandi li:not(.intera) .velo::before{-webkit-mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6));mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6))}
@@ -132,6 +134,8 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .apertura .guida{margin-top: clamp(20px,2vw,34px)}
 .frase{padding-block: var(--sez) calc(var(--sez) * .8)}
 .frase-grande{max-width: 15.5em;font: 700 clamp(37px,5.6vw,104px)/1.1 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
+.frase-grande span{display: block}
+.frase-grande span + span{margin-top: .26em}
 .frase-grande a{text-decoration-thickness: .06em;text-underline-offset: .12em}
 .frase .guida{margin-top: clamp(28px,3.2vw,52px)}
 .case-grandi > .testo{display: flex;flex-wrap: wrap;justify-content: space-between;align-items: baseline;gap: 6px var(--gap);padding-bottom: clamp(30px,3.4vw,56px)}
@@ -203,7 +207,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .federico-testo p{margin-top: 24px;max-width: 32em}
 .acqua{--rilievo: #fff;margin-top: var(--sez);padding-block: var(--sez);background: var(--acqua)}
 .eroe + .acqua,.federico + .acqua,.stanze + .acqua{margin-top: 0}
-.acqua .btn-2:hover,.acqua .tondo:hover{background: #f1f8f9}
+.acqua .btn-2:hover{background: #f1f8f9}
 .acqua h2 + .guida{margin-top: 26px}
 .a-fianco > h2 + .guida{margin-top: 0}
 .righe li{position: relative;padding: 8px 0 8px 38px;line-height: 1.45}
@@ -584,6 +588,7 @@ code{font: inherit}
 .consenso{position: fixed;right: var(--m);bottom: 26px;z-index: 26;width: min(500px,calc(100vw - 2 * var(--m)));padding: 26px 28px 28px;border-radius: 28px;background: #fff;box-shadow: 0 18px 60px rgb(6 50 74 / .26);font-size: 18px;line-height: 1.5}
 .consenso div{display: grid;grid-template-columns: 1fr 1fr;gap: 12px;margin-top: 18px}
 .consenso .btn{min-height: 52px;padding: 6px 14px;font-size: 18px}
+.consenso .tondo{display: none}
 dialog{max-width: none;max-height: none;padding: 0;border: 0;background: var(--sabbia);color: var(--notte)}
 dialog::backdrop{background: rgb(6 50 74 / .62)}
 .foglio{width: min(980px,calc(100vw - 48px));padding: 34px 44px 38px;border-radius: 34px}
@@ -613,16 +618,18 @@ html.fermo{overflow: hidden}
 .firma{font-size: 25px}
 .menu a,.lingue summary{font-size: 17px}
 }
+@media (max-width: 1179px){.firma{font-size: 23px} }
 @media (max-width: 1099px) {
 .velo::before,.eroe-velo .velo::before{-webkit-mask-image: none;mask-image: none}
 .menu{position: fixed;inset: var(--testa) 0 0;z-index: 1;flex-direction: column;align-items: flex-start;gap: 0;padding: 12px var(--m) 40px;background: var(--sabbia);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
 .menu-aperto .menu{visibility: visible;opacity: 1}
 .menu a{min-height: 66px;font: 700 36px/1.15 var(--titoli);letter-spacing: -.015em;white-space: normal}
 .menu a.solo-menu{display: flex}
-.lingue{display: none}
+.lingue{order: 2}
+.lingue summary{font-size: 19px}
+.menu-aperto .lingue{display: none}
 .menu .lingue-menu{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 22px}
 .menu .lingue-menu a{min-height: 50px;font: 700 20px/1.2 var(--testi);letter-spacing: 0}
-.testa-wa{display: none}
 .apri-menu{display: block;order: 3;min-height: 48px;padding: 0 2px;font-size: 19px;font-weight: 700}
 .pr{grid-template-columns: minmax(0,1fr)}
 .pr-dx,.pr-sx{position: static}
@@ -679,7 +686,7 @@ html.fermo{overflow: hidden}
 body{font-size: 18px}
 small,.piccolo{font-size: 16px}
 .firma{font-size: 23px}
-.btn-testa{display: none}
+.btn-testa,.testa-wa{display: none}
 .proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
 body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
@@ -773,8 +780,9 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .piede-colonne{gap: 38px 18px}
 .piede-colonne > :nth-child(n + 3){grid-column: 1 / -1}
 .piede-colonne > :nth-child(3) ul{display: grid;grid-template-columns: 1fr 1fr;column-gap: 18px}
-.piede{padding-bottom: 60px}
+.piede{padding-bottom: calc(112px + env(safe-area-inset-bottom))}
 .barra:not([hidden]){display: flex}
+.consenso .tondo{display: inline-grid;float: right;margin: 2px 0 6px 16px}
 .consenso{left: 0;right: 0;bottom: 0;width: 100%;padding: 24px var(--m) calc(24px + env(safe-area-inset-bottom));border-radius: 28px 28px 0 0;font-size: 17px}
 .foglio{width: 100vw;height: 100vh;height: 100dvh;margin: 0;padding: 16px var(--m) 20px;border-radius: 0}
 .foglio[open]{display: flex;flex-direction: column}
@@ -828,6 +836,8 @@ body:has(.eroe-mare) .proposta span{display: none}
 .lente .chiudi-x{right: 14px}
 }
 @media (min-width: 560px) and (max-width: 719px) and (max-height: 500px){body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 142px);top: calc(max(100svh,330px) - 142px)} }
+@media (max-width: 384px){.testa{gap: 12px} .firma{font-size: 20px} }
+@media (max-width: 339px){.firma{font-size: 16px} }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
 </head>
@@ -838,10 +848,11 @@ body:has(.eroe-mare) .proposta span{display: none}
 <section class="testo apertura" lang="de" data-titolo="Diese Seite gibt es nicht" hidden><h1>Diese Seite gibt es nicht</h1><p class="guida">Vielleicht hat sie eine neue Adresse, oder im Link steckt ein Tippfehler. Diese Seiten funktionieren:</p><ul class="temi-riga"><li><a href="/de/">Startseite</a></li><li><a href="/de/ferienwohnung-alghero-am-meer">Wohnungen</a></li><li><a href="/de/buchen">Termine und Preise</a></li><li><a href="/de/guide">Reiseführer Alghero</a></li><li><a href="/de/info">Fragen</a></li><li><a href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li></ul></section>
 <section class="testo apertura" lang="fr" data-titolo="Cette page est introuvable" hidden><h1>Cette page est introuvable</h1><p class="guida">Elle a peut-être changé d’adresse, ou il y a une faute de frappe dans le lien. <span class="unito">Ceux-ci</span> fonctionnent :</p><ul class="temi-riga"><li><a href="/fr/">Page d’accueil</a></li><li><a href="/fr/appartement-vacances-alghero-mer">Appartements</a></li><li><a href="/fr/reserver">Dates et prix</a></li><li><a href="/fr/guide">Guide d’Alghero</a></li><li><a href="/fr/infos">Questions</a></li><li><a href="https://wa.me/393293370792?text=Bonjour%20Federico%C2%A0!%20Je%20vous%20%C3%A9cris%20depuis%20votre%20site.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li></ul></section>
 <section class="testo apertura" lang="es" data-titolo="Esta página no está aquí" hidden><h1>Esta página no está aquí</h1><p class="guida">Puede que tenga una dirección nueva o que el enlace tenga una errata. Estas sí funcionan:</p><ul class="temi-riga"><li><a href="/es/">Página de inicio</a></li><li><a href="/es/apartamento-vacaciones-alghero-mar">Apartamentos</a></li><li><a href="/es/reservar">Fechas y precios</a></li><li><a href="/es/guia">Guía de Alghero</a></li><li><a href="/es/info">Preguntas</a></li><li><a href="https://wa.me/393293370792?text=%C2%A1Hola%2C%20Federico!%20Te%20escribo%20desde%20tu%20web.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li></ul></section>
+<section class="testo apertura" lang="pl" data-titolo="Tej strony tu nie ma" hidden><h1>Tej strony tu nie ma</h1><p class="guida">Może ma nowy adres albo w linku jest literówka. Te działają:</p><ul class="temi-riga"><li><a href="/pl/">Strona główna</a></li><li><a href="/pl/apartamenty-alghero-nad-morzem">Apartamenty</a></li><li><a href="/pl/rezerwacja">Terminy i ceny</a></li><li><a href="/pl/przewodnik">Przewodnik po Alghero</a></li><li><a href="/pl/informacje">Pytania</a></li><li><a href="https://wa.me/393293370792?text=Cze%C5%9B%C4%87%2C%20Federico!%20Pisz%C4%99%20z%C2%A0Twojej%20strony.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li></ul></section>
 <figure><img src="/foto/alghero/lido-800.webp?v=ac825c" srcset="/foto/alghero/lido-800.webp?v=ac825c 800w, /foto/alghero/lido-1200.webp?v=ffefa3 1200w, /foto/alghero/lido-1600.webp?v=61abf7 1600w, /foto/alghero/lido-1920.webp?v=0eb773 1920w" sizes="100vw" width="1600" height="1066" alt=""></figure></main>
 <script>(() => {
-const L = ["en","it","de","fr","es"];
-const strada = (location.pathname.match(/^\/(en|de|fr|es)(\/|$)/) || [])[1];
+const L = ["en","it","de","fr","es","pl"];
+const strada = (location.pathname.match(/^\/(en|de|fr|es|pl)(\/|$)/) || [])[1];
 const l = strada || (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2)).find((x) => L.includes(x)) || 'en';
 document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.lang !== l; if (!s.hidden) document.title = s.dataset.titolo + ' | Alghero Fronte Mare'; });
 document.documentElement.lang = l;

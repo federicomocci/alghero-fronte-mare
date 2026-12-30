@@ -6,7 +6,7 @@
 <title>Ihre Anzahlung | Alghero Fronte Mare</title>
 <meta name="description" content="Die Anzahlung für Ihren Aufenthalt in Alghero: Reisedaten, Beträge und sichere Zahlung. Den Rest zahlen Sie bei der Ankunft.">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:site_name" content="Alghero Fronte Mare">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:site_name" content="Alghero Fronte Mare">
 <meta property="og:title" content="Ihre Anzahlung | Alghero Fronte Mare"><meta property="og:description" content="Die Anzahlung für Ihren Aufenthalt in Alghero: Reisedaten, Beträge und sichere Zahlung. Den Rest zahlen Sie bei der Ankunft."><meta property="og:url" content="https://www.algherofrontemare.it/de/anzahlung"><meta property="og:image" content="https://www.algherofrontemare.it/icone/og-alghero.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f3ec"><meta name="color-scheme" content="light">
@@ -26,6 +26,7 @@
 --sabbia: #f7f3ec;
 --acqua: #e4f0f2;
 --tenue: #45606f;
+--whatsapp: #25d366;
 --rilievo: var(--acqua);
 --m: clamp(22px,5.6vw,104px);
 --gap: clamp(24px,4vw,80px);
@@ -73,8 +74,9 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .btn-2{background: var(--rilievo);color: var(--notte)}
 .btn-2:hover{background: #cfe3e7}
 .btn svg{flex: none;width: 24px;height: 24px}
-.tondo{display: inline-grid;place-items: center;flex: none;width: 60px;height: 60px;border-radius: 50%;background: var(--rilievo);color: var(--notte);transition: background-color .2s}
-.tondo:hover{background: #cfe3e7}
+.tondo{display: inline-grid;place-items: center;flex: none;width: 60px;height: 60px;border-radius: 50%;background: var(--whatsapp);color: #fff;transition: background-color .2s}
+a.btn:is([data-saluto],[data-wa],[data-scrivi]){background: var(--whatsapp);color: var(--notte)}
+.tondo:hover,a.btn:is([data-saluto],[data-wa],[data-scrivi]):hover{background: #1fbd5a}
 .tondo svg{width: 29px;height: 29px}
 .tondo span{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}
 .testuale{min-width: 44px;min-height: 44px;font-weight: 700;text-align: left;text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .2em}
@@ -86,10 +88,10 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .salta:focus{top: 12px}
 .firma{margin-right: auto;font: 700 28px/1.1 var(--titoli);letter-spacing: -.015em;text-decoration: none;white-space: nowrap}
 .menu{display: flex;align-items: center;gap: clamp(16px,2.1vw,38px)}
-.menu a,.testa-wa,.lingue summary{display: flex;align-items: center;min-height: 48px;font-size: 18px;line-height: 1.2;font-weight: 700;text-decoration: none;white-space: nowrap}
-.menu a:hover,.menu a[aria-current],.testa-wa:hover,.lingue summary:hover{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .35em}
+.menu a,.testa-wa,.lingue :is(summary,a){display: flex;align-items: center;min-height: 48px;font-size: 18px;line-height: 1.2;font-weight: 700;text-decoration: none;white-space: nowrap}
+.menu a:hover,.testa a[aria-current],.testa-wa:hover,.lingue :is(summary,a):hover{text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: .35em}
 .testa-wa{gap: 9px}
-.testa-wa svg{width: 24px;height: 24px}
+.testa-wa svg{box-sizing: border-box;width: 36px;height: 36px;padding: 7px;border-radius: 50%;background: var(--whatsapp);color: #fff}
 .btn-testa{min-height: 50px;padding: 6px 24px;font-size: 18px}
 .apri-menu,.menu .solo-menu{display: none}
 .lingue{position: relative}
@@ -112,7 +114,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .eroe-sotto{display: block;margin-top: .75em;font: 700 clamp(20px,1.75vw,29px)/1.3 var(--testi);letter-spacing: 0}
 .eroe .azioni{margin-top: auto}
 .eroe .btn{min-height: 66px;padding-inline: 44px;font-size: 21px}
-.eroe .tondo{width: 66px;height: 66px;background: var(--sabbia)}
+.eroe .tondo{width: 66px;height: 66px}
 .velo{position: absolute;inset: auto 0 0;z-index: 1;isolation: isolate;padding: var(--sopra) var(--m) clamp(28px,3.4vw,60px);color: #fff;text-shadow: 0 1px 24px rgb(6 50 74 / .42);--sopra: clamp(92px,9vw,150px)}
 .velo::before{content: '';position: absolute;inset: calc(var(--sopra) * -.5) 0 0;z-index: -1;background: linear-gradient(to bottom,rgb(6 50 74 / 0),rgb(6 50 74 / .017) calc(var(--sopra) * 0.25),rgb(6 50 74 / .069) calc(var(--sopra) * 0.5),rgb(6 50 74 / .155) calc(var(--sopra) * 0.75),rgb(6 50 74 / .276) var(--sopra),rgb(6 50 74 / .431) calc(var(--sopra) * 1.25),rgb(6 50 74 / .62) calc(var(--sopra) * 1.5),rgb(6 50 74 / .84));-webkit-mask-image: linear-gradient(to right,#000 46%,transparent 94%);mask-image: linear-gradient(to right,#000 46%,transparent 94%)}
 .grandi li:not(.intera) .velo::before{-webkit-mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6));mask-image: linear-gradient(to right,#000 86%,rgb(0 0 0 / .6))}
@@ -136,6 +138,8 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .apertura .guida{margin-top: clamp(20px,2vw,34px)}
 .frase{padding-block: var(--sez) calc(var(--sez) * .8)}
 .frase-grande{max-width: 15.5em;font: 700 clamp(37px,5.6vw,104px)/1.1 var(--titoli);letter-spacing: -.02em;text-wrap: balance}
+.frase-grande span{display: block}
+.frase-grande span + span{margin-top: .26em}
 .frase-grande a{text-decoration-thickness: .06em;text-underline-offset: .12em}
 .frase .guida{margin-top: clamp(28px,3.2vw,52px)}
 .case-grandi > .testo{display: flex;flex-wrap: wrap;justify-content: space-between;align-items: baseline;gap: 6px var(--gap);padding-bottom: clamp(30px,3.4vw,56px)}
@@ -207,7 +211,7 @@ background: var(--notte);color: #fff;font-size: 19px;line-height: 1.2;font-weigh
 .federico-testo p{margin-top: 24px;max-width: 32em}
 .acqua{--rilievo: #fff;margin-top: var(--sez);padding-block: var(--sez);background: var(--acqua)}
 .eroe + .acqua,.federico + .acqua,.stanze + .acqua{margin-top: 0}
-.acqua .btn-2:hover,.acqua .tondo:hover{background: #f1f8f9}
+.acqua .btn-2:hover{background: #f1f8f9}
 .acqua h2 + .guida{margin-top: 26px}
 .a-fianco > h2 + .guida{margin-top: 0}
 .righe li{position: relative;padding: 8px 0 8px 38px;line-height: 1.45}
@@ -588,6 +592,7 @@ code{font: inherit}
 .consenso{position: fixed;right: var(--m);bottom: 26px;z-index: 26;width: min(500px,calc(100vw - 2 * var(--m)));padding: 26px 28px 28px;border-radius: 28px;background: #fff;box-shadow: 0 18px 60px rgb(6 50 74 / .26);font-size: 18px;line-height: 1.5}
 .consenso div{display: grid;grid-template-columns: 1fr 1fr;gap: 12px;margin-top: 18px}
 .consenso .btn{min-height: 52px;padding: 6px 14px;font-size: 18px}
+.consenso .tondo{display: none}
 dialog{max-width: none;max-height: none;padding: 0;border: 0;background: var(--sabbia);color: var(--notte)}
 dialog::backdrop{background: rgb(6 50 74 / .62)}
 .foglio{width: min(980px,calc(100vw - 48px));padding: 34px 44px 38px;border-radius: 34px}
@@ -617,16 +622,18 @@ html.fermo{overflow: hidden}
 .firma{font-size: 25px}
 .menu a,.lingue summary{font-size: 17px}
 }
+@media (max-width: 1179px){.firma{font-size: 23px} }
 @media (max-width: 1099px) {
 .velo::before,.eroe-velo .velo::before{-webkit-mask-image: none;mask-image: none}
 .menu{position: fixed;inset: var(--testa) 0 0;z-index: 1;flex-direction: column;align-items: flex-start;gap: 0;padding: 12px var(--m) 40px;background: var(--sabbia);visibility: hidden;opacity: 0;transition: opacity .2s,visibility .2s;overflow: auto}
 .menu-aperto .menu{visibility: visible;opacity: 1}
 .menu a{min-height: 66px;font: 700 36px/1.15 var(--titoli);letter-spacing: -.015em;white-space: normal}
 .menu a.solo-menu{display: flex}
-.lingue{display: none}
+.lingue{order: 2}
+.lingue summary{font-size: 19px}
+.menu-aperto .lingue{display: none}
 .menu .lingue-menu{display: flex;flex-wrap: wrap;gap: 0 28px;margin-top: 22px}
 .menu .lingue-menu a{min-height: 50px;font: 700 20px/1.2 var(--testi);letter-spacing: 0}
-.testa-wa{display: none}
 .apri-menu{display: block;order: 3;min-height: 48px;padding: 0 2px;font-size: 19px;font-weight: 700}
 .pr{grid-template-columns: minmax(0,1fr)}
 .pr-dx,.pr-sx{position: static}
@@ -683,7 +690,7 @@ html.fermo{overflow: hidden}
 body{font-size: 18px}
 small,.piccolo{font-size: 16px}
 .firma{font-size: 23px}
-.btn-testa{display: none}
+.btn-testa,.testa-wa{display: none}
 .proposta{right: auto;left: var(--m);font-size: 16px;padding: 0 16px}
 body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px) - 124px);top: calc(max(100svh,540px) - clamp(28px,6vh,72px) - 124px)}
 .proposta span{display: none}
@@ -777,8 +784,9 @@ body:has(.eroe-mare) .proposta{top: calc(max(100vh,540px) - clamp(28px,6vh,72px)
 .piede-colonne{gap: 38px 18px}
 .piede-colonne > :nth-child(n + 3){grid-column: 1 / -1}
 .piede-colonne > :nth-child(3) ul{display: grid;grid-template-columns: 1fr 1fr;column-gap: 18px}
-.piede{padding-bottom: 60px}
+.piede{padding-bottom: calc(112px + env(safe-area-inset-bottom))}
 .barra:not([hidden]){display: flex}
+.consenso .tondo{display: inline-grid;float: right;margin: 2px 0 6px 16px}
 .consenso{left: 0;right: 0;bottom: 0;width: 100%;padding: 24px var(--m) calc(24px + env(safe-area-inset-bottom));border-radius: 28px 28px 0 0;font-size: 17px}
 .foglio{width: 100vw;height: 100vh;height: 100dvh;margin: 0;padding: 16px var(--m) 20px;border-radius: 0}
 .foglio[open]{display: flex;flex-direction: column}
@@ -832,6 +840,8 @@ body:has(.eroe-mare) .proposta span{display: none}
 .lente .chiudi-x{right: 14px}
 }
 @media (min-width: 560px) and (max-width: 719px) and (max-height: 500px){body:has(.eroe-mare) .proposta{top: calc(max(100vh,330px) - 142px);top: calc(max(100svh,330px) - 142px)} }
+@media (max-width: 384px){.testa{gap: 12px} .firma{font-size: 20px} }
+@media (max-width: 339px){.firma{font-size: 16px} }
 @media (max-width: 374px){.barra{gap: 9px;padding-left: 16px;padding-right: 12px} .barra .btn{padding-inline: 15px} }
 @media print{.testa,.barra,.pr,.consenso,.proposta{display: none} }</style>
 </head>
@@ -840,7 +850,8 @@ body:has(.eroe-mare) .proposta span{display: none}
 <a class="salta" href="#contenuto">Zum Inhalt springen</a>
 <a class="firma" href="/de/" aria-label="Alghero Fronte Mare, Startseite">Alghero Fronte Mare</a>
 <button class="apri-menu" type="button" aria-expanded="false" aria-controls="de-menu" data-menu data-altro="Schließen">Menü</button>
-<nav class="menu" id="de-menu" aria-label="Hauptmenü"><a class="solo-menu" href="/de/buchen" data-cta>Termine und Preise</a><a href="/de/ferienwohnung-alghero-am-meer" data-voce="case">Wohnungen</a><a href="/de/guide" data-voce="guida">Alghero</a><a href="/de/ueber-mich" data-voce="chi">Gastgeber</a><a href="/de/info" data-voce="info">Fragen</a><a class="solo-menu" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a><details class="lingue" data-lingue><summary>DE<span class="solo-voce"> Sprache: Deutsch</span></summary><ul><li><a href="/en/deposit" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/caparra" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/anzahlung" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/arrhes" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/senal" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></details><ul class="lingue-menu solo-menu" aria-label="Sprache"><li><a href="/en/deposit" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/caparra" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/anzahlung" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/arrhes" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/senal" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul></nav>
+<nav class="menu" id="de-menu" aria-label="Hauptmenü"><a class="solo-menu" href="/de/buchen" data-cta>Termine und Preise</a><a href="/de/ferienwohnung-alghero-am-meer" data-voce="case">Wohnungen</a><a href="/de/guide" data-voce="guida">Alghero</a><a href="/de/ueber-mich" data-voce="chi">Gastgeber</a><a href="/de/info" data-voce="info">Fragen</a><a class="solo-menu" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a><ul class="lingue-menu solo-menu" aria-label="Sprache"><li><a href="/en/deposit" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/caparra" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/anzahlung" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/arrhes" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/senal" lang="es" hreflang="es" data-lingua="es">Español</a></li><li><a href="/pl/zadatek" lang="pl" hreflang="pl" data-lingua="pl">Polski</a></li></ul></nav>
+<details class="lingue" data-lingue><summary>DE<span class="solo-voce"> Sprache: Deutsch</span></summary><ul><li><a href="/en/deposit" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/caparra" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/anzahlung" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/arrhes" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/senal" lang="es" hreflang="es" data-lingua="es">Español</a></li><li><a href="/pl/zadatek" lang="pl" hreflang="pl" data-lingua="pl">Polski</a></li></ul></details>
 <a class="testa-wa" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
 <a class="btn btn-2 btn-testa" href="/de/buchen" data-cta>Termine und Preise</a>
 </header>
@@ -886,9 +897,9 @@ body:has(.eroe-mare) .proposta span{display: none}
 <div><h2>Reiseführer Alghero</h2><ul><li><a href="/de/guide/straende">Strände</a></li><li><a href="/de/guide/restaurants">Restaurants</a></li><li><a href="/de/guide/fruehstueck">Frühstück</a></li><li><a href="/de/guide/bars-aperitivo">Aperitivo</a></li><li><a href="/de/guide/sonnenuntergang">Sonnenuntergang</a></li><li><a href="/de/guide/eis">Eis</a></li><li><a href="/de/guide/erlebnisse">Unternehmungen</a></li><li><a href="/de/guide/geheimtipps">Ruhige Ecken</a></li><li><a href="/de/guide/ausfluege">Ausflüge</a></li></ul></div>
 <div><h2>Kontakt</h2><ul><li><a href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto>WhatsApp</a></li><li><a href="tel:+393293370792">+39 329 337 0792</a></li><li><a href="mailto:algherovistamare@gmail.com">algherovistamare@gmail.com</a></li></ul></div>
 </div>
-<ul class="piede-lingue" aria-label="Sprache"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li></ul>
+<ul class="piede-lingue" aria-label="Sprache"><li><a href="/en/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="/de/" lang="de" hreflang="de" data-lingua="de" aria-current="true">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-lingua="es">Español</a></li><li><a href="/pl/" lang="pl" hreflang="pl" data-lingua="pl">Polski</a></li></ul>
 <div class="piede-legale"><p>Nationale Registrierungsnummern (CIN): Fronte Mare IT090003B4000F3434, Sopra il Mare IT090003B4000U3808, Sky Suite IT090003C2000U2517, Sea Suite IT090003C2000U1818, Attico Vista Mare IT090003C2SYQH3ADR.</p><p>Alghero Fronte Mare, Federico Mocci, Via Lido 113, 07041 Alghero (SS), Sardinien, Italien. USt-IdNr. 02821390909.</p><p><a href="/de/datenschutz">Datenschutz und Cookies</a> <button type="button" data-consenso>Meine Antwort zur Statistik ändern</button></p></div></footer>
-<section class="consenso" data-domanda aria-label="Statistik" hidden><p>Darf ich die Besuche mit Cookies von Google Analytics zählen? So sehe ich, welche Seiten nützlich sind. Ohne diese Cookies funktioniert die Website genauso gut. <a href="/de/datenschutz#statistiche">Datenschutz und Cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Nein, danke</button><button type="button" class="btn btn-2" data-risposta="accepted">Ja, gern</button></div></section>
-<script src="/script/sito-de.js?v=782709b8df" defer></script>
+<section class="consenso" data-domanda aria-label="Statistik" hidden><a class="tondo" href="https://wa.me/393293370792?text=Hallo%20Federico!%20Ich%20schreibe%20Ihnen%20%C3%BCber%20Ihre%20Website.%20" target="_blank" rel="noopener" data-saluto aria-label="WhatsApp: Federico schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a><p>Darf ich die Besuche mit Cookies von Google Analytics zählen? So sehe ich, welche Seiten nützlich sind. Ohne diese Cookies funktioniert die Website genauso gut. <a href="/de/datenschutz#statistiche">Datenschutz und Cookies</a></p><div><button type="button" class="btn btn-2" data-risposta="rejected">Nein, danke</button><button type="button" class="btn btn-2" data-risposta="accepted">Ja, gern</button></div></section>
+<script src="/script/sito-de.js?v=79b7172f78" defer></script>
 </body>
 </html>

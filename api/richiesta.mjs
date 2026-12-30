@@ -20,7 +20,7 @@
  */
 import { CASE, GIORNO, REGOLE, chiedi, conto, deposito, linkDi, rispondi } from './_prezzi.mjs';
 import { corpoDi, eJson, freno, improntaDi, ipDi } from './_comune.mjs';
-import { caparraPer } from './_caparra.mjs';
+import { caparraPer, PAGINA } from './_caparra.mjs';
 
 /** Due letture dei calendari e fino a due salvataggi: con l'app lenta ci vuole più di un minuto */
 export const config = { maxDuration: 120 };
@@ -36,6 +36,9 @@ const INSIEME = { due: ['fronte', 'sopra'] };
 /** I limiti dell'app. Il messaggio ne ha uno più basso, perché davanti può andarci una riga nostra */
 export const LIMITI = { notti: 30, nome: 100, email: 255, telefono: 20, testo: 800 };
 
+/** Le lingue del sito che l'app non scrive ancora: a lei si passa quella in cui rispondere, e una riga nella nota per Federico */
+const PER_APP = { pl: { lingua: 'en', nota: 'Ha letto il sito in polacco: l’app risponde in inglese.' } };
+
 const oggi = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
 const data = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
 const intero = (x, min) => Number.isInteger(x) && x >= min && x <= 8;
@@ -48,7 +51,7 @@ export function leggiModulo(c) {
   const notti = (Date.parse(c.partenza) - Date.parse(c.arrivo)) / GIORNO;
   if (notti < REGOLE.minNotti || notti > LIMITI.notti) return null;
   if (!intero(c.adulti, 1) || !intero(c.bambini, 0) || typeof c.animali !== 'boolean') return null;
-  if (!['it', 'en', 'de', 'fr', 'es'].includes(c.lingua) || !(c.totale === null || Number.isInteger(c.totale))) return null;
+  if (typeof c.lingua !== 'string' || !Object.hasOwn(PAGINA, c.lingua) || !(c.totale === null || Number.isInteger(c.totale))) return null;
 
   const [nome, email, numero, testo] = [c.nome, c.email, c.telefono ?? '', c.testo ?? ''].map((x) => (typeof x === 'string' ? x.trim() : null));
   if (nome === null || nome.length < 2 || nome.length > LIMITI.nome) return null;
@@ -129,8 +132,8 @@ export async function passa(r, { env = process.env, chiama = fetch, memoria = de
     const casa = ids[i];
     const esito = await manda(casa, {
       data_checkin: r.arrivo, data_checkout: r.partenza, num_adulti: gruppi[i][0], num_bambini: gruppi[i][1],
-      ospite_nome: r.nome, ospite_email: r.email, ospite_telefono: r.telefono, note: [insieme, r.testo].filter(Boolean).join('\n\n'),
-      totale: conti[i].totale, lingua: r.lingua, animale: r.animali, impronta, ...caparraPer(casa, r.lingua, env),
+      ospite_nome: r.nome, ospite_email: r.email, ospite_telefono: r.telefono, note: [insieme, PER_APP[r.lingua]?.nota, r.testo].filter(Boolean).join('\n\n'),
+      totale: conti[i].totale, lingua: PER_APP[r.lingua]?.lingua ?? r.lingua, animale: r.animali, impronta, ...caparraPer(casa, r.lingua, env),
     }, { env, chiama, entro });
     if (esito === 'ricevuta') { arrivata = casa; await memoria.scrivi(casa, occupa(prezzi[i], r)); continue; }
     if (esito === 'cambiata' || (esito === 'fallita' && !conti[i].libere)) {

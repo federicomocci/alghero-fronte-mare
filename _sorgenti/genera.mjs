@@ -1,5 +1,5 @@
 /**
- * Genera il sito in cinque lingue: italiano (/), inglese (/en/), tedesco (/de/), francese (/fr/), spagnolo (/es/).
+ * Genera il sito in sei lingue: italiano (/), inglese (/en/), tedesco (/de/), francese (/fr/), spagnolo (/es/), polacco (/pl/).
  *
  *   node _sorgenti/genera.mjs                            scrive le pagine nella cartella principale
  *   node _sorgenti/genera.mjs --fuori <cartella>         una copia di prova completa, da un'altra parte
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { sito, case_, casa, mesi, consigliMese, regolePrezzo, guida, aperture } from './dati.mjs';
 import { icone } from './disegni.mjs';
 import { misure, serie } from './misure.mjs';
-import { LINGUE, LOCALE, MESI, NOMI, PAGINE, doppi, fileDi, inPiu, incontrati, mancano, percorso, voce } from './lingue.mjs';
+import { LINGUE, LOCALE, MESI, MESI_DA_SOLI, NOMI, PAGINE, doppi, fileDi, inPiu, incontrati, mancano, percorso, voce } from './lingue.mjs';
 import { crea } from './pagine.mjs';
 import { datiStrutturati } from './schema.mjs';
 import { testiAi } from './testi-ai.mjs';
@@ -126,13 +126,14 @@ const datiPer = (ls) => ({
   regole: regolePrezzo,
   case: case_.map((c) => ({ id: c.id, nome: c.nome, posti: c.posti, piano: solo(ls, (l) => piani[c.id][l]), foto: `${S.en.FOTO}/${c.cartella}/${c.apertura}-800.webp` })),
   mesi: solo(ls, (l) => MESI[l]),
+  mesiDaSoli: solo(ls, (l) => MESI_DA_SOLI[l]),
   stagione: mesi.map((m) => [m.mare, m.aria]),
   consigli: solo(ls, (l) => consigli[l]),
   link: solo(ls, (l) => ({ prenota: S[l].vai('prenota'), privacy: S[l].vai('privacy'), ...Object.fromEntries(case_.map((c) => [c.id, S[l].vai(c.id)])) })),
   icone: { prec: icone.prec, succ: icone.succ, whatsapp: icone.whatsapp },
   ...(art
-    // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026
-    ? { guida: guida.map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365 } } }
+    // cambi BCE: USD, GBP, CHF, DKK del 23 dicembre 2026; SEK e NOK del 16 dicembre 2026; PLN del 4 dicembre 2026, da un sito che la riporta
+    ? { guida: guida.map((x) => x.id), dati: lettura(), cambi: { tassi: { USD: 1.0678, GBP: 0.8367, CHF: 0.9249, DKK: 7.4756, SEK: 11.3685, NOK: 10.8365, PLN: 4.449 } } }
     : { api: '/api/prezzi', apiCambio: '/api/cambio', apiRichiesta: '/api/richiesta', apiCaparra: '/api/caparra', ga: sito.ga }),
 });
 
@@ -197,7 +198,7 @@ ${S[l].barra('home')}
 ${S[l].foglio}
 </div>`).join('\n');
   const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il sito prima di andare in linea</title><meta name="claude:search" content="The whole algherofrontemare.it website with its latest changes, before they go live: five sea-view homes in Alghero, Sardinia, with large photos, comparison, booking calendar and prices, questions, the host, and a local guide to beaches, restaurants, aperitivo, gelato and day trips. English, Italian, German, French and Spanish.">
+<html lang="it"><head><meta charset="utf-8"><title>Alghero Fronte Mare, il sito prima di andare in linea</title><meta name="claude:search" content="The whole algherofrontemare.it website with its latest changes, before they go live: five sea-view homes in Alghero, Sardinia, with large photos, comparison, booking calendar and prices, questions, the host, and a local guide to beaches, restaurants, aperitivo, gelato and day trips. English, Italian, German, French, Spanish and Polish.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${ASPETTO.tinta}"><meta name="color-scheme" content="light">
 <style>${ASPETTO.caratteri(b64)}${ASPETTO.css}</style></head>
 <body>${corpo}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
@@ -313,7 +314,7 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
 `)));
   scritte.add('404.html');
 
-  // mappa del sito, con le cinque lingue di ogni pagina e le foto delle case
+  // mappa del sito, con tutte le lingue di ogni pagina e le foto delle case
   const fotoDi = (k) => (casa[k] ? [[casa[k].cartella, casa[k].apertura], ...casa[k].spazi.flatMap((s) => s.foto).map(([n]) => [casa[k].cartella, n])] : []);
   const voci = Object.keys(PAGINE).flatMap((k) => LINGUE.map((l) => `<url><loc>${U(k, l)}</loc><lastmod>${cambiata(k, l)}</lastmod>${LINGUE.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${U(k, x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${U(k, 'en')}"/>${fotoDi(k).map(([c, n]) => `<image:image><image:loc>${sito.url}/foto/${c}/${n}-1600.webp</image:loc></image:image>`).join('')}</url>`));
   scrivi('sitemap.xml', conImpronta(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${voci.join('\n')}\n</urlset>\n`));
@@ -326,7 +327,7 @@ document.querySelector('header a').href = l === 'it' ? '/' : '/' + l + '/';
   scrivi('llms-full.txt', ai.completo);
 
   // pagine rimaste da prima, che nessuno aggiorna più
-  const vecchie = ['', ...LINGUE.filter((l) => l !== 'it').flatMap((l) => [l, `${l}/${l === 'es' ? 'guia' : 'guide'}`])]
+  const vecchie = ['', ...LINGUE.filter((l) => l !== 'it').flatMap((l) => [l, `${l}/${PAGINE.guida[l]}`])]
     .flatMap((d) => (fs.existsSync(path.join(FUORI, d)) ? fs.readdirSync(path.join(FUORI, d)).filter((f) => f.endsWith('.html')).map((f) => (d ? `${d}/${f}` : f)) : []))
     .filter((f) => !scritte.has(f));
   if (vecchie.length) console.warn(`Attenzione, ${vecchie.length} pagine non vengono da qui: ${vecchie.join(', ')}`);

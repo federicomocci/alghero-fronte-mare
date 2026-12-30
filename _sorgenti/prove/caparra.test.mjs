@@ -143,7 +143,7 @@ test('si paga il 30%, in euro, su una pagina di Stripe che dice tutto nella ling
 });
 
 test('le parole su Stripe: quelle giuste per una caparra, con l’ultimo giorno per disdire', () => {
-  const parola = { en: 'deposit', it: 'caparra', de: 'Anzahlung', fr: 'arrhes', es: 'señal' };
+  const parola = { en: 'deposit', it: 'caparra', de: 'Anzahlung', fr: 'arrhes', es: 'señal', pl: 'zadatek' };
   const adesso = Date.parse('2027-03-10T14:40:00Z');
   const di = (l, arrivo, altro = {}) => parole({ nome: 'Sea Suite', arrivo, partenza: aIso(daIso(arrivo) + 3), totale: 600, caparra: 180, ...altro }, l, adesso);
   for (const l of LINGUE) {
@@ -156,7 +156,7 @@ test('le parole su Stripe: quelle giuste per una caparra, con l’ultimo giorno 
     assert.match(di(l, '2027-04-08').regola, /\b30\b/, l);
     assert.doesNotMatch(di(l, '2027-04-08').regola, /2027/, l);
     assert.doesNotMatch(di(l, '2027-06-10', { caparra: 600 }).dettagli, /\b0\b/, `${l}: se non resta niente non si parla del saldo`);
-    assert.doesNotMatch(JSON.stringify(x), /accont|acompte|anticipo/i, l);
+    assert.doesNotMatch(JSON.stringify(x), /accont|acompte|anticipo|zaliczk/i, l);
     assert.doesNotMatch(di(l, '2027-06-28').dettagli, /\b0\d\b/, `${l}: a cavallo di due mesi`);
   }
   assert.match(di('it', '2027-06-28').dettagli, /^28 giugno\s–\s1 luglio 2027, 3 notti\. Il saldo, 420\s€, si paga all’arrivo\.$/);

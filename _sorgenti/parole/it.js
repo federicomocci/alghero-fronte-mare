@@ -31,7 +31,7 @@ T.it = {
   settimana: `${D.regole.settimana}% in meno da sette notti`,
   totale: 'Totale', dubbio: 'Il prezzo di queste notti te lo dice Federico.',
   circa: (x) => `Circa ${x}. Paghi in euro.`, valuta: 'Mostra il totale anche in un’altra valuta',
-  valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi' },
+  valute: { '': 'Solo euro', USD: 'Dollari USA', GBP: 'Sterline', CHF: 'Franchi svizzeri', DKK: 'Corone danesi', SEK: 'Corone svedesi', NOK: 'Corone norvegesi', PLN: 'Zloty polacchi' },
   acconto: `Per confermare, il ${D.regole.acconto}%`, saldo: 'Quando arrivi',
   disdetta: (g) => `Se disdici entro ${/^(8|11)\b/.test(g) ? 'l’' : 'il '}${g}, Federico ti rimborsa tutto. Dopo, la caparra del ${D.regole.acconto}% non si rimborsa.`,
   disdettaTardi: `All’arrivo mancano meno di ${D.regole.disdetta} giorni: se poi disdici, la caparra del ${D.regole.acconto}% non si rimborsa.`,

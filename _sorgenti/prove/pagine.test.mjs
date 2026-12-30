@@ -182,3 +182,28 @@ test('la mappa del sito ha tutte le pagine, una volta sola', () => {
   assert.deepEqual([...loc].sort(), pagine.map((p) => sito.url + p.via).sort());
   assert.match(leggi('robots.txt'), new RegExp(`^Sitemap: ${sito.url}/sitemap\\.xml$`, 'm'));
 });
+
+test('la lingua si vede in alto su ogni pagina, fuori dal menu, e la domanda sulle statistiche ha il suo WhatsApp', () => {
+  for (const { l, file } of [...pagine, ...nascoste]) {
+    const h = fs.readFileSync(path.join(RADICE, file), 'utf8');
+    const testata = h.match(/<header class="testa"[\s\S]*?<\/header>/)[0];
+    const fuori = testata.replace(/<nav class="menu"[\s\S]*?<\/nav>/, '');
+    assert.match(fuori, new RegExp(`<details class="lingue" data-lingue><summary>${l.toUpperCase()}<`), file);
+    assert.equal((fuori.match(/data-lingua="/g) || []).length, LINGUE.length, file);
+    assert.match(h.match(/<section class="consenso"[\s\S]*?<\/section>/)[0], /<a class="tondo" href="https:\/\/wa\.me\//, file);
+  }
+});
+
+test('in polacco i numeri vanno d’accordo con le parole, e i mesi hanno la forma giusta', () => {
+  const T = {};
+  new Function('T', 'D', fs.readFileSync(path.join(RADICE, '_sorgenti/parole/pl.js'), 'utf8'))(T, { regole: {} });
+  assert.deepEqual([1, 2, 4, 5, 12, 14, 21, 22, 30].map((n) => T.pl.notti(n)), ['1 noc', '2 noce', '4 noce', '5 nocy', '12 nocy', '14 nocy', '21 nocy', '22 noce', '30 nocy']);
+  assert.deepEqual([1, 2, 5].map((n) => T.pl.adulti(n)), ['1 osoba dorosła', '2 osoby dorosłe', '5 osób dorosłych']);
+  for (const { file } of [...pagine, ...nascoste].filter((x) => x.l === 'pl')) {
+    const testo = fs.readFileSync(path.join(RADICE, file), 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\u00a0/g, ' ');
+    // «22 miejsca» e non «22 miejsc»: da 2 a 4 la parola cambia
+    for (const [tutto, n] of testo.matchAll(/(?<![\d,.:-])(\d+) (?:miejsc|plaż|restauracji|nocy|sypialni|łazienek)(?!\p{L})/gu)) assert.ok(+n === 0 || (+n > 4 && (+n % 10 < 2 || +n % 10 > 4 || (+n % 100 > 11 && +n % 100 < 15))), `${file}: ${tutto}`);
+    // il mese da solo vuole l'altra forma: «czerwiec», non «czerwca»
+    for (const [, m] of fs.readFileSync(path.join(RADICE, file), 'utf8').matchAll(/<(?:h3|th scope="row")>(Stycznia|Lutego|Marca|Kwietnia|Maja|Czerwca|Lipca|Sierpnia|Września|Października|Listopada|Grudnia)</g)) assert.fail(`${file}: ${m}`);
+  }
+});

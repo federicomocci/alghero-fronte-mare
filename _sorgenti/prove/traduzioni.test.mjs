@@ -20,10 +20,10 @@ const elenco = JSON.parse(fs.readFileSync(f, 'utf8'));
 const pezzi = (s, r) => (s.match(r) || []).sort().join(' ');
 const senzaCodice = (s) => s.replace(/<[^>]+>/g, '');
 const VIETATI = { 'il carattere non c’è nel font': /[ẞ‹›←✕\u2009]/, 'virgolette dritte': /["]|(?<=\p{L})'|'(?=\p{L})/u, 'misure americane': /°\s?F\b|\b(feet|foot|miles?|sq ft|Fuß|Quadratfuß|pieds carrés|pies cuadrados)\b|\d\s?(ft|mi|mph)\b/, 'tre puntini': /…|\.\.\./, 'lineetta lunga': /—/ };
-// spazio che non va a capo: in francese prima di : ; ? ! » % € e dopo «, in tedesco e spagnolo prima di % e €
-const SPAZI = { fr: /[^\u00a0\u202f][%€]|[^\u00a0\u202f\d?!/][:;?!»](?!\/\/)|«[^\u00a0\u202f]/, de: /[^\u00a0][%€]/, es: /[^\u00a0][%€]/ };
+// spazio che non va a capo: in francese prima di : ; ? ! » % € e dopo «, in tedesco e spagnolo prima di % e €, in polacco prima di € e mai prima di %
+const SPAZI = { fr: /[^\u00a0\u202f][%€]|[^\u00a0\u202f\d?!/][:;?!»](?!\/\/)|«[^\u00a0\u202f]/, de: /[^\u00a0][%€]/, es: /[^\u00a0][%€]/, pl: /[^\u00a0]€| %|\u00a0%/ };
 
-for (const l of ['de', 'fr', 'es']) {
+for (const l of ['de', 'fr', 'es', 'pl']) {
   const file = path.join(QUI, '../lingue', `${l}.json`);
   const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   test(`${l}: ci sono tutte, e nessuna di troppo`, () => {
@@ -42,7 +42,8 @@ for (const l of ['de', 'fr', 'es']) {
       if (pezzi(x, /<[^>]+>/g) !== pezzi(en, /<[^>]+>/g)) no('HTML diverso');
       const nudo = senzaCodice(x);
       // «Un momento…»: i puntini in fondo dicono che qualcosa sta succedendo
-      const fermo = en.endsWith('…') ? nudo.replace(/…$/, '') : nudo;
+      // «mile widziane» in polacco vuol dire «benvenuti»: non sono miglia
+      const fermo = (en.endsWith('…') ? nudo.replace(/…$/, '') : nudo).replace(l === 'pl' ? /mile widziane/g : /$^/, '');
       for (const [perche, r] of Object.entries(VIETATI)) if (r.test(fermo)) no(perche);
       if (SPAZI[l].test(nudo)) no('manca lo spazio che non va a capo');
       if (/^\s|\s$| {2}/.test(x)) no('spazi in più');

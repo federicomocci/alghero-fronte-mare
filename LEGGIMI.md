@@ -1,6 +1,6 @@
 # Il sito di Alghero Fronte Mare
 
-Ventiquattro pagine in cinque lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
+Ventiquattro pagine in sei lingue: inglese (`/en/`), italiano (`/`), tedesco (`/de/`), francese (`/fr/`), spagnolo (`/es/`), polacco (`/pl/`). Le pagine sono file già pronti; solo i prezzi e le notti libere arrivano in diretta dall'app, tramite il server del sito (`/api`).
 
 ## In linea
 
@@ -162,7 +162,7 @@ Serve solo Node 18 o più recente, senza installare niente.
 | --- | --- |
 | case, luoghi, domande, recensioni, voli | `_sorgenti/dati.mjs` |
 | frasi e struttura delle pagine | `_sorgenti/pagine.mjs`, `_sorgenti/pagine-guida.mjs`, `_sorgenti/privacy.mjs` |
-| tedesco, francese, spagnolo | `_sorgenti/lingue/de.json`, `fr.json`, `es.json` |
+| tedesco, francese, spagnolo, polacco | `_sorgenti/lingue/de.json`, `fr.json`, `es.json`, `pl.json` |
 | parole del calendario e messaggio per Federico | `_sorgenti/parole/` |
 | indirizzi delle pagine | `_sorgenti/lingue.mjs` e, per i rimandi dai vecchi, `vercel.json` |
 | aspetto | `_sorgenti/stile.css` |
@@ -180,11 +180,16 @@ Serve solo Node 18 o più recente, senza installare niente.
 - **Colori**: blu notte `#06324A` per testi, pulsanti e fasce scure, sabbia `#F7F3EC` per il fondo, acqua chiara `#E4F0F2` per la parte dei prezzi. Sono in cima a `_sorgenti/stile.css`.
 - **Foto**: da bordo a bordo. Dove c'è una scritta sopra, sotto la scritta la foto si scurisce verso il blu notte.
 - **Niente righe divisorie e niente riquadri**: le parti si separano con lo spazio.
-- **Un solo pulsante pieno per schermata**, quello delle date. WhatsApp sul telefono sta nella barra in basso, sul computer nel menu: non copre mai i testi.
+- **Un solo pulsante pieno per schermata**, quello delle date. WhatsApp è nel suo verde (`--whatsapp`), l'unico altro colore del sito, così si trova subito. Sul telefono si vede sempre: nella barra in basso, oppure nella pagina quando i suoi pulsanti sono sullo schermo; mentre c'è la domanda sui cookie sta dentro quel riquadro. Sui tablet e sul computer sta in alto. Non copre mai i testi.
+- **La lingua** si cambia in alto, anche sul telefono, accanto a «Menu». Si legge il codice (IT, EN, DE), senza bandiere: le bandiere indicano i Paesi, non le lingue.
 
 ### Le lingue
 
-Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace', 'La terrazza']`. Le altre tre lingue si agganciano alla frase inglese. Se la cambi, il programma si ferma e dice quale traduzione manca: aggiungila nei tre file di `_sorgenti/lingue/`, con la frase inglese nuova come chiave.
+Ogni frase nasce in inglese e in italiano, una accanto all'altra: `['The terrace', 'La terrazza']`. Le altre quattro lingue si agganciano alla frase inglese. Se la cambi, il programma si ferma e dice quale traduzione manca: aggiungila nei quattro file di `_sorgenti/lingue/`, con la frase inglese nuova come chiave.
+
+Il **polacco** ha due particolarità. I mesi cambiano forma: «kwiecień» da solo, «8 kwietnia» in una data (`MESI_DA_SOLI` e `MESI` in `_sorgenti/lingue.mjs`). E l'app non lo conosce: a chi scrive dal sito in polacco risponde in inglese, con una nota per Federico nella richiesta (`PER_APP` in `api/richiesta.mjs`). La pagina della caparra resta in polacco.
+
+Per aggiungere una lingua si parte da `LINGUE` in `_sorgenti/lingue.mjs`: il programma e le prove dicono, uno alla volta, tutti i testi che mancano. Servono anche le sue parole in `_sorgenti/parole/` e in `api/_caparra.mjs`, i voli in `_sorgenti/dati.mjs`, e le sue lettere nei caratteri (`_sorgenti/caratteri/riduci.py`).
 
 ### Le foto
 
@@ -310,6 +315,6 @@ Controllano il server dei prezzi, quello delle richieste e quello della caparra 
 - Sky Suite, Sea Suite e Attico: con quale ruolo le propone Federico.
 - Cauzione, riscaldamento, orario del silenzio.
 - Metri quadri di Attico, Sky Suite e Sea Suite.
-- Le traduzioni in tedesco, francese e spagnolo: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
+- Le traduzioni in tedesco, francese, spagnolo e polacco: le ha scritte un'intelligenza artificiale, conviene farle leggere a una persona madrelingua.
 - Tenda di Sopra il Mare: quando c'è quella nuova, foto e testi vanno aggiornati (vedi «Le foto»).
 - Foto: il Lido dall'alto è largo solo 1920 pixel, ne serve uno più grande. Mancano un ritratto di Federico, un tramonto vero per la pagina «Tramonti», che ora si apre con la terrazza che guarda Capo Caccia di giorno, e qualche foto dei posti della guida: «Gelato» e «Cose da fare» mostrano la stessa veduta.

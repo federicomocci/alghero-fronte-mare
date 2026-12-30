@@ -112,6 +112,7 @@ const FORMA = {
   de: { mila: '.', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g}. ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
   fr: { mila: '\u202f', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g === 1 ? '1er' : g} ${m}`, lungo: (s, x) => `${s} ${x}`, ora: (h, m) => `${h}\u00a0h\u00a0${due(m)}` },
   es: { mila: '.', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g} de ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
+  pl: { mila: '\u00a0', euro: (x) => `${x}\u00a0€`, giorno: (g, m) => `${g} ${m}`, lungo: (s, x) => `${s}, ${x}`, ora: (h, m) => `${h}:${due(m)}` },
 };
 
 export const migliaia = (n, l) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, FORMA[l].mila);

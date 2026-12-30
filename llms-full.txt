@@ -1,6 +1,6 @@
 # Alghero Fronte Mare
 
-> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at Via Lido 113, ten meters (33 feet) from Lido beach; three look over the town to the same sea. On Airbnb Federico is a Superhost, has been hosting for 8 years and is rated 4.95 out of 5 across 268 reviews. The website is in English, Italian, German, French and Spanish.
+> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at Via Lido 113, ten meters (33 feet) from Lido beach; three look over the town to the same sea. On Airbnb Federico is a Superhost, has been hosting for 8 years and is rated 4.95 out of 5 across 268 reviews. The website is in English, Italian, German, French, Spanish, .
 
 ## The homes
 
@@ -25,7 +25,7 @@
 
 ## Pages
 
-- [Home](https://www.algherofrontemare.it/en/) in [Italiano](https://www.algherofrontemare.it/), [Deutsch](https://www.algherofrontemare.it/de/), [Français](https://www.algherofrontemare.it/fr/), [Español](https://www.algherofrontemare.it/es/)
+- [Home](https://www.algherofrontemare.it/en/) in [Italiano](https://www.algherofrontemare.it/), [Deutsch](https://www.algherofrontemare.it/de/), [Français](https://www.algherofrontemare.it/fr/), [Español](https://www.algherofrontemare.it/es/), [Polski](https://www.algherofrontemare.it/pl/)
 - [Compare the five homes](https://www.algherofrontemare.it/en/holiday-apartment-alghero-beachfront)
 - [Dates and prices](https://www.algherofrontemare.it/en/book): calendar with the price of each night
 - [Questions and answers](https://www.algherofrontemare.it/en/info): booking, flights, driving, parking, pets
@@ -51,7 +51,7 @@
 
 ## Seasons and prices
 
-Lowest price per night by month, as of 2026-12-28. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025). Rain is the number of days with at least 1 mm at the same station (2011–2020). Sunset is on the 15th.
+Lowest price per night by month, as of 2026-12-30. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025). Rain is the number of days with at least 1 mm at the same station (2011–2020). Sunset is on the 15th.
 
 | Month | Sea | Average high | Days of rain | Sunset | Fronte Mare | Sopra il Mare | Sky Suite | Sea Suite | Attico Vista Mare |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -182,6 +182,8 @@ Checked on 2026-12-24; confirm with the airline.
 - Paris, Lyon and Bordeaux to Alghero, Volotea: Nonstop, summer 2027
 - Barcelona to Alghero, Ryanair: Nonstop, summer 2027, from late March
 - Madrid to Alghero, Ryanair: Nonstop, summer 2027, from late March
+- Warsaw Modlin to Alghero, Wizz Air: Nonstop, summer 2027, from late March
+- Katowice to Alghero, Ryanair: Nonstop, summer 2027, five times a week
 
 ## Questions and answers
 

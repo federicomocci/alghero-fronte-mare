@@ -31,7 +31,7 @@ T.en = {
   settimana: `${D.regole.settimana}% less from seven nights`,
   totale: 'Total', dubbio: 'Federico will tell you the price for these nights.',
   circa: (x) => `About ${x}. You pay in euros.`, valuta: 'Show the total in another currency too',
-  valute: { '': 'Euros only', USD: 'US dollars', GBP: 'British pounds', CHF: 'Swiss francs', DKK: 'Danish kroner', SEK: 'Swedish kronor', NOK: 'Norwegian kroner' },
+  valute: { '': 'Euros only', USD: 'US dollars', GBP: 'British pounds', CHF: 'Swiss francs', DKK: 'Danish kroner', SEK: 'Swedish kronor', NOK: 'Norwegian kroner', PLN: 'Polish zloty' },
   acconto: `To hold it, ${D.regole.acconto}%`, saldo: 'When you arrive',
   disdetta: (g) => `Cancel by ${g} and Federico refunds you in full. After that, the ${D.regole.acconto}% deposit isn’t refunded.`,
   disdettaTardi: `You arrive in less than ${D.regole.disdetta} days, so if you cancel, the ${D.regole.acconto}% deposit isn’t refunded.`,

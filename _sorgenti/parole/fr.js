@@ -31,7 +31,7 @@ T.fr = {
   settimana: `${D.regole.settimana}\u00a0% de moins dès sept nuits`,
   totale: 'Total', dubbio: 'Federico vous indiquera le prix de ces nuits.',
   circa: (x) => `Environ ${x}. Vous payez en euros.`, valuta: 'Afficher aussi le total dans une autre devise',
-  valute: { '': 'Euros seulement', USD: 'Dollars américains', GBP: 'Livres sterling', CHF: 'Francs suisses', DKK: 'Couronnes danoises', SEK: 'Couronnes suédoises', NOK: 'Couronnes norvégiennes' },
+  valute: { '': 'Euros seulement', USD: 'Dollars américains', GBP: 'Livres sterling', CHF: 'Francs suisses', DKK: 'Couronnes danoises', SEK: 'Couronnes suédoises', NOK: 'Couronnes norvégiennes', PLN: 'Zlotys polonais' },
   acconto: `Pour confirmer, ${D.regole.acconto}\u00a0%`, saldo: 'À l’arrivée',
   disdetta: (g) => `En cas d’annulation jusqu’au ${g}, Federico vous rembourse tout. Ensuite, les arrhes de ${D.regole.acconto}\u00a0% ne sont pas remboursées.`,
   disdettaTardi: `L’arrivée est dans moins de ${D.regole.disdetta}\u00a0jours\u00a0: si vous annulez, les arrhes de ${D.regole.acconto}\u00a0% ne sont pas remboursées.`,

@@ -27,9 +27,9 @@ const maiuscola = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 
 /* ------------------------------------------------------------------ memoria */
 
-const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK' };
-const VALUTE_LINGUA = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK' };
-const VALUTE_ZONA = { London: 'GBP', Zurich: 'CHF', Copenhagen: 'DKK', Stockholm: 'SEK', Oslo: 'NOK' };
+const VALUTE = { US: 'USD', GB: 'GBP', CH: 'CHF', LI: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK', PL: 'PLN' };
+const VALUTE_LINGUA = { da: 'DKK', sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK', pl: 'PLN' };
+const VALUTE_ZONA = { London: 'GBP', Zurich: 'CHF', Copenhagen: 'DKK', Stockholm: 'SEK', Oslo: 'NOK', Warsaw: 'PLN' };
 const valutaDiCasa = () => {
   const [l, p] = LINGUA.split('-');
   const paese = (p || '').toUpperCase();
@@ -249,7 +249,7 @@ function attiva(el) {
     const id = `${n0}-m${i}`;
     const nomi = daDomenica && l === 'en' ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
     const carico = os.some((o) => o.case.some((c) => stato[c] === 'attesa'));
-    return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="${t.mesePrec}"${x <= primoMese() ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<${hMese} id="${id}">${D.mesi[l][m - 1].replace(/^./, (y) => y.toUpperCase())} ${a}${!conPrezzo && !carico ? `<small>${t.richiesta}</small>` : ''}</${hMese}>${i === quante - 1 ? `<button type="button" class="freccia" data-passo="1" data-k="succ" aria-label="${t.meseSucc}"${x >= ultimoMese() ? ' disabled' : ''}>${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${nomi.map((s) => `<th scope="col" abbr="${t.giorni[s]}">${t.giorni[s].slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
+    return `<div class="mese"><div class="mese-testa">${i === 0 ? `<button type="button" class="freccia" data-passo="-1" data-k="prec" aria-label="${t.mesePrec}"${x <= primoMese() ? ' disabled' : ''}>${D.icone.prec}</button>` : ''}<${hMese} id="${id}">${D.mesiDaSoli[l][m - 1].replace(/^./, (y) => y.toUpperCase())} ${a}${!conPrezzo && !carico ? `<small>${t.richiesta}</small>` : ''}</${hMese}>${i === quante - 1 ? `<button type="button" class="freccia" data-passo="1" data-k="succ" aria-label="${t.meseSucc}"${x >= ultimoMese() ? ' disabled' : ''}>${D.icone.succ}</button>` : ''}</div><table aria-labelledby="${id}"><thead><tr>${nomi.map((s) => `<th scope="col" abbr="${t.giorni[s]}">${t.giorni[s].slice(0, 2)}</th>`).join('')}</tr></thead><tbody><tr>${celle}</tr></tbody></table></div>`;
   }
 
   /** Cambia il contenuto senza far perdere il punto a chi usa la tastiera */
@@ -409,6 +409,7 @@ ${nonVa() ? `<div class="conto-esito" data-esito="${nonVa()}" tabindex="-1" hidd
     const aperti = $$('[data-apre][open]', nodi.conto).map((x) => x.dataset.apre);
     if ($('[data-apre]', nodi.conto)) I.aperti = aperti;
     metti(nodi.conto, tutto, () => { $$('[data-apre]', nodi.conto).forEach((x) => { x.open = I.aperti.includes(x.dataset.apre); }); riempi(); });
+    guardaWhatsApp(nodi.conto);
   }
   const mostra = (quale, sopra) => {
     const x = $(quale, nodi.conto);
@@ -720,15 +721,23 @@ function barra() {
     } : null;
   });
 }
-// la barra non serve quando sullo schermo c'è già il modo di prenotare, o mentre c'è la domanda sulle statistiche
+// Al telefono WhatsApp si vede sempre: nella barra, o nella pagina quando i suoi pulsanti sono sullo schermo, e allora la barra lascia il posto.
+// Mentre c'è la domanda sulle statistiche sta dentro al suo riquadro
 const visti = new Set();
 const domanda = $('[data-domanda]');
-function mostraBarra() { $$('[data-barra]').forEach((b) => { b.hidden = visti.size > 0 || Boolean(domanda && !domanda.hidden); }); }
+function mostraBarra() {
+  const chiede = Boolean(domanda && !domanda.hidden);
+  $$('[data-barra]').forEach((b) => { b.hidden = chiede || visti.size > 0; });
+}
 const oss = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
   voci.forEach((v) => (v.isIntersecting ? visti.add(v.target) : visti.delete(v.target)));
   mostraBarra();
-}, { threshold: 0.02 });
-if (oss) $$('.eroe, .casa-testa, .cal, .pr-lista, .pr-dx, .chiudi, .piede').forEach((x) => { if (!x.closest('dialog')) oss.observe(x); });
+}, { rootMargin: '-70px 0px 0px', threshold: 0.6 });   // 70: la testata, che sta sopra a tutto
+/** Il conto si riscrive a ogni scelta: i suoi pulsanti nuovi vanno guardati di nuovo */
+function guardaWhatsApp(dove) {
+  if (oss) $$('main :is(.tondo, a.btn:is([data-saluto], [data-wa], [data-scrivi]))', dove).forEach((x) => oss.observe(x));
+}
+guardaWhatsApp(document);
 
 /* ------------------------------------------------- WhatsApp, sempre a portata di mano */
 
@@ -771,7 +780,7 @@ function menu(t, aperto) {
 const PROPOSTA = {
   en: ['This page is also in English.', 'Read it in English', 'Close'], it: ['Questa pagina c’è anche in italiano.', 'Leggila in italiano', 'Chiudi'],
   de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch lesen', 'Schließen'], fr: ['Cette page existe aussi en français.', 'La lire en français', 'Fermer'],
-  es: ['Esta página también está en español.', 'Leerla en español', 'Cerrar'],
+  es: ['Esta página también está en español.', 'Leerla en español', 'Cerrar'], pl: ['Ta strona jest też po polsku.', 'Czytaj po polsku', 'Zamknij'],
 };
 const RICORDA_LINGUA = 'afm-lingua';
 function ricordaLingua(l) { try { localStorage.setItem(RICORDA_LINGUA, l); } catch { /* niente */ } $$('[data-proposta]').forEach((x) => { x.hidden = true; }); }

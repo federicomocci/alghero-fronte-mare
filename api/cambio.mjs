@@ -2,7 +2,7 @@
 import { rispondi } from './_prezzi.mjs';
 
 const FONTE = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
-const VALUTE = ['USD', 'GBP', 'CHF', 'DKK', 'SEK', 'NOK'];
+const VALUTE = ['USD', 'GBP', 'CHF', 'DKK', 'SEK', 'NOK', 'PLN'];
 
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return rispondi(req, res, 405, { errore: 'Solo lettura.' }, { allow: 'GET, HEAD' });

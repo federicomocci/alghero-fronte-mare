@@ -1,6 +1,6 @@
 # Alghero Fronte Mare
 
-> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at Via Lido 113, ten meters (33 feet) from Lido beach; three look over the town to the same sea. On Airbnb Federico is a Superhost, has been hosting for 8 years and is rated 4.95 out of 5 across 268 reviews. The website is in English, Italian, German, French and Spanish.
+> Five sea-view homes for vacation rental in Alghero, Sardinia (Italy), booked directly with the host, Federico, who lives in Alghero. Two are at Via Lido 113, ten meters (33 feet) from Lido beach; three look over the town to the same sea. On Airbnb Federico is a Superhost, has been hosting for 8 years and is rated 4.95 out of 5 across 268 reviews. The website is in English, Italian, German, French, Spanish, .
 
 ## The homes
 
@@ -25,7 +25,7 @@
 
 ## Pages
 
-- [Home](https://www.algherofrontemare.it/en/) in [Italiano](https://www.algherofrontemare.it/), [Deutsch](https://www.algherofrontemare.it/de/), [Français](https://www.algherofrontemare.it/fr/), [Español](https://www.algherofrontemare.it/es/)
+- [Home](https://www.algherofrontemare.it/en/) in [Italiano](https://www.algherofrontemare.it/), [Deutsch](https://www.algherofrontemare.it/de/), [Français](https://www.algherofrontemare.it/fr/), [Español](https://www.algherofrontemare.it/es/), [Polski](https://www.algherofrontemare.it/pl/)
 - [Compare the five homes](https://www.algherofrontemare.it/en/holiday-apartment-alghero-beachfront)
 - [Dates and prices](https://www.algherofrontemare.it/en/book): calendar with the price of each night
 - [Questions and answers](https://www.algherofrontemare.it/en/info): booking, flights, driving, parking, pets
