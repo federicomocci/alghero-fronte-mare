@@ -760,7 +760,9 @@ test('/api/stato dice della caparra: che cosa fare, e l’allarme solo quando se
     const x = await r.text();
     assert.equal(r.status, 200);
     assert.match(x, /Caparra con la carta: tutto bene\.\nDA GUARDARE \(caso [0-9a-f]{8}\): la caparra pagata con la carta il \d+ [a-z]+ nell'app non risulta: .* Cercala su Stripe e, se serve, rimborsala\.\n$/);
-    for (const y of [p.id, 'cs_live', '824', 'anna@']) assert.ok(!x.includes(y), y);
+    // il codice del caso è a caso: una volta su settecento contiene «824» anche lui
+    const resto = x.replace(/\(caso [0-9a-f]{8}\)/, '');
+    for (const y of [p.id, 'cs_live', '824', 'anna@']) assert.ok(!resto.includes(y), y);
   });
 
   // l'app c'è, ma da due giorni non riesce a segnarla

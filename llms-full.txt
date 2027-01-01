@@ -15,7 +15,7 @@
 
 - The calendar shows the price of each night, 10% below the same night on Airbnb; stays of seven nights or more get another 10% off the total. Where a price isn’t set yet, as in most of the winter, it says “price on request”
 - Cleaning, bed linen, bath towels, beach towels, a beach umbrella, Wi-Fi, air conditioning and utilities are included in every home. No service fee
-- Not included: Alghero's tourist tax, €2 per person per night for the first 7 nights (2026 rate), children under 12 exempt
+- Not included: Alghero's tourist tax, €2 per person per night for the first 7 nights (2027 rate), children under 12 exempt
 - Minimum stay 3 nights; guests who want fewer can write to Federico with their dates. Once Federico confirms, guests pay a 30% deposit, by card on Stripe’s secure page or by bank transfer, and the balance on arrival
 - Cancellation: full refund up to 30 days before arrival; after that the 30% deposit isn’t refunded
 - Check-in from 3 PM, check-out by 10 AM. Guests choose how to check in: Federico welcomes them in person, or they let themselves in with a code. Pets are welcome, only small ones at Sea Suite
@@ -195,7 +195,7 @@ Checked on 2026-12-24; confirm with the airline.
 
 **What does the price include?** In every home: final cleaning, bed linen, bath towels, beach towels, a beach umbrella, air conditioning and Wi-Fi. At Via Lido 113 also a private parking space, at Sky Suite the garage.
 
-**Is there anything to pay on top?** Only the tourist tax of the town of Alghero. In 2026 it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.
+**Is there anything to pay on top?** Only the tourist tax of the town of Alghero. In 2027 it’s €2 per person per night, for the first seven nights, and children under 12 don’t pay. I’ll confirm the amount for your dates with the booking.
 
 **Why is it less than on Airbnb?** Because there’s no platform in between. Every night on this site is 10% below the same night on Airbnb, and you deal with me from the first message.
 
@@ -494,7 +494,7 @@ Shallow water across the street, an old town made for walking, gelato on the ram
 - Sopra il Mare (From about six years old): The two beds up on the loft feel like a den. The ladder is steep, though: below six, choose Fronte Mare.
 - Attico Vista Mare (If there are five or six of you): Three bedrooms, two bathrooms and a terrace of 100 m² (1,080 sq ft). It’s six floors up, so keep an eye on the little ones out there.
 
-**Do children pay the tourist tax?** Not under 12. Everyone else pays €2 per night, for the first seven nights (2026 rate).
+**Do children pay the tourist tax?** Not under 12. Everyone else pays €2 per night, for the first seven nights (2027 rate).
 
 **Do we need a car seat?** Yes. In Italy it’s compulsory for children shorter than 150 cm (4 ft 11 in). Ask the rental company for one when you book the car.
 

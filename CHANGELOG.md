@@ -4,6 +4,10 @@ Cronologia completa dello sviluppo del sito dal 9 al 15 gennaio 2025.
 
 ---
 
+## 1 Gennaio 2027
+
+- Imposta di soggiorno: la scritta passa alla tariffa 2027. Gli importi sono quelli del 2026, confermati dal Comune
+
 ## 30 Dicembre 2026
 
 ### Il polacco, la lingua in alto e WhatsApp verde

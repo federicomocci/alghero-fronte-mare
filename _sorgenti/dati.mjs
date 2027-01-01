@@ -37,8 +37,8 @@ export const regolePrezzo = {
   acconto: 30, // % per confermare. In italiano è una «caparra», in francese «arrhes»: chi la riceve può tenerla se l’altro disdice
   disdetta: 30, // giorni prima dell'arrivo: chi disdice entro allora (quel giorno compreso) riceve tutto indietro, dopo perde la caparra
   // Imposta di soggiorno di Alghero per le case vacanza: 2 € a persona a notte per le prime 7 notti, gratis sotto i 12 anni.
-  // Tariffa 2026 (delibera di Giunta 376 del 20 novembre 2025). Quando esce quella nuova, cambia qui anno e importo.
-  imposta: { euro: 2, notti: 7, anno: 2026 },
+  // Tariffa 2027: gli stessi importi del 2026 (delibera di Giunta 456 del 14 dicembre 2026, letta sulla stampa locale). Quando esce quella nuova, cambia qui anno e importo.
+  imposta: { euro: 2, notti: 7, anno: 2027 },
 };
 
 /* ------------------------------------------------------------------ case */
