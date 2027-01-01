@@ -51,7 +51,7 @@
 
 ## Seasons and prices
 
-Lowest price per night by month, as of 2026-12-30. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025). Rain is the number of days with at least 1 mm at the same station (2011–2020). Sunset is on the 15th.
+Lowest price per night by month, as of 2027-01-01. The live price of each night is on https://www.algherofrontemare.it/en/book. “On request” means the price isn’t set yet. Temperatures are averages of five recent years: the sea by satellite off Alghero (NOAA OISST, 2022–2026), the daily highs at Alghero airport (NOAA GSOD, 2021–2025). Rain is the number of days with at least 1 mm at the same station (2011–2020). Sunset is on the 15th.
 
 | Month | Sea | Average high | Days of rain | Sunset | Fronte Mare | Sopra il Mare | Sky Suite | Sea Suite | Attico Vista Mare |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
